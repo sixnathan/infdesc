@@ -1,0 +1,78 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: primes.boss-infinitely-many
+title: "Boss: infinitely many primes"
+---
+
+# Intro
+
+**Euclid's theorem.** There are infinitely many primes: above every `n` there is a prime.
+
+Proof: `n! + 1 ≥ 2`, so it has a prime factor `p`. By the previous level `p > n`.
+
+You have everything: `Nat.exists_prime_and_dvd`, `Nat.factorial_pos`, `Nat.dvd_factorial`,
+`Nat.dvd_add_right`, `Nat.dvd_one`.
+-/
+
+open scoped Nat
+
+/-- For every $n$ there is a prime $p > n$. -/
+theorem primes_boss_infinitely_many (n : ℕ) : ∃ p, n < p ∧ Nat.Prime p := by
+  hint "Find a prime factor of `n ! + 1`. For that you need `n ! + 1 ≠ 1`."
+  hint (hidden := true) "`have hf := Nat.factorial_pos n`, then
+  `obtain ⟨p, hp, hd⟩ := Nat.exists_prime_and_dvd (show n ! + 1 ≠ 1 by omega)`."
+  have hf := Nat.factorial_pos n
+  obtain ⟨p, hp, hd⟩ := Nat.exists_prime_and_dvd (show n ! + 1 ≠ 1 by omega)
+  hint "This `p` is the prime you want: `use p`."
+  use p
+  refine ⟨?_, hp⟩
+  hint "Now show `n < p`, by contradiction as in the previous level."
+  hint (hidden := true) "`by_contra hc`, `have hc' : p ≤ n := by omega`, then
+  `have h1 : p ∣ n ! := Nat.dvd_factorial hp.pos hc'`."
+  by_contra hc
+  have hc' : p ≤ n := by omega
+  have h1 : p ∣ n ! := Nat.dvd_factorial hp.pos hc'
+  have h2 : p ∣ 1 := (Nat.dvd_add_right h1).mp hd
+  have h3 := Nat.dvd_one.mp h2
+  have h4 := hp.two_le
+  omega
+
+/-!
+# Conclusion
+
+You have formalised one of the oldest proofs in mathematics, more than two thousand years
+old.
+
+The primes keep going forever, but they thin out: the Prime Number Theorem says that about
+`n / ln n` of the numbers up to `n` are prime. Next up: arithmetic modulo `n`.
+-/

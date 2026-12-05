@@ -1,0 +1,62 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: modular.nine-test
+title: Casting out nines
+disabled_tactics: simp
+---
+
+# Intro
+
+A number is divisible by `9` exactly when the sum of its digits is. Why? Because `10 ≡ 1`
+modulo `9`, so every power of `10` is too, and a number is congruent to its digit sum.
+
+For a three-digit number with digits `a`, `b`, `c`:
+
+`100a + 10b + c - (a + b + c) = 99a + 9b = 9 * (11a + b)`.
+-/
+
+/-- A three-digit number is congruent to its digit sum modulo $9$. -/
+theorem modular_nine_test (a b c : ℤ) : 100 * a + 10 * b + c ≡ a + b + c [ZMOD 9] := by
+  hint "Rewrite to divisibility and name the multiplier. Watch the sign: the goal is
+  `9 ∣ (a + b + c) - (100 * a + 10 * b + c)`."
+  hint (hidden := true) "`rw [Int.modEq_iff_dvd]`, `use -(11 * a + b)`, `ring`."
+  rw [Int.modEq_iff_dvd]
+  use -(11 * a + b)
+  ring
+
+/-!
+# Conclusion
+
+The same idea gives the test for `3`, and `10 ≡ -1 (mod 11)` gives the alternating digit sum
+test for `11`.
+-/

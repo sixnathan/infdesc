@@ -1,0 +1,64 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: division.dvd-combination
+title: Linear combinations
+new_theorems: dvd_add dvd_sub dvd_refl
+disabled_theorems: dvd_add dvd_sub
+---
+
+# Intro
+
+A common divisor of `b` and `c` divides every combination `b * x + c * y`. This little fact
+drives everything in this world: the Euclidean algorithm, Bézout's lemma and the theory of
+linear equations.
+
+Informally: if `b = a * k` and `c = a * l`, then `b * x + c * y = a * (k * x + l * y)`.
+-/
+
+/-- If $a \mid b$ and $a \mid c$, then $a \mid bx + cy$ for all integers $x, y$. -/
+theorem division_dvd_combination (a b c x y : ℤ) (hb : a ∣ b) (hc : a ∣ c) :
+    a ∣ b * x + c * y := by
+  hint "Unpack `hb` and `hc`, then name the multiplier."
+  obtain ⟨k, rfl⟩ := hb
+  obtain ⟨l, rfl⟩ := hc
+  hint (hidden := true) "`use k * x + l * y` and then `ring`."
+  use k * x + l * y
+  ring
+
+/-!
+# Conclusion
+
+The library has the two building blocks: `dvd_add : a ∣ b → a ∣ c → a ∣ b + c` and
+`dvd_sub : a ∣ b → a ∣ c → a ∣ b - c`. Combined with `Dvd.dvd.mul_right` they prove this
+level in one line: `exact dvd_add (hb.mul_right x) (hc.mul_right y)`.
+-/
