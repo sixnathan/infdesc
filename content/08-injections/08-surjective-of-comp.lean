@@ -1,0 +1,60 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: injections.surjective-of-comp
+title: Surjective composites
+new_theorems: Function.Surjective.of_comp
+disabled_theorems: Function.Surjective.of_comp
+---
+
+# Intro
+
+If `g ∘ f` is surjective, then `g` must be surjective: every output of `g ∘ f` is an output of
+`g`. (But `f` needn't be surjective!)
+-/
+
+/-- If $g \circ f$ is surjective, then $g$ is surjective. -/
+theorem injections_surjective_of_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
+    (h : Function.Surjective (g ∘ f)) : Function.Surjective g := by
+  hint "Take `z`, and ask `h` for an `x` with `(g ∘ f) x = z`."
+  intro z
+  obtain ⟨x, hx⟩ := h z
+  hint "Which input of `g` gives `z`?"
+  hint (hidden := true) "`use f x`, then `exact hx`."
+  use f x
+  exact hx
+
+/-!
+# Conclusion
+
+The library has this as `Function.Surjective.of_comp`.
+-/

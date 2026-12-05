@@ -1,0 +1,65 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: sets.subset-refl
+title: Every set is a subset of itself
+new_theorems: Set.Subset.refl
+disabled_theorems: Set.Subset.refl
+new_definitions: Set.Subset
+---
+
+# Intro
+
+A set `A` is a *subset* of `B`, written `A ⊆ B` (type `\sub`), when every element of `A` is also
+an element of `B`. In symbols: `∀ x, x ∈ A → x ∈ B`.
+
+That is a universally quantified implication, so the book's strategy is the one from Chapter 1:
+
+> To prove `A ⊆ B`, take an arbitrary `x`, assume `x ∈ A`, and show `x ∈ B`.
+
+In Lean the matching move is `intro x hx`: Lean unfolds `⊆` for you.
+-/
+
+/-- Every set is a subset of itself: $A \subseteq A$. -/
+theorem sets_subset_refl {α : Type} (A : Set α) : A ⊆ A := by
+  hint "Start like the book does: let `x` be an element of `A`. Try `intro x hx`."
+  intro x hx
+  hint (hidden := true) "You need `x ∈ A` and you have `hx : x ∈ A`. Use `exact hx`."
+  exact hx
+
+/-!
+# Conclusion
+
+`A ⊆ B` is just a "for all ... implies ..." statement wearing a costume, so `intro` opens it up.
+
+This fact is in the library as `Set.Subset.refl`, and from now on you may use it.
+-/

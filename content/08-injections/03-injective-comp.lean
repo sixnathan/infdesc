@@ -1,0 +1,62 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: injections.injective-comp
+title: Composing injections
+new_theorems: Function.Injective.comp
+disabled_theorems: Function.Injective.comp
+---
+
+# Intro
+
+A hypothesis `hf : Function.Injective f` is a function too: from `h : f a = f b`, it gives
+`hf h : a = b`. And `apply hf` turns a goal `a = b` into `f a = f b`.
+-/
+
+/-- If $f$ and $g$ are injective, so is $g \circ f$. -/
+theorem injections_injective_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
+    (hf : Function.Injective f) (hg : Function.Injective g) : Function.Injective (g ∘ f) := by
+  hint "Start with `intro a b h`."
+  intro a b h
+  hint "`h : (g ∘ f) a = (g ∘ f) b`, that is `g (f a) = g (f b)`. To prove `a = b`, it's enough
+    to prove `f a = f b`: `apply hf`."
+  apply hf
+  hint "And to prove `f a = f b`, it's enough to prove `g (f a) = g (f b)`."
+  hint (hidden := true) "`apply hg` then `exact h`."
+  apply hg
+  exact h
+
+/-!
+# Conclusion
+
+This is `Function.Injective.comp` in the library: `hg.comp hf : Function.Injective (g ∘ f)`.
+-/

@@ -1,0 +1,13 @@
+id: set-operations
+title: Set operations
+chapter: "2.2"
+depends_on: [sets]
+imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic]
+intro: |
+  New sets from old. Given sets `A` and `B` with elements of the same type, you can form their
+  intersection `A ∩ B`, their union `A ∪ B`, the relative complement `A \ B` and the
+  complement `Aᶜ`. Each one is defined by a logical connective: `∩` is "and", `∪` is "or",
+  complement is "not". So every identity between sets is secretly a law of logic.
+
+  At the end you'll build sets of pairs (Cartesian products) and take unions and intersections of
+  whole families of sets.
