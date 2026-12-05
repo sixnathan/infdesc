@@ -2,7 +2,14 @@
   "name": "infdesc",
   "private": true,
   "type": "module",
-  "scripts": {},
+  "scripts": {
+    "fetch-lean": "node scripts/fetch-lean.mjs",
+    "build": "node scripts/fetch-lean.mjs && node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node tools/browser-test.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "preview": "npm run build && wrangler dev"
+  },
   "devDependencies": {
     "@codemirror/autocomplete": "^6.20.4",
     "@codemirror/commands": "^6.11.2",

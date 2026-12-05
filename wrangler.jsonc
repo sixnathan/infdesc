@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "infdesc",
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true
+  },
+  "routes": [
+    { "pattern": "infdesc.sixnathan.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "dist",
+    // Navigations to client-side routes get index.html; missing files are still 404.
+    "not_found_handling": "single-page-application"
+  }
+}
