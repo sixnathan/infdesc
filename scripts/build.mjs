@@ -169,6 +169,7 @@ const built = {};
 for (const [out, meta] of Object.entries(pageBuild.metafile.outputs)) {
 	if (!meta.entryPoint) continue;
 	const page = pages.find((p) => meta.entryPoint === `web/${p.js}`);
+	if (!page) continue; // chunks loaded by dynamic import()
 	built[page.name] = { js: path.basename(out), css: meta.cssBundle && path.basename(meta.cssBundle) };
 }
 for (const p of pages) {

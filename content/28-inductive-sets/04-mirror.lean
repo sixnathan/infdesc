@@ -1,0 +1,88 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: inductive-sets.mirror
+title: Mirror, mirror
+new_definitions: BTree.mirror
+disabled_tactics: simp decide norm_num
+---
+
+# Intro
+
+The mirror image of a tree swaps left and right at every node:
+
+    def mirror : BTree → BTree
+      | leaf => leaf
+      | node l r => node (mirror r) (mirror l)
+
+Reflecting twice should give back the original tree. Prove it by structural induction.
+-/
+
+/-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
+inductive BTree where
+  | leaf : BTree
+  | node : BTree → BTree → BTree
+
+/-- The number of leaves of a tree. -/
+def BTree.leaves : BTree → ℕ
+  | .leaf => 1
+  | .node l r => leaves l + leaves r
+
+/-- The number of (internal) nodes of a tree. -/
+def BTree.nodes : BTree → ℕ
+  | .leaf => 0
+  | .node l r => nodes l + nodes r + 1
+
+/-- The mirror image of a tree: swap left and right everywhere. -/
+def BTree.mirror : BTree → BTree
+  | .leaf => .leaf
+  | .node l r => .node (mirror r) (mirror l)
+
+
+open BTree
+
+/-- Mirroring a tree twice gives the original tree. -/
+theorem inductive_sets_mirror (t : BTree) : t.mirror.mirror = t := by
+  hint "Induct on `t`."
+  induction t with
+  | leaf => rfl
+  | node l r ihl ihr =>
+    hint "Unfold `mirror` twice (the inner one first), then use the induction hypotheses."
+    hint (hidden := true) "Try `rw [BTree.mirror, BTree.mirror, {ihl}, {ihr}]`."
+    rw [BTree.mirror, BTree.mirror, ihl, ihr]
+
+/-!
+# Conclusion
+
+So `mirror` is an involution, just like the maps in the alternating-sums world. In particular
+it is a bijection from trees to trees.
+-/

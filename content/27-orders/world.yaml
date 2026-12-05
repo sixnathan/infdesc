@@ -1,0 +1,20 @@
+id: orders
+title: Orders and lattices
+chapter: "12.1"
+depends_on: [{id: equivalence-relations, reason: "Partial orders are the second great family of relations, next to equivalence relations."}]
+imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic]
+intro: |
+  A **partial order** is a relation $\le$ that is reflexive, antisymmetric and transitive. Some
+  pairs of elements may be incomparable: think of $\subseteq$ on sets, or divisibility on
+  $\mathbb{N}$.
+
+  In a **lattice** any two elements $a, b$ have a least upper bound, the **supremum** $a \sqcup b$
+  (typed `\sup`), and a greatest lower bound, the **infimum** $a \sqcap b$ (typed `\inf`). For
+  sets these are $\cup$ and $\cap$.
+
+  This world follows §12.1 of the book. You will work abstractly with Mathlib's classes
+  `PartialOrder`, `Lattice`, `DistribLattice` and `BooleanAlgebra`. Every proof comes from the
+  defining properties, never from a picture. The boss is De Morgan's law, proved in an arbitrary
+  Boolean algebra.
+
+  The simplifier `simp` knows too many lattice facts, so it is switched off throughout.

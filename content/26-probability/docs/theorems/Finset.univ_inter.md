@@ -1,0 +1,1 @@
+`Finset.univ ∩ s = s`.

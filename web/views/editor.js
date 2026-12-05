@@ -1,0 +1,149 @@
+// The proof editor (CodeMirror 6), loaded on demand. It holds only the player's proof; the level
+// view maps positions between it and the Lean document.
+import { EditorState, Compartment } from '@codemirror/state';
+import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, drawSelection, hoverTooltip, placeholder } from '@codemirror/view';
+import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
+import { syntaxHighlighting, HighlightStyle, bracketMatching, indentOnInput } from '@codemirror/language';
+import { setDiagnostics, lintGutter } from '@codemirror/lint';
+import { closeBrackets, closeBracketsKeymap } from '@codemirror/autocomplete';
+import { searchKeymap, highlightSelectionMatches } from '@codemirror/search';
+import { tags as tg } from '@lezer/highlight';
+import { vim, Vim } from '@replit/codemirror-vim';
+import { lean } from '../../runtime/lean-mode.js';
+import { leanInput } from '../../runtime/abbrev.js';
+
+const highlight = HighlightStyle.define([
+	{ tag: tg.keyword, class: 'tok-kw' },
+	{ tag: tg.atom, class: 'tok-tac' },
+	{ tag: tg.comment, class: 'tok-comment' },
+	{ tag: tg.string, class: 'tok-str' },
+	{ tag: tg.number, class: 'tok-num' },
+	{ tag: tg.meta, class: 'tok-meta' },
+	{ tag: tg.typeName, class: 'tok-type' },
+	{ tag: tg.operator, class: 'tok-op' }
+]);
+
+Vim.defineEx('write', 'w', () => {});
+
+/**
+ * opts: { doc, placeholder, vim, onChange(text), onCursor(line0, col), hover(line0, col) ->
+ *         Promise<{ value: markdown, from?: {line, col}, to?: {line, col} } | null>, renderHover(md) -> Node,
+ *         onRun() (Ctrl/Cmd+Enter) }
+ */
+export function createEditor(parent, opts) {
+	const vimC = new Compartment();
+	const vimExt = (on) => (on ? vim({ status: true }) : []);
+	let silent = false;
+
+	const hover = hoverTooltip(
+		async (view, pos) => {
+			if (!opts.hover) return null;
+			const line = view.state.doc.lineAt(pos);
+			const res = await opts.hover(line.number - 1, pos - line.from);
+			if (!res?.value) return null;
+			const at = (p) => {
+				if (!p) return pos;
+				const l = view.state.doc.line(Math.min(Math.max(p.line + 1, 1), view.state.doc.lines));
+				return Math.min(l.from + Math.max(p.col, 0), l.to);
+			};
+			return {
+				pos: at(res.from),
+				end: at(res.to),
+				above: true,
+				create: () => {
+					const dom = document.createElement('div');
+					dom.className = 'hover';
+					dom.append(opts.renderHover(res.value));
+					return { dom };
+				}
+			};
+		},
+		{ hoverTime: 300 }
+	);
+
+	const listener = EditorView.updateListener.of((u) => {
+		if (u.docChanged && !silent) opts.onChange?.(u.state.doc.toString());
+		if (u.selectionSet || u.docChanged) {
+			const head = u.state.selection.main.head;
+			const line = u.state.doc.lineAt(head);
+			opts.onCursor?.(line.number - 1, head - line.from);
+		}
+	});
+
+	const extensions = () => [
+		vimC.of(vimExt(opts.vim)),
+		lineNumbers(),
+		highlightActiveLineGutter(),
+		highlightActiveLine(),
+		history(),
+		drawSelection(),
+		indentOnInput(),
+		bracketMatching(),
+		closeBrackets(),
+		highlightSelectionMatches(),
+		lintGutter(),
+		lean,
+		syntaxHighlighting(highlight),
+		hover,
+		listener,
+		placeholder(opts.placeholder ?? ''),
+		keymap.of([
+			{ key: 'Mod-Enter', run: () => (opts.onRun?.(), true) },
+			...closeBracketsKeymap,
+			...defaultKeymap,
+			...historyKeymap,
+			...searchKeymap,
+			indentWithTab
+		]),
+		EditorState.tabSize.of(2),
+		EditorView.contentAttributes.of({ 'aria-label': opts.label ?? 'Proof', spellcheck: 'false', autocapitalize: 'off', autocorrect: 'off' }),
+		leanInput
+	];
+
+	const view = new EditorView({ parent, state: EditorState.create({ doc: opts.doc ?? '', extensions: extensions() }) });
+
+	return {
+		view,
+		get text() {
+			return view.state.doc.toString();
+		},
+		/** Replaces the whole text (a level switch) without reporting a change; resets undo history. */
+		setDoc(text) {
+			silent = true;
+			view.setState(EditorState.create({ doc: text, extensions: extensions() }));
+			silent = false;
+		},
+		/** items: [{ line0, col0, line1, col1, severity, message }] in proof coordinates */
+		setDiagnostics(items) {
+			const doc = view.state.doc;
+			const off = (line, col) => {
+				const l = doc.line(Math.min(Math.max(line + 1, 1), doc.lines));
+				return Math.min(l.from + Math.max(col, 0), l.to);
+			};
+			const ds = items
+				.map((d) => {
+					const from = off(d.line0, d.col0);
+					let to = off(d.line1, d.col1);
+					if (to <= from) to = Math.min(from + 1, doc.length);
+					if (to <= from) return null;
+					return { from, to, severity: d.severity === 'hint' ? 'info' : d.severity, message: d.message };
+				})
+				.filter(Boolean)
+				.sort((a, b) => a.from - b.from);
+			view.dispatch(setDiagnostics(view.state, ds));
+		},
+		goto(line0, col0) {
+			const doc = view.state.doc;
+			const l = doc.line(Math.min(Math.max(line0 + 1, 1), doc.lines));
+			const pos = Math.min(l.from + Math.max(col0, 0), l.to);
+			view.dispatch({ selection: { anchor: pos }, scrollIntoView: true });
+			view.focus();
+		},
+		setVim(on) {
+			opts.vim = on;
+			view.dispatch({ effects: vimC.reconfigure(vimExt(on)) });
+		},
+		focus: () => view.focus(),
+		destroy: () => view.destroy()
+	};
+}

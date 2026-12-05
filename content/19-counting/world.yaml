@@ -1,0 +1,17 @@
+id: counting
+title: Counting principles
+chapter: "8.1"
+depends_on: [finite-sets]
+imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic]
+intro: |
+  Enumerative combinatorics asks *how many?* In this world a finite set is a `Finset`, and its
+  size is `s.card` (written $|s|$ on paper).
+
+  The whole subject rests on a handful of principles: the **product principle** (choices made
+  one after another multiply), the **sum principle** (disjoint pieces add), counting subsets with
+  **binomial coefficients**, the **pigeonhole principle**, and **double counting** (count one
+  thing in two ways and compare). Each gets its own level, and the boss puts them to work on a
+  classic identity.
+
+  Most levels are a few `rw` steps with the right counting lemma, followed by arithmetic. Watch
+  the inventory: every level adds a lemma.

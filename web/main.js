@@ -1,0 +1,195 @@
+// Entry point: styles, the header, routing, and Lean's background boot. The level view (and
+// CodeMirror, inside it) load on demand, so the first paint needs only this bundle.
+import '@fontsource/source-sans-3/400.css';
+import '@fontsource/source-sans-3/600.css';
+import '@fontsource/source-sans-3/700.css';
+import '@fontsource/source-sans-3/400-italic.css';
+import '@fontsource/source-code-pro/400.css';
+import '@fontsource/source-code-pro/600.css';
+import './style.css';
+import { h, $, clear, icon } from './dom.js';
+import { t } from './i18n.js';
+import { applyAppearance, on as onStore } from './store.js';
+import { loadGame, game, continueLevel, worldImports } from './game.js';
+import { onRoute, href, go } from './router.js';
+import { bootLean, onStatus, retryLean } from './lean.js';
+import { levelImports } from './leveldoc.js';
+import { openSettings, openShortcuts } from './views/settings.js';
+import { renderLanding } from './views/landing.js';
+import { renderMap } from './views/map.js';
+
+applyAppearance();
+
+const main = $('#main');
+let current = null; // { name, view } of the mounted page
+let levelModule = null;
+const loadLevelModule = () => (levelModule ??= import('./views/level.js'));
+
+// ---- header -------------------------------------------------------------------------------------
+function leanPill() {
+	const dot = h('span.dot');
+	const text = h('span.pill-text');
+	const bar = h('span.pill-bar', h('span'));
+	const pill = h('button.pill', { type: 'button', 'aria-live': 'polite', title: '' }, dot, text, bar);
+	onStatus((s) => {
+		pill.dataset.phase = s.checking && s.phase === 'ready' ? 'checking' : s.phase;
+		const pct = s.total ? Math.round((100 * s.got) / s.total) : 0;
+		bar.firstChild.style.width = `${pct}%`;
+		const mb = (n) => (n / 1e6).toFixed(0);
+		let label;
+		switch (s.phase) {
+			case 'download':
+			case 'restarting':
+				label = s.total ? `${s.phase === 'restarting' ? t('lean.restarting') : t('lean.downloading', { what: 'Lean' })} ${pct}%` : t('lean.starting');
+				pill.title = s.total ? t('lean.progress', { got: mb(s.got), total: mb(s.total) }) : '';
+				break;
+			case 'starting':
+				label = t('lean.starting');
+				break;
+			case 'ready':
+				label = s.checking ? t('lean.checking') : t('lean.ready');
+				pill.title = s.version ? `Lean ${s.version}` : '';
+				break;
+			case 'error':
+				label = t('lean.error');
+				pill.title = s.error ?? '';
+				break;
+			case 'unsupported':
+				label = t('lean.error');
+				pill.title = t('lean.unsupported', { what: s.error });
+				break;
+			default:
+				label = t('lean.idle');
+		}
+		text.textContent = label;
+		pill.disabled = s.phase !== 'error';
+	});
+	pill.addEventListener('click', () => retryLean());
+	return pill;
+}
+
+function buildHeader() {
+	const tools = $('#tools');
+	clear(
+		tools,
+		h('div.page-tools', { id: 'page-tools' }),
+		leanPill(),
+		h('a.icon', { href: href.map(), title: t('nav.map'), 'aria-label': t('nav.map') }, icon('map', 20)),
+		h('button.icon.hide-sm', { type: 'button', title: t('nav.shortcuts'), 'aria-label': t('nav.shortcuts'), on: { click: openShortcuts } }, icon('keyboard', 20)),
+		h('button.icon', { type: 'button', title: t('nav.settings'), 'aria-label': t('nav.settings'), on: { click: openSettings } }, icon('gear', 20))
+	);
+}
+
+export function setCrumbs(items) {
+	const nav = $('#crumbs');
+	clear(
+		nav,
+		items.map((it, i) => [
+			i ? h('span.sep', { 'aria-hidden': 'true' }, '/') : null,
+			it.href ? h('a', { href: it.href }, it.label) : h('span', { 'aria-current': 'page' }, it.label)
+		])
+	);
+}
+
+export function setPageTools(...children) {
+	clear($('#page-tools'), ...children);
+}
+
+// ---- routing --------------------------------------------------------------------------------------
+async function show(route) {
+	if (route.name === 'level') {
+		const mod = await loadLevelModule();
+		if (current?.name === 'level') {
+			current.view.load(route.id);
+			return;
+		}
+		unmount();
+		current = { name: 'level', view: mod.mountLevel(main, route.id, { setCrumbs, setPageTools }) };
+		return;
+	}
+	unmount();
+	setPageTools();
+	main.className = `page-${route.name}`;
+	if (route.name === 'home') current = { name: 'home', view: renderLanding(main, { setCrumbs }) };
+	else if (route.name === 'map' || route.name === 'world') current = { name: 'map', view: renderMap(main, route.name === 'world' ? route.id : null, { setCrumbs }) };
+	else {
+		setCrumbs([]);
+		clear(main, h('section.notfound', h('h1', t('nf.title')), h('p', t('nf.body')), h('a.btn.primary', { href: href.home() }, t('nav.home'))));
+		current = { name: 'notfound' };
+	}
+	document.title = route.name === 'home' ? `${t('app.title')}: ${t('app.subtitle')}` : `${route.name === 'world' ? (game.worldById.get(route.id)?.title ?? t('map.title')) : t('map.title')} · ${t('app.title')}`;
+}
+
+function unmount() {
+	current?.view?.destroy?.();
+	current = null;
+}
+
+// ---- global keys ----------------------------------------------------------------------------------
+addEventListener('keydown', (e) => {
+	const typing = e.target.closest?.('input, textarea, select, [contenteditable=true], .cm-editor');
+	if (e.key === '?' && !typing && !e.ctrlKey && !e.metaKey) {
+		e.preventDefault();
+		openShortcuts();
+	}
+});
+
+// ---- start ----------------------------------------------------------------------------------------
+async function start() {
+	buildHeader();
+	try {
+		await loadGame();
+	} catch (e) {
+		console.error(e);
+		clear(main, h('section.notfound', h('h1', t('app.loadFailed')), h('p', e.message)));
+		return;
+	}
+	// Boot Lean right away with the imports of the level the player will most likely open next.
+	const route = location.hash.match(/^#\/level\/(.+)$/);
+	const target = (route && game.levels.get(decodeURIComponent(route[1]))) || continueLevel();
+	if (target) bootLean(levelImports(target));
+	else if (game.worlds[0]) bootLean(worldImports(game.worlds[0]));
+	onRoute(show);
+	// Progress changes (import/erase) re-render list pages.
+	onStore('progress', () => current?.view?.refresh?.());
+	onStore('settings', ({ name }) => {
+		if (name === 'rules') current?.view?.refresh?.();
+	});
+	if (!location.hash) history.replaceState(null, '', href.home());
+	// Load the level view in idle time, so the first level opens without a network round trip.
+	(globalThis.requestIdleCallback ?? setTimeout)(() => loadLevelModule());
+}
+
+start();
+
+// Safari (WebKit) currently crashes on some proofs: an upstream WebAssembly issue.
+function safariBanner() {
+	const ua = navigator.userAgent;
+	if (!/AppleWebKit/.test(ua) || /Chrome|Chromium|Edg\//.test(ua)) return;
+	try {
+		if (localStorage.getItem('infdesc:safari-dismissed')) return;
+	} catch {}
+	const bar = h(
+		'div.banner.banner-warn',
+		{ role: 'status' },
+		icon('alert', 18),
+		h('span', t('app.safari')),
+		h(
+			'button.btn.btn-sm',
+			{
+				type: 'button',
+				on: {
+					click: () => {
+						bar.remove();
+						try {
+							localStorage.setItem('infdesc:safari-dismissed', '1');
+						} catch {}
+					}
+				}
+			},
+			t('app.dismiss')
+		)
+	);
+	document.body.insertBefore(bar, main);
+}
+safariBanner();

@@ -1,0 +1,162 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: probability.conditional
+title: Conditional probability
+new_theorems: prob_union_le div_mul_cancel₀
+new_definitions: condProb
+disabled_tactics: field_simp
+---
+
+# Intro
+
+Once we learn that $B$ happened, only the outcomes in $B$ remain possible. The probability of
+$A$ **given** $B$ is
+$$\mathbb{P}[A \mid B] = \frac{\mathbb{P}[A \cap B]}{\mathbb{P}[B]},$$
+defined here as `condProb A B`. (When $\mathbb{P}[B] = 0$ the formula gives $0$, a harmless
+convention.)
+
+Multiplying out gives the **multiplication rule**
+$\mathbb{P}[A \mid B]\,\mathbb{P}[B] = \mathbb{P}[A \cap B]$, valid when $\mathbb{P}[B] \ne 0$.
+
+    div_mul_cancel₀ (a) : b ≠ 0 → a / b * b = a
+-/
+
+/-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
+outcomes that lie in `A`. -/
+def prob {Ω : Type} [Fintype Ω] (A : Finset Ω) : ℚ := A.card / Fintype.card Ω
+
+/-- The conditional probability of `A` given `B`. -/
+def condProb {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) : ℚ := prob (A ∩ B) / prob B
+
+/-- Proved in an earlier level. -/
+lemma prob_univ {Ω : Type} [Fintype Ω] [Nonempty Ω] : prob (Finset.univ : Finset Ω) = 1 := by
+  unfold prob
+  rw [Finset.card_univ]
+  apply div_self
+  exact_mod_cast Fintype.card_ne_zero
+
+/-- Proved in an earlier level. -/
+lemma prob_empty {Ω : Type} [Fintype Ω] : prob (∅ : Finset Ω) = 0 := by
+  unfold prob
+  rw [Finset.card_empty]
+  push_cast
+  rw [zero_div]
+
+/-- Proved in an earlier level. -/
+lemma prob_nonneg {Ω : Type} [Fintype Ω] (A : Finset Ω) : 0 ≤ prob A := by
+  unfold prob
+  positivity
+
+/-- Proved in an earlier level. -/
+lemma prob_le_one {Ω : Type} [Fintype Ω] (A : Finset Ω) : prob A ≤ 1 := by
+  unfold prob
+  apply div_le_one_of_le₀
+  · exact_mod_cast Finset.card_le_univ A
+  · positivity
+
+/-- Proved in an earlier level. -/
+lemma prob_union_of_disjoint {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (h : Disjoint A B) :
+    prob (A ∪ B) = prob A + prob B := by
+  unfold prob
+  rw [Finset.card_union_of_disjoint h]
+  push_cast
+  rw [add_div]
+
+/-- Proved in an earlier level. -/
+lemma prob_compl {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] (A : Finset Ω) : prob Aᶜ = 1 - prob A := by
+  have h := Finset.card_compl_add_card A
+  have h' : (Aᶜ.card : ℚ) = Fintype.card Ω - A.card := by
+    have h2 : (Aᶜ.card : ℚ) + A.card = Fintype.card Ω := by exact_mod_cast h
+    linarith
+  unfold prob
+  rw [h', sub_div, div_self]
+  exact_mod_cast Fintype.card_ne_zero
+
+/-- Proved in an earlier level. -/
+lemma prob_mono {Ω : Type} [Fintype Ω] {A B : Finset Ω} (h : A ⊆ B) : prob A ≤ prob B := by
+  unfold prob
+  apply div_le_div_of_nonneg_right
+  · exact_mod_cast Finset.card_le_card h
+  · positivity
+
+/-- Proved in an earlier level. -/
+lemma prob_split {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) :
+    prob A = prob (A ∩ B) + prob (A ∩ Bᶜ) := by
+  have e : A = (A ∩ B) ∪ (A ∩ Bᶜ) := by
+    ext x
+    simp
+    tauto
+  have d : Disjoint (A ∩ B) (A ∩ Bᶜ) := by
+    rw [Finset.disjoint_left]
+    intro x hx hx'
+    simp at hx hx'
+    exact hx'.2 hx.2
+  rw [← prob_union_of_disjoint _ _ d, ← e]
+
+/-- Proved in an earlier level. -/
+lemma prob_union {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) :
+    prob (A ∪ B) = prob A + prob B - prob (A ∩ B) := by
+  have e : A ∪ B = A ∪ (B ∩ Aᶜ) := by
+    ext x
+    simp
+    tauto
+  have d : Disjoint A (B ∩ Aᶜ) := by
+    rw [Finset.disjoint_left]
+    intro x hx hx'
+    simp at hx'
+    exact hx'.2 hx
+  rw [e, prob_union_of_disjoint _ _ d, prob_split B A, Finset.inter_comm B A]
+  ring
+
+/-- Proved in an earlier level. -/
+lemma prob_union_le {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) :
+    prob (A ∪ B) ≤ prob A + prob B := by
+  rw [prob_union]
+  have h := prob_nonneg (A ∩ B)
+  linarith
+
+/-- If $\mathbb{P}[B] \ne 0$ then $\mathbb{P}[A \mid B]\,\mathbb{P}[B] = \mathbb{P}[A \cap B]$. -/
+theorem probability_conditional {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (h : prob B ≠ 0) :
+    condProb A B * prob B = prob (A ∩ B) := by
+  hint "Unfold `condProb`."
+  unfold condProb
+  hint "Now cancel with `div_mul_cancel₀`, giving it the hypothesis `{h}`."
+  hint (hidden := true) "Try `rw [div_mul_cancel₀ _ {h}]`."
+  rw [div_mul_cancel₀ _ h]
+
+/-!
+# Conclusion
+
+The multiplication rule is how one computes probabilities of sequences of events: the chance
+of drawing two aces is $\frac{4}{52} \cdot \frac{3}{51}$.
+-/

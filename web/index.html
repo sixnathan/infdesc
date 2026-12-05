@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>An Infinite Descent: a proof game in Lean</title>
+<meta name="description" content="A proof game in Lean, following An Infinite Descent into Pure Mathematics. Lean runs entirely in your browser.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230073a3'/%3E%3Cpath d='M9 9h14l-7 15z' fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('infdesc:settings')||'{}'),t=s.theme||'system',r=document.documentElement;r.classList.toggle('dark',t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches));if(s.reduceMotion)r.classList.add('reduce-motion');if(s.fontSize)r.style.setProperty('--code-size',s.fontSize+'px')}catch(e){}})()</script>
+<link rel="modulepreload" href="%APP%">
+<link rel="preload" href="%GAME%" as="fetch" crossorigin>
+<link rel="preload" href="%MANIFEST%" as="fetch" crossorigin>
+%CSS%
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="topbar">
+  <a class="brand" href="#/" aria-label="An Infinite Descent: home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="6" fill="currentColor"/><path d="M9 9h14l-7 15z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg></span><span class="brand-name">Infinite Descent</span></a>
+  <nav class="crumbs" id="crumbs" aria-label="Breadcrumbs"></nav>
+  <div class="tools" id="tools"></div>
+</header>
+<main id="main" tabindex="-1"><div class="boot-skeleton" aria-hidden="true"></div></main>
+<script type="module" src="%APP%"></script>
+</body>
+</html>

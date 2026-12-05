@@ -1,0 +1,343 @@
+{
+  "format": 1,
+  "title": "An Infinite Descent",
+  "hash": "fixture-0001",
+  "worlds": [
+    {
+      "id": "tutorial",
+      "title": "Tutorial",
+      "chapter": null,
+      "depends_on": [],
+      "imports": [],
+      "intro": "Welcome! Each level asks you to prove one statement in **Lean**. Hypotheses sit above the turnstile `⊢`; the goal sits below it.\n\nThis world teaches the three moves you will use everywhere: closing a goal with something that fits exactly, assuming the hypothesis of an implication, and working backwards.",
+      "levels": [
+        "tutorial.exact",
+        "tutorial.intro",
+        "tutorial.apply"
+      ]
+    },
+    {
+      "id": "propositional",
+      "title": "Propositional logic",
+      "chapter": "1.1",
+      "depends_on": [
+        "tutorial"
+      ],
+      "imports": [],
+      "intro": "Propositions combine with *and*, *or* and *not*. In this world you learn how to build and take apart each of these, following §1.1 of the book.\n\nA proof of $p \\wedge q$ is a pair: a proof of $p$ together with a proof of $q$.",
+      "levels": [
+        "propositional.and-intro",
+        "propositional.and-elim",
+        "propositional.or-intro"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": "tutorial.exact",
+      "world": "tutorial",
+      "index": 1,
+      "title": "Hello, hypothesis",
+      "intro": "Every level gives you a goal to prove. Below the line `⊢` is what you must show; above it are the hypotheses you may use.\n\nHere the hypothesis `hp` says exactly what the goal asks for, so `exact hp` finishes the proof.",
+      "conclusion": "`exact h` closes a goal when `h` proves precisely that goal. You will use it constantly.",
+      "name": "tutorial_exact",
+      "signature": "(P : Prop) (hp : P) : P",
+      "description": "If $P$ holds, then $P$ holds.",
+      "preamble": "",
+      "solution": "hint \"The goal is `P`, and `hp : P` is a proof of exactly that. Try `exact hp`.\"\nexact hp",
+      "new_tactics": [
+        "exact"
+      ],
+      "new_theorems": [],
+      "new_definitions": [],
+      "disabled_tactics": [],
+      "disabled_theorems": [],
+      "tactics": [
+        "exact"
+      ],
+      "locked_theorems": [],
+      "provides": false,
+      "hash": "a1f0c2d4e5b60001",
+      "boss": false
+    },
+    {
+      "id": "tutorial.intro",
+      "world": "tutorial",
+      "index": 2,
+      "title": "Assume the hypothesis",
+      "intro": "To prove an implication $P \\to Q$, a mathematician writes *assume $P$*, and then proves $Q$.\n\nIn Lean the same move is `intro hp`: it moves the hypothesis $P$ above the line under the name `hp`, leaving $Q$ as the goal.",
+      "conclusion": "`intro` is the Lean spelling of *assume*. It also works for $\\forall$: `intro x` introduces an arbitrary $x$.",
+      "name": "tutorial_intro",
+      "signature": "(P Q : Prop) (hq : Q) : P → Q",
+      "description": "If $Q$ holds, then $P \\to Q$ holds for every proposition $P$.",
+      "preamble": "",
+      "solution": "hint \"The goal is an implication. Assume its hypothesis with `intro hp`.\"\nhint (hidden := true) \"Type `intro hp`.\"\nintro hp\nhint \"Now the goal is `Q`. Is there a hypothesis that fits?\"\nexact hq",
+      "new_tactics": [
+        "intro"
+      ],
+      "new_theorems": [],
+      "new_definitions": [],
+      "disabled_tactics": [],
+      "disabled_theorems": [],
+      "tactics": [
+        "exact",
+        "intro"
+      ],
+      "locked_theorems": [],
+      "provides": false,
+      "hash": "a1f0c2d4e5b60002",
+      "boss": false
+    },
+    {
+      "id": "tutorial.apply",
+      "world": "tutorial",
+      "index": 3,
+      "title": "Working backwards",
+      "intro": "If you know $P \\to Q$ and you want $Q$, it is enough to prove $P$. This is *working backwards*, and in Lean it is `apply h`.\n\nThis is the boss of the tutorial: chain two implications together.",
+      "conclusion": "Well done! `apply h` reduces the goal to the hypotheses of `h`. Together with `intro` and `exact` you can now prove any statement built from implications alone.",
+      "name": "tutorial_apply",
+      "signature": "(P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R",
+      "description": "Implication is transitive: if $P \\to Q$ and $Q \\to R$, then $P \\to R$.",
+      "preamble": "",
+      "solution": "hint \"Start by assuming `P`.\"\nintro hp\nhint \"The goal is `R`, and `hqr` ends in `R`. Work backwards with `apply hqr`.\"\nhint (hidden := true) \"Type `apply hqr`.\"\napply hqr\nhint \"Now you need `Q`. Which hypothesis produces `Q`?\"\napply hpq\nexact hp",
+      "new_tactics": [
+        "apply"
+      ],
+      "new_theorems": [],
+      "new_definitions": [],
+      "disabled_tactics": [],
+      "disabled_theorems": [],
+      "tactics": [
+        "exact",
+        "intro",
+        "apply"
+      ],
+      "locked_theorems": [],
+      "provides": true,
+      "hash": "a1f0c2d4e5b60003",
+      "boss": true
+    },
+    {
+      "id": "propositional.and-intro",
+      "world": "propositional",
+      "index": 1,
+      "title": "Building a conjunction",
+      "intro": "To prove $p \\wedge q$ you must prove both $p$ and $q$. The tactic `constructor` splits the goal into these two halves, which you then prove one after the other.",
+      "conclusion": "`constructor` breaks a goal into the pieces needed to build it. For `∧` that means one goal per side.",
+      "name": "propositional_and_intro",
+      "signature": "(p q : Prop) (hp : p) (hq : q) : p ∧ q",
+      "description": "If $p$ and $q$ both hold, then so does $p \\wedge q$.",
+      "preamble": "",
+      "solution": "hint \"Split the goal into its two halves with `constructor`.\"\nconstructor\nhint \"This half is exactly `hp`.\"\nexact hp\nexact hq",
+      "new_tactics": [
+        "constructor"
+      ],
+      "new_theorems": [
+        "And.intro"
+      ],
+      "new_definitions": [
+        "And"
+      ],
+      "disabled_tactics": [],
+      "disabled_theorems": [],
+      "tactics": [
+        "exact",
+        "intro",
+        "apply",
+        "constructor"
+      ],
+      "locked_theorems": [
+        "And.left",
+        "And.right",
+        "Or.inl",
+        "Or.inr"
+      ],
+      "provides": false,
+      "hash": "b2e1d3c4f5a60001",
+      "boss": false
+    },
+    {
+      "id": "propositional.and-elim",
+      "world": "propositional",
+      "index": 2,
+      "title": "Taking a conjunction apart",
+      "intro": "A hypothesis `h : p ∧ q` contains two proofs. `obtain ⟨hp, hq⟩ := h` unpacks it into `hp : p` and `hq : q`.\n\nType the angle brackets with `\\<` and `\\>`.",
+      "conclusion": "`obtain` destructures a hypothesis according to its shape. Conjunctions come apart into their two sides.",
+      "name": "propositional_and_elim",
+      "signature": "(p q : Prop) (h : p ∧ q) : q ∧ p",
+      "description": "Conjunction is commutative: $p \\wedge q$ implies $q \\wedge p$.",
+      "preamble": "",
+      "solution": "hint \"Unpack `h` first: `obtain ⟨hp, hq⟩ := h`.\"\nobtain ⟨hp, hq⟩ := h\nhint \"Now build the conjunction.\"\nconstructor\nexact hq\nexact hp",
+      "new_tactics": [
+        "obtain"
+      ],
+      "new_theorems": [
+        "And.left",
+        "And.right"
+      ],
+      "new_definitions": [],
+      "disabled_tactics": [],
+      "disabled_theorems": [],
+      "tactics": [
+        "exact",
+        "intro",
+        "apply",
+        "constructor",
+        "obtain"
+      ],
+      "locked_theorems": [
+        "Or.inl",
+        "Or.inr"
+      ],
+      "provides": true,
+      "hash": "b2e1d3c4f5a60002",
+      "boss": false
+    },
+    {
+      "id": "propositional.or-intro",
+      "world": "propositional",
+      "index": 3,
+      "title": "Choosing a side",
+      "intro": "To prove $p \\vee q$ it suffices to prove one of the two. `left` commits to proving $p$; `right` commits to proving $q$.\n\nChoose wisely: once you commit, the other side is gone.",
+      "conclusion": "`left` and `right` pick which disjunct to prove. Next you will learn how to *use* a disjunction, by cases.",
+      "name": "propositional_or_intro",
+      "signature": "(p q : Prop) (hq : q) : p ∨ q",
+      "description": "If $q$ holds, then $p \\vee q$ holds.",
+      "preamble": "",
+      "solution": "hint \"Which side of the `∨` can you prove?\"\nhint (hidden := true) \"You have `hq : q`, so use `right`.\"\nright\nexact hq",
+      "new_tactics": [
+        "left",
+        "right"
+      ],
+      "new_theorems": [
+        "Or.inl",
+        "Or.inr"
+      ],
+      "new_definitions": [
+        "Or"
+      ],
+      "disabled_tactics": [
+        "constructor"
+      ],
+      "disabled_theorems": [],
+      "tactics": [
+        "exact",
+        "intro",
+        "apply",
+        "obtain",
+        "left",
+        "right"
+      ],
+      "locked_theorems": [],
+      "provides": false,
+      "hash": "b2e1d3c4f5a60003",
+      "boss": true
+    }
+  ],
+  "inventory": {
+    "tactics": [
+      {
+        "name": "exact",
+        "summary": "Close the goal with a term of exactly the goal's type.",
+        "doc": "`exact e` closes the main goal if `e` has exactly the type of the goal.\n\n## Example\n\nWith `hp : P` and goal `P`:\n\n```lean\nexact hp\n```\n\n## Common errors\n\n- *type mismatch*: `e` proves something else. Compare its type with the goal.",
+        "level": "tutorial.exact"
+      },
+      {
+        "name": "intro",
+        "summary": "Assume the hypothesis of an implication, or fix an arbitrary element.",
+        "doc": "If the goal is `P → Q`, then `intro h` adds `h : P` to the hypotheses and leaves `Q`.\n\nIf the goal is `∀ x, P x`, then `intro x` introduces an arbitrary `x`.\n\n## Variants\n\n- `intro h₁ h₂` introduces several at once.",
+        "level": "tutorial.intro"
+      },
+      {
+        "name": "apply",
+        "summary": "Work backwards from the goal using an implication.",
+        "doc": "If `h : P → Q` and the goal is `Q`, then `apply h` changes the goal to `P`.\n\n## Example\n\n```lean\napply hqr   -- goal R becomes Q\n```",
+        "level": "tutorial.apply"
+      },
+      {
+        "name": "constructor",
+        "summary": "Split a goal such as `p ∧ q` or `p ↔ q` into its parts.",
+        "doc": "`constructor` applies the first constructor of the goal's type. For `p ∧ q` this leaves two goals, `p` and `q`.",
+        "level": "propositional.and-intro"
+      },
+      {
+        "name": "obtain",
+        "summary": "Destructure a hypothesis into its components.",
+        "doc": "`obtain ⟨hp, hq⟩ := h` splits `h : p ∧ q` into `hp : p` and `hq : q`.\n\nFor `h : p ∨ q`, use `obtain hp | hq := h` to split into two cases.",
+        "level": "propositional.and-elim"
+      },
+      {
+        "name": "left",
+        "summary": "Prove a disjunction by proving its left side.",
+        "doc": "If the goal is `p ∨ q`, `left` changes it to `p`.",
+        "level": "propositional.or-intro"
+      },
+      {
+        "name": "right",
+        "summary": "Prove a disjunction by proving its right side.",
+        "doc": "If the goal is `p ∨ q`, `right` changes it to `q`.",
+        "level": "propositional.or-intro"
+      }
+    ],
+    "theorems": [
+      {
+        "name": "And.intro",
+        "summary": "From `p` and `q`, conclude `p ∧ q`.",
+        "doc": "`And.intro : a → b → a ∧ b`\n\nThe anonymous constructor `⟨hp, hq⟩` is a shorthand for `And.intro hp hq`.",
+        "level": "propositional.and-intro"
+      },
+      {
+        "name": "And.left",
+        "summary": "From `p ∧ q`, conclude `p`.",
+        "doc": "`And.left : a ∧ b → a`. Also written `h.1` or `h.left`.",
+        "level": "propositional.and-elim"
+      },
+      {
+        "name": "And.right",
+        "summary": "From `p ∧ q`, conclude `q`.",
+        "doc": "`And.right : a ∧ b → b`. Also written `h.2` or `h.right`.",
+        "level": "propositional.and-elim"
+      },
+      {
+        "name": "Or.inl",
+        "summary": "From `p`, conclude `p ∨ q`.",
+        "doc": "`Or.inl : a → a ∨ b`.",
+        "level": "propositional.or-intro"
+      },
+      {
+        "name": "Or.inr",
+        "summary": "From `q`, conclude `p ∨ q`.",
+        "doc": "`Or.inr : b → a ∨ b`.",
+        "level": "propositional.or-intro"
+      }
+    ],
+    "definitions": [
+      {
+        "name": "And",
+        "summary": "Conjunction: `p ∧ q` holds when both `p` and `q` hold.",
+        "doc": "`p ∧ q` (typed `\\and`) is the proposition that both `p` and `q` hold. A proof is a pair `⟨hp, hq⟩`.",
+        "level": "propositional.and-intro"
+      },
+      {
+        "name": "Or",
+        "summary": "Disjunction: `p ∨ q` holds when at least one side holds.",
+        "doc": "`p ∨ q` (typed `\\or`) holds when `p` holds or `q` holds.",
+        "level": "propositional.or-intro"
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "tutorial",
+      "to": "propositional",
+      "items": [
+        "intro",
+        "exact",
+        "apply"
+      ],
+      "reason": "Every proof in this world starts by assuming hypotheses and closing goals.",
+      "display": true,
+      "kind": "essential"
+    }
+  ]
+}
