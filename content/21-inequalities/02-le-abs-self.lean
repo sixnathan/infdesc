@@ -1,0 +1,60 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: inequalities.le-abs-self
+title: A number is at most its magnitude
+new_theorems: le_abs_self neg_abs_le
+---
+
+# Intro
+
+Whatever the sign of `x`, we always have $-|x| \le x \le |x|$. In Lean:
+
+* `le_abs_self x : x ≤ |x|`
+* `neg_abs_le x : -|x| ≤ x`
+
+These are typically fed straight to `linarith` as extra facts, using the syntax
+`linarith [le_abs_self x]`.
+-/
+
+/-- If $|x| < 3$, then $x < 3$. -/
+theorem inequalities_le_abs_self (x : ℝ) (h : |x| < 3) : x < 3 := by
+  hint "Chain `x ≤ |x|` with `|x| < 3`. You can hand the first fact to `linarith` directly:
+  `linarith [le_abs_self x]`."
+  linarith [le_abs_self x]
+
+/-!
+# Conclusion
+
+`linarith` treats `|x|` as just another variable; the lemma tells it how that variable relates
+to `x`.
+-/

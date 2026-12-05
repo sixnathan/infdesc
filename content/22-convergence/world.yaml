@@ -1,0 +1,24 @@
+id: convergence
+title: Convergence
+chapter: "9.2"
+depends_on: [{id: functions, reason: "a sequence is a function from ℕ to ℝ"}]
+recommends: [inequalities]
+imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic]
+intro: |
+  A **sequence** of real numbers is a function `a : ℕ → ℝ`; its `n`-th term is `a n`.
+
+  What does it mean for `a n` to *tend to* `L`? Not that it ever equals `L`, but that it gets as
+  close as you like, and stays there. Spelled out with quantifiers:
+
+  > for every tolerance `ε > 0` there is an index `N` such that every term from `N` onwards is
+  > within `ε` of `L`.
+
+  In this world that sentence is the definition `ConvergesTo a L`, written out exactly as above:
+
+      def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
+        ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
+
+  Every proof of convergence has the same skeleton: let `ε > 0` be given; **choose `N`** (usually
+  after some scratch work); then, for `n ≥ N`, **estimate** `|a n - L|`. You will practise it, prove
+  that a sequence cannot have two limits, establish the limit laws, and finish with the squeeze
+  theorem.
