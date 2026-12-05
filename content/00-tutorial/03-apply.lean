@@ -1,0 +1,44 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+
+/-!
+---
+id: tutorial.apply
+title: Working backwards
+new_tactics: apply
+boss: true
+---
+
+# Intro
+
+If you know `h : Q → R` and you want to prove `R`, it is enough to prove `Q`. The tactic
+`apply h` makes exactly that move: the goal `R` becomes `Q`.
+
+Reasoning backwards from the goal like this is often easier than reasoning forwards from the
+hypotheses. Chain implications together to prove this one.
+-/
+
+
+/-- Implication is transitive: from `P → Q` and `Q → R` we get `P → R`. -/
+theorem tutorial_apply (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R := by
+  hint "The goal is an implication, so begin by assuming its left side with `intro`."
+  intro hp
+  hint "To get `R`, it is enough to get `Q`, because of `hqr`. Try `apply hqr`."
+  apply hqr
+  hint "Now `Q` is the goal. Which hypothesis ends in `Q`?"
+  hint (hidden := true) "`apply hpq` turns the goal into `P`, and then `exact {hp}` finishes."
+  apply hpq
+  hint (hidden := true) "The goal is `P`, and `{hp}` proves it."
+  exact hp
+
+/-!
+# Conclusion
+
+`apply h` works backwards through `h`. With `exact`, `intro` and `apply` you can already prove
+any statement built from implications alone.
+-/

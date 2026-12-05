@@ -1,0 +1,10 @@
+id: tutorial
+title: Tutorial
+chapter: "0"
+depends_on: []
+imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases]
+intro: |
+  Welcome! In this game you prove statements in Lean, one small step at a time.
+
+  Each level shows a goal. You change it with *tactics* until nothing is left to prove. This
+  first world teaches the three tactics everything else is built on: `exact`, `intro` and `apply`.
