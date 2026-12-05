@@ -1,0 +1,64 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: numbers.dvd-trans
+title: Divisibility is transitive
+---
+
+# Intro
+
+Recall that `a ∣ b` means `b = a * k` for some integer `k`. It is an existential statement
+in disguise, so `obtain` and `use` work with it directly.
+
+**Informal proof.** Suppose `b = a * k` and `c = b * l`. Then `c = (a * k) * l = a * (k * l)`,
+so `a ∣ c`.
+-/
+
+/-- If $a \mid b$ and $b \mid c$, then $a \mid c$. -/
+theorem numbers_dvd_trans (a b c : ℤ) (h1 : a ∣ b) (h2 : b ∣ c) : a ∣ c := by
+  hint "Take both divisibility hypotheses apart."
+  hint (hidden := true) "Try `obtain ⟨k, hk⟩ := h1` and `obtain ⟨l, hl⟩ := h2`."
+  obtain ⟨k, hk⟩ := h1
+  obtain ⟨l, hl⟩ := h2
+  hint "Which multiple of `a` is `c`?"
+  hint (hidden := true) "Try `use k * l`."
+  use k * l
+  hint (hidden := true) "Try `rw [hl, hk]`, then `ring`."
+  rw [hl, hk]
+  ring
+
+/-!
+# Conclusion
+
+The order in `rw [hl, hk]` matters: first `c` is replaced by `b * l`, which creates the `b`
+that `hk` then replaces.
+-/

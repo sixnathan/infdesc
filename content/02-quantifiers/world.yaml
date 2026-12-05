@@ -1,0 +1,17 @@
+id: quantifiers
+title: Variables and Quantifiers
+chapter: "1.2"
+depends_on: [propositional]
+imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases]
+intro: |
+  Most mathematical statements talk about *all* objects of some kind, or claim that *some*
+  object with a property exists. These are the quantifiers:
+
+  - `∀ x, P x` — "for all `x`, `P x` holds" (universal quantifier);
+  - `∃ x, P x` — "there exists `x` such that `P x` holds" (existential quantifier).
+
+  Here `P` is a *predicate*: for each `x` it gives a proposition `P x`. As before, each
+  quantifier comes with a strategy for proving it and a strategy for using it.
+
+  In most levels the objects live in some arbitrary type `α` (type `\alpha`), so you can only
+  use what the hypotheses tell you about them.

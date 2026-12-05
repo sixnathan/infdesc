@@ -1,0 +1,51 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+
+/-!
+---
+id: propositional.or-elim
+title: Proof by cases
+new_tactics: rcases
+---
+
+# Intro
+
+**Strategy (assuming a disjunction).** If you know `p ∨ q`, you do not know *which* of the two
+is true. So you split the proof into two cases: first assume `p` and prove the goal, then
+assume `q` and prove the goal again. This is *proof by cases*.
+
+In Lean, if `h : p ∨ q`, then
+
+```
+rcases h with hp | hq
+```
+
+produces two goals. In the first you have `hp : p`; in the second you have `hq : q`. The bar
+`|` separates the two cases.
+-/
+
+/-- Disjunction is symmetric: if $p \vee q$ then $q \vee p$. -/
+theorem propositional_or_elim (p q : Prop) (h : p ∨ q) : q ∨ p := by
+  hint "You do not know which of `p`, `q` holds, so split into cases."
+  hint (hidden := true) "Try `rcases h with hp | hq`."
+  rcases h with hp | hq
+  · hint "In this case you know `p`. Which side of the goal is that?"
+    hint (hidden := true) "Try `right`, then `exact hp`."
+    right
+    exact hp
+  · hint (hidden := true) "Try `left`, then `exact hq`."
+    left
+    exact hq
+
+/-!
+# Conclusion
+
+`rcases` and `obtain` understand the same patterns: `⟨hp, hq⟩` takes apart an "and",
+`hp | hq` splits an "or". In fact `obtain ⟨hp, hq⟩ := h` and `rcases h with ⟨hp, hq⟩` do the
+same thing. Use whichever reads better.
+-/

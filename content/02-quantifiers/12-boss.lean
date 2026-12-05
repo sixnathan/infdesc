@@ -1,0 +1,53 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+
+/-!
+---
+id: quantifiers.boss
+title: "Boss: negating a universal"
+disabled_tactics: tauto
+---
+
+# Intro
+
+If it is not true that every `x` satisfies `P`, then some `x` fails to satisfy `P`.
+
+This sounds obvious, but there is no witness in sight: you only know that `∀ x, P x` leads to a
+contradiction. Proof by contradiction is the way in, perhaps more than once.
+-/
+
+variable (α : Type) (P : α → Prop)
+
+/-- If $\neg \forall x, P(x)$, then $\exists x, \neg P(x)$. -/
+theorem quantifiers_boss (h : ¬ ∀ x, P x) : ∃ x, ¬ P x := by
+  hint "Suppose there is no such `x`."
+  hint (hidden := true) "Try `by_contra hne`."
+  by_contra hne
+  hint "To contradict `h`, you need to prove `∀ x, P x`."
+  hint (hidden := true) "Try `apply h`."
+  apply h
+  hint (hidden := true) "Try `intro x`."
+  intro x
+  hint "How can you prove `P x` when you know nothing about `x`? By contradiction again."
+  hint (hidden := true) "Try `by_contra hx`."
+  by_contra hx
+  hint "Now `x` would be exactly the object that `hne` says does not exist."
+  hint (hidden := true) "Try `apply hne`, then `use x`."
+  apply hne
+  use x
+
+/-!
+# Conclusion
+
+Excellent! Together with the earlier levels you now have both rules for negating quantifiers:
+
+- `¬ ∀ x, P x` is equivalent to `∃ x, ¬ P x`;
+- `¬ ∃ x, P x` is equivalent to `∀ x, ¬ P x`.
+
+In the next world you will meet a tactic that applies these rules automatically.
+-/

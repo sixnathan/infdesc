@@ -1,0 +1,49 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+
+/-!
+---
+id: quantifiers.refine
+title: Filling in the blanks
+new_tactics: refine
+disabled_tactics: tauto
+---
+
+# Intro
+
+The anonymous constructor `⟨a, b, c⟩` builds proofs of `∃` and `∧` statements from their
+parts: for `∃ x, P x ∧ Q x` the parts are a witness, a proof of `P` and a proof of `Q`.
+
+`exact` needs all the parts at once. With `refine`, you can leave holes, written `?_`, and
+Lean turns each hole into a new goal:
+
+```
+refine ⟨a, ha, ?_⟩
+```
+
+provides the witness `a` and the proof `ha` of the first part, and leaves the second part to
+prove.
+-/
+
+variable (α : Type) (P Q : α → Prop)
+
+/-- If $P(a)$ holds and $P(x) \Rightarrow Q(x)$ for every $x$, then some $x$ satisfies
+$P(x) \wedge Q(x)$. -/
+theorem quantifiers_refine (a : α) (ha : P a) (h : ∀ x, P x → Q x) : ∃ x, P x ∧ Q x := by
+  hint "Give the witness and the first part now, and leave a hole for the second."
+  hint (hidden := true) "Try `refine ⟨a, ha, ?_⟩`."
+  refine ⟨a, ha, ?_⟩
+  hint (hidden := true) "Try `exact h a ha`."
+  exact h a ha
+
+/-!
+# Conclusion
+
+`refine` is a general tool: `constructor` is like `refine ⟨?_, ?_⟩`, and `use a` is like
+`refine ⟨a, ?_⟩` followed by an attempt to close the goal.
+-/

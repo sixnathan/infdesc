@@ -1,0 +1,13 @@
+id: equivalence
+title: Logical Equivalence
+chapter: "1.3"
+depends_on: [quantifiers]
+imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases]
+intro: |
+  Two statements are *logically equivalent* if each implies the other: they are true in
+  exactly the same situations. Lean writes this `p ↔ q` ("p if and only if q").
+
+  Equivalences are useful because you may replace a statement by an equivalent one anywhere.
+  In this world you will learn to prove and use equivalences, to *rewrite* with them, to push
+  negations through a statement, and to prove an implication by proving its contrapositive.
+  The boss is a famous puzzle about a pub.

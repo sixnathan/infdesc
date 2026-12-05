@@ -1,0 +1,14 @@
+id: propositional
+title: Propositional Logic
+chapter: "1.1"
+depends_on: [tutorial]
+imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases]
+intro: |
+  Every proof is built out of a few logical connectives: *and* (∧), *or* (∨),
+  *implies* (→) and *not* (¬). For each connective there are two questions:
+
+  - how do I **prove** a statement of this shape?
+  - how do I **use** a hypothesis of this shape?
+
+  The book answers each with a proof strategy. In this world you will meet the Lean move that
+  carries out each strategy, one at a time, and finish by proving one of De Morgan's laws.

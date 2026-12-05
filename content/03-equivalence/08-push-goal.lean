@@ -1,0 +1,42 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+
+/-!
+---
+id: equivalence.push-goal
+title: Disproving a universal statement
+disabled_tactics: tauto
+---
+
+# Intro
+
+**Strategy (proof by counterexample).** To prove `¬ ∀ x, P x`, push the negation inside to get
+`∃ x, ¬ P x`, then find the counterexample.
+-/
+
+variable (α : Type) (P Q : α → Prop)
+
+/-- If $P(x) \Rightarrow Q(x)$ for all $x$ and $Q(a)$ is false, then not every $x$ satisfies
+$P(x)$. -/
+theorem equivalence_push_goal (h : ∀ x, P x → Q x) (a : α) (hqa : ¬ Q a) : ¬ ∀ x, P x := by
+  hint "Push the negation in the goal inside."
+  hint (hidden := true) "Try `push Not`."
+  push Not
+  hint "Which object is the counterexample?"
+  hint (hidden := true) "Try `use a`."
+  use a
+  hint (hidden := true) "Try `intro hpa`, then `exact hqa (h a hpa)`."
+  intro hpa
+  exact hqa (h a hpa)
+
+/-!
+# Conclusion
+
+Disproving a universal statement takes just one example. Proving it takes an argument that
+works for every case.
+-/

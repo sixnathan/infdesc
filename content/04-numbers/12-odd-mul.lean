@@ -1,0 +1,62 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: numbers.odd-mul
+title: Odd times odd
+---
+
+# Intro
+
+Now combine everything: the product of two odd integers is odd.
+
+**Informal proof.** Write `m = 2k + 1` and `n = 2l + 1`. Then
+`mn = 4kl + 2k + 2l + 1 = 2(2kl + k + l) + 1`.
+-/
+
+/-- If $m$ and $n$ are odd, then $mn$ is odd. -/
+theorem numbers_odd_mul (m n : ℤ) (hm : Odd m) (hn : Odd n) : Odd (m * n) := by
+  hint "Name the integers that make `m` and `n` odd."
+  hint (hidden := true) "Try `obtain ⟨k, hk⟩ := hm` and `obtain ⟨l, hl⟩ := hn`."
+  obtain ⟨k, hk⟩ := hm
+  obtain ⟨l, hl⟩ := hn
+  hint "Expand `(2k + 1)(2l + 1)` on paper to find the witness."
+  hint (hidden := true) "Try `use 2 * k * l + k + l`."
+  use 2 * k * l + k + l
+  hint (hidden := true) "Try `rw [hk, hl]`, then `ring`."
+  rw [hk, hl]
+  ring
+
+/-!
+# Conclusion
+
+Finding the witness is the only creative step; `rw` and `ring` check the algebra.
+-/
