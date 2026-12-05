@@ -1,0 +1,70 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: relations.symm-antisymm
+title: Symmetric and antisymmetric
+---
+
+# Intro
+
+Symmetric and antisymmetric sound like opposites, but a relation can be both. Equality is.
+In fact such a relation can only relate an element to itself: if `R x y`, then `R y x` by
+symmetry, and so `x = y` by antisymmetry.
+-/
+
+/-- `R` is reflexive: every `x` is related to itself. -/
+def IsReflexive {α : Type*} (R : α → α → Prop) : Prop := ∀ x, R x x
+
+/-- `R` is symmetric: if `x` is related to `y`, then `y` is related to `x`. -/
+def IsSymmetric {α : Type*} (R : α → α → Prop) : Prop := ∀ x y, R x y → R y x
+
+/-- `R` is transitive: if `x` is related to `y` and `y` to `z`, then `x` is related to `z`. -/
+def IsTransitive {α : Type*} (R : α → α → Prop) : Prop := ∀ x y z, R x y → R y z → R x z
+
+/-- `R` is antisymmetric: if `x` and `y` are related both ways, then `x = y`. -/
+def IsAntisymmetric {α : Type*} (R : α → α → Prop) : Prop := ∀ x y, R x y → R y x → x = y
+
+/-- `R` is irreflexive: no `x` is related to itself. -/
+def IsIrreflexive {α : Type*} (R : α → α → Prop) : Prop := ∀ x, ¬ R x x
+
+/-- A relation that is both symmetric and antisymmetric only relates equal elements. -/
+theorem relations_symm_antisymm {X : Type*} (R : X → X → Prop) (hs : IsSymmetric R)
+    (ha : IsAntisymmetric R) (x y : X) (h : R x y) : x = y := by
+  hint "Antisymmetry needs `R x y` and `R y x`. You have the first; symmetry gives the second."
+  hint (hidden := true) "`exact ha x y h (hs x y h)`"
+  exact ha x y h (hs x y h)
+
+/-!
+# Conclusion
+
+So the symmetric antisymmetric relations are exactly those contained in equality.
+-/

@@ -1,0 +1,62 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: peano.predecessor
+title: Every nonzero number has a predecessor
+disabled_tactics: omega
+---
+
+# Intro
+
+A number that is not `0` must be a successor. The proof is another split into cases; this
+time one of the cases is impossible.
+-/
+
+/-- If $n \neq 0$, then $n = m + 1$ for some $m$. -/
+theorem peano_predecessor (n : ℕ) (h : n ≠ 0) : ∃ m, m + 1 = n := by
+  hint "Split `n` into its two cases with `cases n with | zero => ... | succ m => ...`."
+  cases n with
+  | zero =>
+    hint "In this case `h : 0 ≠ 0`, which is absurd. `exfalso` and then apply `h` to `rfl`;
+      or let `contradiction` spot it."
+    hint (hidden := true) "`exact absurd rfl h`, or `exfalso` then `exact h rfl`."
+    exfalso
+    exact h rfl
+  | succ m =>
+    hint (hidden := true) "`use m`"
+    use m
+
+/-!
+# Conclusion
+
+The number `m` here is the **predecessor** of `n`. Only `0` lacks one.
+-/

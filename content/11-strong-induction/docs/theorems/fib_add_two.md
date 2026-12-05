@@ -1,0 +1,1 @@
+`fib_add_two n : fib (n + 2) = fib n + fib (n + 1)`: the Fibonacci recursion.

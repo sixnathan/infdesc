@@ -1,0 +1,62 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: equivalence-relations.rel-of-cls-eq
+title: Same class, related elements
+---
+
+# Intro
+
+The converse: if `cls R a = cls R b`, then `R a b`.
+
+Since `a ∈ cls R a`, rewriting with the equation gives `a ∈ cls R b`, which means `R a b`.
+-/
+
+/-- The equivalence class of `a`: all elements related to `a`. -/
+def cls {α : Type*} (R : α → α → Prop) (a : α) : Set α := {x | R x a}
+
+/-- If $[a] = [b]$ then $a \sim b$. -/
+theorem rel_of_cls_eq {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a b : X)
+    (h : cls R a = cls R b) : R a b := by
+  hint "First record `have ha : a ∈ cls R a := hR.refl a`."
+  have ha : a ∈ cls R a := hR.refl a
+  hint "Now rewrite with `h` inside `ha`."
+  hint (hidden := true) "`rw [h] at ha` and then `exact ha`."
+  rw [h] at ha
+  exact ha
+
+/-!
+# Conclusion
+
+Together with the previous level: `cls R a = cls R b ↔ R a b`. Two elements are equivalent
+exactly when their classes are equal. This is what lets us treat a class as a single object.
+-/

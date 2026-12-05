@@ -1,0 +1,69 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: equivalence-relations.cls-eq-of-rel
+title: Related elements share a class
+---
+
+# Intro
+
+If `R a b`, then `a` and `b` have **the same** class. To prove two sets are equal, use
+`ext x` (from the Sets world) and show `x ∈ cls R a ↔ x ∈ cls R b`.
+
+* If `R x a`, then with `R a b`, transitivity gives `R x b`.
+* If `R x b`, then with `R b a` (symmetry), transitivity gives `R x a`.
+-/
+
+/-- The equivalence class of `a`: all elements related to `a`. -/
+def cls {α : Type*} (R : α → α → Prop) (a : α) : Set α := {x | R x a}
+
+/-- If $a \sim b$ then $[a] = [b]$. -/
+theorem cls_eq_of_rel {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a b : X)
+    (h : R a b) : cls R a = cls R b := by
+  hint "Use `ext x` to compare the sets element by element."
+  ext x
+  hint "`constructor` splits the `↔`."
+  constructor
+  · hint "`intro hx`; then `hx : x ∈ cls R a`, which means `R x a`."
+    intro hx
+    hint (hidden := true) "`exact hR.trans hx h`"
+    exact hR.trans hx h
+  · intro hx
+    hint "This time you need `R b a`, which is `hR.symm h`."
+    hint (hidden := true) "`exact hR.trans hx (hR.symm h)`"
+    exact hR.trans hx (hR.symm h)
+
+/-!
+# Conclusion
+
+From the next level on, this result is in your inventory as `cls_eq_of_rel`.
+-/

@@ -1,0 +1,72 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: induction.pow-le-factorial
+title: Factorials beat powers
+---
+
+# Intro
+
+Factorials grow faster than powers: $2^n \le (n+1)!$.
+
+Step: $2^{k+1} = 2^k \cdot 2 \le (k+1)! \cdot 2 \le (k+1)! \cdot (k+2) = (k+2)!$.
+
+The step multiplies two inequalities, which is non-linear. `nlinarith` is `linarith`'s big
+brother: it also tries multiplying hypotheses together.
+-/
+
+open Nat
+
+/-- For every $n$: $2^n \le (n+1)!$. -/
+theorem induction_pow_le_factorial (n : ℕ) : 2 ^ n ≤ (n + 1) ! := by
+  hint "Induction on `n`."
+  induction n with
+  | zero =>
+    hint "Unfold the factorial with `factorial_succ` and `factorial_zero`, then calculate."
+    hint (hidden := true) "`rw [factorial_succ, factorial_zero]` and then `norm_num`."
+    rw [factorial_succ, factorial_zero]
+    norm_num
+  | succ k ih =>
+    hint "Rewrite with `factorial_succ` and `pow_succ` so that `(k + 1) !` and `2 ^ k` both
+      appear."
+    rw [factorial_succ, pow_succ]
+    hint "Now the goal is `2 ^ k * 2 ≤ (k + 1 + 1) * (k + 1) !`. Multiply `ih` by a suitable
+      inequality: `nlinarith` will search for that."
+    hint (hidden := true) "`nlinarith`"
+    nlinarith
+
+/-!
+# Conclusion
+
+`nlinarith` found the product of `ih` with `2 ≤ k + 2`. If it ever fails, you can help it by
+listing the product you have in mind, e.g. `nlinarith [mul_le_mul ...]`.
+-/
