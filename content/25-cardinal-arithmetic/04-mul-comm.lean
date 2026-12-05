@@ -1,0 +1,60 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: cardinal-arithmetic.mul-comm
+title: Multiplication is commutative
+disabled_tactics: simp norm_num ring
+new_theorems: Equiv.prodComm
+---
+
+# Intro
+
+`α × β` and `β × α` are in bijection via `(a, b) ↦ (b, a)`:
+
+    Equiv.prodComm α β : α × β ≃ β × α
+-/
+
+open Cardinal
+
+/-- For all cardinals, $|\alpha| \cdot |\beta| = |\beta| \cdot |\alpha|$. -/
+theorem cardinal_arithmetic_mul_comm {α β : Type} : #α * #β = #β * #α := by
+  hint "Unfold with `Cardinal.mul_def` twice, then use `Equiv.prodComm`."
+  hint (hidden := true) "`rw [Cardinal.mul_def, Cardinal.mul_def]`, then
+    `exact Cardinal.mk_congr (Equiv.prodComm α β)`."
+  rw [Cardinal.mul_def, Cardinal.mul_def]
+  exact Cardinal.mk_congr (Equiv.prodComm α β)
+
+/-!
+# Conclusion
+
+Same idea, different bijection.
+-/

@@ -1,0 +1,61 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+---
+id: finite-sets.union-bound
+title: Sizes of unions
+new_theorems: Finset.card_union_le
+---
+
+# Intro
+
+The union of two finite sets is finite, and at most as big as the two sizes added together
+(elements in both sets are counted twice on the right):
+
+    Finset.card_union_le (s t : Finset α) : (s ∪ t).card ≤ s.card + t.card
+-/
+
+/-- If $|s| = 3$ and $|t| = 4$, then $|s \cup t| \le 7$. -/
+theorem finite_sets_union_bound (s t : Finset ℕ) (hs : s.card = 3) (ht : t.card = 4) :
+    (s ∪ t).card ≤ 7 := by
+  hint "Begin with `have h := Finset.card_union_le s t`."
+  have h := Finset.card_union_le s t
+  hint (hidden := true) "Rewrite the known sizes, `rw [hs, ht] at h`, and finish with
+    `exact h` (or let `omega` do both steps)."
+  rw [hs, ht] at h
+  exact h
+
+/-!
+# Conclusion
+
+Equality can fail: `{1, 2} ∪ {2, 3}` has `3` elements, not `4`. The next level says exactly when
+equality holds.
+-/
