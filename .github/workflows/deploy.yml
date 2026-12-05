@@ -1,0 +1,66 @@
+name: Check and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # The Mathlib the levels are written against (tag v4.34.1); the browser packs are built from it.
+  MATHLIB_REV: d13f23b723b8a846827a245b89c10fc7d3f11612
+  MATHLIB: ${{ github.workspace }}/../mathlib4
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib and its build cache
+        run: |
+          git init -q "$MATHLIB"
+          cd "$MATHLIB"
+          git fetch -q --depth 1 https://github.com/leanprover-community/mathlib4.git "$MATHLIB_REV"
+          git checkout -q FETCH_HEAD
+          lake exe cache get
+
+      - name: Extract game data
+        run: node tools/extract.mjs --quiet
+
+      - name: Check every level
+        run: node tools/check-content.mjs -j 4
+
+      - name: Fetch library packs
+        run: node scripts/fetch-packs.mjs
+
+      - name: Build site
+        run: npm run build
+
+      - name: Deploy to Cloudflare
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
