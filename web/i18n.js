@@ -3,8 +3,6 @@
 const en = {
 	'app.title': 'An Infinite Descent',
 	'app.subtitle': 'A proof game in Lean',
-	'app.blurb':
-		'Learn to write rigorous proofs by proving them with Lean, one small step at a time. Each world follows a chapter of the book, from logic and sets to induction, number theory and analysis. Lean runs entirely in your browser: nothing to install, and your progress stays on this device.',
 	'app.credit': 'Follows {book} by Clive Newstead, CC BY-SA 4.0.',
 	'app.license': 'Content licensed CC BY-SA 4.0.',
 	'app.safari': 'Safari currently crashes on some proofs (a WebAssembly issue in the browser). For now, Chrome or Firefox work best.',

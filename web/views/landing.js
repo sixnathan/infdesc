@@ -1,4 +1,4 @@
-// Landing page: title, blurb, "before you start", continue button, world overview, credits.
+// Landing page: title, "before you start", continue button, world overview, credits.
 import { h, icon, clear } from '../dom.js';
 import { t } from '../i18n.js';
 import { game, continueLevel, hasProgress, worldStats, worldState, isSolved } from '../game.js';
@@ -35,7 +35,6 @@ export function renderLanding(main, { setCrumbs }) {
 					'section.hero',
 					h('p.eyebrow', t('app.subtitle')),
 					h('h1', t('app.title')),
-					h('p.blurb', t('app.blurb')),
 					h('div.cta', primary, h('a.btn.btn-lg', { href: href.map() }, icon('map', 18), t('app.map'))),
 					started && target ? h('p.continue-at', t('app.continueAt', { level: `${target.worldObj.title} · ${target.title}` })) : null,
 					h(
