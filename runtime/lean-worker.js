@@ -6,7 +6,7 @@
 // mailbox itself. Input arrives through a shared ring buffer because this thread never returns to
 // its event loop once Lean is running.
 
-import { RING_DROP_LIBRARY, RING_HEADER, RING_READ, RING_WRITE } from './ring.js';
+import { RING_DROP_LIBRARY, RING_HEADER, RING_WRITE, readRing } from './ring.js';
 
 let lean;
 let DEBUG = false;
@@ -50,18 +50,8 @@ function maybeDropLibrary() {
 }
 
 function pullRing() {
-	const w = Atomics.load(ringCtl, RING_WRITE);
-	const r = Atomics.load(ringCtl, RING_READ);
-	if (w === r) return false;
-	const cap = ringData.length;
-	const n = w - r;
-	const out = new Uint8Array(n);
-	const start = r % cap;
-	const first = Math.min(n, cap - start);
-	out.set(ringData.subarray(start, start + first), 0);
-	if (first < n) out.set(ringData.subarray(0, n - first), first);
-	Atomics.store(ringCtl, RING_READ, w);
-	Atomics.notify(ringCtl, RING_READ);
+	const out = readRing(ringCtl, ringData);
+	if (!out) return false;
 	input = out;
 	inputPos = 0;
 	return true;

@@ -22,6 +22,23 @@ function stripComment(text) {
 	}
 	return text;
 }
+// A line that leaves a bracket open (`exact foo (bar`) continues on the next one, indented.
+const OPEN = '([{⟨⦃«⟦';
+const CLOSE = ')]}⟩⦄»⟧';
+function bracketDepth(code) {
+	let depth = 0;
+	let inString = false;
+	for (let i = 0; i < code.length; i++) {
+		const c = code[i];
+		if (inString) {
+			if (c === '\\') i++;
+			else if (c === '"') inString = false;
+		} else if (c === '"') inString = true;
+		else if (OPEN.includes(c)) depth++;
+		else if (CLOSE.includes(c)) depth--;
+	}
+	return depth;
+}
 export const leanIndent = indentService.of((cx, pos) => {
 	let line = cx.lineAt(pos, -1);
 	if (line.from === pos && line.text === cx.state.doc.lineAt(pos).text) {
@@ -35,7 +52,7 @@ export const leanIndent = indentService.of((cx, pos) => {
 	const base = /^\s*/.exec(line.text)[0].length;
 	const code = stripComment(line.text).trimEnd();
 	const bullet = /^(\s*)[·.](?:\s|$)/.exec(code);
-	if (OPENS_BLOCK.test(code)) return (bullet ? bullet[1].length + 2 : base) + unit;
+	if (OPENS_BLOCK.test(code) || bracketDepth(code) > 0) return (bullet ? bullet[1].length + 2 : base) + unit;
 	if (bullet) return bullet[1].length + 2;
 	return base;
 });

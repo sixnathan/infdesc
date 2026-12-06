@@ -200,8 +200,18 @@ export class LeanServer extends EventTarget {
 		this.timings = {};
 		this.crashes = [];
 		this.state = 'idle'; // idle | starting | running | stopped
-		this.onWorkerMessage = ({ data }) => this.handleWorker(data);
-		this.onWorkerError = (e) => this.crashed(e.message || 'Lean worker crashed');
+	}
+
+	// Only the current worker is heard: a crash shows up as an exit and as error events, and a
+	// replaced worker may still have messages on the way. (Nothing here refers to the downloaded
+	// library, so the handlers don't keep it alive.)
+	listen(worker) {
+		worker.onmessage = ({ data }) => {
+			if (worker === this.worker) this.handleWorker(data);
+		};
+		worker.onerror = (e) => {
+			if (worker === this.worker) this.crashed(e.message || 'Lean worker crashed');
+		};
 	}
 
 	emit(event, ...args) {
@@ -421,14 +431,13 @@ export class LeanServer extends EventTarget {
 					worker.terminate();
 					continue;
 				}
-				// Long-lived handlers are bound methods, not closures, so nothing keeps the
-				// downloaded library alive on this side once the worker has it.
-				worker.onmessage = this.onWorkerMessage;
-				worker.onerror = this.onWorkerError;
+				this.listen(worker);
 				this.worker = worker;
 				this.timings.workerReady = performance.now() - t0;
 				this.state = 'running';
-				this.request('initialize', { processId: null, rootUri: null, capabilities: {} }).catch(() => {});
+				// `lean --worker` reads this but never answers it: not a pending request, or the watchdog
+				// would take Lean's silence once it is idle for a hang.
+				this.send({ id: this.nextId++, method: 'initialize', params: { processId: null, rootUri: null, capabilities: {} } });
 				this.openedImports = key;
 				this.clearHold();
 				this.openPending = false;
