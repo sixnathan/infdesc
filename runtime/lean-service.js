@@ -39,14 +39,17 @@ const importsKey = (text) => importsOf(text).join('\n');
 const params = new URLSearchParams(globalThis.location?.search ?? '');
 const URL_DEBUG = params.has('debug');
 // Threads Lean can run at once. Finished threads are reclaimed on demand (see scripts/build.mjs),
-// so this only has to cover Lean's peak concurrency; each one costs ~12 MB.
-const POOL_SIZE = (URL_DEBUG && Number(params.get('pool'))) || 12;
+// so this only has to cover Lean's peak concurrency; each one costs ~12 MB. Lean blocks for good
+// when the pool runs out, and the server keeps several threads per snapshot: fast edits to a file
+// of ~100 declarations exhausted 12.
+const POOL_SIZE = (URL_DEBUG && Number(params.get('pool'))) || 24;
 const THREADS = (URL_DEBUG && Number(params.get('j'))) || 2;
-// Extra Lean options for experiments: ?debug&D=Elab.async=false
+// Proofs are checked in line rather than as separate tasks: on two threads that is 3-9x faster.
+const DEFAULT_OPTIONS = ['-DElab.async=false'];
+// Extra Lean options for experiments: ?debug&D=Elab.async=true
 const URL_OPTIONS = URL_DEBUG ? params.getAll('D').map((d) => `-D${d}`) : [];
-// While Lean is still checking one version, newer text waits for it to finish (or for this long),
-// so cancelled checks cannot pile up and use up the thread pool.
-const MAX_HOLD_MS = 250;
+// While Lean is still checking one version, newer text waits for it to finish, so cancelled checks
+// cannot pile up and use up the thread pool.
 // If Lean sends nothing at all for this long while a check is outstanding, start a fresh one.
 const STALL_MS = 8000;
 // Restarts that follow each other this closely count as a crash loop; after a few, give up.
@@ -269,8 +272,8 @@ export class LeanServer extends EventTarget {
 	}
 
 	/**
-	 * An edit (typing). Sent at once if Lean is idle; otherwise held until the current check ends
-	 * (at most 250 ms), newer edits replacing held ones. Returns the version the text will get.
+	 * An edit (typing). Sent at once if Lean is idle; otherwise held until the current check ends,
+	 * newer edits replacing held ones. Returns the version the text will get.
 	 * A changed header makes Lean restart by itself (see crashed()).
 	 */
 	change(text) {
@@ -282,7 +285,6 @@ export class LeanServer extends EventTarget {
 		this._text = text;
 		if (this.inFlight !== undefined) {
 			this.held = true;
-			this.holdTimer ??= setTimeout(() => this.flushHeld(), MAX_HOLD_MS);
 			return this.pendingVersion;
 		}
 		this.sendChange();
@@ -545,7 +547,7 @@ export class LeanServer extends EventTarget {
 
 	launch(bundle) {
 		const worker = new Worker(this.workerUrl, { type: 'module', name: 'lean-server' });
-		const init = { type: 'init', ...bundle, wasmModule: this.wasmModule, ring: this.ring, args: ['-j' + THREADS, '-Dserver.reportDelayMs=0', ...this.leanOptions, '--worker'], poolSize: POOL_SIZE, debug: this.debug };
+		const init = { type: 'init', ...bundle, wasmModule: this.wasmModule, ring: this.ring, args: ['-j' + THREADS, '-Dserver.reportDelayMs=0', ...DEFAULT_OPTIONS, ...this.leanOptions, '--worker'], poolSize: POOL_SIZE, debug: this.debug };
 		this.lean = bundle.lean;
 		const transfer = bundle.chunks.map((c) => c.buffer);
 		return new Promise((resolve, reject) => {
@@ -688,8 +690,6 @@ export class LeanServer extends EventTarget {
 	}
 
 	clearHold() {
-		clearTimeout(this.holdTimer);
-		this.holdTimer = undefined;
 		this.held = false;
 	}
 

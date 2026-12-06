@@ -3,14 +3,15 @@
 import { EditorState, Compartment } from '@codemirror/state';
 import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, drawSelection, hoverTooltip, placeholder } from '@codemirror/view';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
-import { syntaxHighlighting, HighlightStyle, bracketMatching, indentOnInput } from '@codemirror/language';
+import { syntaxHighlighting, HighlightStyle, indentOnInput } from '@codemirror/language';
 import { setDiagnostics, lintGutter } from '@codemirror/lint';
-import { closeBrackets, closeBracketsKeymap } from '@codemirror/autocomplete';
+import { closeBracketsKeymap } from '@codemirror/autocomplete';
 import { searchKeymap, highlightSelectionMatches } from '@codemirror/search';
 import { tags as tg } from '@lezer/highlight';
 import { vim, Vim } from '@replit/codemirror-vim';
 import { lean } from '../../runtime/lean-mode.js';
 import { leanInput } from '../../runtime/abbrev.js';
+import { leanIndent, leanBrackets } from '../../runtime/lean-editing.js';
 
 const highlight = HighlightStyle.define([
 	{ tag: tg.keyword, class: 'tok-kw' },
@@ -78,8 +79,8 @@ export function createEditor(parent, opts) {
 		history(),
 		drawSelection(),
 		indentOnInput(),
-		bracketMatching(),
-		closeBrackets(),
+		leanIndent,
+		leanBrackets,
 		highlightSelectionMatches(),
 		lintGutter(),
 		lean,
