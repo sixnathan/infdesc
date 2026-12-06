@@ -158,7 +158,6 @@ const en = {
 	'inv.other': 'Other',
 	'inv.all': 'All',
 	'inv.categories': 'Theorem categories',
-	'inv.showLocked': 'Show locked',
 	'inv.proven': 'proven',
 	'panel.collapse': 'Collapse panel',
 	'panel.expand': 'Expand panel',

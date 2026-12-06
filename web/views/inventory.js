@@ -6,7 +6,7 @@
 import { h, icon, clear } from '../dom.js';
 import { t } from '../i18n.js';
 import { game, inventoryStates, isSolved } from '../game.js';
-import { settings, setSetting, unlockItem } from '../store.js';
+import { settings, unlockItem } from '../store.js';
 import { href } from '../router.js';
 import { renderMarkdown, highlightLean } from '../markdown.js';
 
@@ -32,14 +32,33 @@ export function createInventory(root, { onToggle } = {}) {
 	const tabs = h('div.inv-tabs', { role: 'tablist', 'aria-label': t('inv.title') });
 	const subtabs = h('div.inv-subtabs', { role: 'tablist', 'aria-label': t('inv.categories') });
 	const search = h('input.inv-search', { type: 'search', placeholder: t('inv.search'), 'aria-label': t('inv.search'), spellcheck: false, autocomplete: 'off' });
-	const lockedToggle = h('input', { type: 'checkbox', checked: settings.showLocked, on: { change: (e) => setSetting('showLocked', e.target.checked) } });
 	const body = h('div.inv-body', { role: 'tabpanel' });
 	const head = h(
 		'div.panel-head',
 		h('h2', icon('box', 16), t('inv.title')),
+		h('span.panel-head-gap'),
+		h('button.icon.inv-search-btn', { type: 'button', title: t('inv.search'), 'aria-label': t('inv.search'), 'aria-expanded': 'false', on: { click: () => (tools.hidden ? openSearch() : closeSearch()) } }, icon('search', 16)),
 		onToggle ? h('button.icon.collapse-btn', { type: 'button', title: t('panel.collapse'), 'aria-label': t('panel.collapse'), on: { click: onToggle } }, icon('right', 16)) : null
 	);
-	const tools = h('div.inv-tools', h('label.inv-search-wrap', icon('search', 14), search), h('label.inv-show-locked', lockedToggle, t('inv.showLocked')));
+	// Search stays out of the way until asked for (the header button, or the keyboard shortcut).
+	const tools = h('div.inv-tools', { hidden: true }, h('label.inv-search-wrap', icon('search', 14), search));
+	const searchBtn = head.querySelector('.inv-search-btn');
+	function openSearch() {
+		tools.hidden = false;
+		searchBtn.setAttribute('aria-expanded', 'true');
+		search.focus();
+		search.select();
+	}
+	function closeSearch() {
+		tools.hidden = true;
+		searchBtn.setAttribute('aria-expanded', 'false');
+		if (query) {
+			search.value = '';
+			query = '';
+			render();
+		}
+		searchBtn.focus();
+	}
 	clear(root, head, tools, tabs, subtabs, body);
 
 	search.addEventListener('input', () => {
@@ -48,12 +67,7 @@ export function createInventory(root, { onToggle } = {}) {
 		render();
 	});
 	search.addEventListener('keydown', (e) => {
-		if (e.key === 'Escape') {
-			search.value = '';
-			query = '';
-			render();
-			search.blur();
-		}
+		if (e.key === 'Escape') closeSearch();
 		if (e.key === 'ArrowDown') body.querySelector('.inv-item')?.focus();
 	});
 
@@ -70,7 +84,6 @@ export function createInventory(root, { onToggle } = {}) {
 
 	function render() {
 		if (!level) return;
-		lockedToggle.checked = settings.showLocked;
 		const states = inventoryStates(level);
 		const lists = Object.fromEntries(KINDS.map((k) => [k, itemsOf(k, states)]));
 		clear(
@@ -195,7 +208,7 @@ export function createInventory(root, { onToggle } = {}) {
 		const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key];
 		if (!step) return;
 		e.preventDefault();
-		(all[i + step] ?? (step < 0 ? search : null))?.focus();
+		(all[i + step] ?? (step < 0 && !tools.hidden ? search : null))?.focus();
 	}
 
 	return {
@@ -209,10 +222,7 @@ export function createInventory(root, { onToggle } = {}) {
 			render();
 		},
 		refresh: render,
-		focusSearch() {
-			search.focus();
-			search.select();
-		},
+		focusSearch: openSearch,
 		/** Opens the docs of an item by name (from a link in text). */
 		show(kindName, name) {
 			const item = game.inventory[kindName]?.get(name);
