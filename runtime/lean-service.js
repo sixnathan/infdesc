@@ -43,6 +43,11 @@ const URL_DEBUG = params.has('debug');
 // when the pool runs out, and the server keeps several threads per snapshot: fast edits to a file
 // of ~100 declarations exhausted 12.
 const POOL_SIZE = (URL_DEBUG && Number(params.get('pool'))) || 24;
+// With Mathlib loaded Lean keeps far more threads alive (~107 for exact? on Mathlib.Tactic), and
+// each stack comes out of the 4 GB heap the library already mostly fills: a bigger pool, and 1 MB
+// thread stacks instead of 8 (Lean reports deep recursion as an error if one runs out).
+const LIBRARY_POOL_SIZE = (URL_DEBUG && Number(params.get('pool'))) || 128;
+const LIBRARY_ARGS = ['--tstack=1024'];
 const THREADS = (URL_DEBUG && Number(params.get('j'))) || 2;
 // Proofs are checked in line rather than as separate tasks: on two threads that is 3-9x faster.
 const DEFAULT_OPTIONS = ['-DElab.async=false'];
@@ -542,12 +547,12 @@ export class LeanServer extends EventTarget {
 		const chunks = await Promise.all([...initChunks, ...extraChunks]);
 		this.wasmModule = await wasmPromise;
 		this.timings.download = performance.now() - t0;
-		return { chunks, files, moduleUrl: new URL(manifest.module, this.base).href, lean: manifest.lean };
+		return { chunks, files, moduleUrl: new URL(manifest.module, this.base).href, lean: manifest.lean, library: !!extra };
 	}
 
 	launch(bundle) {
 		const worker = new Worker(this.workerUrl, { type: 'module', name: 'lean-server' });
-		const init = { type: 'init', ...bundle, wasmModule: this.wasmModule, ring: this.ring, args: ['-j' + THREADS, '-Dserver.reportDelayMs=0', ...DEFAULT_OPTIONS, ...this.leanOptions, '--worker'], poolSize: POOL_SIZE, debug: this.debug };
+		const init = { type: 'init', ...bundle, wasmModule: this.wasmModule, ring: this.ring, args: [...(bundle.library ? LIBRARY_ARGS : []), '-j' + THREADS, '-Dserver.reportDelayMs=0', ...DEFAULT_OPTIONS, ...this.leanOptions, '--worker'], poolSize: bundle.library ? LIBRARY_POOL_SIZE : POOL_SIZE, debug: this.debug };
 		this.lean = bundle.lean;
 		const transfer = bundle.chunks.map((c) => c.buffer);
 		return new Promise((resolve, reject) => {
