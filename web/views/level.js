@@ -52,6 +52,10 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	const goalsSection = h('section.goals-section', { 'aria-label': t('level.goals') }, h('div.panel-head', h('h2', icon('target', 16), t('level.goals')), goalsTitle), goalsBody);
 	const splitGoals = h('div.split.split-y', { role: 'separator', 'aria-orientation': 'horizontal', tabindex: -1 });
 	const lower = h('div.proof-lower', success, goalsSection, messages);
+	const moreBelow = () => lower.classList.toggle('more-below', lower.scrollTop + lower.clientHeight < lower.scrollHeight - 4);
+	lower.addEventListener('scroll', moreBelow, { passive: true });
+	new ResizeObserver(moreBelow).observe(lower);
+	new MutationObserver(() => requestAnimationFrame(moreBelow)).observe(lower, { childList: true, subtree: true, characterData: true });
 	const proof = h('section.pane.pane-proof', { dataset: { pane: 'proof' } }, notices, statement, toolbar, proofBody, splitGoals, lower);
 
 	const invRail = h('button.rail', { type: 'button', title: t('panel.expand'), 'aria-label': `${t('panel.expand')}: ${t('inv.title')}`, on: { click: () => collapse('inv', false) } }, icon('left', 16), h('span', t('inv.title')));

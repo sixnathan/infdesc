@@ -47,12 +47,12 @@ function splitValue(s) {
 
 /**
  * Renders a goals result (`{ goals: string[] }` or null). Several goals get tabs
- * ("Active goal", "Goal 2", …). opts: { solvedText, empty }
+ * ("Active goal", "Goal 2", …). opts: { solvedText, empty } (empty: shown when there is no result; nothing by default)
  */
 export function renderGoals(result, opts = {}) {
 	const wrap = h('div.goals-view');
 	if (!result || !Array.isArray(result.goals)) {
-		wrap.append(h('p.muted.goals-empty', opts.empty ?? t('goals.cursor')));
+		if (opts.empty) wrap.append(h('p.muted.goals-empty', opts.empty));
 		return wrap;
 	}
 	if (!result.goals.length) {

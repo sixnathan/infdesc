@@ -366,7 +366,9 @@ body.dragging { user-select: none; }
 .editor-host, .tw-host { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .editor-host .cm-editor { flex: 1; min-height: 0; }
 .level-page.stale .goals-body, .level-page.stale .messages { opacity: .65; transition: opacity .1s .2s; }
-.proof-lower { min-height: 0; overflow-y: auto; background: var(--side-bg); }
+.proof-lower { min-height: 0; overflow-y: auto; background: var(--side-bg); scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+/* More below: a fade at the bottom edge (level.js sets the class while the panel can scroll further). */
+.proof-lower.more-below::after { content: ""; position: sticky; bottom: 0; display: block; height: 2.5rem; margin-top: -2.5rem; background: linear-gradient(transparent, var(--side-bg)); pointer-events: none; }
 .goals-section .panel-head { position: sticky; top: 0; z-index: 1; }
 .panel-head { display: flex; align-items: center; gap: .5rem; padding: .4rem 1rem; border-bottom: 1px solid var(--border); background: var(--side-bg); min-height: 2.3rem; }
 .panel-head h2 { display: flex; align-items: center; gap: .4rem; margin: 0; font: 600 .95rem var(--sans); color: var(--strong); }
@@ -466,8 +468,8 @@ body.dragging { user-select: none; }
 .msg:focus-visible { outline: 2px solid var(--accent); }
 .msg-error { border-left-color: var(--error); }
 .msg-warning { border-left-color: var(--warning-line); }
-.msg-loc { display: block; font: .8rem var(--sans); color: var(--muted); }
-.msg-text { margin: 0; font: 13px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.msg-loc { display: block; font: .85rem var(--sans); color: var(--muted); margin-bottom: .1rem; }
+.msg-text { margin: 0; font: var(--code-size)/1.6 var(--mono); white-space: pre-wrap; word-break: break-word; }
 .msg-error .msg-text { color: var(--error-text); }
 
 /* success */

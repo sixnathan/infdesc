@@ -130,7 +130,6 @@ const en = {
 	'goals.main': 'Active goal',
 	'goals.goalN': 'Goal {n}',
 	'goals.goal': 'Goal',
-	'goals.cursor': 'Move the cursor into the proof to see the goal there.',
 	'goals.loading': 'Waiting for Lean…',
 
 	'msg.unsolved': 'Unsolved goals remain.',
