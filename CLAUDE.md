@@ -24,12 +24,12 @@
   packs.lock.json (tag, per-file sha256, hash of the lean/ GameKit sources).
 - To rebuild after changing lean/GameKit or the world imports, from leaninbrowser:
   `EXTRA_ROOTS=GameKit=$HOME/Desktop/school/infdesc/lean node --stack-size=4000 scripts/mathlib/build.mjs --target=GameKit`
-  then `EXTRA_ROOTS=... node scripts/mathlib/pack.mjs --target=GameKit,<tier-2 imports, comma-separated> --out=$HOME/Desktop/school/infdesc/build/packs`
+  then `EXTRA_ROOTS=... node scripts/mathlib/pack.mjs --target=GameKit,<world.yaml imports, comma-separated> --out=$HOME/Desktop/school/infdesc/build/packs`
   then here `node scripts/publish-packs.mjs` and commit packs.lock.json. CI fails if lean/
   changed without new packs.
-- Import tiers: tier 1 = content/00-tutorial/world.yaml imports (logic worlds); tier 2 =
-  content/04-numbers/world.yaml imports (everything else). Every world uses one of the two lists
-  exactly, so switching worlds within a tier needs no Lean restart.
+- Imports: every world uses the same list (content/04-numbers/world.yaml's), so moving between
+  worlds never restarts Lean. Logic worlds used a smaller list until Dec 2026; switching meant
+  reloading the library.
 
 ## Layout
 - content/NN-world/: world.yaml, one .lean file per level (front matter in a /-! --- -/ block),
