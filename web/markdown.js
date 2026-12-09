@@ -166,7 +166,7 @@ const KW = new Set(
 	'theorem lemma def example abbrev instance structure class inductive where with match fun let have show from by at in if then else do return for namespace section end open variable universe import deriving extends calc noncomputable set_option local sorry obtain suffices'.split(' ')
 );
 const TAC = new Set(
-	'rfl simp intro intros apply exact refine constructor cases induction rw rewrite omega decide trivial assumption contradiction exfalso use left right unfold specialize obtain rcases rintro repeat first try all_goals any_goals case next funext ext congr calc subst norm_num simp_all simpa linarith nlinarith positivity ring push_neg contrapose by_contra by_cases tauto choose dsimp change gcongr field_simp interval_cases norm_cast push_cast exact_mod_cast'.split(' ')
+	'rfl simp intro intros apply exact refine constructor cases induction rw rewrite omega decide trivial assumption contradiction exfalso use left right unfold specialize obtain rcases rintro repeat first try all_goals any_goals case next funext ext congr calc subst norm_num simp_all simpa linarith nlinarith positivity ring push push_neg contrapose by_contra by_cases tauto choose dsimp change gcongr field_simp interval_cases norm_cast push_cast exact_mod_cast'.split(' ')
 );
 
 export function highlightLean(code) {

@@ -1,8 +1,8 @@
 id: equivalence-relations
 title: Equivalence Relations
 chapter: "5.2"
-depends_on: [relations]
-imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic]
+depends_on: [{id: relations, reason: "5.2 studies relations that are reflexive, symmetric and transitive, the properties defined in 5.1"}]
+imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Nat.Choose.Dvd, Mathlib.Data.Nat.Totient, Mathlib.Algebra.Field.ZMod]
 intro: |
   An **equivalence relation** is a relation that is reflexive, symmetric and transitive. It
   captures "the same, in some respect": having the same remainder mod `n`, the same

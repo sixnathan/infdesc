@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -35,6 +38,7 @@ title: Intersection
 new_theorems: Set.mem_inter_iff
 new_definitions: Set.inter
 disabled_tactics: simp
+blocked_theorems: Set.mem_inter
 ---
 
 # Intro

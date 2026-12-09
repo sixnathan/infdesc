@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -34,6 +37,7 @@ id: strong-induction.even-of-even-sq
 title: Even squares
 new_theorems: Nat.even_or_odd
 provides: true
+blocked_theorems: Nat.even_pow Nat.even_pow' Nat.even_mul
 ---
 
 # Intro

@@ -27,12 +27,16 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
 id: numbers.omega
 title: Remainders
 new_tactics: omega
+blocked_theorems: Nat.odd_of_mod_four_eq_three
 ---
 
 # Intro

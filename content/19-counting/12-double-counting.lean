@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -34,6 +37,7 @@ id: counting.double-counting
 title: Double counting
 new_theorems: Finset.sum_range_reflect Finset.sum_add_distrib Finset.sum_congr Finset.sum_const Finset.mem_range smul_eq_mul
 disabled_tactics: simp decide
+blocked_theorems: Finset.sum_range_id_mul_two Finset.sum_range_id
 ---
 
 # Intro

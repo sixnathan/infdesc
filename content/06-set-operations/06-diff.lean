@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -35,6 +38,7 @@ title: Relative complement
 new_theorems: Set.mem_sdiff
 new_definitions: Set.diff
 disabled_tactics: simp tauto
+blocked_theorems: Set.sdiff_inter_self Set.diff_inter_self
 ---
 
 # Intro

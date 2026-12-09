@@ -27,12 +27,16 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
 id: equivalence.imp-or
 title: Implication as disjunction
 disabled_tactics: tauto push
+blocked_theorems: imp_iff_not_or Decidable.imp_iff_not_or not_or_of_imp
 ---
 
 # Intro

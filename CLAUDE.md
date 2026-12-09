@@ -29,7 +29,11 @@
   changed without new packs.
 - Imports: every world uses the same list (content/04-numbers/world.yaml's), so moving between
   worlds never restarts Lean. Logic worlds used a smaller list until Dec 2026; switching meant
-  reloading the library.
+  reloading the library. 2571 modules, 0.58 GB gz. Adding Mathlib.FieldTheory.Finite.Basic (or
+  NumberTheory.Wilson) to this list made the wasm Lean hold a thread per declaration (129 threads for
+  40 plain theorems, vs 6 without; cause not found), which exhausted the 128-thread pool and stalled
+  levels with many provided theorems. The modular world uses Data.Nat.Totient + Algebra.Field.ZMod
+  instead. Test a new import with ?debug (heartbeat "running=") on a file of ~40 declarations.
 
 ## Layout
 - content/NN-world/: world.yaml, one .lean file per level (front matter in a /-! --- -/ block),
@@ -38,6 +42,9 @@
 - lean/GameKit: rules linter, goal-matched hints, provided theorems. tools/level-doc.mjs builds
   the per-level Lean document the browser runs.
 - web/: frontend. runtime/: LeanServer (wasm Lean in a worker). scripts/: build, serve, packs.
+- Shortcuts: `blocked_theorems` in a level's front matter locks Mathlib names outside the
+  inventory (they would skip the level). tools/scan-shortcuts.mjs finds them (exact?/apply? in each
+  level's context, re-checked against the level's real lock list); rerun it after adding levels.
 - Local checks: tools/check-native.sh (native Lean against leaninbrowser's Mathlib checkout),
   `node tools/check-content.mjs [-j N] [ids…]`, `npm run serve` (port 8788).
 

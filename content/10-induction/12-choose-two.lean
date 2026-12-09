@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -34,6 +37,7 @@ id: induction.choose-two
 title: Choosing pairs
 new_theorems: Nat.choose_one_right
 disabled_tactics: simp
+blocked_theorems: Nat.choose_two_right Nat.triangle_succ
 ---
 
 # Intro

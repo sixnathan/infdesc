@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -34,6 +37,7 @@ id: primes.euclid-lemma
 title: Euclid's lemma
 new_theorems: Nat.Prime.coprime_iff_not_dvd Nat.Prime.dvd_mul
 disabled_theorems: Nat.Prime.dvd_mul
+blocked_theorems: Nat.Prime.dvd_or_dvd Prime.dvd_or_dvd Prime.dvd_mul
 ---
 
 # Intro

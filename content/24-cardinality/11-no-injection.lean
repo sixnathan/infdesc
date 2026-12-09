@@ -27,12 +27,16 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
 id: cardinality.no-injection
 title: No way back
 new_theorems: not_le_of_gt
+blocked_theorems: Function.cantor_injective
 ---
 
 # Intro

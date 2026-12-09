@@ -28,7 +28,9 @@
 // Messages from GameKit in the player's theorem (info severity):
 //   `[hints] <json>`  one per proof step: JSON array of {id, hidden, text} for the hints whose goal
 //                     pattern matches the main goal after that step (also at `by` for the initial
-//                     goal, and on an empty range at the start of each tactic block). For the
+//                     goal, and on an empty range at the start of each tactic block; after a
+//                     step that ends a bullet, its end has the bullet's inner state and the
+//                     following lines the state after the bullet, like Lean's goal view). For the
 //                     cursor, use the `[hints]` message with the greatest end position <= cursor.
 //   `[solved]`        on the theorem name: no error, no parse error and no `sorry`.
 // Strip these from the messages shown to the player.

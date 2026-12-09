@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -35,6 +38,7 @@ title: Chains of inequalities
 new_theorems: le_trans
 new_definitions: PartialOrder
 disabled_tactics: simp
+blocked_theorems: le_imp_le_of_le_of_le ge_imp_ge_of_le_of_le
 ---
 
 # Intro

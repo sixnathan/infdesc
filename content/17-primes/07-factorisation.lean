@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -34,6 +37,7 @@ id: primes.factorisation
 title: Prime factorisation
 new_definitions: List.prod
 new_theorems: Nat.exists_prime_and_dvd List.prod_nil List.prod_cons List.mem_cons List.not_mem_nil
+blocked_theorems: Nat.prod_primeFactorsList Nat.prime_of_mem_primeFactorsList
 ---
 
 # Intro

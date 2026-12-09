@@ -27,11 +27,15 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
 id: strong-induction.well-ordering
 title: The well-ordering principle
+blocked_theorems: Nat.find_spec Nat.find_min' Nat.sInf_mem Nat.sInf_le WellFounded.has_min
 ---
 
 # Intro

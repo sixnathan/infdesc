@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -35,6 +38,7 @@ title: Distributivity
 disabled_tactics: simp norm_num ring
 new_theorems: Equiv.prodSumDistrib
 disabled_theorems: mul_add
+blocked_theorems: left_distrib Distrib.left_distrib LeftDistribClass.left_distrib Semiring.left_distrib NonUnitalNonAssocSemiring.left_distrib
 ---
 
 # Intro

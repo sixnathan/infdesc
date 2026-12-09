@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -34,6 +37,7 @@ id: cardinal-arithmetic.boss
 title: "Boss: pairs of subsets"
 new_theorems: Cardinal.power_add
 disabled_tactics: simp norm_num ring
+blocked_theorems: Cardinal.mul_eq_self
 ---
 
 # Intro

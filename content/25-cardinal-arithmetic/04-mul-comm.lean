@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -34,6 +37,7 @@ id: cardinal-arithmetic.mul-comm
 title: Multiplication is commutative
 disabled_tactics: simp norm_num ring
 new_theorems: Equiv.prodComm
+blocked_theorems: mul_comm mul_comm' CommSemigroup.mul_comm CommMagma.mul_comm CommMonoid.mul_comm CommSemiring.mul_comm NonAssocCommSemiring.mul_comm NonUnitalNonAssocCommSemiring.mul_comm NonUnitalCommSemiring.mul_comm
 ---
 
 # Intro

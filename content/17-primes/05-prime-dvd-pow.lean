@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -34,6 +37,7 @@ id: primes.prime-dvd-pow
 title: Primes and powers
 new_theorems: pow_zero Nat.Prime.dvd_of_dvd_pow
 disabled_theorems: Nat.Prime.dvd_of_dvd_pow
+blocked_theorems: Prime.dvd_of_dvd_pow
 ---
 
 # Intro

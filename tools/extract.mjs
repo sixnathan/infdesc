@@ -29,6 +29,8 @@
 //     new_definitions: Foo              inventory definitions introduced here
 //     disabled_tactics: simp            available earlier but not in this level
 //     disabled_theorems: Foo.baz
+//     blocked_theorems: Nat.foo         Mathlib names outside the inventory that would skip the
+//                                       level; locked but never shown (unknown names are ignored)
 //     provides: true                    the level's theorem becomes an inventory theorem
 //     boss: true                        solving this level completes the world (default: last level)
 //     ---
@@ -77,7 +79,7 @@ import { buildLevelDocument, signature } from './level-doc.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-const LIST_FIELDS = ['new_tactics', 'new_theorems', 'new_definitions', 'disabled_tactics', 'disabled_theorems'];
+const LIST_FIELDS = ['new_tactics', 'new_theorems', 'new_definitions', 'disabled_tactics', 'disabled_theorems', 'blocked_theorems'];
 const LEVEL_FIELDS = new Set(['id', 'title', 'provides', 'boss', 'theorem_tab', ...LIST_FIELDS]);
 const WORLD_FIELDS = new Set(['id', 'title', 'chapter', 'depends_on', 'recommends', 'useful', 'imports', 'intro']);
 // world.yaml field -> edge kind, strongest first.
@@ -562,7 +564,9 @@ export function extract(root = ROOT) {
 		const avail = (kind) => levelsInOrder.filter((o) => available(l, null, o)).flatMap((o) => o[`new_${kind}`]);
 		for (const t of l.disabled_tactics) if (!intro.tactics.has(t)) errors.push(`${l.file}: disabled tactic ${t} is not in the inventory`);
 		for (const t of l.disabled_theorems)
-			if (!intro.theorems.has(t) && !provided.has(t)) errors.push(`${l.file}: disabled theorem ${t} is not in the inventory`);
+			if (!intro.theorems.has(t) && !provided.has(t)) errors.push(`${l.file}: disabled theorem ${t} is not in the inventory (Mathlib names go in blocked_theorems)`);
+		for (const t of l.blocked_theorems)
+			if (intro.theorems.has(t) || provided.has(t)) errors.push(`${l.file}: blocked theorem ${t} is in the inventory; use disabled_theorems`);
 		l.allowed_tactics = [...new Set(avail('tactics'))].filter((t) => !l.disabled_tactics.includes(t));
 		const unlocked = new Set(avail('theorems'));
 		// Provided theorems the level's preamble already declares itself (so that the level file
@@ -574,7 +578,7 @@ export function extract(root = ROOT) {
 			.map((o) => o.id);
 		for (const id of l.provided_before) unlocked.add(levelById.get(id).theorem.name);
 		for (const t of l.disabled_theorems) unlocked.delete(t);
-		l.locked_theorems = allTheorems.filter((t) => !unlocked.has(t) && t !== l.theorem.name);
+		l.locked_theorems = [...allTheorems.filter((t) => !unlocked.has(t) && t !== l.theorem.name), ...l.blocked_theorems];
 		l.hash = sha(`${l.preamble}\n${signature(l)}`).slice(0, 16);
 	}
 
@@ -652,7 +656,8 @@ export function extract(root = ROOT) {
 
 	// Per level: the state of the inventory (anything not listed is locked).
 	for (const l of levels) {
-		const unlockedTh = new Set(allTheorems.filter((t) => !l.locked_theorems.includes(t)));
+		const lockedTh = new Set(l.locked_theorems);
+		const unlockedTh = new Set(allTheorems.filter((t) => !lockedTh.has(t)));
 		const newTh = new Set([...l.new_theorems]);
 		l.inventory = {
 			tactics: {
@@ -676,10 +681,16 @@ export function extract(root = ROOT) {
 	}
 
 	// Signature lookups for addSignatures(): the module context of each introducing level.
+	// Built-in syntax with no constant behind it, which `#check` can't look up.
+	const BUILTIN = { Forall: '∀ x, p x' };
 	const signatureJobs = [];
 	for (const kind of ['theorems', 'definitions'])
 		for (const item of inventory[kind]) {
 			if (item.provenIn) continue;
+			if (kind === 'definitions' && item.name in BUILTIN) {
+				item.signature = BUILTIN[item.name];
+				continue;
+			}
 			const l = levelById.get(item.introducedIn.level);
 			signatureJobs.push({ item, imports: worldById.get(l.world).imports, preamble: l.preamble });
 		}

@@ -27,11 +27,15 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
 id: primes.boss-infinitely-many
 title: "Boss: infinitely many primes"
+blocked_theorems: Nat.exists_infinite_primes Nat.infinite_setOf_prime Nat.not_bddAbove_setOf_prime
 ---
 
 # Intro

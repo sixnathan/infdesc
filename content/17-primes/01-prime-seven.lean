@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -34,6 +37,7 @@ id: primes.prime-seven
 title: Seven is prime
 new_theorems: Nat.prime_def_lt Nat.prime_def
 disabled_tactics: decide
+blocked_theorems: Nat.prime_seven
 ---
 
 # Intro

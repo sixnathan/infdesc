@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -35,6 +38,7 @@ title: Addition is commutative
 disabled_tactics: simp norm_num ring
 new_theorems: Equiv.sumComm
 disabled_theorems: add_comm
+blocked_theorems: AddCommMagma.add_comm add_comm' AddCommSemigroup.add_comm AddCommMonoid.add_comm AddCommMonoidWithOne.add_comm
 ---
 
 # Intro

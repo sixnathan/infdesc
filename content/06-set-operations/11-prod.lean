@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -35,6 +38,7 @@ title: Cartesian products
 new_theorems: Set.mem_prod
 new_definitions: Set.prod
 disabled_tactics: simp
+blocked_theorems: Set.prod_mono Set.prod_mono_right Set.prod_subset_prod_iff
 ---
 
 # Intro

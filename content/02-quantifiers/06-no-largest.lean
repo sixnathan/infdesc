@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -34,6 +37,7 @@ id: quantifiers.no-largest
 title: No largest natural number
 new_theorems: Nat.lt_add_one
 disabled_tactics: tauto
+blocked_theorems: NoMaxOrder.exists_gt
 ---
 
 # Intro

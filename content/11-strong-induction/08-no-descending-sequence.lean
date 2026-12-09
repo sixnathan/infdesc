@@ -27,11 +27,15 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
 id: strong-induction.no-descending-sequence
 title: No endless staircase
+blocked_theorems: WellFounded.not_rel_apply_succ
 ---
 
 # Intro

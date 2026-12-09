@@ -27,12 +27,16 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
 id: sets.eq-empty
 title: Proving a set is empty
 new_theorems: Set.eq_empty_iff_forall_notMem
+blocked_theorems: Set.sep_eq_empty_iff_mem_false
 ---
 
 # Intro

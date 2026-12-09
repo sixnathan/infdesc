@@ -27,12 +27,16 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
 id: countable.integers
 title: The integers
 new_theorems: Function.Surjective.countable
+blocked_theorems: instCountableInt Encodable.countable Countable.of_linearOrder_locallyFiniteOrder countable_of_Lindelof_of_discrete inferInstance not_uncountable_iff Cardinal.mk_le_aleph0_iff
 ---
 
 # Intro

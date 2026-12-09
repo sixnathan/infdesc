@@ -27,11 +27,15 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
 id: injections.preimage-image-inj
 title: Injections and preimages
+blocked_theorems: Function.Injective.preimage_image Set.preimage_image_eq
 ---
 
 # Intro

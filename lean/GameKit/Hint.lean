@@ -3,6 +3,8 @@ import Lean.Elab.Command
 import Lean.Meta.AbstractMVars
 import Lean.Server.InfoUtils
 import Lean.Util.Sorry
+import Mathlib.Tactic.Linter.UnusedTactic
+import Batteries.Linter.UnreachableTactic
 import GameKit.Rules
 
 /-!
@@ -46,10 +48,13 @@ listing the hints whose pattern matches the step's goal (`[]` if none, or if no 
 - after each tactic: the main goal after it (on the tactic's range);
 - at the start of each tactic block (`| zero => ...`, `case h => ...`, `· ...`, a nested `by`):
   its first goal, on an empty range where the block starts.
-Of several reports that end at the same position (a bullet `· tac` and its last tactic `tac`),
-only the outermost is kept, because its goal is the one that holds after that point. To show the
-hints for the cursor position, the client takes the `[hints]` message with the greatest end
-position at or before the cursor (for a step-by-step view: the message of each step). The
+Steps that end at the same position (a bullet `· tac` and its last tactic `tac`) are placed the
+way Lean's goal view (`InfoTree.goalsAt?`) shows them: at that position the innermost (at the end of
+a finished bullet: no goals); on each later line before the next token, from column 0 the
+outermost (the goal after the bullet), and from the column where an inner step starts, that step,
+as empty ranges. To show the hints for the cursor position, the client takes the `[hints]` message
+with the greatest end position at or before the cursor (for a step-by-step view: at the position
+it asks for the step's goals). At most one message ends at any position. The
 messages are tagged `trace`, so they are kept even when the command has a parse error.
 
 A hint pattern matches a player goal when
@@ -107,6 +112,16 @@ syntax (name := referenceStart) "game_reference_start" : tactic
 
 syntax (name := gameReference) "#game_reference " Lean.Parser.Command.declaration : command
 
+/- `hint` leaves the goals as they are, on purpose: Mathlib's unused-tactic linter should not
+report it (registered persistently, so it holds in every file that imports GameKit). -/
+#allow_unused_tactic! GameKit.hintTac GameKit.referenceStart
+
+/- The sample solution of `#game_reference` is elaborated without info trees, so Mathlib's
+unused-tactic and Batteries' unreachable-tactic linters would report every tactic in it. -/
+initialize
+  Mathlib.Linter.UnusedTactic.addIgnoreTacticKind ``gameReference
+  Batteries.Linter.UnreachableTactic.addIgnoreTacticKind ``gameReference
+
 partial def containsAtom (s : String) : Syntax → Bool
   | .atom _ v => v == s
   | .node _ _ args => args.any (containsAtom s)
@@ -137,12 +152,6 @@ partial def withHoles (ms : Array MVarId) (i : Nat) (holes : Array Expr)
 open Tactic in
 @[tactic hintTac] def evalHint : Tactic := fun stx => do
   record stx
-  -- Replace the main goal by an identical copy, so that style linters (Mathlib's "unused
-  -- tactic") do not report `hint` as doing nothing.
-  if let g :: gs ← getUnsolvedGoals then
-    let g' ← g.withContext do mkFreshExprSyntheticOpaqueMVar (← g.getType) (← g.getTag)
-    g.assign g'
-    setGoals (g'.mvarId! :: gs)
 where record (stx : Syntax) : TacticM Unit := do
   let some recording ← recordingRef.get | return
   let hidden := containsAtom "true" stx[1]
@@ -302,6 +311,13 @@ partial def findByTactic? (stx : Syntax) : Option Syntax :=
   if stx.isOfKind ``Lean.Parser.Term.byTactic then some stx
   else stx.getArgs.findSome? findByTactic?
 
+/-- A proof state whose hints are reported at `ref`. -/
+structure Report where
+  ci : ContextInfo
+  mctx : MetavarContext
+  goal? : Option MVarId
+  ref : Syntax
+
 def hintLinter : Linter where
   name := `GameKit.hints
   run stx := do
@@ -331,35 +347,68 @@ def hintLinter : Linter where
           -- (Lean then drops other elaboration messages, see `elabCommandTopLevel`): the player is
           -- usually in the middle of typing, and the hints of the steps before stay useful.
           logAt ref (.tagged `trace m!"[hints] {hintsJson found}") .information
-        -- Candidate reports: (start, stop, context, mctx, goal, ref).
-        let mut cands : Array (String.Pos.Raw × String.Pos.Raw × ContextInfo × MetavarContext ×
-          Option MVarId × Syntax) := #[]
+        let text ← getFileMap
+        -- Reports, each with the position it ends at (where the client starts using it) and the
+        -- order it was made in (of two at one position, the later one is kept).
+        let mut out : Array (String.Pos.Raw × Report) := #[]
         -- The initial goal, at `by`.
         if let some byStx := findByTactic? stx then
           if let some r := byStx[0].getRange? then
-            cands := cands.push (r.start, r.stop, ci0, ti0.mctxBefore, some g0, byStx[0])
+            out := out.push (r.stop, { ci := ci0, mctx := ti0.mctxBefore, goal? := some g0, ref := byStx[0] })
+        -- The state after each step: (start, stop, report).
+        let mut afters : Array (String.Pos.Raw × String.Pos.Raw × Report) := #[]
         for (ci, ti) in steps do
           if ti.stx.isOfKind ``Lean.Parser.Tactic.tacticSeq then
             -- The goal at the start of a tactic block (`| zero => ...`, `case h => ...`, nested
             -- `by`), reported on an empty range where the block starts.
             if let some p := ti.stx.getPos? (canonicalOnly := true) then
-              let ref := Syntax.atom (.synthetic p p) ""
-              cands := cands.push (p, p, ci, ti.mctxBefore, ti.goalsBefore.head?, ref)
+              out := out.push (p, { ci, mctx := ti.mctxBefore, goal? := ti.goalsBefore.head?,
+                                     ref := Syntax.atom (.synthetic p p) "" })
             continue
           if ti.stx.isAtom || structuralKinds.contains ti.stx.getKind then continue
           let some r := ti.stx.getRange? (canonicalOnly := true) | continue
-          cands := cands.push (r.start, r.stop, ci, ti.mctxAfter, ti.goalsAfter.head?, ti.stx)
-        -- Of the reports ending at one position, the outermost (earliest start; first if tied).
-        let mut byEnd : Std.HashMap String.Pos.Raw Nat := {}
-        for h : i in [:cands.size] do
-          let c := cands[i]
-          match byEnd[c.2.1]? with
-          | some j => if cands[j]?.any (c.1 < ·.1) then byEnd := byEnd.insert c.2.1 i
-          | none => byEnd := byEnd.insert c.2.1 i
-        let chosen := byEnd.toArray.qsort (fun a b => a.1 < b.1)
-        for (_, i) in chosen do
-          let some (_, _, ci, mctx, goal?, ref) := cands[i]? | continue
-          report ci mctx goal? ref
+          afters := afters.push (r.start, r.stop,
+            { ci, mctx := ti.mctxAfter, goal? := ti.goalsAfter.head?, ref := ti.stx })
+        -- Steps that end at one position (a bullet `· tac` and its last tactic `tac`), from the
+        -- innermost (latest start) to the outermost; of steps with the same range, only the
+        -- outermost (the first, in pre-order: e.g. `rw` and the `rewrite` it expands to).
+        let mut groups : Std.HashMap String.Pos.Raw (Array (String.Pos.Raw × Report)) := {}
+        for (start, stop, rep) in afters do
+          let g := groups.getD stop #[]
+          unless g.any (·.1 == start) do groups := groups.insert stop (g.push (start, rep))
+        for (stop, g) in groups do
+          let g := g.qsort (fun a b => a.1 > b.1)
+          let some (_, inner) := g[0]? | continue
+          -- Like Lean's goal view (`InfoTree.goalsAt?`): at the end of the steps, and anywhere
+          -- after them on the same line, the innermost state (at the end of a finished bullet:
+          -- no goals). On a later line before the next token, at column `h`, the innermost step
+          -- that starts at a column `≤ h`, or else the outermost: the state after the bullet
+          -- shows where a tactic typed there would continue the outer proof.
+          out := out.push (stop, inner)
+          if g.size < 2 then continue
+          let cols := g.map fun (start, _) => (text.toPosition start).column
+          let pick (h : Nat) : Nat := (cols.findIdx? (· ≤ h)).getD (g.size - 1)
+          let some (_, outer) := g.back? | continue
+          let trailEnd : String.Pos.Raw := ⟨stop.byteIdx + outer.ref.getTrailingSize⟩
+          let atEOF := trailEnd == text.source.rawEndPos
+          let points := (cols.push 0).qsort (· < ·)
+          let mut active := 0
+          for l in [(text.toPosition stop).line + 1 : (text.toPosition trailEnd).line + 1] do
+            for col in points do
+              let p := text.ofPosition ⟨l, col⟩
+              unless (p < trailEnd || atEOF && p == trailEnd) && text.toPosition p == ⟨l, col⟩ do break
+              let i := pick col
+              if i != active then
+                if let some (_, rep) := g[i]? then
+                  out := out.push (p, { rep with ref := Syntax.atom (.synthetic p p) "" })
+                active := i
+        -- One report per position (the last made), in document order.
+        let mut byPos : Std.HashMap String.Pos.Raw Nat := {}
+        for h : i in [:out.size] do
+          byPos := byPos.insert out[i].1 i
+        for (_, i) in byPos.toArray.qsort (fun a b => a.1 < b.1) do
+          if let some (_, rep) := out[i]? then
+            report rep.ci rep.mctx rep.goal? rep.ref
     -- Solved: no parse error, no error in this command and no `sorry` in the proof.
     unless stx.hasMissing || (← get).messages.hasErrors do
       if let some info := (← getEnv).find? name then

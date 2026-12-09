@@ -469,7 +469,10 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		if (mode === 'typewriter') {
 			const i = tw.selected;
 			if (i === 0) return hintsAt(parsed.hints, { line: doc.proofLine - 1, character: 1e6 });
-			return hintsAt(parsed.hints, stepRanges()[i - 1]?.end ?? { line: 0, character: 0 });
+			// Where the step's goals come from (see stepGoalPos): after a step that ends a bullet,
+			// the start of the next step shows the goal after the bullet, its end shows none.
+			const ranges = stepRanges();
+			return i <= ranges.length ? hintsAt(parsed.hints, stepGoalPos(i, ranges)) : null;
 		}
 		return hintsAt(parsed.hints, toDoc(cursor.line, cursor.col)) ?? hintsAt(parsed.hints, { line: doc.proofLine - 1, character: 1e6 });
 	}

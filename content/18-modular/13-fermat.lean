@@ -27,23 +27,25 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
 id: modular.fermat
 title: Fermat's little theorem
 new_theorems: Nat.cast_succ Nat.cast_zero zero_pow one_pow Nat.Prime.ne_zero
-disabled_tactics: simp
+provides: true
+blocked_theorems: Int.ModEq.pow_prime_eq_self ZMod.pow_card FiniteField.pow_card ZMod.pow_card_sub_one_eq_one ZMod.pow_card_sub_one Int.ModEq.pow_card_sub_one_eq_one Nat.ModEq.pow_card_sub_one_eq_one
 ---
 
 # Intro
 
 **Fermat's little theorem.** If `p` is prime, then `a ^ p ≡ a (mod p)` for every integer `a`.
-(For `p ∤ a` you can then cancel an `a` to get `a ^ (p - 1) ≡ 1`.)
 
-One classical proof uses the **freshman's dream**: `(x + y) ^ p ≡ x ^ p + y ^ p (mod p)`.
-It holds because every middle binomial coefficient `C(p, k)`, `0 < k < p`, is a multiple of
-`p`. We take the dream as a hypothesis and do the rest, by induction on `a ≥ 0`:
+The book proves it for `a ≥ 0` by induction on `a` (a negative `a` can be replaced by its
+remainder modulo `p`). The step is the freshman's dream with `b = 1`:
 
 `(a + 1) ^ p ≡ a ^ p + 1 ^ p = a ^ p + 1 ≡ a + 1`.
 
@@ -52,11 +54,8 @@ Casts again: after induction the goal mentions `↑(a + 1)`; `Nat.cast_succ` rew
 `p ≠ 0`, which is `hp.ne_zero`.
 -/
 
-/-- Fermat: if $p$ is prime and $(x+y)^p \equiv x^p + y^p \pmod p$ for all $x, y$, then
-$a^p \equiv a \pmod p$ for every $a \in \mathbb{N}$. -/
-theorem modular_fermat (p : ℕ) (hp : Nat.Prime p)
-    (dream : ∀ x y : ℤ, (x + y) ^ p ≡ x ^ p + y ^ p [ZMOD p]) (a : ℕ) :
-    (a : ℤ) ^ p ≡ a [ZMOD p] := by
+/-- Fermat: if $p$ is prime, then $a^p \equiv a \pmod p$ for every $a \in \mathbb{N}$. -/
+theorem fermat_little (p : ℕ) (hp : Nat.Prime p) (a : ℕ) : (a : ℤ) ^ p ≡ a [ZMOD p] := by
   hint "Induction on `a`."
   induction a with
   | zero =>
@@ -67,19 +66,17 @@ theorem modular_fermat (p : ℕ) (hp : Nat.Prime p)
     hint "First `rw [Nat.cast_succ]`, then follow the chain in a `calc`."
     rw [Nat.cast_succ]
     hint (hidden := true) "```
-calc ((a : ℤ) + 1) ^ p ≡ (a : ℤ) ^ p + 1 ^ p [ZMOD p] := dream a 1
+calc ((a : ℤ) + 1) ^ p ≡ (a : ℤ) ^ p + 1 ^ p [ZMOD p] := freshmans_dream p hp a 1
   _ = (a : ℤ) ^ p + 1 := by rw [one_pow]
   _ ≡ (a : ℤ) + 1 [ZMOD p] := ih.add_right 1
 ```"
-    calc ((a : ℤ) + 1) ^ p ≡ (a : ℤ) ^ p + 1 ^ p [ZMOD p] := dream a 1
+    calc ((a : ℤ) + 1) ^ p ≡ (a : ℤ) ^ p + 1 ^ p [ZMOD p] := freshmans_dream p hp a 1
       _ = (a : ℤ) ^ p + 1 := by rw [one_pow]
       _ ≡ (a : ℤ) + 1 [ZMOD p] := ih.add_right 1
 
 /-!
 # Conclusion
 
-Negative `a` follow too, since every integer is congruent to a natural number modulo `p`.
-
-Euler generalised this: if `gcd(a, n) = 1` then `a ^ φ(n) ≡ 1 (mod n)`, where `φ(n)` counts
-the numbers in `1, …, n` coprime to `n`. For a prime, `φ(p) = p - 1`.
+This is the book's Theorem 7.3.22, now in your inventory as `fermat_little`. For example
+`2 ^ 7 = 128 = 18 * 7 + 2 ≡ 2 (mod 7)`.
 -/

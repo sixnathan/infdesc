@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -35,6 +38,7 @@ title: Image of a preimage
 new_theorems: Set.image_preimage_subset
 disabled_theorems: Set.image_preimage_subset
 disabled_tactics: simp
+blocked_theorems: Set.image_subset_iff Set.MapsTo.image_subset Set.mapsTo_iff_image_subset
 ---
 
 # Intro

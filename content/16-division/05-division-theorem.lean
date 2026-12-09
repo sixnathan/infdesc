@@ -27,6 +27,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
@@ -34,6 +37,7 @@ id: division.division-theorem
 title: The division theorem
 new_theorems: Nat.div_add_mod Nat.mod_lt Nat.dvd_iff_mod_eq_zero
 disabled_theorems: Nat.div_add_mod Nat.mod_lt
+blocked_theorems: Nat.mod_add_div Nat.div_add_mod' Nat.mod_add_div'
 ---
 
 # Intro

@@ -27,12 +27,16 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Lattice
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
 id: modular.wilson-converse
-title: Wilson's theorem, the easy half
+title: Wilson's theorem, the converse
 new_theorems: Nat.eq_zero_of_zero_dvd
+blocked_theorems: Nat.prime_iff_fac_equiv_neg_one Nat.prime_of_fac_equiv_neg_one
 ---
 
 # Intro
@@ -40,9 +44,10 @@ new_theorems: Nat.eq_zero_of_zero_dvd
 **Wilson's theorem.** An integer `n ≥ 2` is prime exactly when `(n - 1)! ≡ -1 (mod n)`, that
 is, when `n ∣ (n - 1)! + 1`.
 
-The forward direction pairs each number in `1, …, p - 1` with its inverse modulo `p`. The
-converse is easier, and that is your task: if `n` is not prime, it has a divisor `m` with
-`1 < m < n`; then `m ∣ (n - 1)!`, so `m` can't also divide `(n - 1)! + 1`.
+You proved the forward direction by pairing each number in `1, …, p - 1` with its inverse
+modulo `p`. The converse is easier: if `n` is not prime, it has a divisor `m` with
+`1 < m < n`; then `m ∣ (n - 1)!`, so `m` can't also divide `(n - 1)! + 1`. (The book argues
+via its Exercise 7.3.37 instead: for composite `n > 4`, even `n ∣ (n - 1)!`.)
 
 Strategy: rewrite with `Nat.prime_def_lt`. For a divisor `m < n`, show `m ∣ (n - 1)! + 1`
 and `m ∣ (n - 1)!`, hence `m ∣ 1`. Watch out for `m = 0` (then `0 ∣ n` forces `n = 0`).
