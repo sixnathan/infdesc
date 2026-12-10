@@ -60,12 +60,12 @@ export function renderGoals(result, opts = {}) {
 	}
 	if (!result.goals.length) {
 		const rest = opts.remaining?.length ? opts.remaining : null;
-		wrap.append(h(`div.goals-done${rest ? '.goals-case-done' : ''}`, icon('check', 18), h('span', opts.solvedText ?? t('goals.solved'))));
+		wrap.append(h(`div.goals-done${rest ? '.goals-case-done' : ''}`, rest ? null : icon('check', 18), h('span', opts.solvedText ?? t('goals.solved'))));
 		if (opts.note) wrap.append(h('p.goals-note', renderMarkdown(opts.note)));
 		if (rest) wrap.append(h('p.goals-count', t(rest.length === 1 ? 'goals.remainingOne' : 'goals.remaining', { n: rest.length })), ...rest.map((g) => goalEl(parseGoal(g))));
 		return wrap;
 	}
-	if (opts.closed) wrap.append(h('div.goals-done.goals-case-done', icon('check', 18), h('span', t('goals.caseDone'))));
+	if (opts.closed) wrap.append(h('div.goals-done.goals-case-done', h('span', t('goals.caseDone'))));
 	if (result.goals.length > 1) wrap.append(h('p.goals-count', t('goals.count', { n: result.goals.length })));
 	result.goals.forEach((g, i) => wrap.append(goalEl(parseGoal(g), i > 0)));
 	return wrap;
