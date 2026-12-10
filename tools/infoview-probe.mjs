@@ -38,23 +38,37 @@ const game = JSON.parse(readFileSync(join(root, 'build/game/game.json'), 'utf8')
 const levels = Object.values(game.levels);
 const pick = (ids) => levels.filter((l) => ids.includes(l.id) || ids.includes(l.world));
 
-/** Sample solution without hint lines (and without the lines' common indentation). */
+/** Sample solution without its `hint` commands (their strings may span lines), dedented. */
 export function playerSolution(sol) {
+	const lines = sol.split('\n');
 	const out = [];
-	let carry = null; // a bullet whose first line was a hint: it goes on the next line
-	for (const l of sol.split('\n')) {
-		const m = /^(\s*)((?:·\s*)+)hint\b/.exec(l);
-		if (m) {
-			carry = carry ?? m[1] + m[2];
+	let carry = null; // a bullet whose first command was a hint: it goes on the next kept line
+	for (let i = 0; i < lines.length; i++) {
+		const m = /^(\s*)((?:·\s*)*)hint\b/.exec(lines[i]);
+		if (!m) {
+			out.push(carry !== null ? carry + lines[i].trimStart() : lines[i]);
+			carry = null;
 			continue;
 		}
-		if (/^\s*hint\b/.test(l)) continue;
-		if (carry !== null) {
-			out.push(carry + l.trimStart());
-			carry = null;
-		} else out.push(l);
+		if (m[2]) carry = carry ?? m[1] + m[2];
+		// Skip to the end of the hint's string literal.
+		let text = lines[i].slice(lines[i].indexOf('"', m[0].length) + 1);
+		for (;;) {
+			let end = -1;
+			for (let p = 0; p < text.length; p++) {
+				if (text[p] === '\\') p++;
+				else if (text[p] === '"') {
+					end = p;
+					break;
+				}
+			}
+			if (end >= 0 || i + 1 >= lines.length) break;
+			text = lines[++i];
+		}
 	}
-	return out.join('\n').replace(/\n+$/, '');
+	const ls = out.join('\n').replace(/^\n+|\n+$/g, '').split('\n');
+	const ind = Math.min(...ls.filter((x) => x.trim()).map((x) => x.length - x.trimStart().length));
+	return ls.map((x) => x.slice(ind)).join('\n');
 }
 
 function textsFor(l) {

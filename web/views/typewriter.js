@@ -9,7 +9,7 @@ import { attachAbbrev, finishAbbrev } from '../abbrev-input.js';
 /** Proof text -> steps: a step starts at each unindented non-blank line; indented lines continue it. */
 export function splitSteps(proof) {
 	const steps = [];
-	for (const line of proof.replace(/\t/g, '  ').split('\n')) {
+	for (const line of dedent(proof.replace(/\t/g, '  ')).split('\n')) {
 		if (!line.trim()) {
 			if (steps.length) steps[steps.length - 1] += '\n';
 			continue;
@@ -20,6 +20,13 @@ export function splitSteps(proof) {
 	return steps.map((s) => s.replace(/\s+$/, ''));
 }
 export const joinSteps = (steps) => steps.join('\n');
+
+/** Removes the indentation all non-blank lines share (a proof pasted or typed indented). */
+export function dedent(text) {
+	const ls = text.split('\n');
+	const ind = Math.min(...ls.filter((l) => l.trim()).map((l) => l.length - l.trimStart().length));
+	return Number.isFinite(ind) && ind > 0 ? ls.map((l) => l.slice(ind)).join('\n') : text;
+}
 
 const history = [];
 
@@ -61,7 +68,7 @@ export function createTypewriter(root, cb) {
 
 	async function submit() {
 		finishAbbrev(input);
-		const text = input.value.replace(/\s+$/, '');
+		const text = dedent(input.value.replace(/\s+$/, ''));
 		if (!text.trim() || busy) return;
 		history.push(text);
 		hIndex = -1;

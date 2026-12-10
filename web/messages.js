@@ -59,6 +59,7 @@ export function parseDiagnostics(diags) {
 		});
 	}
 	hints.sort((a, b) => cmp(a.range.end, b.range.end));
+	messages.sort((a, b) => cmp(a.range.start, b.range.start));
 	return { hints, messages, solvedFlag };
 }
 
@@ -72,8 +73,11 @@ export const cmp = (a, b) => a.line - b.line || a.character - b.character;
  * `inProof(range)` says whether a range lies in the player's theorem (other parts are ignored for
  * warnings, but any error anywhere means not solved).
  */
-export function verdict(parsed, inProof = () => true) {
+export function verdict(parsed, inProof = () => true, { gamekit = true } = {}) {
 	const { messages, solvedFlag } = parsed;
+	// With GameKit, only its `[solved]` flag counts: an empty diagnostics set (Lean publishes one
+	// before the real results) must never pass for a solution.
+	if (gamekit && solvedFlag !== true) return 'unsolved';
 	if (messages.some((m) => m.severity === 'error')) return 'unsolved';
 	if (messages.some((m) => m.sorry && inProof(m.range))) return 'unsolved';
 	// With GameKit's linter active (it reports hints at every step), trust its `[solved]` flag.

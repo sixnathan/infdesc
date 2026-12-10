@@ -133,6 +133,12 @@ export function createEditor(parent, opts) {
 				.sort((a, b) => a.from - b.from);
 			view.dispatch(setDiagnostics(view.state, ds));
 		},
+		/** Moves the caret without focusing the editor. */
+		place(line0, col0) {
+			const doc = view.state.doc;
+			const l = doc.line(Math.min(Math.max(line0 + 1, 1), doc.lines));
+			view.dispatch({ selection: { anchor: Math.min(l.from + Math.max(col0, 0), l.to) } });
+		},
 		goto(line0, col0) {
 			const doc = view.state.doc;
 			const l = doc.line(Math.min(Math.max(line0 + 1, 1), doc.lines));

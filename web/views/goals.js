@@ -101,6 +101,27 @@ export function goalsFromUnsolved(message) {
 		.filter((s) => s.trim());
 }
 
-export function unsolvedGoals(message) {
-	return h('div.msg-goals', goalsFromUnsolved(message).map((s) => goalEl(parseGoal(s))));
+/**
+ * A Lean message laid out for reading: Lean indents the expressions inside its prose
+ * ("The argument\n  h\nhas type\n  ¬∀ x, P x\n…"), so prose lines become text and indented
+ * lines code; a trailing "context:" dump (the goal at the error) folds away.
+ */
+export function leanMessage(text) {
+	const box = h('div.msg-body');
+	let main = text;
+	let context = null;
+	const k = text.indexOf('\ncontext:\n');
+	if (k >= 0) [main, context] = [text.slice(0, k), text.slice(k + 10)];
+	let code = null;
+	for (const line of main.split('\n')) {
+		if (/^\s{2,}\S/.test(line)) {
+			if (!code) box.append((code = h('pre.msg-code')));
+			code.textContent += (code.textContent ? '\n' : '') + line.replace(/^\s{2}/, '');
+		} else if (line.trim()) {
+			code = null;
+			box.append(h('p.msg-prose', line));
+		}
+	}
+	if (context) box.append(h('details.msg-context', h('summary', t('msg.context')), h('div.msg-goals', goalEl(parseGoal(context)))));
+	return box;
 }

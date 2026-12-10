@@ -9,10 +9,10 @@ import { settings, setSetting, progress, levelProgress, saveProof, markSolved, m
 import { game, isSolved, needsRecheck, prevLevel, nextLevel, worldRecommended, missingPrereqs, childWorlds, worldImports } from '../game.js';
 import { href, go } from '../router.js';
 import { renderMarkdown, highlightLean } from '../markdown.js';
-import { levelDocument, levelImports } from '../leveldoc.js';
+import { levelDocument, levelImports, plainMode } from '../leveldoc.js';
 import { parseDiagnostics, verdict as judge, hintsAt, cmp } from '../messages.js';
-import { check, edit, processed, goalsAt, hoverAt, needsRestart, packInfo, onStatus, leanText, prefetch } from '../lean.js';
-import { renderGoals, unsolvedGoals, goalsFromUnsolved } from './goals.js';
+import { check, edit, processed, goalsAt, hoverAt, needsRestart, packInfo, onStatus, leanText, leanVersion, onDiagnostics, prefetch } from '../lean.js';
+import { renderGoals, leanMessage, goalsFromUnsolved } from './goals.js';
 import { createTypewriter, splitSteps, joinSteps } from './typewriter.js';
 import { createInventory } from './inventory.js';
 import { levelList, worldNames } from './map.js';
@@ -186,7 +186,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			await ensureEditor(proofText);
 			if (my !== seq) return;
 			editor.setDoc(proofText);
-			cursor = { line: Math.max(0, proofText.split('\n').length - 1), col: 0 };
+			caretToEnd(proofText);
 		} else {
 			editorHost.hidden = true;
 			twHost.hidden = false;
@@ -228,8 +228,24 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		});
 	}
 
+	/** Puts the editor caret (and the goal view) at the end of the proof's last line with text. */
+	function caretToEnd(text) {
+		const ls = text.split('\n');
+		let l = ls.length - 1;
+		while (l > 0 && !ls[l].trim()) l--;
+		cursor = { line: l, col: (ls[l] ?? '').length };
+		editor?.place(cursor.line, cursor.col);
+	}
+
 	// Proof coordinates (editor) <-> document coordinates (Lean).
-	const toDoc = (line, col) => ({ line: doc.proofLine + line, character: doc.indent + col });
+	// The document drops trailing whitespace (and blank lines' indentation), so a column past the end
+	// of the line is clamped to it: otherwise Lean answers for the next line, or for nothing.
+	const toDoc = (line, col) => {
+		const docLine = doc.text.split('\n')[doc.proofLine + line] ?? '';
+		return { line: doc.proofLine + line, character: Math.min(doc.indent + col, docLine.length) };
+	};
+	const lineIndent = (s) => s.length - s.trimStart().length;
+	const contentCol = (s) => s.length - s.replace(/^[\s·]+/, '').length;
 	const fromDoc = (p) => ({ line: p.line - doc.proofLine, col: Math.max(0, p.character - doc.indent) });
 	const inProof = (range) => range.end.line >= doc.proofLine - 1;
 
@@ -278,29 +294,78 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		});
 	}
 
+
+	// Where a message belongs in the editor. Lean puts the theorem's "unsolved goals" and "uses
+	// sorry" on its `by` (above the editor), and end-of-input errors past the last line (the
+	// document has no trailing whitespace): those go to the end of the last line with text.
+	let errorLines = new Set(); // editor lines with an error (not "unsolved goals")
+	function editorRange(m) {
+		const lines = (editor?.text ?? currentProof()).split('\n');
+		let last = lines.length - 1;
+		while (last > 0 && !lines[last].trim()) last--;
+		const endOfText = { line: last, col: (lines[last] ?? '').length };
+		const a = fromDoc(m.range.start);
+		const b = fromDoc(m.range.end);
+		if (m.range.start.line < doc.proofLine || a.line > last) {
+			const col0 = m.range.start.line < doc.proofLine ? lineIndentOf(lines[last] ?? '') : Math.max(0, endOfText.col - 1);
+			return { line0: last, col0, line1: last, col1: endOfText.col };
+		}
+		if (b.line > last) return { line0: a.line, col0: a.col, line1: last, col1: endOfText.col };
+		return { line0: a.line, col0: a.col, line1: b.line, col1: b.col };
+	}
+	const lineIndentOf = (s) => s.length - s.trimStart().length;
+
+	// Drops follow-on noise: "no goals to be solved" after an earlier error, and other errors on the
+	// range of a rule message ("`simp` is not available" is the one that explains it).
+	function cleanMessages(list) {
+		const firstError = list.find((m) => m.severity === 'error' && !m.unsolved);
+		const ruleRanges = new Set(list.filter((m) => m.rule).map((m) => JSON.stringify(m.range)));
+		return list.filter((m) => {
+			if (/^no goals to be solved/i.test(m.message) && firstError && firstError !== m) return false;
+			if (!m.rule && ruleRanges.has(JSON.stringify(m.range)) && m.severity === 'error') return false;
+			return true;
+		});
+	}
+
+	// Lean can report "file done" a moment before the version's diagnostics arrive: re-apply them
+	// when they do.
+	let appliedVersion = -1;
+	let lateHooked = false;
+	function hookLateDiagnostics() {
+		if (lateHooked) return;
+		lateHooked = onDiagnostics((diags, v) => {
+			if (v === appliedVersion && !checking && doc && leanText() === doc.text) apply(diags, seq);
+		});
+	}
+
 	async function apply(diags, my) {
+		hookLateDiagnostics();
+		if (doc && leanText() === doc.text) appliedVersion = leanVersion();
 		parsed = parseDiagnostics(diags);
-		verdict = judge(parsed, inProof);
+		verdict = judge(parsed, inProof, { gamekit: !plainMode });
 		page.classList.remove('stale');
 		setChecking(false);
 		if (mode === 'editor') {
-			const visible = parsed.messages.filter((m) => inProof(m.range) || m.severity === 'error');
+			const visible = cleanMessages(parsed.messages.filter((m) => inProof(m.range) || m.severity === 'error'));
 			editor?.setDiagnostics(
 				visible
-					.filter((m) => m.range.start.line >= doc.proofLine && !(doc.empty && (m.unsolved || m.sorry)))
+					.filter((m) => !(doc.empty && (m.unsolved || m.sorry)))
 					.map((m) => {
-						const a = fromDoc(m.range.start);
-						const b = fromDoc(m.range.end);
-						return { line0: a.line, col0: a.col, line1: b.line, col1: b.col, severity: m.severity, message: m.message };
+						const r = editorRange(m);
+						return { line0: r.line0, col0: r.col0, line1: r.line1, col1: r.col1, severity: m.severity, message: m.message };
 					})
 			);
+			errorLines = new Set(visible.filter((m) => m.severity === 'error' && !m.unsolved).flatMap((m) => {
+				const r = editorRange(m);
+				return Array.from({ length: r.line1 - r.line0 + 1 }, (_, i) => r.line0 + i);
+			}));
 			renderMessages(visible);
 			updateCursor();
 		} else {
 			// Step statuses from the messages inside each step.
 			const ranges = stepRanges();
 			steps = steps.map((s, i) => {
-				const ms = parsed.messages.filter((m) => !m.unsolved && overlaps(m.range, ranges[i]));
+				const ms = parsed.messages.filter((m) => (!m.unsolved || m.range.start.line >= ranges[i].start.line) && overlaps(m.range, ranges[i]));
 				return { ...s, status: ms.some((m) => m.severity === 'error') ? 'error' : ms.some((m) => m.severity === 'warning') ? 'warning' : 'ok', messages: ms };
 			});
 			tw.setSteps(steps, tw.selected > steps.length || tw.selected === steps.length - 1 ? steps.length : tw.selected);
@@ -320,6 +385,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		if (v === 'solved') setStatus(t('goals.solved'), 'ok');
 		else if (v === 'ruleBroken') setStatus(t('level.solved'), 'warn');
 		else if (errors) setStatus(`${errors} ${errors === 1 ? 'error' : 'errors'}`, 'error');
+		else if (!doc.empty && parsed.messages.some((m) => m.sorry && inProof(m.range))) setStatus(t('level.unfinished'), 'warn');
 		else setStatus('', '');
 		const wasRecheck = needsRecheck(level.id);
 		if (v === 'solved') {
@@ -399,8 +465,13 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		const got = await Promise.all(want);
 		if (my !== seq) return;
 		stepGoals = got;
-		// No goals left after the last step of a proof Lean accepts.
+		// After the last step Lean is asked inside it (a bullet or nested `by` answers "no goals" there):
+		// the goals still open are those of the theorem's "unsolved goals" error; none once solved.
 		if (verdict === 'solved' && steps.length) stepGoals[steps.length] = { goals: [] };
+		else if (steps.length) {
+			const top = parsed?.messages.find((m) => m.unsolved && m.range.start.line < doc.proofLine);
+			if (top) stepGoals[steps.length] = { goals: goalsFromUnsolved(top.message) };
+		}
 	}
 
 	function showStepGoals() {
@@ -408,7 +479,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		goalsTitle.textContent = i === 0 ? t('tw.initial') : t('tw.goalsAfter', { n: i });
 		const g = stepGoals[i];
 		const prev = i > 0 ? stepGoals[i - 1]?.goals : null;
-		const closed = !!(prev && g?.goals?.length && g.goals.length < prev.length);
+		const closed = !!(prev && g?.goals?.length && g.goals.length < prev.length && steps[i - 1]?.status !== 'error');
 		clear(goalsBody, renderGoals(g ?? null, { empty: t('goals.loading'), closed, solvedText: verdict === 'solved' ? t('goals.solved') : t('goals.none') }));
 	}
 
@@ -430,8 +501,12 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		const prevDoc = doc;
 		doc = d;
 		const range = stepRanges(cand).at(-1);
-		const errs = p.messages.filter((m) => m.severity === 'error' && !m.unsolved && cmp(m.range.end, range.start) >= 0);
+		// Errors from the new step; "unsolved goals" counts when it is inside the step (a bullet or
+		// `have … := by` left unfinished), not the theorem's own (the proof just isn't done yet).
+		const errs = p.messages.filter((m) => m.severity === 'error' && cmp(m.range.end, range.start) >= 0 && (!m.unsolved || m.range.start.line >= range.start.line));
 		if (errs.length) {
+			// A block left unfinished: say what to do rather than show Lean's goal dump.
+			for (const m of errs) if (m.unsolved) m.message = t('tw.unfinished');
 			doc = prevDoc;
 			setChecking(false);
 			setStatus(lastStatus[0], lastStatus[1]);
@@ -459,6 +534,13 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		const my = ++cursorSeq;
 		goalsTitle.textContent = `${t('msg.line', { n: cursor.line + 1 })}`;
 		renderHints();
+		renderMessages();
+		// Lean doesn't have the current text yet: its goals would be for the old one.
+		if (checking) {
+			goalsBody.classList.add('dim');
+			return;
+		}
+		goalsBody.classList.remove('dim');
 		const r = await cursorGoals(cursor.line, cursor.col);
 		if (my !== cursorSeq) return;
 		const done = r.goals && !r.goals.length;
@@ -479,8 +561,6 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	// it, an empty bullet `·` shows the goal it is about to prove, and where a case has just been
 	// closed (Lean answers "no goals") the goals still open around it are listed.
 	// Returns { goals: string[] | null, remaining: string[] | null, last: no proof line follows }.
-	const lineIndent = (s) => s.length - s.trimStart().length;
-	const contentCol = (s) => s.length - s.replace(/^[\s·]+/, '').length;
 	async function cursorGoals(line, col) {
 		const lines = (editor?.text ?? '').split('\n');
 		const text = (l) => lines[l] ?? '';
@@ -497,10 +577,17 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			return -1;
 		};
 		const last = nextLine(L, Infinity) < 0;
+		if (errorLines.has(L) && text(L).trim()) {
+			// The line's tactic failed (or is half typed): Lean's answer after it is error recovery
+			// ("no goals", or the wrong case). Show the goals it was meant to work on.
+			const before = await goalsAt(toDoc(L, contentCol(text(L))));
+			return { goals: Array.isArray(before?.goals) ? before.goals : null, remaining: null, last, failed: true };
+		}
 		const g = await goalsAt(toDoc(L, C));
 		const goals = Array.isArray(g?.goals) ? g.goals : null;
 		const atBullet = /^\s*·\s*$/.test(text(L)) && C >= text(L).indexOf('·') + 1;
-		if (atBullet && !goals?.length) {
+		if (atBullet) {
+			// Lean's answer inside an empty bullet is from after the failed bullet (the next case, or none).
 			const before = await goalsAt(toDoc(L, text(L).indexOf('·')));
 			if (before?.goals?.length) return { goals: [before.goals[0]], remaining: null, last };
 		}
@@ -531,16 +618,28 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			// Where the step's goals come from (see stepGoalPos): after a step that ends a bullet,
 			// the start of the next step shows the goal after the bullet, its end shows none.
 			const ranges = stepRanges();
-			return i <= ranges.length ? hintsAt(parsed.hints, stepGoalPos(i, ranges)) : null;
+			if (i > ranges.length) return null;
+			// After the last step: the hints reported on the line after the proof.
+			const pos = i === ranges.length && i > 0 ? { line: ranges[i - 1].end.line + 1, character: 1e6 } : stepGoalPos(i, ranges);
+			return hintsAt(parsed.hints, pos);
 		}
-		return hintsAt(parsed.hints, toDoc(cursor.line, cursor.col)) ?? hintsAt(parsed.hints, { line: doc.proofLine - 1, character: 1e6 });
+		const lines = (editor?.text ?? '').split('\n');
+		let line = cursor.line;
+		let col = errorLines.has(line) ? contentCol(lines[line] ?? '') : cursor.col;
+		// An arm header (`| succ k ih =>`) has no step of its own: use its first tactic's hints.
+		if (/^\s*\|.*=>\s*$/.test(lines[line] ?? '') && (lines[line + 1] ?? '').trim()) [line, col] = [line + 1, contentCol(lines[line + 1])];
+		return hintsAt(parsed.hints, toDoc(line, col)) ?? hintsAt(parsed.hints, { line: doc.proofLine - 1, character: 1e6 });
 	}
 
 	const hintsBox = h('section.hints', { 'aria-label': t('level.hints'), 'aria-live': 'polite' });
 	function renderHints() {
 		if (!level) return;
 		const entry = currentHints();
-		const list = entry?.hints ?? [];
+		// GameKit reports every reference hint whose goal matches, earliest first; the step the player
+		// is on is the last group (a visible hint and the hidden ones after it).
+		const all = entry?.hints ?? [];
+		const start = all.findLastIndex((x) => !x.hidden);
+		const list = start > 0 ? all.slice(start) : all;
 		// Nothing is shown until asked for: each click reveals the next hint at this step, in
 		// source order (the nudge first, the explicit tactic last).
 		const key = list[0]?.text ?? '';
@@ -624,6 +723,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			editorHost.hidden = false;
 			await ensureEditor(text);
 			editor.setDoc(text);
+			caretToEnd(text);
 			editor.focus();
 		} else {
 			editorHost.hidden = true;
@@ -636,35 +736,59 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		recheck();
 	}
 
-	function renderMessages(list) {
-		const shown = list.filter((m) => !m.sorry || mode === 'editor').filter((m) => !((m.unsolved || m.sorry) && doc.empty));
-		if (!shown.length) {
+	// Messages, lean.nvim style: in the editor only those on the cursor's line are shown in full
+	// (the editor underlines the rest); the others are listed as links to their lines. "unsolved
+	// goals" errors are never shown in full: the goal panel shows those goals.
+	let shownMessages = [];
+	function renderMessages(list = shownMessages) {
+		shownMessages = list;
+		const all = list.filter((m) => !m.sorry || mode === 'editor').filter((m) => !((m.unsolved || m.sorry) && doc.empty));
+		const lineOf = (m) => (mode === 'editor' ? editorRange(m).line0 : m.range.start.line >= doc.proofLine ? fromDoc(m.range.start).line : null);
+		const here = (m) => {
+			if (mode !== 'editor') return !m.unsolved;
+			if (m.unsolved) return false;
+			const r = editorRange(m);
+			return r.line0 <= cursor.line && cursor.line <= r.line1;
+		};
+		const full = all.filter(here);
+		const elsewhere = all.filter((m) => !here(m));
+		if (!full.length && !elsewhere.length) {
 			clear(messages);
 			return;
 		}
+		const jump = (m) => {
+			const r = editorRange(m);
+			editor?.goto(r.line0, r.col0);
+		};
 		clear(
 			messages,
-			h('h2.section-title', t('level.messages')),
-			h(
-				'ul.msg-list',
-				shown.map((m) => {
-					const p = fromDoc(m.range.start);
-					const inBody = m.range.start.line >= doc.proofLine;
-					return h(
-						'li',
-						h(
-							`button.msg.msg-${m.severity}`,
-							{ type: 'button', on: { click: () => inBody && editor?.goto(p.line, p.col) } },
+			full.length
+				? h(
+						'ul.msg-list',
+						full.map((m) =>
 							h(
-								'span.msg-head',
-								h(`span.msg-sev`, t(`msg.${m.severity}`)),
-								h('span.msg-loc', [m.unsolved ? t('msg.unsolved') : null, m.unsolved && inBody ? ' · ' : null, inBody ? t('msg.line', { n: p.line + 1 }) : null])
-							),
-							m.unsolved ? unsolvedGoals(m.message) : h('pre.msg-text', m.message)
+								`li.msg.msg-${m.severity}`,
+								h('div.msg-head', h('span.msg-dot'), h('span.msg-sev', t(`msg.${m.severity}`)), lineOf(m) !== null ? h('span.msg-loc', t('msg.line', { n: lineOf(m) + 1 })) : null),
+								leanMessage(m.message)
+							)
 						)
-					);
-				})
-			)
+					)
+				: null,
+			elsewhere.length
+				? h(
+						'div.msg-elsewhere',
+						h('span.muted', t(full.length ? 'msg.alsoAt' : 'msg.at')),
+						elsewhere.map((m) =>
+							h(
+								`button.msg-chip.msg-${m.severity}`,
+								{ type: 'button', title: m.message.split('\n')[0], on: { click: () => jump(m) } },
+								h('span.msg-dot'),
+								m.unsolved ? t('msg.unsolved') : t(`msg.${m.severity}`),
+								lineOf(m) !== null ? ` · ${t('msg.line', { n: lineOf(m) + 1 })}` : ''
+							)
+						)
+					)
+				: null
 		);
 	}
 

@@ -150,4 +150,12 @@ export function prefetch(imports) {
 }
 
 export const leanText = () => server?.text;
+
+/** Calls fn(diagnostics, version) for every diagnostics report; returns whether it is hooked. */
+export function onDiagnostics(fn) {
+	const s = getLean();
+	if (!s) return false;
+	s.addEventListener('diagnostics', (e) => fn(e.detail[0], e.detail[1]));
+	return true;
+}
 export const leanVersion = () => server?.version ?? 0;

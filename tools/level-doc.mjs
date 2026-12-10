@@ -81,7 +81,7 @@ export function buildLevelDocument(game, levelId, proof = '', { mode = 'strict' 
 		text,
 		header,
 		theoremLine,
-		proofLine: theoremLine + 1,
+		proofLine: theoremLine + signature(level).split('\n').length, // statements may span lines
 		proofColumn: PROOF_INDENT,
 		emptyProof: player.empty
 	};
