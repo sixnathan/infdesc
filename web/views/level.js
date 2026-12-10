@@ -12,7 +12,7 @@ import { renderMarkdown, highlightLean } from '../markdown.js';
 import { levelDocument, levelImports } from '../leveldoc.js';
 import { parseDiagnostics, verdict as judge, hintsAt, cmp } from '../messages.js';
 import { check, edit, processed, goalsAt, hoverAt, needsRestart, packInfo, onStatus, leanText, prefetch } from '../lean.js';
-import { renderGoals, unsolvedGoals } from './goals.js';
+import { renderGoals, unsolvedGoals, goalsFromUnsolved } from './goals.js';
 import { createTypewriter, splitSteps, joinSteps } from './typewriter.js';
 import { createInventory } from './inventory.js';
 import { levelList, worldNames } from './map.js';
@@ -407,7 +407,9 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		const i = tw.selected;
 		goalsTitle.textContent = i === 0 ? t('tw.initial') : t('tw.goalsAfter', { n: i });
 		const g = stepGoals[i];
-		clear(goalsBody, renderGoals(g ?? null, { empty: t('goals.loading') }));
+		const prev = i > 0 ? stepGoals[i - 1]?.goals : null;
+		const closed = !!(prev && g?.goals?.length && g.goals.length < prev.length);
+		clear(goalsBody, renderGoals(g ?? null, { empty: t('goals.loading'), closed, solvedText: verdict === 'solved' ? t('goals.solved') : t('goals.none') }));
 	}
 
 	async function submitStep(text) {
@@ -457,10 +459,67 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		const my = ++cursorSeq;
 		goalsTitle.textContent = `${t('msg.line', { n: cursor.line + 1 })}`;
 		renderHints();
-		const g = await goalsAt(toDoc(cursor.line, cursor.col));
+		const r = await cursorGoals(cursor.line, cursor.col);
 		if (my !== cursorSeq) return;
-		const solved = verdict === 'solved' && g && Array.isArray(g.goals) && !g.goals.length;
-		clear(goalsBody, renderGoals(g, { solvedText: solved ? t('goals.solved') : t('goals.none') }));
+		const done = r.goals && !r.goals.length;
+		const solved = done && verdict === 'solved' && !r.remaining?.length && r.last;
+		clear(
+			goalsBody,
+			renderGoals(r.goals ? { goals: r.goals } : null, {
+				solvedText: solved ? t('goals.solved') : r.remaining?.length ? t('goals.caseDone') : t('goals.none'),
+				remaining: done ? r.remaining : null,
+				closed: r.closed,
+				empty: t('goals.none')
+			})
+		);
+	}
+
+	// The goals to show for the editor cursor. Lean answers for the exact position; where its answer
+	// is empty or no help to a player, look nearby: a blank line shows the state after the line above
+	// it, an empty bullet `·` shows the goal it is about to prove, and where a case has just been
+	// closed (Lean answers "no goals") the goals still open around it are listed.
+	// Returns { goals: string[] | null, remaining: string[] | null, last: no proof line follows }.
+	const lineIndent = (s) => s.length - s.trimStart().length;
+	const contentCol = (s) => s.length - s.replace(/^[\s·]+/, '').length;
+	async function cursorGoals(line, col) {
+		const lines = (editor?.text ?? '').split('\n');
+		const text = (l) => lines[l] ?? '';
+		let L = Math.min(line, lines.length - 1);
+		let C = col;
+		if (!text(L).trim()) {
+			let k = L - 1;
+			while (k >= 0 && !text(k).trim()) k--;
+			if (k >= 0) [L, C] = [k, text(k).length];
+			else C = 0;
+		}
+		const nextLine = (from, maxIndent) => {
+			for (let j = from + 1; j < lines.length; j++) if (text(j).trim() && lineIndent(text(j)) <= maxIndent) return j;
+			return -1;
+		};
+		const last = nextLine(L, Infinity) < 0;
+		const g = await goalsAt(toDoc(L, C));
+		const goals = Array.isArray(g?.goals) ? g.goals : null;
+		const atBullet = /^\s*·\s*$/.test(text(L)) && C >= text(L).indexOf('·') + 1;
+		if (atBullet && !goals?.length) {
+			const before = await goalsAt(toDoc(L, text(L).indexOf('·')));
+			if (before?.goals?.length) return { goals: [before.goals[0]], remaining: null, last };
+		}
+		if (!goals || !text(L).trim()) return { goals, remaining: null, last };
+		if (goals.length) {
+			// The line's tactic closed a goal and others are left (e.g. `exact hp` after `constructor`).
+			const start = contentCol(text(L));
+			const before = C > start ? await goalsAt(toDoc(L, start)) : null;
+			return { goals, remaining: null, last, closed: (before?.goals?.length ?? 0) > goals.length };
+		}
+		// No goals here: which are still open after the enclosing block (bullet, `have … := by`, …)?
+		const j = nextLine(L, contentCol(text(L)) - 1);
+		if (j >= 0) {
+			const after = await goalsAt(toDoc(j, lineIndent(text(j))));
+			return { goals, remaining: after?.goals ?? null, last };
+		}
+		// Nothing follows: the theorem's own "unsolved goals" error lists what is left.
+		const top = parsed?.messages.find((m) => m.unsolved && m.range.start.line < doc.proofLine);
+		return { goals, remaining: top ? goalsFromUnsolved(top.message) : null, last };
 	}
 
 	// ---- hints --------------------------------------------------------------------------------------

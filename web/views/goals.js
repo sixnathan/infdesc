@@ -46,8 +46,10 @@ function splitValue(s) {
 }
 
 /**
- * Renders a goals result (`{ goals: string[] }` or null). Several goals get tabs
- * ("Active goal", "Goal 2", …). opts: { solvedText, empty } (empty: shown when there is no result; nothing by default)
+ * Renders a goals result (`{ goals: string[] }` or null), like lean.nvim's infoview: a count, then
+ * every goal (the first is the one the next tactic works on). opts: { solvedText (shown for no
+ * goals), empty (shown when there is no result), remaining (goals still open elsewhere, listed
+ * under the "no goals" line), closed (a goal was just solved and others are left) }
  */
 export function renderGoals(result, opts = {}) {
 	const wrap = h('div.goals-view');
@@ -56,54 +58,20 @@ export function renderGoals(result, opts = {}) {
 		return wrap;
 	}
 	if (!result.goals.length) {
-		wrap.append(h('div.goals-done', icon('check', 18), h('span', opts.solvedText ?? t('goals.solved'))));
+		const rest = opts.remaining?.length ? opts.remaining : null;
+		wrap.append(h(`div.goals-done${rest ? '.goals-case-done' : ''}`, icon('check', 18), h('span', opts.solvedText ?? t('goals.solved'))));
+		if (rest) wrap.append(h('p.goals-count', t(rest.length === 1 ? 'goals.remainingOne' : 'goals.remaining', { n: rest.length })), ...rest.map((g) => goalEl(parseGoal(g))));
 		return wrap;
 	}
-	const goals = result.goals.map(parseGoal);
-	if (goals.length === 1) {
-		wrap.append(goalEl(goals[0]));
-		return wrap;
-	}
-	const id = `g${Math.random().toString(36).slice(2, 7)}`;
-	const panel = h('div.goal-panel', { role: 'tabpanel', id: `${id}-p` });
-	const tabs = h('div.goal-tabs', { role: 'tablist', 'aria-label': t('level.goals') });
-	const select = (i, focus = false) => {
-		[...tabs.children].forEach((b, j) => {
-			b.setAttribute('aria-selected', String(i === j));
-			b.tabIndex = i === j ? 0 : -1;
-		});
-		clear(panel, goalEl(goals[i]));
-		if (focus) tabs.children[i].focus();
-	};
-	goals.forEach((g, i) =>
-		tabs.append(
-			h(
-				'button.goal-tab',
-				{
-					type: 'button',
-					role: 'tab',
-					'aria-controls': `${id}-p`,
-					on: {
-						click: () => select(i),
-						keydown: (e) => {
-							const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-							if (d) select((i + d + goals.length) % goals.length, true);
-						}
-					}
-				},
-				i === 0 ? t('goals.main') : t('goals.goalN', { n: i + 1 }),
-				g.caseName ? h('span.goal-tab-case', g.caseName) : null
-			)
-		)
-	);
-	wrap.append(tabs, panel);
-	select(0);
+	if (opts.closed) wrap.append(h('div.goals-done.goals-case-done', icon('check', 18), h('span', t('goals.caseDone'))));
+	if (result.goals.length > 1) wrap.append(h('p.goals-count', t('goals.count', { n: result.goals.length })));
+	result.goals.forEach((g, i) => wrap.append(goalEl(parseGoal(g), i > 0)));
 	return wrap;
 }
 
 /** One goal as a card (also used for the goals listed in an "unsolved goals" error). */
-export function goalEl(g) {
-	const box = h('section.goal');
+export function goalEl(g, later = false) {
+	const box = h(`section.goal${later ? '.goal-later' : ''}`);
 	if (g.caseName) box.append(h('div.goal-head', h('span.goal-case', `case ${g.caseName}`)));
 	if (g.hyps.length) {
 		box.append(
@@ -126,8 +94,13 @@ export function goalEl(g) {
 }
 
 /** Lean's "unsolved goals\n<goal>\n\n<goal>…" message as goal cards, like the goal panel. */
+export function goalsFromUnsolved(message) {
+	return message
+		.replace(/^unsolved goals\n?/, '')
+		.split(/\n\n(?=\S)/)
+		.filter((s) => s.trim());
+}
+
 export function unsolvedGoals(message) {
-	const body = message.replace(/^unsolved goals\n?/, '');
-	const goals = body.split(/\n\n(?=\S)/).filter((s) => s.trim());
-	return h('div.msg-goals', goals.map((s) => goalEl(parseGoal(s))));
+	return h('div.msg-goals', goalsFromUnsolved(message).map((s) => goalEl(parseGoal(s))));
 }

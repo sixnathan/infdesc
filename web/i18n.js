@@ -127,9 +127,11 @@ const en = {
 
 	'goals.none': 'No goals',
 	'goals.solved': 'Goals accomplished',
-	'goals.main': 'Active goal',
-	'goals.goalN': 'Goal {n}',
 	'goals.goal': 'Goal',
+	'goals.count': '{n} goals',
+	'goals.caseDone': 'Intermediate goal solved!',
+	'goals.remaining': '{n} goals still open:',
+	'goals.remainingOne': '1 goal still open:',
 	'goals.loading': 'Waiting for Lean…',
 
 	'msg.unsolved': 'unsolved goals',

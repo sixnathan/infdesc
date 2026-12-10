@@ -168,7 +168,7 @@ const ids = args;
 let todo;
 if (textsFile) {
 	const t = JSON.parse(readFileSync(textsFile, 'utf8'));
-	todo = [...new Set(t.map((x) => x.id))].map((id) => ({ level: game.levels[id], texts: t.filter((x) => x.id === id) }));
+	todo = [...new Set(t.map((x) => x.id))].map((id) => ({ level: levels.find((l) => l.id === id), texts: t.filter((x) => x.id === id) }));
 } else todo = pick(ids).map((level) => ({ level, texts: textsFor(level) }));
 
 await page.goto(base + '?debug#/');
