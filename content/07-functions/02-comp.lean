@@ -56,11 +56,14 @@ plugs arguments into `fun`s and unfolds `∘`.
 /-- If $f(x) = x + 3$ and $g(x) = 2x$, then $(g \circ f)(x) = 2x + 6$. -/
 theorem functions_comp :
     (fun x : ℤ ↦ 2 * x) ∘ (fun x ↦ x + 3) = (fun x ↦ 2 * x + 6) := by
-  hint "As before, start with `funext x`."
+  hint "Two functions are equal. How did you start last time?"
+  hint (hidden := true) "`funext x`."
   funext x
-  hint "The left side is `((fun x ↦ 2 * x) ∘ fun x ↦ x + 3) x`. Unfold the composition and plug
-    in with `dsimp`."
+  hint "The left side is a composite applied to `x`. Can you make it look plainer?"
+  hint (hidden := true) "Unfold the composition and plug `x` in with the new tactic."
+  hint (hidden := true) "`dsimp`."
   dsimp
+  hint "What kind of statement is left?"
   hint (hidden := true) "Now it's `2 * (x + 3) = 2 * x + 6`: `ring`."
   ring
 

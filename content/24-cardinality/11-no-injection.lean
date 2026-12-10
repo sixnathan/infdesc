@@ -41,10 +41,9 @@ blocked_theorems: Function.cantor_injective
 
 # Intro
 
-Consequence: there is no injection from `Set α` into `α`. If there were, we would have
-`#(Set α) ≤ #α`, contradicting `#α < #(Set α)`.
+Consequence: there is no injection from `Set α` into `α`.
 
-To turn the contradiction into a proof, use
+A new lemma:
 
     not_le_of_gt : a < b → ¬ b ≤ a
 -/
@@ -53,12 +52,16 @@ open Cardinal
 
 /-- There is no injection $\mathcal{P}(\alpha) \to \alpha$. -/
 theorem cardinality_no_injection {α : Type} (f : Set α → α) : ¬ Function.Injective f := by
-  hint "Assume `f` is injective: `intro hf`."
+  hint "The goal is a negation. Assume `f` is injective and look for a contradiction."
+  hint (hidden := true) "`intro hf`"
   intro hf
-  hint "Turn the injection into an inequality: `have h₁ := Cardinal.mk_le_of_injective hf`."
+  hint "What does an injection `Set α → α` say about cardinalities?"
+  hint (hidden := true) "Turn the injection into an inequality with `Cardinal.mk_le_of_injective`."
+  hint (hidden := true) "`have h₁ := Cardinal.mk_le_of_injective hf`"
   have h₁ := Cardinal.mk_le_of_injective hf
-  hint "Now record Cantor's inequality: `have h₂ : #α < #(Set α) := by` followed, on indented
-    lines, by the proof from the last level."
+  hint "Which inequality from the last level contradicts `{h₁}`?"
+  hint (hidden := true) "Record Cantor's inequality: `have h₂ : #α < #(Set α) := by` followed, on
+    indented lines, by the proof from the last level."
   have h₂ : #α < #(Set α) := by
     rw [Cardinal.mk_set]
     exact Cardinal.cantor #α

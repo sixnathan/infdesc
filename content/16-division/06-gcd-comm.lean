@@ -49,22 +49,26 @@ The **greatest common divisor** `Nat.gcd a b` is the largest number dividing bot
 - `Nat.gcd_dvd_right a b : Nat.gcd a b ∣ b`,
 - `Nat.dvd_gcd : k ∣ a → k ∣ b → k ∣ Nat.gcd a b`: every common divisor divides the gcd.
 
-So the gcd is the common divisor that every other common divisor divides. Two numbers that
-each divide the other are equal (`dvd_antisymm`), which gives a clean way to prove that
-two gcds are equal: show each divides the other.
+So the gcd is the common divisor that every other common divisor divides. Recall also that on
+ℕ two numbers that each divide the other are equal (`dvd_antisymm`).
 -/
 
 /-- $\gcd(a, b) = \gcd(b, a)$. -/
 theorem division_gcd_comm (a b : ℕ) : Nat.gcd a b = Nat.gcd b a := by
-  hint "Use antisymmetry: `apply dvd_antisymm` leaves two divisibility goals."
+  hint "The three gcd facts are about divisibility, not equality. How can you turn an equation
+    between natural numbers into divisibility?"
+  hint (hidden := true) "Show each side divides the other, using antisymmetry."
+  hint (hidden := true) "Try `apply dvd_antisymm`. It leaves two divisibility goals."
   apply dvd_antisymm
-  · hint "To show something divides `Nat.gcd b a`, show it divides `b` and `a`."
+  · hint "Which of the three facts has a conclusion of the form `k ∣ Nat.gcd b a`?"
+    hint (hidden := true) "To show something divides `Nat.gcd b a`, show it divides `b` and `a`."
     hint (hidden := true) "`apply Nat.dvd_gcd`, then `exact Nat.gcd_dvd_right a b` and
     `exact Nat.gcd_dvd_left a b`."
     apply Nat.dvd_gcd
     · exact Nat.gcd_dvd_right a b
     · exact Nat.gcd_dvd_left a b
-  · apply Nat.dvd_gcd
+  · hint (hidden := true) "The same again, with `a` and `b` swapped."
+    apply Nat.dvd_gcd
     · exact Nat.gcd_dvd_right b a
     · exact Nat.gcd_dvd_left b a
 

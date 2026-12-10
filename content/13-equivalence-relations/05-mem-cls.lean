@@ -62,8 +62,10 @@ def cls {α : Type*} (R : α → α → Prop) (a : α) : Set α := {x | R x a}
 /-- Every element lies in its own equivalence class. -/
 theorem eqrel_mem_cls {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a : X) :
     a ∈ cls R a := by
-  hint "`a ∈ cls R a` means `R a a`. Lean will see that if you `exact` a proof of `R a a`."
-  hint (hidden := true) "`exact hR.refl a`"
+  hint "What does `a ∈ cls R a` mean?"
+  hint (hidden := true) "It means `R a a`. Lean will see that if you `exact` a proof of
+    `R a a`."
+  hint (hidden := true) "Try `exact hR.refl a`."
   exact hR.refl a
 
 /-!

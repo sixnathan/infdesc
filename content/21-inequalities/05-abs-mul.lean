@@ -45,14 +45,15 @@ Magnitude turns products into products:
 
 `abs_mul a b : |a * b| = |a| * |b|`
 
-After rewriting, `norm_num` knows how to evaluate the magnitude of an explicit number such as
-`|-3|`.
+`norm_num` knows how to evaluate the magnitude of an explicit number such as `|-7|`.
 -/
 
 /-- For every real $x$, $|-3x| = 3|x|$. -/
 theorem inequalities_abs_mul (x : ℝ) : |-3 * x| = 3 * |x| := by
-  hint "Split the magnitude of the product with `rw [abs_mul]`."
+  hint "The left-hand side is the magnitude of a product."
+  hint (hidden := true) "Split it with `rw [abs_mul]`."
   rw [abs_mul]
+  hint "One of the magnitudes is of an explicit number."
   hint (hidden := true) "The goal is `|-3| * |x| = 3 * |x|`; `norm_num` evaluates `|-3|`."
   norm_num
 

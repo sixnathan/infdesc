@@ -42,31 +42,25 @@ blocked_theorems: Int.ModEq.pow_prime_eq_self ZMod.pow_card FiniteField.pow_card
 
 **Fermat's little theorem, alternative version.** If `p` is prime and `p ∤ a`, then
 `a ^ (p - 1) ≡ 1 (mod p)`.
-
-The book's proof: `p ∤ a` makes `a` coprime to `p`, so `a` has an inverse `u` modulo `p`.
-Multiply `a ^ p ≡ a` by `u`:
-
-`a ^ (p - 1) ≡ a ^ (p - 1) * (a * u) = a ^ p * u ≡ a * u ≡ 1`.
-
-You have the tools from earlier: `Nat.Prime.coprime_iff_not_dvd` gives coprimality, and Bézout
-in the form
-
-`Nat.gcd_eq_gcd_ab p a : (Nat.gcd p a : ℤ) = p * Nat.gcdA p a + a * Nat.gcdB p a`
-
-gives the inverse `u = Nat.gcdB p a`, as in the *Inverses modulo n* level.
 -/
 
 /-- If $p$ is prime and $p \nmid a$, then $a^{p-1} \equiv 1 \pmod p$. -/
 theorem modular_fermat_alt (p : ℕ) (hp : Nat.Prime p) (a : ℕ) (ha : ¬ p ∣ a) :
     (a : ℤ) ^ (p - 1) ≡ 1 [ZMOD p] := by
-  hint "First, `a` and `p` are coprime."
+  hint "Strategy: `p ∤ a` gives an inverse `u` of `a` modulo `p`; multiply Fermat's `a ^ p ≡ a`
+  by it. First, `a` and `p` are coprime."
+  hint (hidden := true) "`Nat.Prime.coprime_iff_not_dvd hp` turns `¬ p ∣ a` into `Nat.Coprime p a`."
   hint (hidden := true) "`have hc : Nat.Coprime p a := (Nat.Prime.coprime_iff_not_dvd hp).mpr ha`."
   have hc : Nat.Coprime p a := (Nat.Prime.coprime_iff_not_dvd hp).mpr ha
-  hint "Bézout: `have hb := Nat.gcd_eq_gcd_ab p a`. Then `rw [hc, Nat.cast_one] at hb` turns
-  the gcd into `1` (`Nat.Coprime p a` means `Nat.gcd p a = 1`)."
+  hint "Bézout gives the inverse."
+  hint (hidden := true) "`Nat.gcd_eq_gcd_ab p a : (Nat.gcd p a : ℤ) = p * Nat.gcdA p a + a * Nat.gcdB p a`."
+  hint (hidden := true) "Try `have hb := Nat.gcd_eq_gcd_ab p a`."
   have hb := Nat.gcd_eq_gcd_ab p a
+  hint "`Nat.Coprime p a` means `Nat.gcd p a = 1`. Put that into `hb`."
+  hint (hidden := true) "Try `rw [hc, Nat.cast_one] at hb`."
   rw [hc, Nat.cast_one] at hb
-  hint "So `u = Nat.gcdB p a` is an inverse of `a`. Prove
+  hint "Which number in `hb` is an inverse of `a` modulo `p`?"
+  hint (hidden := true) "`Nat.gcdB p a`, as in the *Inverses modulo n* level. Prove
   `have hu : (a : ℤ) * Nat.gcdB p a ≡ 1 [ZMOD p] := by`."
   have hu : (a : ℤ) * Nat.gcdB p a ≡ 1 [ZMOD p] := by
     hint "Convert to divisibility; the multiplier is `Nat.gcdA p a`."
@@ -74,9 +68,10 @@ theorem modular_fermat_alt (p : ℕ) (hp : Nat.Prime p) (a : ℕ) (ha : ¬ p ∣
     rw [Int.modEq_iff_dvd]
     use Nat.gcdA p a
     linarith
-  hint "Now the chain from the introduction as a `calc`. To trade `a ^ (p - 1 + 1)` for
-  `a ^ p`, rewrite with `Nat.sub_add_cancel hp.pos`, and `fermat_little p hp a` is
-  `a ^ p ≡ a`."
+  hint "Now multiply `a ^ (p - 1)` by `1 ≡ a * u` and use Fermat, `fermat_little p hp a : a ^ p ≡ a`."
+  hint (hidden := true) "A `calc`: `a ^ (p - 1) = a ^ (p - 1) * 1 ≡ a ^ (p - 1) * (a * u)
+  = a ^ (p - 1 + 1) * u = a ^ p * u ≡ a * u ≡ 1`. To trade `a ^ (p - 1 + 1)` for `a ^ p`, rewrite
+  with `Nat.sub_add_cancel hp.pos`."
   hint (hidden := true) "```
 calc (a : ℤ) ^ (p - 1) = (a : ℤ) ^ (p - 1) * 1 := by ring
   _ ≡ (a : ℤ) ^ (p - 1) * (a * Nat.gcdB p a) [ZMOD p] := hu.symm.mul_left _

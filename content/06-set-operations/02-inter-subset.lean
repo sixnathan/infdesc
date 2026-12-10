@@ -42,17 +42,20 @@ disabled_tactics: simp
 
 # Intro
 
-Everything in `A ∩ B` is in `A`. To use a hypothesis `hx : x ∈ A ∩ B`, split it into its two
-halves: `obtain ⟨ha, hb⟩ := hx`.
+Everything in `A ∩ B` is in `A`.
 -/
 
 /-- $A \cap B \subseteq A$. -/
 theorem setops_inter_subset_left {α : Type} (A B : Set α) : A ∩ B ⊆ A := by
-  hint "Take an element of `A ∩ B`."
+  hint "What does `⊆` ask you to do?"
+  hint (hidden := true) "Take an element of `A ∩ B`: `intro x hx`."
   intro x hx
-  hint "`hx` is a conjunction in disguise. Split it with `obtain ⟨ha, hb⟩ := hx` (you can
+  hint "What does `hx : x ∈ A ∩ B` tell you? How do you use a conjunction?"
+  hint (hidden := true) "`hx` is a conjunction in disguise. Split it into its two halves (you can
     `rw [Set.mem_inter_iff] at hx` first if you like)."
+  hint (hidden := true) "Try `obtain ⟨ha, hb⟩ := hx`."
   obtain ⟨ha, hb⟩ := hx
+  hint "Is the goal among your hypotheses?"
   hint (hidden := true) "`exact ha`."
   exact ha
 

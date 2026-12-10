@@ -54,12 +54,17 @@ open interval from `1` to `3`.
 
 /-- If $|x - 2| < 1$ then $1 < x < 3$. -/
 theorem inequalities_abs_lt (x : ℝ) (h : |x - 2| < 1) : 1 < x ∧ x < 3 := by
-  hint "Turn the magnitude bound into two ordinary inequalities with `rw [abs_lt] at {h}`."
+  hint "A bound on a magnitude is two ordinary bounds. Unpack `{h}`."
+  hint (hidden := true) "Try `rw [abs_lt] at {h}`."
   rw [abs_lt] at h
-  hint "Now `{h}` is a conjunction. Take it apart with `obtain ⟨h1, h2⟩ := {h}`."
+  hint "Now `{h}` is a conjunction. Take it apart."
+  hint (hidden := true) "Try `obtain ⟨h1, h2⟩ := {h}`."
   obtain ⟨h1, h2⟩ := h
+  hint "The goal is a conjunction too."
+  hint (hidden := true) "Split it with `constructor`."
   constructor
-  · hint (hidden := true) "`linarith` finishes each half."
+  · hint "Each half is a linear consequence of your hypotheses."
+    hint (hidden := true) "`linarith` finishes each half."
     linarith
   · linarith
 

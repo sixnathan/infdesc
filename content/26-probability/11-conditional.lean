@@ -151,9 +151,11 @@ lemma prob_union_le {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) 
 /-- If $\mathbb{P}[B] \ne 0$ then $\mathbb{P}[A \mid B]\,\mathbb{P}[B] = \mathbb{P}[A \cap B]$. -/
 theorem probability_conditional {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (h : prob B ≠ 0) :
     condProb A B * prob B = prob (A ∩ B) := by
-  hint "Unfold `condProb`."
+  hint "Look inside `condProb`."
+  hint (hidden := true) "`unfold condProb`"
   unfold condProb
-  hint "Now cancel with `div_mul_cancel₀`, giving it the hypothesis `{h}`."
+  hint "Now the goal is `a / b * b = a`. When can you cancel?"
+  hint (hidden := true) "Cancel with `div_mul_cancel₀`, giving it the hypothesis `{h}`."
   hint (hidden := true) "Try `rw [div_mul_cancel₀ _ {h}]`."
   rw [div_mul_cancel₀ _ h]
 

@@ -43,27 +43,24 @@ disabled_tactics: simp
 Last step of the Chinese remainder theorem: the solution is unique modulo `m * n`. If two
 numbers `x` and `y` agree modulo `m` and modulo `n`, with `m`, `n` coprime, then they agree
 modulo `m * n`.
-
-Informally: `y - x = m * k` and `y - x = n * l`. Multiply `y - x` by `1 = u * m + v * n`:
-
-`y - x = u * m * (y - x) + v * n * (y - x) = u * m * (n * l) + v * n * (m * k)
-       = m * n * (u * l + v * k)`.
-
-The trick of multiplying by Bézout's `1` is the same one you used in the Division world to
-cancel coprime factors.
 -/
 
 /-- If $um + vn = 1$, $x \equiv y \pmod m$ and $x \equiv y \pmod n$, then
 $x \equiv y \pmod{mn}$. -/
 theorem modular_boss_crt_unique (m n u v x y : ℤ) (h : u * m + v * n = 1)
     (hm : x ≡ y [ZMOD m]) (hn : x ≡ y [ZMOD n]) : x ≡ y [ZMOD m * n] := by
-  hint "Convert everything to divisibility and unpack the hypotheses."
+  hint "Strategy: multiply `y - x` by Bézout's `1 = u * m + v * n`, the trick you used in the
+  Division world to cancel coprime factors. First, convert everything to divisibility and unpack
+  the hypotheses."
   hint (hidden := true) "`rw [Int.modEq_iff_dvd] at *`, `obtain ⟨k, hk⟩ := hm`,
   `obtain ⟨l, hl⟩ := hn`."
   rw [Int.modEq_iff_dvd] at *
   obtain ⟨k, hk⟩ := hm
   obtain ⟨l, hl⟩ := hn
-  hint "The multiplier is `u * l + v * k`."
+  hint "Now `hk : y - x = m * k` and `hl : y - x = n * l`. Expand `(y - x) * (u * m + v * n)`,
+  using `hl` in the `m` term and `hk` in the `n` term."
+  hint (hidden := true) "`y - x = u * m * (n * l) + v * n * (m * k) = m * n * (u * l + v * k)`."
+  hint (hidden := true) "Try `use u * l + v * k`."
   use u * l + v * k
   hint "Now a `calc`: start with `y - x = (y - x) * (u * m + v * n) := by rw [h, mul_one]`."
   hint (hidden := true) "```

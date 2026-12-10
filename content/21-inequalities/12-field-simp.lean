@@ -50,8 +50,10 @@ The standard combination is therefore `field_simp` followed by `ring`.
 
 /-- For $x \ne 0$: $\dfrac{(x-1)^2}{x} = x - 2 + \dfrac{1}{x}$. -/
 theorem inequalities_field_simp (x : ℝ) (hx : x ≠ 0) : (x - 1) ^ 2 / x = x - 2 + 1 / x := by
-  hint "Clear the denominators with `field_simp`."
+  hint "There are denominators in the way."
+  hint (hidden := true) "Clear them with `field_simp`."
   field_simp
+  hint "What is left is a polynomial identity."
   hint (hidden := true) "Finish with `ring`."
   ring
 

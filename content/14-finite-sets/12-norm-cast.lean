@@ -51,9 +51,12 @@ back to `ℕ`.
 
 /-- If $s \subseteq t$ then $|s| \le |t|$, read as integers. -/
 theorem finite_sets_norm_cast (s t : Finset ℕ) (h : s ⊆ t) : (s.card : ℤ) ≤ t.card := by
-  hint "Strip the casts with `norm_cast`."
+  hint "The casts are in the way."
+  hint (hidden := true) "Remove them with the new tactic."
+  hint (hidden := true) "Try `norm_cast`."
   norm_cast
-  hint (hidden := true) "The goal is now in `ℕ`: `exact Finset.card_le_card h`."
+  hint "The goal is now in `ℕ`. Which theorem compares the sizes of a subset and a superset?"
+  hint (hidden := true) "Try `exact Finset.card_le_card h`."
   exact Finset.card_le_card h
 
 /-!

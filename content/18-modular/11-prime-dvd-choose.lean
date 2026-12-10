@@ -46,16 +46,13 @@ Fermat's little theorem rests on a fact about binomial coefficients (the book's 
 7.2.5): if `p` is prime and `0 < k < p`, then `p ∣ C(p, k)`. Look at row `7` of Pascal's
 triangle: `1, 7, 21, 35, 35, 21, 7, 1`.
 
-Why? Clearing denominators in `C(p, k) = p! / (k! (p - k)!)` gives
+Two new facts about factorials. Clearing denominators in `C(n, k) = n! / (k! (n - k)!)` gives
 
-`Nat.choose_mul_factorial_mul_factorial : k ≤ n → n.choose k * k ! * (n - k)! = n !`.
+`Nat.choose_mul_factorial_mul_factorial : k ≤ n → n.choose k * k ! * (n - k)! = n !`,
 
-The prime `p` divides `p!`, so by Euclid's lemma it divides `C(p, k)`, or `k!`, or `(p - k)!`.
-But a prime divides a factorial only if it is one of the factors:
+and a prime divides a factorial only if it is one of the factors:
 
-`Nat.Prime.dvd_factorial hp : p ∣ n ! ↔ p ≤ n`,
-
-and `k` and `p - k` are both less than `p`.
+`Nat.Prime.dvd_factorial hp : p ∣ n ! ↔ p ≤ n`.
 -/
 
 open scoped Nat
@@ -63,23 +60,36 @@ open scoped Nat
 /-- If $p$ is prime and $0 < k < p$, then $p \mid \binom{p}{k}$. -/
 theorem prime_dvd_choose (p k : ℕ) (hp : Nat.Prime p) (hk : 0 < k) (hkp : k < p) :
     p ∣ p.choose k := by
-  hint "First record the factorial identity: `have h := Nat.choose_mul_factorial_mul_factorial hkp.le`."
+  hint "Strategy: `p` divides `p! = C(p, k) * k! * (p - k)!`, so by Euclid's lemma it divides one
+  of the three factors; it can't divide `k!` or `(p - k)!`, as `k` and `p - k` are less than `p`."
+  hint (hidden := true) "Record the factorial identity `Nat.choose_mul_factorial_mul_factorial`; it
+  needs `k ≤ p`."
+  hint (hidden := true) "Try `have h := Nat.choose_mul_factorial_mul_factorial hkp.le`."
   have h := Nat.choose_mul_factorial_mul_factorial hkp.le
-  hint "Now show that `p` divides the left-hand side of `h`, by rewriting it to `p !`."
+  hint "Show that `p` divides the left-hand side of `h`."
+  hint (hidden := true) "State `have hdvd : p ∣ p.choose k * k ! * (p - k)! := by`; inside, `rw [h]`
+  leaves `p ∣ p !`."
   hint (hidden := true) "`have hdvd : p ∣ p.choose k * k ! * (p - k)! := by rw [h]; exact Nat.dvd_factorial hp.pos (Nat.le_refl p)`."
   have hdvd : p ∣ p.choose k * k ! * (p - k)! := by
     rw [h]
     exact Nat.dvd_factorial hp.pos (Nat.le_refl p)
-  hint "Euclid's lemma splits off the last factor: `rcases hp.dvd_mul.mp hdvd with h1 | h1`."
+  hint "Apply Euclid's lemma to the product in `hdvd`."
+  hint (hidden := true) "`hp.dvd_mul : p ∣ m * n ↔ p ∣ m ∨ p ∣ n` splits off the last factor."
+  hint (hidden := true) "Try `rcases hp.dvd_mul.mp hdvd with h1 | h1`."
   rcases hp.dvd_mul.mp hdvd with h1 | h1
-  · hint "`p ∣ p.choose k * k !`: split again."
+  · hint "`p ∣ p.choose k * k !`: one more product."
+    hint (hidden := true) "Try `rcases hp.dvd_mul.mp h1 with h2 | h2`."
     rcases hp.dvd_mul.mp h1 with h2 | h2
-    · exact h2
-    · hint "`p ∣ k !` would mean `p ≤ k`: use `Nat.Prime.dvd_factorial`."
+    · hint "This case is the goal."
+      hint (hidden := true) "Try `exact h2`."
+      exact h2
+    · hint "`p ∣ k !` is impossible. Why?"
+      hint (hidden := true) "By `Nat.Prime.dvd_factorial`, it would mean `p ≤ k`, but `k < p`."
       hint (hidden := true) "`have := (Nat.Prime.dvd_factorial hp).mp h2`, then `omega`."
       have := (Nat.Prime.dvd_factorial hp).mp h2
       omega
-  · hint "`p ∣ (p - k) !` would mean `p ≤ p - k`, impossible since `k > 0`."
+  · hint "`p ∣ (p - k) !` is impossible too."
+    hint (hidden := true) "By `Nat.Prime.dvd_factorial`, it would mean `p ≤ p - k`, but `k > 0`."
     hint (hidden := true) "`have := (Nat.Prime.dvd_factorial hp).mp h1`, then `omega`."
     have := (Nat.Prime.dvd_factorial hp).mp h1
     omega

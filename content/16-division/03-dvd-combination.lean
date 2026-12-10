@@ -44,17 +44,18 @@ disabled_theorems: dvd_add dvd_sub
 A common divisor of `b` and `c` divides every combination `b * x + c * y`. This little fact
 drives everything in this world: the Euclidean algorithm, Bézout's lemma and the theory of
 linear equations.
-
-Informally: if `b = a * k` and `c = a * l`, then `b * x + c * y = a * (k * x + l * y)`.
 -/
 
 /-- If $a \mid b$ and $a \mid c$, then $a \mid bx + cy$ for all integers $x, y$. -/
 theorem division_dvd_combination (a b c x y : ℤ) (hb : a ∣ b) (hc : a ∣ c) :
     a ∣ b * x + c * y := by
-  hint "Unpack `hb` and `hc`, then name the multiplier."
+  hint "The same pattern as in the last level works."
+  hint (hidden := true) "Unpack both hypotheses, then name the multiplier."
+  hint (hidden := true) "Try `obtain ⟨k, rfl⟩ := hb` and `obtain ⟨l, rfl⟩ := hc`."
   obtain ⟨k, rfl⟩ := hb
   obtain ⟨l, rfl⟩ := hc
-  hint (hidden := true) "`use k * x + l * y` and then `ring`."
+  hint "Write `a * k * x + a * l * y` as `a` times something."
+  hint (hidden := true) "Try `use k * x + l * y`, then `ring`."
   use k * x + l * y
   ring
 

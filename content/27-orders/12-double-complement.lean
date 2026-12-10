@@ -47,9 +47,7 @@ one says
 
     eq_compl_of_inf_sup : a ⊓ b = ⊥ → a ⊔ b = ⊤ → b = aᶜ
 
-To show $a^{cc} = a$, show that $a$ is a complement of $a^c$:
-$a^c \sqcap a = \bot$ and $a^c \sqcup a = \top$. Then `eq_compl_of_inf_sup` gives `a = aᶜᶜ`,
-and `.symm` flips it around.
+Recall that `h.symm` turns `h : x = y` into `y = x`.
 -/
 
 /-- Complements are unique (proved in the previous level). -/
@@ -64,12 +62,15 @@ lemma eq_compl_of_inf_sup {α : Type} [BooleanAlgebra α] {a b : α} (h1 : a ⊓
 
 /-- In a Boolean algebra, $a^{cc} = a$. -/
 theorem orders_double_complement {α : Type} [BooleanAlgebra α] (a : α) : aᶜᶜ = a := by
-  hint "Prove the two equations for `aᶜ` and `a` first."
+  hint "`aᶜᶜ` is the complement of `aᶜ`. Which element do you expect to be a complement of `aᶜ`?"
+  hint (hidden := true) "Show that `a` is a complement of `aᶜ`: prove `aᶜ ⊓ a = ⊥` and `aᶜ ⊔ a = ⊤`
+  first."
   hint (hidden := true) "Try `have h1 : aᶜ ⊓ a = ⊥ := by rw [inf_comm, inf_compl_eq_bot]`."
   have h1 : aᶜ ⊓ a = ⊥ := by rw [inf_comm, inf_compl_eq_bot]
   hint (hidden := true) "Try `have h2 : aᶜ ⊔ a = ⊤ := by rw [sup_comm, sup_compl_eq_top]`."
   have h2 : aᶜ ⊔ a = ⊤ := by rw [sup_comm, sup_compl_eq_top]
-  hint "Now `eq_compl_of_inf_sup {h1} {h2} : a = aᶜᶜ`. Flip it with `.symm`."
+  hint "Now use uniqueness of complements."
+  hint (hidden := true) "`eq_compl_of_inf_sup {h1} {h2} : a = aᶜᶜ`. Flip it with `.symm`."
   hint (hidden := true) "Try `exact (eq_compl_of_inf_sup {h1} {h2}).symm`."
   exact (eq_compl_of_inf_sup h1 h2).symm
 

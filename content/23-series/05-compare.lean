@@ -45,7 +45,7 @@ partial sums: $a_k \le b_k$ for all $k$ implies $\sum_{k<n} a_k \le \sum_{k<n} b
 
 * `Finset.sum_le_sum : (∀ i ∈ s, f i ≤ g i) → ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`
 
-Using `apply Finset.sum_le_sum` leaves you a goal of the form `∀ i ∈ Finset.range n, a i ≤ b i`.
+Applied to a goal `∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`, it leaves the goal `∀ i ∈ s, f i ≤ g i`.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -56,11 +56,14 @@ def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a 
 /-- If $a_k \le b_k$ for all $k$, then $\sum_{k<n} a_k \le \sum_{k<n} b_k$. -/
 theorem series_compare (a b : ℕ → ℝ) (h : ∀ k, a k ≤ b k) (n : ℕ) :
     partialSum a n ≤ partialSum b n := by
-  hint "`unfold partialSum`, then `apply Finset.sum_le_sum`."
+  hint "Once the sums are visible, which lemma compares two sums term by term?"
+  hint (hidden := true) "`unfold partialSum`, then `apply Finset.sum_le_sum`."
   unfold partialSum
   apply Finset.sum_le_sum
-  hint "Introduce the index and the (unused) membership proof: `intro k hk`."
+  hint "The goal is a *for all* statement."
+  hint (hidden := true) "Introduce the index and the (unused) membership proof: `intro k hk`."
   intro k hk
+  hint "This is an instance of `{h}`."
   hint (hidden := true) "`exact {h} k`"
   exact h k
 

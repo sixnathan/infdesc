@@ -48,11 +48,15 @@ If `g ∘ f` is surjective, then `g` must be surjective: every output of `g ∘ 
 /-- If $g \circ f$ is surjective, then $g$ is surjective. -/
 theorem injections_surjective_of_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
     (h : Function.Surjective (g ∘ f)) : Function.Surjective g := by
-  hint "Take `z`, and ask `h` for an `x` with `(g ∘ f) x = z`."
+  hint "Take an arbitrary element of `Z`."
+  hint (hidden := true) "Try `intro z`."
   intro z
+  hint "What does `h` tell you about `z`?"
+  hint (hidden := true) "Try `obtain ⟨x, hx⟩ := h z`."
   obtain ⟨x, hx⟩ := h z
   hint "Which input of `g` gives `z`?"
-  hint (hidden := true) "`use f x`, then `exact hx`."
+  hint (hidden := true) "Look at `hx : (g ∘ f) x = z`, that is `g (f x) = z`."
+  hint (hidden := true) "Try `use f x`, then `exact hx`."
   use f x
   exact hx
 

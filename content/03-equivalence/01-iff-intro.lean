@@ -54,16 +54,22 @@ variable (p q : Prop)
 
 /-- $p \wedge q$ is logically equivalent to $q \wedge p$. -/
 theorem equivalence_iff_intro : p ∧ q ↔ q ∧ p := by
-  hint "Split the equivalence into its two directions."
+  hint "How do you prove a biconditional?"
+  hint (hidden := true) "Split the equivalence into its two directions."
   hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "Assume `p ∧ q` and take it apart at once."
+  · hint "This direction is an implication whose hypothesis is an `∧`."
+    hint (hidden := true) "Assume `p ∧ q` and take it apart at once."
     hint (hidden := true) "Try `rintro ⟨hp, hq⟩`."
     rintro ⟨hp, hq⟩
+    hint "The goal is an `∧`. How do you prove one?"
+    hint (hidden := true) "Try `constructor`, then `exact` each part."
     constructor
     · exact hq
     · exact hp
-  · rintro ⟨hq, hp⟩
+  · hint "This direction mirrors the first one."
+    hint (hidden := true) "Try `rintro ⟨hq, hp⟩`, then `constructor`."
+    rintro ⟨hq, hp⟩
     constructor
     · exact hp
     · exact hq

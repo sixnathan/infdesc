@@ -179,12 +179,16 @@ lemma expect_add {Ω : Type} [Fintype Ω] (X Y : Ω → ℚ) :
 
 /-- $\mathbb{E}[c] = c$. -/
 theorem probability_constant {Ω : Type} [Fintype Ω] [Nonempty Ω] (c : ℚ) : expect (fun _ : Ω => c) = c := by
-  hint "Unfold `expect`."
+  hint "Look inside `expect`."
+  hint (hidden := true) "`unfold expect`"
   unfold expect
-  hint "Compute the sum, then cancel."
+  hint "What is the sum of `c` over all outcomes?"
+  hint (hidden := true) "Compute the sum with `Finset.sum_const` and `Finset.card_univ`, turn `•`
+  into `*`, then cancel."
   hint (hidden := true) "Try `rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_div_cancel_left₀]`."
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_div_cancel_left₀]
   hint "The side condition: `|Ω| ≠ 0`."
+  hint (hidden := true) "`exact_mod_cast Fintype.card_ne_zero`"
   exact_mod_cast Fintype.card_ne_zero
 
 /-!

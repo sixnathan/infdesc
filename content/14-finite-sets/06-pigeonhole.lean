@@ -44,20 +44,22 @@ pigeons. In the language of functions: there is no injection from a bigger finit
 smaller one.
 
 Here you have five pigeons, `Fin 5`, and four holes, `Fin 4`. Show that `f` is not injective.
-
-Strategy: a negation is proved by assuming the statement and reaching a contradiction. If `f` were
-injective, the previous levels would give `5 ≤ 4`.
 -/
 
 /-- No function $[5] \to [4]$ is injective. -/
 theorem finite_sets_pigeonhole (f : Fin 5 → Fin 4) : ¬ Function.Injective f := by
-  hint "Assume `f` is injective: `intro hf`."
+  hint "The goal is a negation. What can you assume?"
+  hint (hidden := true) "Assume `f` is injective, and reach a contradiction."
+  hint (hidden := true) "Try `intro hf`."
   intro hf
-  hint "Compare sizes: `have h := Fintype.card_le_of_injective f hf`."
+  hint "What would injectivity say about sizes?"
+  hint (hidden := true) "Compare the sizes with `Fintype.card_le_of_injective`."
+  hint (hidden := true) "Try `have h := Fintype.card_le_of_injective f hf`."
   have h := Fintype.card_le_of_injective f hf
-  hint "Rewrite the sizes into numbers, then `h` says `5 ≤ 4`."
-  hint (hidden := true) "`rw [Fintype.card_fin, Fintype.card_fin] at h`, then `omega` (or
-    `norm_num at h`) spots the false inequality."
+  hint "Turn the sizes in `h` into numbers."
+  hint (hidden := true) "Rewrite with `Fintype.card_fin` twice; then `h` says `5 ≤ 4`."
+  hint (hidden := true) "Try `rw [Fintype.card_fin, Fintype.card_fin] at h`, then `omega` (or
+    `norm_num at h`)."
   rw [Fintype.card_fin, Fintype.card_fin] at h
   omega
 

@@ -48,12 +48,13 @@ themselves sets:
 
     Set.mem_powerset_iff : X ∈ 𝒫 A ↔ X ⊆ A
 
-Use `rw [Set.mem_powerset_iff] at hX ⊢` to translate between the two.
+Rewrite with it to translate between the two.
 -/
 
 /-- If $A \subseteq B$ then $\mathcal{P}(A) \subseteq \mathcal{P}(B)$. -/
 theorem sets_powerset_mono {α : Type} (A B : Set α) (h : A ⊆ B) : 𝒫 A ⊆ 𝒫 B := by
-  hint "Elements of `𝒫 A` are sets. Take one: `intro X hX`."
+  hint "Elements of `𝒫 A` are sets. How does a subset proof start?"
+  hint (hidden := true) "Take one: `intro X hX`."
   intro X hX
   hint "Translate both memberships into subset statements."
   hint (hidden := true) "`rw [Set.mem_powerset_iff] at hX ⊢`."

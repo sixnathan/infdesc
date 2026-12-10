@@ -48,9 +48,7 @@ Let `P` be a collection of subsets of `X` (a `Set (Set X)`) such that
 * two blocks that share an element are equal (`hdisj`).
 
 Define `x ∼ y` to mean "`x` and `y` are in the same block": `∃ A ∈ P, x ∈ A ∧ y ∈ A`. Prove
-that it is an equivalence relation. Reflexivity uses `hcover`; transitivity is where
-`hdisj` is needed: the block of `x, y` and the block of `y, z` share `y`, so they are the
-same block.
+that it is an equivalence relation.
 
 A pattern like `⟨A, hA, hx, hy⟩` takes apart `∃ A ∈ P, x ∈ A ∧ y ∈ A`, and the same anonymous
 constructor builds one.
@@ -61,23 +59,33 @@ equal, then "lying in a common member of $P$" is an equivalence relation. -/
 theorem eqrel_partition {X : Type*} (P : Set (Set X)) (hcover : ∀ x, ∃ A ∈ P, x ∈ A)
     (hdisj : ∀ A ∈ P, ∀ B ∈ P, (∃ x, x ∈ A ∧ x ∈ B) → A = B) :
     Equivalence (fun x y => ∃ A ∈ P, x ∈ A ∧ y ∈ A) := by
-  hint "Three goals: `constructor`."
+  hint "There are three properties to prove."
+  hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "Reflexive: `intro x`, and find a block containing `x` with `hcover`."
+  · hint "Reflexive: which block contains `x`?"
+    hint (hidden := true) "Introduce `x`, then get a block containing it from `hcover`."
+    hint (hidden := true) "Try `intro x` and then `obtain ⟨A, hA, hx⟩ := hcover x`."
     intro x
     obtain ⟨A, hA, hx⟩ := hcover x
-    hint (hidden := true) "`exact ⟨A, hA, hx, hx⟩`"
+    hint "`A` is a block containing `x`, and `x` too."
+    hint (hidden := true) "Try `exact ⟨A, hA, hx, hx⟩`."
     exact ⟨A, hA, hx, hx⟩
-  · hint "Symmetric: `rintro x y ⟨A, hA, hx, hy⟩`."
+  · hint "Symmetric: introduce everything and take the hypothesis apart."
+    hint (hidden := true) "Try `rintro x y ⟨A, hA, hx, hy⟩`."
     rintro x y ⟨A, hA, hx, hy⟩
-    hint (hidden := true) "`exact ⟨A, hA, hy, hx⟩`"
+    hint "The same block works the other way round."
+    hint (hidden := true) "Try `exact ⟨A, hA, hy, hx⟩`."
     exact ⟨A, hA, hy, hx⟩
-  · hint "Transitive: `rintro x y z ⟨A, hA, hx, hy⟩ ⟨B, hB, hy', hz⟩`."
+  · hint "Transitive: introduce everything and take both hypotheses apart."
+    hint (hidden := true) "Try `rintro x y z ⟨A, hA, hx, hy⟩ ⟨B, hB, hy', hz⟩`."
     rintro x y z ⟨A, hA, hx, hy⟩ ⟨B, hB, hy', hz⟩
-    hint "The blocks `A` and `B` share `y`. Prove `have hAB : A = B := hdisj A hA B hB ⟨y, hy, hy'⟩`."
+    hint "`x` is in `A` and `z` is in `B`. Which hypothesis haven't you used yet?"
+    hint (hidden := true) "The blocks `A` and `B` share `y`, so `hdisj` makes them equal."
+    hint (hidden := true) "Try `have hAB : A = B := hdisj A hA B hB ⟨y, hy, hy'⟩`."
     have hAB : A = B := hdisj A hA B hB ⟨y, hy, hy'⟩
-    hint "Now move `hz` into `A` with `rw [← hAB] at hz`, and build the answer."
-    hint (hidden := true) "`rw [← hAB] at hz` and then `exact ⟨A, hA, hx, hz⟩`."
+    hint "Now `x` and `z` are in the same block."
+    hint (hidden := true) "Move `hz` into `A` by rewriting with `hAB`, then build the answer."
+    hint (hidden := true) "Try `rw [← hAB] at hz` and then `exact ⟨A, hA, hx, hz⟩`."
     rw [← hAB] at hz
     exact ⟨A, hA, hx, hz⟩
 

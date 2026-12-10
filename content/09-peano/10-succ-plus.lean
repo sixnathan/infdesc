@@ -45,9 +45,6 @@ The equation `plus_succ` lets us move a successor out of the **second** argument
 one out of the first argument, we need induction again:
 
     plus (m + 1) n = plus m n + 1
-
-Induct on `n`, the argument the definition recurses on. In the step you'll want to unwind
-`plus_succ` on both sides, with `ih` in between.
 -/
 
 /-- Addition built from the successor function, by recursion on the second argument:
@@ -69,16 +66,20 @@ lemma Peano.zero_plus (n : ℕ) : plus 0 n = n := by
 
 /-- For all natural numbers $m, n$: $(m + 1) + n = (m + n) + 1$. -/
 theorem Peano.succ_plus (m n : ℕ) : plus (m + 1) n = plus m n + 1 := by
-  hint "Induction on `n`."
+  hint "Which argument does the definition of `plus` recurse on?"
+  hint (hidden := true) "Use induction on `n`."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
     hint "Both sides contain `plus _ 0`."
-    hint (hidden := true) "`rw [plus_zero, plus_zero]`"
+    hint (hidden := true) "Try `rw [plus_zero, plus_zero]`."
     rw [plus_zero, plus_zero]
   | succ k ih =>
-    hint "Goal: `plus (m + 1) (k + 1) = plus m (k + 1) + 1`. Rewrite the left side with
-      `plus_succ`, then `ih`, then deal with the right side."
-    hint (hidden := true) "`rw [plus_succ, ih, plus_succ]`"
+    hint "Goal: `plus (m + 1) (k + 1) = plus m (k + 1) + 1`. Both sides have a successor in the
+      second argument."
+    hint (hidden := true) "Rewrite the left side with `plus_succ`, then `ih`, then deal with the
+      right side."
+    hint (hidden := true) "Try `rw [plus_succ, ih, plus_succ]`."
     rw [plus_succ, ih, plus_succ]
 
 /-!

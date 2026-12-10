@@ -56,8 +56,10 @@ def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a 
 
 /-- $s_{n+1} = a_n + s_n$. -/
 theorem series_one_more_term (a : ℕ → ℝ) (n : ℕ) : partialSum a (n + 1) = a n + partialSum a n := by
-  hint "`unfold partialSum`, then peel off the last term."
+  hint "First make the sums visible."
+  hint (hidden := true) "`unfold partialSum`"
   unfold partialSum
+  hint "The left-hand side has one more term than the sum on the right. Peel it off."
   hint (hidden := true) "`rw [Finset.sum_range_succ_comm]`"
   rw [Finset.sum_range_succ_comm]
 

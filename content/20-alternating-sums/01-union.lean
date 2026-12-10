@@ -58,10 +58,13 @@ one of the two languages?
 /-- If $|A| = 10$, $|B| = 7$ and $|A \cap B| = 3$ then $|A \cup B| = 14$. -/
 theorem alternating_sums_union (A B : Finset ℕ) (hA : A.card = 10) (hB : B.card = 7)
     (hAB : (A ∩ B).card = 3) : (A ∪ B).card = 14 := by
-  hint "Record inclusion–exclusion for `A` and `B` as a hypothesis, then let `omega` solve for the
-  unknown."
-  hint (hidden := true) "Try `have h := Finset.card_union_add_card_inter A B`, then `omega`."
+  hint "Inclusion–exclusion relates four sizes, and you know three of them."
+  hint (hidden := true) "Record inclusion–exclusion for `A` and `B` as a hypothesis, using
+  `Finset.card_union_add_card_inter`."
+  hint (hidden := true) "Try `have h := Finset.card_union_add_card_inter A B`."
   have h := Finset.card_union_add_card_inter A B
+  hint "The rest is arithmetic."
+  hint (hidden := true) "Try `omega`."
   omega
 
 /-!

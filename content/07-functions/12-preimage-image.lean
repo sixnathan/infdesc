@@ -49,11 +49,14 @@ The other order: push `A` forward, then pull back. You get back at least `A`, bu
 
 /-- $A \subseteq f^{-1}[f[A]]$. -/
 theorem functions_preimage_image {X Y : Type} (f : X → Y) (A : Set X) : A ⊆ f ⁻¹' (f '' A) := by
-  hint "Take `x ∈ A`."
+  hint "What does `⊆` ask you to do?"
+  hint (hidden := true) "Take `x ∈ A`: `intro x hx`."
   intro x hx
-  hint "Use `change` to say what the goal really means."
+  hint "What does the goal really mean?"
+  hint (hidden := true) "Use `change` to say it: membership of a preimage is about `f x`."
   hint (hidden := true) "`change f x ∈ f '' A`."
   change f x ∈ f '' A
+  hint "What witness shows `f x` is in the image?"
   hint (hidden := true) "`exact ⟨x, hx, rfl⟩`."
   exact ⟨x, hx, rfl⟩
 

@@ -49,16 +49,20 @@ The *union* `A ∪ B` (type `\cup` or `\union`) consists of the elements that ar
 
     Set.mem_union x A B : x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B
 
-To prove `x ∈ A ∪ B` it's enough to show `x ∈ A` (then use `left`) or `x ∈ B` (then use `right`).
+So membership of a union is a disjunction of two memberships.
 -/
 
 /-- $A \subseteq A \cup B$. -/
 theorem setops_subset_union_left {α : Type} (A B : Set α) : A ⊆ A ∪ B := by
-  hint "Take an element of `A`."
+  hint "What does `⊆` ask you to do?"
+  hint (hidden := true) "Take an element of `A`: `intro x hx`."
   intro x hx
-  hint "Rewrite the goal with `Set.mem_union` to see the `∨`."
+  hint "What does `x ∈ A ∪ B` mean?"
+  hint (hidden := true) "Rewrite the goal with `Set.mem_union` to see the `∨`."
+  hint (hidden := true) "`rw [Set.mem_union]`."
   rw [Set.mem_union]
   hint "Which side of the `∨` do you know?"
+  hint (hidden := true) "You know `x ∈ A`, the left side."
   hint (hidden := true) "`left` then `exact hx`."
   left
   exact hx

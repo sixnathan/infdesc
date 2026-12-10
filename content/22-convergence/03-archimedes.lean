@@ -60,13 +60,18 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
 
 /-- For every real $ε$ there is $N$ such that $n > \frac{1}{ε}$ for all $n \ge N$. -/
 theorem convergence_archimedes (ε : ℝ) : ∃ N : ℕ, ∀ n ≥ N, 1 / ε < n := by
-  hint "Get a natural number above `1 / ε`: `obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)`."
+  hint "Which natural number would make a good `N`? Something has to be bigger than `1 / ε`."
+  hint (hidden := true) "The Archimedean property gives one: `obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)`."
   obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)
+  hint "Is this `N` good enough?"
+  hint (hidden := true) "`use N`, then `intro n hn`."
   use N
   intro n hn
-  hint "You know `{hn} : n ≥ N` in `ℕ`. Move it to `ℝ`:
-  `have h : (N : ℝ) ≤ n := Nat.cast_le.mpr {hn}`."
+  hint "You know `{hN} : 1 / ε < N` in `ℝ`, but `{hn} : n ≥ N` lives in `ℕ`."
+  hint (hidden := true) "Move `{hn}` to `ℝ` with `Nat.cast_le`."
+  hint (hidden := true) "`have h : (N : ℝ) ≤ n := Nat.cast_le.mpr {hn}`"
   have h : (N : ℝ) ≤ n := Nat.cast_le.mpr hn
+  hint "The goal now follows from two inequalities you have."
   hint (hidden := true) "`linarith`"
   linarith
 

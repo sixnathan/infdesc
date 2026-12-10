@@ -49,33 +49,39 @@ $$0! = 1, \qquad (n+1)! = (n+1) \cdot n!.$$
 In Lean, `n !` (with a space before `!`) is `Nat.factorial n`, and the two equations are
 `Nat.factorial_zero` and `Nat.factorial_succ`.
 
-Show that every factorial is positive. You'll want
+The statement says every factorial is positive. Also new:
 
     Nat.mul_pos : 0 < m → 0 < n → 0 < m * n
 
-To use it, `apply Nat.mul_pos` leaves two goals, one for each factor.
+On a goal `0 < a * b`, `apply Nat.mul_pos` leaves two goals, one for each factor.
 -/
 
 open Nat
 
 /-- For every $n$, $n! > 0$. -/
 theorem induction_factorial_pos (n : ℕ) : 0 < n ! := by
-  hint "Induction on `n`."
+  hint "The statement is about every natural number `n`."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint "Rewrite with `factorial_zero`, then it's `0 < 1`."
-    hint (hidden := true) "`rw [factorial_zero]` and then `norm_num`."
+    hint "What is `0 !`?"
+    hint (hidden := true) "Rewrite with `factorial_zero`, then it's `0 < 1`."
+    hint (hidden := true) "Try `rw [factorial_zero]` and then `norm_num`."
     rw [factorial_zero]
     norm_num
   | succ k ih =>
-    hint "Rewrite with `factorial_succ` to see the product."
+    hint "Unfold `(k + 1) !` one step."
+    hint (hidden := true) "Try `rw [factorial_succ]`."
     rw [factorial_succ]
-    hint "A product of positive numbers is positive: `apply Nat.mul_pos`."
+    hint "The goal is about a product. When is a product positive?"
+    hint (hidden := true) "A product of positive numbers is positive: `Nat.mul_pos`."
+    hint (hidden := true) "Try `apply Nat.mul_pos`."
     apply Nat.mul_pos
     · hint "`0 < k + 1` holds for every natural `k`."
-      hint (hidden := true) "`omega` or `linarith`."
+      hint (hidden := true) "Try `omega` or `linarith`."
       omega
-    · hint (hidden := true) "`exact ih`"
+    · hint "You have this already."
+      hint (hidden := true) "Try `exact ih`."
       exact ih
 
 /-!

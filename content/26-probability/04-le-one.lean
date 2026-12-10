@@ -75,13 +75,15 @@ lemma prob_nonneg {Ω : Type} [Fintype Ω] (A : Finset Ω) : 0 ≤ prob A := by
 
 /-- For every event $A$, $\mathbb{P}[A] \le 1$. -/
 theorem probability_le_one {Ω : Type} [Fintype Ω] (A : Finset Ω) : prob A ≤ 1 := by
-  hint "Unfold `prob`, then `apply div_le_one_of_le₀`."
+  hint "Look inside `prob`: when is a fraction at most `1`?"
+  hint (hidden := true) "Unfold `prob`, then `apply div_le_one_of_le₀`."
   unfold prob
   apply div_le_one_of_le₀
   · hint "This is `Finset.card_le_univ A`, with casts to `ℚ`."
     hint (hidden := true) "Try `exact_mod_cast Finset.card_le_univ A`."
     exact_mod_cast Finset.card_le_univ A
   · hint "The denominator is a cast of a natural number."
+    hint (hidden := true) "`positivity`"
     positivity
 
 /-!

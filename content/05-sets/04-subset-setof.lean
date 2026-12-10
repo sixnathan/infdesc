@@ -43,19 +43,24 @@ blocked_theorems: Set.sep_subset
 Sets defined by properties are compared by comparing the properties. If every element of the
 first set satisfies `P x ∧ Q x`, it certainly satisfies `P x`.
 
-You can rewrite in a hypothesis and the goal at the same time:
-`rw [Set.mem_ofPred_eq] at hx ⊢` (type `⊢` as `\|-`).
+You can rewrite in a hypothesis `h` and the goal at the same time:
+`rw [Set.mem_ofPred_eq] at h ⊢` (type `⊢` as `\|-`).
 -/
 
 /-- $\{x \mid P(x) \wedge Q(x)\} \subseteq \{x \mid P(x)\}$. -/
 theorem sets_subset_setOf {α : Type} (P Q : α → Prop) : {x | P x ∧ Q x} ⊆ {x | P x} := by
-  hint "As always for a subset, start with `intro x hx`."
+  hint "How do you start a subset proof?"
+  hint (hidden := true) "As always for a subset, start with `intro x hx`."
   intro x hx
-  hint "Unfold the set-builder memberships in `hx` and in the goal."
+  hint "What do the set-builder memberships in `hx` and in the goal mean?"
+  hint (hidden := true) "Unfold both with `Set.mem_ofPred_eq`, in one `rw`."
   hint (hidden := true) "Type `rw [Set.mem_ofPred_eq] at hx ⊢`."
   rw [Set.mem_ofPred_eq] at hx ⊢
-  hint "`hx` is a conjunction. Take it apart with `obtain ⟨hP, hQ⟩ := hx`."
+  hint "`hx` is a conjunction. Which part of it do you need?"
+  hint (hidden := true) "Take it apart with `obtain ⟨hP, hQ⟩ := hx`."
   obtain ⟨hP, hQ⟩ := hx
+  hint "The goal is now one of your hypotheses."
+  hint (hidden := true) "`exact hP`."
   exact hP
 
 /-!

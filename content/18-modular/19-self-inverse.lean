@@ -53,14 +53,16 @@ a product is zero only if a factor is:
 
 `mul_eq_zero : a * b = 0 ↔ a = 0 ∨ b = 0`.
 
-The proof: `(x - 1) * (x + 1) = x * x - 1 = 0`. To finish, `sub_eq_zero : a - b = 0 ↔ a = b`
-and `eq_neg_of_add_eq_zero_left : a + b = 0 → a = -b`.
+Also new: `sub_eq_zero : a - b = 0 ↔ a = b` and
+`eq_neg_of_add_eq_zero_left : a + b = 0 → a = -b`.
 -/
 
 /-- If $p$ is prime and $x^2 = 1$ in $\mathbb{Z}/p\mathbb{Z}$, then $x = 1$ or $x = -1$. -/
 theorem self_inverse_mod_prime (p : ℕ) [Fact (Nat.Prime p)] (x : ZMod p) (h : x * x = 1) :
     x = 1 ∨ x = -1 := by
-  hint "Factor: `have h2 : (x - 1) * (x + 1) = 0 := by`, proved with a `calc`."
+  hint "Turn `x * x = 1` into a product equal to zero."
+  hint (hidden := true) "`(x - 1) * (x + 1) = x * x - 1 = 0`. State
+  `have h2 : (x - 1) * (x + 1) = 0 := by` and prove it with a `calc`."
   hint (hidden := true) "```
 have h2 : (x - 1) * (x + 1) = 0 := by
   calc (x - 1) * (x + 1) = x * x - 1 := by ring
@@ -69,7 +71,8 @@ have h2 : (x - 1) * (x + 1) = 0 := by
   have h2 : (x - 1) * (x + 1) = 0 := by
     calc (x - 1) * (x + 1) = x * x - 1 := by ring
       _ = 0 := by rw [h]; ring
-  hint "One of the factors is zero: `rcases mul_eq_zero.mp h2 with h3 | h3`."
+  hint "In a field, a product is zero only if one of the factors is."
+  hint (hidden := true) "Try `rcases mul_eq_zero.mp h2 with h3 | h3`."
   rcases mul_eq_zero.mp h2 with h3 | h3
   · hint "`x - 1 = 0`, so `x = 1`."
     hint (hidden := true) "`left`, then `exact sub_eq_zero.mp h3`."

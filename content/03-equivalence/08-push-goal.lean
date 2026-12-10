@@ -40,8 +40,8 @@ disabled_tactics: tauto
 
 # Intro
 
-**Strategy (proof by counterexample).** To prove `¬ ∀ x, P x`, push the negation inside to get
-`∃ x, ¬ P x`, then find the counterexample.
+**Strategy (proof by counterexample).** To prove `¬ ∀ x, P x`, find a counterexample: an
+`x` with `¬ P x`.
 -/
 
 variable (α : Type) (P Q : α → Prop)
@@ -49,12 +49,16 @@ variable (α : Type) (P Q : α → Prop)
 /-- If $P(x) \Rightarrow Q(x)$ for all $x$ and $Q(a)$ is false, then not every $x$ satisfies
 $P(x)$. -/
 theorem equivalence_push_goal (h : ∀ x, P x → Q x) (a : α) (hqa : ¬ Q a) : ¬ ∀ x, P x := by
-  hint "Push the negation in the goal inside."
+  hint "The goal is a negated `∀`. Can you turn it into something you know how to prove?"
+  hint (hidden := true) "Push the negation in the goal inside."
   hint (hidden := true) "Try `push Not`."
   push Not
   hint "Which object is the counterexample?"
+  hint (hidden := true) "Which object do your hypotheses say something specific about?"
   hint (hidden := true) "Try `use a`."
   use a
+  hint "The goal is a negation. What can you assume?"
+  hint (hidden := true) "Assume `P a`; then `h a` gives `Q a`, which clashes with `hqa`."
   hint (hidden := true) "Try `intro hpa`, then `exact hqa (h a hpa)`."
   intro hpa
   exact hqa (h a hpa)

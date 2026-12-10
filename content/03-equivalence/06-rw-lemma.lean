@@ -55,10 +55,13 @@ variable (p q : Prop)
 
 /-- If $\neg(p \vee \neg q)$, then $q \wedge \neg p$. -/
 theorem equivalence_rw_lemma (h : ¬(p ∨ ¬q)) : q ∧ ¬p := by
-  hint "Simplify `h` with the two library equivalences."
+  hint "`h` is the negation of an `∨`. Is there a theorem in your inventory for that shape?"
+  hint (hidden := true) "Rewrite `h` with `not_or`, and then with `not_not`."
   hint (hidden := true) "Try `rw [not_or, not_not] at h`."
   rw [not_or, not_not] at h
-  hint (hidden := true) "Now `obtain ⟨hnp, hq⟩ := h`, and `constructor`."
+  hint "What shape is `h` now?"
+  hint (hidden := true) "Take `h` apart and split the goal."
+  hint (hidden := true) "Try `obtain ⟨hnp, hq⟩ := h`, then `constructor`."
   obtain ⟨hnp, hq⟩ := h
   constructor
   · exact hq

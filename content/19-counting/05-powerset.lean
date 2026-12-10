@@ -53,10 +53,12 @@ Lean's `s.powerset` is the finset of all subsets of `s`, and
 
 /-- A 3-element set has 8 subsets. -/
 theorem counting_powerset (s : Finset ℕ) (h : s.card = 3) : s.powerset.card = 8 := by
-  hint "Rewrite with `Finset.card_powerset`, then with `{h}`."
+  hint "Express the number of subsets in terms of `s.card`."
+  hint (hidden := true) "Rewrite with `Finset.card_powerset`, then with `{h}`."
   hint (hidden := true) "Try `rw [Finset.card_powerset, {h}]`."
   rw [Finset.card_powerset, h]
-  hint "The goal is `2 ^ 3 = 8`. Both sides are concrete numbers, so `rfl` asks Lean to compute."
+  hint "The goal is `2 ^ 3 = 8`: both sides are concrete numbers."
+  hint (hidden := true) "`rfl` asks Lean to compute both sides."
   rfl
 
 /-!

@@ -44,23 +44,22 @@ this boss level you show that `b` is even too.
 
 The result of the last level is given to you as the hypothesis `key`, for any integers `x`
 and `y`.
-
-**Informal proof.** By `key`, `a = 2c` for some `c`. Then `4c² = 2b²`, so `b² = 2c²`, and
-`key` again (with `x = b` and `y = c`) shows that `b` is even.
 -/
 
 /-- If $a^2 = 2b^2$, then both $a$ and $b$ are even. -/
 theorem numbers_boss (key : ∀ x y : ℤ, x ^ 2 = 2 * y ^ 2 → 2 ∣ x) (a b : ℤ)
     (h : a ^ 2 = 2 * b ^ 2) : 2 ∣ a ∧ 2 ∣ b := by
-  hint "First record that `a` is even, using `key`."
+  hint "`key` works for any `x` and `y`. What does it tell you about `a`?"
+  hint (hidden := true) "First record that `a` is even, using `key` and `h`."
   hint (hidden := true) "Try `have ha : 2 ∣ a := key a b h`."
   have ha : 2 ∣ a := key a b h
   constructor
   · exact ha
-  · hint "Write `a = 2 * c`."
+  · hint "`ha` is a divisibility statement: an `∃` in disguise. Take it apart."
     hint (hidden := true) "Try `obtain ⟨c, hc⟩ := ha`."
     obtain ⟨c, hc⟩ := ha
-    hint "Now apply `key` to `b` and `c`. It leaves you to prove `b ^ 2 = 2 * c ^ 2`."
+    hint "To show that `b` is even, can `key` help again? With which `x` and `y`?"
+    hint (hidden := true) "Apply `key` to `b` and `c`. It leaves you to prove `b ^ 2 = 2 * c ^ 2`."
     hint (hidden := true) "Try `apply key b c`."
     apply key b c
     hint "Substitute `hc` into `h`; the rest is linear in `b ^ 2` and `c ^ 2`."

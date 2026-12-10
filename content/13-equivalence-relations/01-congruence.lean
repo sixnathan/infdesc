@@ -56,12 +56,15 @@ turns it into a divisibility statement. `rw` can rewrite with an `↔` just like
 
 /-- $7 \equiv 1 \pmod 3$. -/
 theorem eqrel_congruence : (7 : ℤ) ≡ 1 [ZMOD 3] := by
-  hint "Translate to divisibility: `rw [Int.modEq_iff_dvd]`."
+  hint "Translate the congruence into something you know how to prove."
+  hint (hidden := true) "Rewrite with `Int.modEq_iff_dvd`."
+  hint (hidden := true) "Try `rw [Int.modEq_iff_dvd]`."
   rw [Int.modEq_iff_dvd]
   hint "The goal is `3 ∣ 1 - 7`. Which `k` has `1 - 7 = 3 * k`?"
-  hint (hidden := true) "`use -2`"
+  hint (hidden := true) "Try `use -2`."
   use -2
-  hint "If the goal remains, `norm_num` (from the Numbers world) checks the arithmetic."
+  hint "Check the arithmetic."
+  hint (hidden := true) "`norm_num` (from the Numbers world) checks it. Try `norm_num`."
   norm_num
 
 /-!

@@ -45,24 +45,25 @@ real numbers `x` and `y`,
 
 $$|x + y| \le |x| + |y|.$$
 
-**Informal proof.** By the `≤` version of the bound you met earlier, it is enough to show
-$-(|x| + |y|) \le x + y \le |x| + |y|$. Each half follows by adding the inequalities
-$-|x| \le x \le |x|$ and $-|y| \le y \le |y|$.
-
-The Lean proof follows the same plan. The lemma `abs_le : |a| ≤ b ↔ -b ≤ a ∧ a ≤ b` turns
-the goal into two linear inequalities.
+Everything you need has appeared in the last few levels.
 -/
 
 /-- **Triangle inequality.** For all real $x, y$: $|x + y| \le |x| + |y|$. -/
 theorem inequalities_triangle (x y : ℝ) : |x + y| ≤ |x| + |y| := by
-  hint "Start with `rw [abs_le]` to turn the goal into two inequalities."
+  hint "The goal bounds a magnitude. What is such a bound, really?"
+  hint (hidden := true) "It is two bounds at once: `-(|x| + |y|) ≤ x + y` and
+  `x + y ≤ |x| + |y|`. The lemma `abs_le` turns the goal into these."
+  hint (hidden := true) "Try `rw [abs_le]`."
   rw [abs_le]
-  hint "Split with `constructor`."
+  hint "Prove the two halves separately."
+  hint (hidden := true) "Split with `constructor`."
   constructor
-  · hint "Lower bound. `linarith` needs to know `-|x| ≤ x` and `-|y| ≤ y`."
+  · hint "Lower bound. Which facts bound `x` and `y` from below by their magnitudes?"
+    hint (hidden := true) "`linarith` needs to know `-|x| ≤ x` and `-|y| ≤ y`."
     hint (hidden := true) "`linarith [neg_abs_le x, neg_abs_le y]`"
     linarith [neg_abs_le x, neg_abs_le y]
-  · hint (hidden := true) "`linarith [le_abs_self x, le_abs_self y]`"
+  · hint "Upper bound: the same idea, the other way round."
+    hint (hidden := true) "`linarith [le_abs_self x, le_abs_self y]`"
     linarith [le_abs_self x, le_abs_self y]
 
 /-!

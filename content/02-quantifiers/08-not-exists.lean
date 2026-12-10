@@ -44,19 +44,22 @@ blocked_theorems: forall_not_of_not_exists not_exists
 How do negation and quantifiers interact? If there is *no* `x` with `P x`, then every `x`
 fails to satisfy `P`.
 
-Remember that `¬ P x` means `P x → False`, so after `intro x` you can `intro` again.
+Remember that `¬ P x` means `P x → False`.
 -/
 
 variable (α : Type) (P : α → Prop)
 
 /-- If no $x$ satisfies $P(x)$, then $\neg P(x)$ for all $x$. -/
 theorem quantifiers_not_exists (h : ¬ ∃ x, P x) : ∀ x, ¬ P x := by
-  hint "Introduce an arbitrary `x`, and the assumption `P x`."
+  hint "The goal is `∀ x, ¬ P x`, and `¬ P x` is an implication. What can you introduce?"
+  hint (hidden := true) "Introduce an arbitrary `x`, and then the assumption `P x`."
   hint (hidden := true) "Try `intro x hx`."
   intro x hx
-  hint "You need `False`, and `h` turns a proof of `∃ x, P x` into `False`."
+  hint "You need `False`. Which hypothesis can produce it?"
+  hint (hidden := true) "`h` turns a proof of `∃ x, P x` into `False`."
   hint (hidden := true) "Try `apply h`."
   apply h
+  hint "The goal is an `∃`. Do you know an object that works?"
   hint (hidden := true) "Try `use x`."
   use x
 

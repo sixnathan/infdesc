@@ -54,12 +54,14 @@ To type `∧`, write `\and` (or `\an`) and press space.
 
 /-- If $p$ is true and $q$ is true, then $p \wedge q$ is true. -/
 theorem propositional_and_intro (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
-  hint "The goal is a conjunction. Split it into its two halves with `constructor`."
+  hint "The goal is a conjunction. What do you need in order to prove one?"
+  hint (hidden := true) "Split it into its two halves with `constructor`."
   constructor
   · hint "Now the goal is just `p`. Which hypothesis proves it?"
     hint (hidden := true) "Try `exact hp`."
     exact hp
-  · hint (hidden := true) "Try `exact hq`."
+  · hint "Which hypothesis proves `q`?"
+    hint (hidden := true) "Try `exact hq`."
     exact hq
 
 /-!

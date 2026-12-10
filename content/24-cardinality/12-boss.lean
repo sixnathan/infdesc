@@ -41,15 +41,13 @@ blocked_theorems: Cardinal.mk_int Cardinal.mk_eq_aleph0 Cardinal.mk_denumerable
 
 # Intro
 
-Prove that `ℤ` and `ℕ` have the same cardinality, by finding an injection each way.
+Prove that `ℤ` and `ℕ` have the same cardinality.
 
-- `ℕ → ℤ`: the inclusion `n ↦ (n : ℤ)`, as in the injection level.
-- `ℤ → ℕ`: encode an integer `z` by the pair of naturals `(z.toNat, (-z).toNat)` (its positive
-  and negative parts), then encode the pair with `Nat.pair`. So use
-  `z ↦ Nat.pair z.toNat (-z).toNat`. If two integers have the same code, `Nat.pair_eq_pair`
-  says their parts agree, and `omega` finishes.
+Some tools for encoding:
 
-Then let Schröder–Bernstein do the rest, as in the previous levels.
+- `z.toNat` is the integer `z` if `z ≥ 0`, and `0` otherwise.
+- `Nat.pair a b : ℕ` encodes a pair of naturals as a single natural, and
+  `Nat.pair_eq_pair : Nat.pair a b = Nat.pair c d ↔ a = c ∧ b = d` decodes it.
 
 (`simp` knows that both cardinalities equal `ℵ₀`, so it is switched off here.)
 -/
@@ -58,16 +56,22 @@ open Cardinal
 
 /-- $|\mathbb{Z}| = |\mathbb{N}|$. -/
 theorem cardinality_boss : #ℤ = #ℕ := by
-  hint "First record the injection `ℤ → ℕ`:
-    `have hf : Function.Injective (fun z : ℤ => Nat.pair z.toNat (-z).toNat) := by`
+  hint "Strategy: find an injection each way, then let Schröder–Bernstein do the rest."
+  hint (hidden := true) "Start with the hard direction, an injection `ℤ → ℕ`. Encode an integer
+    `z` by a pair of naturals: its positive part `z.toNat` and its negative part `(-z).toNat`.
+    Then encode the pair with `Nat.pair`."
+  hint (hidden := true) "`have hf : Function.Injective (fun z : ℤ => Nat.pair z.toNat (-z).toNat) := by`
     followed by its proof on indented lines."
   have hf : Function.Injective (fun z : ℤ => Nat.pair z.toNat (-z).toNat) := by
+    hint (hidden := true) "`intro a b h`"
     intro a b h
-    hint "Decode `h` with `rw [Nat.pair_eq_pair] at h`."
+    hint "Decode `{h}`: if the codes agree, what do you know?"
+    hint (hidden := true) "`rw [Nat.pair_eq_pair] at {h}`"
     rw [Nat.pair_eq_pair] at h
     hint (hidden := true) "`h` now says the positive and negative parts agree: `omega`."
     omega
-  hint "Now the injection `ℕ → ℤ`:
+  hint "Now an injection `ℕ → ℤ`. You have seen one before."
+  hint (hidden := true) "The inclusion, as in the injection level:
     `have hg : Function.Injective (fun n : ℕ => (n : ℤ)) := by` and its proof."
   have hg : Function.Injective (fun n : ℕ => (n : ℤ)) := by
     intro a b h

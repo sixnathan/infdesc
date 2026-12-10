@@ -42,12 +42,8 @@ title: A ratio of linear terms
 Consider $a_n = \frac{n+2}{n+1}$. Its terms are $2, \frac32, \frac43, \dots$, and they approach
 `1`.
 
-**Scratch work.** $\frac{n+2}{n+1} - 1 = \frac{1}{n+1}$, so this is the previous level in
-disguise.
-
-In Lean, prove the identity with `have`, rewrite with it, and continue as before. To prove
-the identity, use `field_simp` (from the Inequalities world): it multiplies out denominators it
-can show are non-zero, after which `ring` finishes.
+Recall `field_simp` from the Inequalities world: it multiplies out denominators it can show are
+non-zero, after which `ring` can often finish.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -65,19 +61,27 @@ theorem one_div_add_one_lt (ε : ℝ) (N n : ℕ) (hε : 0 < ε) (hN : 1 / ε < 
 
 /-- $\frac{n+2}{n+1} \to 1$. -/
 theorem convergence_ratio : ConvergesTo (fun n => ((n : ℝ) + 2) / ((n : ℝ) + 1)) 1 := by
-  hint "Start as before: `intro ε hε` and get `N` with `1 / ε < N`."
+  hint "Scratch work first: simplify `(n + 2) / (n + 1) - 1`. Which level have you seen this in?"
+  hint (hidden := true) "`(n + 2) / (n + 1) - 1 = 1 / (n + 1)`, so this is the previous level in
+  disguise. Start the same way: `intro ε hε` and get `N` with `1 / ε < N`."
+  hint (hidden := true) "`intro ε hε`, `obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)`, `use N`,
+  `intro n hn`."
   intro ε hε
   obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)
   use N
   intro n hn
-  hint "State the scratch-work identity:
-  `have key : ((n : ℝ) + 2) / ((n : ℝ) + 1) - 1 = 1 / ((n : ℝ) + 1) := by`
-  and prove it on the next lines with `field_simp` (clears the denominator `n + 1`) and `ring`."
+  hint "Turn the scratch-work identity into a hypothesis you can rewrite with."
+  hint (hidden := true) "State it with `have`, and prove it with `field_simp` (clears the
+  denominator `n + 1`) and `ring`."
+  hint (hidden := true) "`have key : ((n : ℝ) + 2) / ((n : ℝ) + 1) - 1 = 1 / ((n : ℝ) + 1) := by`
+  and on the next lines `field_simp` and `ring`."
   have key : ((n : ℝ) + 2) / ((n : ℝ) + 1) - 1 = 1 / ((n : ℝ) + 1) := by
     field_simp
     ring
-  hint "Now `rw [{key}]` — the goal becomes the one from the previous level."
+  hint "Use `{key}` on the goal."
+  hint (hidden := true) "`rw [{key}]`: the goal becomes the one from the previous level."
   rw [key]
+  hint "Finish as in the previous level."
   hint (hidden := true) "`rw [abs_of_pos (by positivity)]`, then `exact one_div_add_one_lt ε N n {hε} {hN} {hn}`."
   rw [abs_of_pos (by positivity)]
   exact one_div_add_one_lt ε N n hε hN hn

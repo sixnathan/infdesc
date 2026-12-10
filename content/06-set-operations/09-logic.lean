@@ -50,17 +50,23 @@ So here is a fast route for any identity built from `∩`, `∪`, `\` and `ᶜ`:
     simp only [Set.mem_inter_iff, Set.mem_union, Set.mem_sdiff, Set.mem_compl_iff]
     tauto
 
-Use it on the distributive law. (Of course, you may also prove it by hand!)
+The statement below is the distributive law. (Of course, you may also prove it by hand!)
 -/
 
 /-- $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$. -/
 theorem setops_inter_union_distrib {α : Type} (A B C : Set α) :
     A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) := by
-  hint "`ext x` first."
+  hint "How do you prove two sets are equal?"
+  hint (hidden := true) "`ext x`."
   ext x
-  hint "Unfold all the memberships at once with `simp only [Set.mem_inter_iff, Set.mem_union]`."
+  hint "Unfold all the memberships at once."
+  hint (hidden := true) "Which membership lemmas does the goal need? `simp only [...]` takes them
+    all."
+  hint (hidden := true) "`simp only [Set.mem_inter_iff, Set.mem_union]`."
   simp only [Set.mem_inter_iff, Set.mem_union]
-  hint "What's left is `p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r)`, a tautology. `tauto`!"
+  hint "Look at the shape of what's left. Is it pure logic?"
+  hint (hidden := true) "It's `p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r)`, a tautology."
+  hint (hidden := true) "`tauto`."
   tauto
 
 /-!

@@ -54,7 +54,8 @@ open Cardinal
 
 /-- $|\alpha| < |\mathcal{P}(\alpha)|$. -/
 theorem cardinality_cantor {α : Type} : #α < #(Set α) := by
-  hint "Rewrite the power set's cardinality: `rw [Cardinal.mk_set]`."
+  hint "Express `#(Set α)` in terms of `#α`."
+  hint (hidden := true) "Rewrite the power set's cardinality: `rw [Cardinal.mk_set]`."
   rw [Cardinal.mk_set]
   hint (hidden := true) "Now `exact Cardinal.cantor #α`."
   exact Cardinal.cantor #α

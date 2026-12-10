@@ -59,7 +59,8 @@ so `le_trans h1 h2` is a proof of `a ≤ c` whenever `h1 : a ≤ b` and `h2 : b 
 /-- In a partial order, $a \le b \le c \le d$ implies $a \le d$. -/
 theorem orders_transitivity {α : Type} [PartialOrder α] (a b c d : α) (h1 : a ≤ b) (h2 : b ≤ c)
     (h3 : c ≤ d) : a ≤ d := by
-  hint "Chain two uses of `le_trans`. `le_trans {h1} {h2}` proves `a ≤ c`."
+  hint "Go from `a` to `d` one step at a time."
+  hint (hidden := true) "Chain two uses of `le_trans`. `le_trans {h1} {h2}` proves `a ≤ c`."
   hint (hidden := true) "Try `exact le_trans (le_trans {h1} {h2}) {h3}`."
   exact le_trans (le_trans h1 h2) h3
 

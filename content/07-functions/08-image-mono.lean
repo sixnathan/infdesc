@@ -42,20 +42,26 @@ disabled_tactics: simp
 
 # Intro
 
-To *use* `hy : y ∈ f '' A`, take out the witness: `obtain ⟨x, hx, hxy⟩ := hy` gives `x`,
-`hx : x ∈ A` and `hxy : f x = y`.
+Bigger sets have bigger images.
 
-A handy shortcut: when a hypothesis is an equation `f x = y` with a variable `y` on one side, the
-pattern `rfl` *substitutes* it away. So `rintro y ⟨x, hx, rfl⟩` introduces an element of
-`f '' A` and replaces `y` by `f x` everywhere.
+To *use* a hypothesis `h : b ∈ g '' S`, take out the witness: `obtain ⟨a, ha, hab⟩ := h` gives
+`a`, `ha : a ∈ S` and `hab : g a = b`.
+
+A handy shortcut: when a hypothesis is an equation `g a = b` with a variable `b` on one side, the
+pattern `rfl` *substitutes* it away. So `rintro b ⟨a, ha, rfl⟩` introduces an element of
+`g '' S` and replaces `b` by `g a` everywhere.
 -/
 
 /-- If $A \subseteq B$ then $f[A] \subseteq f[B]$. -/
 theorem functions_image_mono {X Y : Type} (f : X → Y) (A B : Set X) (h : A ⊆ B) :
     f '' A ⊆ f '' B := by
-  hint "Take an element of `f '' A` and unpack it at once: `rintro y ⟨x, hx, rfl⟩`."
+  hint "What does `⊆` ask you to do? What do you know about an element of an image?"
+  hint (hidden := true) "Take an element of `f '' A` and unpack it at once with `rintro` and the
+    `rfl` pattern."
+  hint (hidden := true) "`rintro y ⟨x, hx, rfl⟩`."
   rintro y ⟨x, hx, rfl⟩
-  hint "Now the goal is `f x ∈ f '' B`. Give the witness `x`."
+  hint "Now the goal is `f x ∈ f '' B`. What witness does it need?"
+  hint (hidden := true) "The witness is `x`; and `h` moves `hx` into `B`."
   hint (hidden := true) "`exact ⟨x, h hx, rfl⟩`, or `use x` and then `exact ⟨h hx, rfl⟩`."
   exact ⟨x, h hx, rfl⟩
 

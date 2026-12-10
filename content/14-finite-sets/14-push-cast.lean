@@ -45,19 +45,23 @@ Adding a new element `a ∉ s` to a finite set increases its size by one:
 
     Finset.card_insert_of_notMem : a ∉ s → (insert a s).card = s.card + 1
 
-(`insert a s` is `{a} ∪ s`.) After rewriting with it you will be looking at `↑(s.card + 1)`, the
-cast of a sum. The tactic `push_cast` pushes casts inwards through `+`, `*` and friends:
-`↑(s.card + 1)` becomes `↑s.card + 1`. Then ordinary algebra in `ℤ` finishes.
+(`insert a s` is `{a} ∪ s`.) The tactic `push_cast` pushes casts inwards through `+`, `*` and
+friends: for a natural number `m`, `↑(m + 1)` becomes `↑m + 1`.
 -/
 
 /-- If $a \notin s$ then $|\{a\} \cup s| - 1 = |s|$ (computed in $\mathbb{Z}$). -/
 theorem finite_sets_push_cast (s : Finset ℕ) (a : ℕ) (ha : a ∉ s) :
     ((insert a s).card : ℤ) - 1 = s.card := by
-  hint "First compute the size: `rw [Finset.card_insert_of_notMem ha]`."
+  hint "What is the size of `insert a s`?"
+  hint (hidden := true) "`Finset.card_insert_of_notMem ha` computes it."
+  hint (hidden := true) "Try `rw [Finset.card_insert_of_notMem ha]`."
   rw [Finset.card_insert_of_notMem ha]
-  hint "Now push the cast inside the sum with `push_cast`."
+  hint "The cast `↑(s.card + 1)` covers a whole sum."
+  hint (hidden := true) "Push it inside the sum with the new tactic."
+  hint (hidden := true) "Try `push_cast`."
   push_cast
-  hint (hidden := true) "What is left is algebra in `ℤ`: `ring`."
+  hint "What is left is algebra in `ℤ`."
+  hint (hidden := true) "Try `ring`."
   ring
 
 /-!

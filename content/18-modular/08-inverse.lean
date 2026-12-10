@@ -43,15 +43,17 @@ disabled_tactics: simp
 An integer `u` is an **inverse of `a` modulo `n`** if `a * u ≡ 1 [ZMOD n]`. For example `5` is
 an inverse of `3` modulo `7`, as `15 = 2 * 7 + 1`.
 
-When does an inverse exist? Exactly when `a` and `n` are coprime. One direction is Bézout: if
-`u * a + v * n = 1`, then `a * u - 1 = -v * n` is a multiple of `n`.
+When does an inverse exist? Exactly when `a` and `n` are coprime. This level proves one
+direction, via Bézout: a combination `u * a + v * n = 1` makes `u` an inverse of `a`.
 -/
 
 /-- If $ua + vn = 1$ then $u$ is an inverse of $a$ modulo $n$. -/
 theorem modular_inverse (a n u v : ℤ) (h : u * a + v * n = 1) : a * u ≡ 1 [ZMOD n] := by
-  hint "Convert to divisibility: you need `n ∣ 1 - a * u`."
+  hint "Work with the divisibility form."
+  hint (hidden := true) "Try `rw [Int.modEq_iff_dvd]`."
   rw [Int.modEq_iff_dvd]
-  hint "From `h`, `1 - a * u = v * n`. So the multiplier is `v`."
+  hint "You need `n ∣ 1 - a * u`. Rearrange `h`."
+  hint (hidden := true) "From `h`, `1 - a * u = v * n`. So the multiplier is `v`."
   hint (hidden := true) "`use v`, then `linarith`."
   use v
   linarith

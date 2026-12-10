@@ -44,20 +44,24 @@ blocked_theorems: Finset.union_inter_distrib_right Finset.inter_union_distrib_ri
 To handle three sets we need a set identity: intersecting with $C$ distributes over a union,
 $$(A \cup B) \cap C = (A \cap C) \cup (B \cap C).$$
 
-Prove it the usual way, by showing both sides have the same elements:
+Two lemmas translate membership into logic:
 
-1. `ext x` reduces the goal to `x ∈ (A ∪ B) ∩ C ↔ x ∈ A ∩ C ∪ B ∩ C`.
-2. `simp only [Finset.mem_union, Finset.mem_inter]` unfolds membership into `∨` and `∧`.
-3. What is left is pure propositional logic, which `tauto` handles.
+    Finset.mem_union : a ∈ s ∪ t ↔ a ∈ s ∨ a ∈ t
+    Finset.mem_inter : a ∈ s ∩ t ↔ a ∈ s ∧ a ∈ t
 -/
 
 /-- $(A \cup B) \cap C = (A \cap C) \cup (B \cap C)$. -/
 theorem alternating_sums_distributive (A B C : Finset ℕ) : (A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C) := by
-  hint "Two finsets are equal when they have the same elements. Start with `ext x`."
+  hint "Two finsets are equal when they have the same elements."
+  hint (hidden := true) "Try `ext x`."
   ext x
-  hint "Translate membership into logic with `simp only [Finset.mem_union, Finset.mem_inter]`."
+  hint "Translate membership into logic."
+  hint (hidden := true) "`Finset.mem_union` and `Finset.mem_inter` do the translation, with
+  `simp only`."
+  hint (hidden := true) "Try `simp only [Finset.mem_union, Finset.mem_inter]`."
   simp only [Finset.mem_union, Finset.mem_inter]
   hint "Now it's a propositional tautology."
+  hint (hidden := true) "Try `tauto`."
   tauto
 
 /-!

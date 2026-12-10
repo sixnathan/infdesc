@@ -50,41 +50,44 @@ The book distinguishes two ideas:
 Euclid's lemma says irreducible implies prime. Now prove the converse: a number `p ≥ 2` with
 Euclid's property has no nontrivial divisors.
 
-Proof: say `p = m * k`. Then `p ∣ m * k`, so `p ∣ m` or `p ∣ k`.
-
-- If `p ∣ m`, then `m ∣ p` and `p ∣ m`, so `m = p`.
-- If `p ∣ k`, then likewise `k = p`, so `p = m * p` and hence `m = 1`.
-
-Use `Nat.prime_def : Nat.Prime p ↔ 2 ≤ p ∧ ∀ m, m ∣ p → m = 1 ∨ m = p`.
+A new cancellation law: `Nat.eq_of_mul_eq_mul_right : 0 < m → n * m = k * m → n = k`.
 -/
 
 /-- If $p \ge 2$ and $p \mid ab \Rightarrow p \mid a \lor p \mid b$ for all $a, b$, then $p$ is
 prime (irreducible). -/
 theorem primes_euclid_property (p : ℕ) (hp : 2 ≤ p)
     (h : ∀ a b, p ∣ a * b → p ∣ a ∨ p ∣ b) : Nat.Prime p := by
-  hint "Rewrite with `Nat.prime_def` and dispose of `2 ≤ p`."
+  hint "Which characterisation of `Nat.Prime` talks about all divisors of `p`?"
+  hint (hidden := true) "Rewrite with `Nat.prime_def : Nat.Prime p ↔ 2 ≤ p ∧ ∀ m, m ∣ p → m = 1 ∨ m = p`
+    and dispose of `2 ≤ p`."
   hint (hidden := true) "`rw [Nat.prime_def]`, then `refine ⟨hp, ?_⟩`."
   rw [Nat.prime_def]
   refine ⟨hp, ?_⟩
-  hint "Take a divisor `m` of `p` and unpack it: `rintro m ⟨k, hk⟩` gives `hk : p = m * k`."
+  hint "Take a divisor `m` of `p`, and unpack the divisibility."
+  hint (hidden := true) "`rintro m ⟨k, hk⟩` gives `hk : p = m * k`."
   rintro m ⟨k, hk⟩
-  hint "Now apply Euclid's property to `m * k`. You need `p ∣ m * k`; since `m * k = p`,
+  hint "`p = m * k`. Where can you use Euclid's property `h`?"
+  hint (hidden := true) "Apply `h` to `m * k`. You need `p ∣ m * k`; since `m * k = p`,
   `rw [← hk]` turns that into `p ∣ p`."
   hint (hidden := true) "`have hmk : p ∣ m * k := by rw [← hk]`, then
   `rcases h m k hmk with hm | hk'`."
   have hmk : p ∣ m * k := by rw [← hk]
   rcases h m k hmk with hm | hk'
-  · hint "`m ∣ p` (witness `k`) and `p ∣ m`, so they are equal."
+  · hint "`p ∣ m`, and `m ∣ p` too. What follows?"
+    hint (hidden := true) "`m ∣ p` (witness `k`) and `p ∣ m`, so they are equal by
+      `dvd_antisymm`."
     hint (hidden := true) "`right`, then `exact dvd_antisymm ⟨k, hk⟩ hm`."
     right
     exact dvd_antisymm ⟨k, hk⟩ hm
-  · hint "First show `k = p`, just like in the other case. Then `hk` says `p = m * p`."
+  · hint "Argue as in the other case, but about `k`."
+    hint (hidden := true) "First show `k = p`, just like in the other case. Then `hk` says
+      `p = m * p`."
     hint (hidden := true) "`have hkp : k = p := dvd_antisymm ⟨m, by rw [hk]; ring⟩ hk'`."
     have hkp : k = p := dvd_antisymm ⟨m, by rw [hk]; ring⟩ hk'
     left
     rw [hkp] at hk
-    hint "From `p = m * p` and `p > 0`, cancel `p`. Use
-    `Nat.eq_of_mul_eq_mul_right : 0 < m → n * m = k * m → n = k`."
+    hint "From `p = m * p`, what can you cancel?"
+    hint (hidden := true) "`p > 0`, so cancel it with `Nat.eq_of_mul_eq_mul_right`."
     hint (hidden := true) "`have h1 : m * p = 1 * p := by linarith`, then
     `exact Nat.eq_of_mul_eq_mul_right (by omega) h1`."
     have h1 : m * p = 1 * p := by linarith

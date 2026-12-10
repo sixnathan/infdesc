@@ -47,39 +47,41 @@ the entry diagonally below the last one. This is the **hockey stick identity**:
 $$\sum_{i=0}^{n} \binom{i}{k} = \binom{n+1}{k+1}.$$
 
 Counting argument: a $(k+1)$-subset of $\{0, \ldots, n\}$ is determined by its largest element
-$i$ together with a $k$-subset of $\{0, \ldots, i-1\}$. Here we prove it by induction on $n$,
-using Pascal's rule in the inductive step.
+$i$ together with a $k$-subset of $\{0, \ldots, i-1\}$.
 
-Useful lemmas:
+New lemmas about sums over `range`:
 
 * `Finset.sum_range_succ : ∑ x ∈ range (n + 1), f x = ∑ x ∈ range n, f x + f n`
 * `Finset.sum_range_one : ∑ k ∈ range 1, f k = f 0`
-* `Nat.choose_succ_succ'`, Pascal's rule.
-
-In the base case the sum has one term, $\binom{0}{k}$, and you need it to equal
-$\binom{1}{k+1}$. Both depend on whether $k = 0$, so split with `cases k` and let `rfl` compute.
 -/
 
 /-- The hockey stick identity: $\sum_{i=0}^{n}\binom{i}{k}=\binom{n+1}{k+1}$. -/
 theorem counting_hockey_stick (n k : ℕ) :
     ∑ i ∈ Finset.range (n + 1), i.choose k = (n + 1).choose (k + 1) := by
-  hint "Induct on `n`: `induction n with` followed by the cases `| zero => ...` and
+  hint "Prove it by induction on `n`, with Pascal's rule in the inductive step."
+  hint (hidden := true) "Try `induction n with` followed by the cases `| zero => ...` and
   `| succ n ih => ...`."
   induction n with
   | zero =>
-    hint "A sum over `range (0 + 1)` has one term. Rewrite with `Finset.sum_range_one`."
+    hint "A sum over `range (0 + 1)` has one term."
+    hint (hidden := true) "Try `rw [Finset.sum_range_one]`."
     rw [Finset.sum_range_one]
-    hint "Now split on `k` with `cases k`. Each case is a concrete computation that `rfl` can do."
+    hint "Both sides depend on whether `k = 0`."
+    hint (hidden := true) "Split on `k` with `cases k`. Each case is a concrete computation that
+    `rfl` can do."
     hint (hidden := true) "Try `cases k with` then `| zero => rfl` and `| succ k => rfl`."
     cases k with
     | zero => rfl
     | succ k => rfl
   | succ n ih =>
-    hint "Peel off the last term of the sum with `Finset.sum_range_succ`, then use `{ih}`."
+    hint "Peel off the last term of the sum, then use the induction hypothesis."
+    hint (hidden := true) "`Finset.sum_range_succ` peels off the last term."
     hint (hidden := true) "Try `rw [Finset.sum_range_succ, {ih}]`."
     rw [Finset.sum_range_succ, ih]
-    hint "Now expand the right-hand side with Pascal's rule:
-    `rw [Nat.choose_succ_succ' (n + 1) k]`. The `(n + 1) k` arguments pick the right occurrence."
+    hint "Now the right-hand side has the shape of Pascal's rule."
+    hint (hidden := true) "Expand it with `Nat.choose_succ_succ'`, giving the arguments `(n + 1) k`
+    to pick the right occurrence; `ring` finishes."
+    hint (hidden := true) "Try `rw [Nat.choose_succ_succ' (n + 1) k]`, then `ring`."
     rw [Nat.choose_succ_succ' (n + 1) k]
     ring
 

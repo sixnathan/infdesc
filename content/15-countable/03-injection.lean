@@ -55,7 +55,9 @@ proof.
 /-- If $f : \alpha \to \beta$ is injective and $\beta$ is countable, then $\alpha$ is countable. -/
 theorem countable_injection {α β : Type} [Countable β] (f : α → β) (hf : Function.Injective f) :
     Countable α := by
-  hint "This is exactly `Function.Injective.countable hf` (or `hf.countable`)."
+  hint "Is there a theorem in your inventory that matches this goal exactly?"
+  hint (hidden := true) "`Function.Injective.countable` applies to `hf`."
+  hint (hidden := true) "Try `exact hf.countable`."
   exact hf.countable
 
 /-!

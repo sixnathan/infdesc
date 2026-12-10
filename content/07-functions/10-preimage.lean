@@ -51,17 +51,22 @@ The book writes `f⁻¹[B]`; Lean writes `f ⁻¹' B` (type `\-1'`).
 
 This holds by definition, and it's a good moment to learn `change`: it replaces the goal by
 another statement that is *equal by definition*, which you type in. Lean checks the two agree.
-For instance `change f x ∈ B ∩ C ↔ f x ∈ B ∧ f x ∈ C` will be accepted below.
+For instance, with `g : ℕ → ℕ` and `S : Set ℕ`, a goal `n ∈ g ⁻¹' S` can be restated with
+`change g n ∈ S`.
 -/
 
 /-- $f^{-1}[B \cap C] = f^{-1}[B] \cap f^{-1}[C]$. -/
 theorem functions_preimage_inter {X Y : Type} (f : X → Y) (B C : Set Y) :
     f ⁻¹' (B ∩ C) = f ⁻¹' B ∩ f ⁻¹' C := by
-  hint "Start with `ext x`."
+  hint "How do you prove two sets are equal?"
+  hint (hidden := true) "`ext x`."
   ext x
-  hint "Restate the goal in plainer terms:
-    `change f x ∈ B ∩ C ↔ f x ∈ B ∧ f x ∈ C`."
+  hint "What does each membership mean? Can you restate the goal in plainer terms?"
+  hint (hidden := true) "Use `change`: the left side means `f x ∈ B ∩ C`, the right side means
+    `f x ∈ B ∧ f x ∈ C`."
+  hint (hidden := true) "`change f x ∈ B ∩ C ↔ f x ∈ B ∧ f x ∈ C`."
   change f x ∈ B ∩ C ↔ f x ∈ B ∧ f x ∈ C
+  hint "Have you seen a theorem that says exactly this?"
   hint (hidden := true) "Now `rw [Set.mem_inter_iff]` finishes."
   rw [Set.mem_inter_iff]
 

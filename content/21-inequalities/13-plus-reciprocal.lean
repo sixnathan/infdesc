@@ -43,24 +43,26 @@ disabled_tactics: nlinarith
 Here is a classic: for every positive real `x`,
 
 $$x + \frac{1}{x} \ge 2.$$
-
-**Informal proof.** The difference is $x + \frac1x - 2 = \frac{(x-1)^2}{x}$, a square divided
-by a positive number, so it is non-negative.
-
-In Lean: state the identity with `have` (proved by `field_simp` and `ring`), get the
-non-negativity from `positivity`, and let `linarith` combine them.
 -/
 
 /-- For $x > 0$: $x + \frac{1}{x} \ge 2$. -/
 theorem inequalities_plus_reciprocal (x : ℝ) (hx : 0 < x) : x + 1 / x ≥ 2 := by
-  hint "Write down the key identity:
-  `have h : x + 1 / x - 2 = (x - 1) ^ 2 / x := by` followed by a proof on the next lines."
+  hint "Look at the difference `x + 1 / x - 2`. Can you write it as a single fraction whose sign
+  is obvious?"
+  hint (hidden := true) "It equals `(x - 1) ^ 2 / x`, a square over a positive number. State that
+  identity with `have`."
+  hint (hidden := true) "Write `have h : x + 1 / x - 2 = (x - 1) ^ 2 / x := by` followed by a
+  proof on the next lines."
   have h : x + 1 / x - 2 = (x - 1) ^ 2 / x := by
+    hint "Clear the denominators, then it is algebra."
     hint (hidden := true) "`field_simp`, then `ring`. (`field_simp` knows `x ≠ 0` from `{hx}`.)"
     field_simp
     ring
-  hint "Now show the right-hand side is non-negative: `have h2 : 0 ≤ (x - 1) ^ 2 / x := by positivity`."
+  hint "Why is the right-hand side of `{h}` non-negative?"
+  hint (hidden := true) "It is a square over a positive number, which `positivity` handles."
+  hint (hidden := true) "Try `have h2 : 0 ≤ (x - 1) ^ 2 / x := by positivity`."
   have h2 : 0 ≤ (x - 1) ^ 2 / x := by positivity
+  hint "Combine the two facts."
   hint (hidden := true) "`linarith` combines `{h}` and `{h2}`."
   linarith
 

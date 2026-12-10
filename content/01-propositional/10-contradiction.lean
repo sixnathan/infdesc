@@ -50,10 +50,12 @@ whatever the goal is.
 
 /-- From $p \wedge \neg p$, any $q$ follows. -/
 theorem propositional_contradiction (p q : Prop) (h : p ∧ ¬p) : q := by
-  hint "The clash is hidden inside `h`. Take it apart first."
+  hint "Look closely at `h`. What is inside it?"
+  hint (hidden := true) "The clash is hidden inside `h`. Take it apart first."
   hint (hidden := true) "Try `obtain ⟨hp, hnp⟩ := h`."
   obtain ⟨hp, hnp⟩ := h
-  hint "Now `hp` and `hnp` contradict each other."
+  hint "Do any of your hypotheses clash now?"
+  hint (hidden := true) "`hp` and `hnp` contradict each other."
   hint (hidden := true) "Try `contradiction`."
   contradiction
 

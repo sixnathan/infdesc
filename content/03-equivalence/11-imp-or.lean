@@ -45,30 +45,40 @@ An implication `p → q` is false only when `p` is true and `q` is false. So it 
 `¬p ∨ q`: "either `p` fails, or `q` holds". This equivalence is how the book shows that the
 truth table of `→` is forced on us.
 
-Prove it by hand. One direction needs the law of excluded middle.
+Prove it by hand.
 -/
 
 variable (p q : Prop)
 
 /-- $p \Rightarrow q$ is logically equivalent to $\neg p \vee q$. -/
 theorem equivalence_imp_or : (p → q) ↔ (¬p ∨ q) := by
-  hint "Split into the two directions."
+  hint "How do you prove a biconditional?"
+  hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "Assume `p → q`. Whether you go left or right depends on `p`."
+  · hint "Assume `p → q`. Which side of the `∨` can you prove? Does it depend on something?"
+    hint (hidden := true) "It depends on whether `p` holds. This direction needs the law of excluded middle."
     hint (hidden := true) "Try `intro h`, then `by_cases hp : p`."
     intro h
     by_cases hp : p
-    · right
+    · hint "If `p` holds, which side of the `∨` can you prove?"
+      hint (hidden := true) "Try `right`, then `exact h hp`."
+      right
       exact h hp
-    · left
+    · hint "If `p` fails, which side of the `∨` can you prove?"
+      hint (hidden := true) "Try `left`, then `exact hp`."
+      left
       exact hp
-  · hint "Assume `¬p ∨ q` (splitting into cases) and assume `p`."
+  · hint "What can you assume in this direction? Look at the shape of each assumption."
+    hint (hidden := true) "Assume `¬p ∨ q` (splitting into cases) and assume `p`."
     hint (hidden := true) "Try `rintro (hnp | hq) hp`."
     rintro (hnp | hq) hp
-    · hint "Here `hnp` and `hp` clash."
+    · hint "Do any of your hypotheses clash?"
+      hint (hidden := true) "Here `hnp` and `hp` clash."
       hint (hidden := true) "Try `contradiction`."
       contradiction
-    · exact hq
+    · hint "Is the goal one of your hypotheses?"
+      hint (hidden := true) "Try `exact hq`."
+      exact hq
 
 /-!
 # Conclusion

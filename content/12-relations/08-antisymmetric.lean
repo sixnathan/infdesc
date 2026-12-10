@@ -67,9 +67,12 @@ def IsAntisymmetric {α : Type*} (R : α → α → Prop) : Prop := ∀ x y, R x
 
 /-- Divisibility on $\mathbb{N}$ is antisymmetric. -/
 theorem relations_antisymmetric : IsAntisymmetric (fun a b : ℕ => a ∣ b) := by
-  hint "Introduce `a`, `b` and the two hypotheses."
+  hint "Unfold what antisymmetry asks for."
+  hint (hidden := true) "Try `intro a b hab hba`."
   intro a b hab hba
-  hint (hidden := true) "`exact Nat.dvd_antisymm hab hba`"
+  hint "There's a new theorem in your inventory for exactly this."
+  hint (hidden := true) "`Nat.dvd_antisymm` turns `m ∣ n` and `n ∣ m` into `m = n`."
+  hint (hidden := true) "Try `exact Nat.dvd_antisymm hab hba`."
   exact Nat.dvd_antisymm hab hba
 
 /-!

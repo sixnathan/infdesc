@@ -78,14 +78,19 @@ open BTree
 
 /-- Every binary tree has one more leaf than node. -/
 theorem inductive_sets_structural_induction (t : BTree) : t.leaves = t.nodes + 1 := by
-  hint "Use structural induction on `t`."
+  hint "You need a statement about *every* tree."
+  hint (hidden := true) "Use structural induction on `t`."
   hint (hidden := true) "Type `induction t with`, then `| leaf => ...` and `| node l r ihl ihr => ...`."
   induction t with
   | leaf =>
-    hint "For a leaf both sides compute: `rfl`."
+    hint "For a leaf both sides are concrete numbers."
+    hint (hidden := true) "Both sides compute: `rfl`."
     rfl
   | node l r ihl ihr =>
-    hint "Unfold `leaves` and `nodes` on the node, then use both induction hypotheses."
+    hint "Express `(node l r).leaves` and `(node l r).nodes` through `l` and `r`. Where do `{ihl}`
+    and `{ihr}` come in?"
+    hint (hidden := true) "Unfold `leaves` and `nodes` on the node, then use both induction
+    hypotheses."
     hint (hidden := true) "Try `rw [BTree.leaves, BTree.nodes, {ihl}, {ihr}]`, then `ring`."
     rw [BTree.leaves, BTree.nodes, ihl, ihr]
     ring

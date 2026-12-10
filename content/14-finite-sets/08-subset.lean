@@ -50,10 +50,13 @@ Below, `t` has at most `5` elements and `s ⊆ t`.
 
 /-- If $s \subseteq t$ and $|t| \le 5$, then $|s| \le 5$. -/
 theorem finite_sets_subset (s t : Finset ℕ) (h : s ⊆ t) (ht : t.card ≤ 5) : s.card ≤ 5 := by
-  hint "Get the comparison between `s` and `t`: `have h2 := Finset.card_le_card h`."
+  hint "How does `s.card` compare with `t.card`?"
+  hint (hidden := true) "`Finset.card_le_card h : s.card ≤ t.card`. Record it with `have`."
+  hint (hidden := true) "Try `have h2 := Finset.card_le_card h`."
   have h2 := Finset.card_le_card h
-  hint (hidden := true) "Now `h2 : s.card ≤ t.card` and `ht : t.card ≤ 5`; `omega` (or
-    `linarith`) chains them."
+  hint "Chain the two inequalities."
+  hint (hidden := true) "`h2 : s.card ≤ t.card` and `ht : t.card ≤ 5`. Try `omega` (or
+    `linarith`)."
   omega
 
 /-!

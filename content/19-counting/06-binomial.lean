@@ -56,9 +56,11 @@ How many ways are there to choose a committee of 2 from 5 people?
 /-- A 5-element set has 10 two-element subsets. -/
 theorem counting_binomial (s : Finset ℕ) (h : s.card = 5) : (Finset.powersetCard 2 s).card = 10 := by
   hint "First turn the count into a binomial coefficient, then use `{h}`."
+  hint (hidden := true) "`Finset.card_powersetCard` turns the count into `s.card.choose 2`."
   hint (hidden := true) "Try `rw [Finset.card_powersetCard, {h}]`."
   rw [Finset.card_powersetCard, h]
-  hint "The goal is `Nat.choose 5 2 = 10`. Lean can compute it with `rfl`, just as before."
+  hint "The goal is `Nat.choose 5 2 = 10`, a concrete computation."
+  hint (hidden := true) "Lean can compute it with `rfl`, just as before."
   rfl
 
 /-!

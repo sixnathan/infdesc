@@ -39,11 +39,9 @@ title: Is reflexivity redundant?
 
 # Intro
 
-A tempting "proof" that symmetry and transitivity imply reflexivity: given `x`, take `y` with
-`R x y`; by symmetry `R y x`; by transitivity `R x x`.
-
-The flaw: there might be no such `y`! The argument is fine, though, if every `x` is related
-to *something*. Prove that version.
+Do symmetry and transitivity together imply reflexivity? A tempting argument says yes, but it
+has a gap: it only works if every `x` is related to *something*. Prove that, with this extra
+hypothesis, the conclusion does hold.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -65,13 +63,17 @@ def IsIrreflexive {α : Type*} (R : α → α → Prop) : Prop := ∀ x, ¬ R x 
 reflexive. -/
 theorem relations_reflexive_from_others {X : Type*} (R : X → X → Prop) (hs : IsSymmetric R)
     (ht : IsTransitive R) (h : ∀ x, ∃ y, R x y) : IsReflexive R := by
-  hint "Take `x` with `intro x`, and get its partner from `h`."
+  hint "Take an arbitrary `x`."
+  hint (hidden := true) "Try `intro x`."
   intro x
-  hint (hidden := true) "`obtain ⟨y, hxy⟩ := h x`"
+  hint "Which hypothesis tells you something about `x`?"
+  hint (hidden := true) "`h x` gives a partner `y` with `R x y`."
+  hint (hidden := true) "Try `obtain ⟨y, hxy⟩ := h x`."
   obtain ⟨y, hxy⟩ := h x
-  hint "Go from `x` to `y` and back: `ht x y x` needs `R x y` and `R y x`, and `hs` provides
-    the second."
-  hint (hidden := true) "`exact ht x y x hxy (hs x y hxy)`"
+  hint "How can you get from `x` back to `x`?"
+  hint (hidden := true) "Go from `x` to `y` and back: `ht x y x` needs `R x y` and `R y x`, and
+    `hs` provides the second."
+  hint (hidden := true) "Try `exact ht x y x hxy (hs x y hxy)`."
   exact ht x y x hxy (hs x y hxy)
 
 /-!

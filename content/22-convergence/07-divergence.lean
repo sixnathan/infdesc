@@ -43,19 +43,14 @@ new_theorems: neg_one_pow_eq_or
 A sequence **diverges** if it converges to no `L` at all. The sequence $1, -1, 1, -1, \dots$,
 that is $a_n = (-1)^n$, is the standard example.
 
-**Informal proof.** Suppose $a_n \to L$. Take $ε = 1$: there is $N$ with $|a_n - L| < 1$ for all
-$n \ge N$. Then both $a_N$ and $a_{N+1}$ lie within $1$ of $L$. But one of them is $1$ and the
-other is $-1$, which are $2$ apart: $|1 - L| < 1$ and $|-1 - L| < 1$ force $0 < L$ and $L < 0$.
-
-Lemmas you will need:
+Lemmas that may help:
 
 * `neg_one_pow_eq_or ℝ n : (-1 : ℝ) ^ n = 1 ∨ (-1 : ℝ) ^ n = -1`
-* the identity $(-1)^{N+1} = -(-1)^N$, which `ring` proves
 * `abs_lt : |a| < b ↔ -b < a ∧ a < b` (from the Inequalities world) unpacks a magnitude bound.
 
-When you specialise the hypothesis, Lean would show the term as `(fun n => (-1) ^ n) N`. Give
-the type you want explicitly instead, e.g.
-`have h1 : |(-1 : ℝ) ^ N - L| < 1 := hN N (by norm_num)`.
+When you specialise a hypothesis about the sequence, Lean would show the term as
+`(fun n => (-1) ^ n) k`. You can give the type you want explicitly instead, e.g.
+`have h : |(-1 : ℝ) ^ k - x| < δ := hk k (by norm_num)`.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -63,22 +58,31 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
 
 /-- The sequence $(-1)^n$ diverges. -/
 theorem convergence_divergence : ¬ ∃ L, ConvergesTo (fun n => (-1 : ℝ) ^ n) L := by
-  hint "Assume it converges, to `L`: `rintro ⟨L, h⟩`."
+  hint "The goal is a negation. Suppose the sequence does converge, to some `L`."
+  hint (hidden := true) "`rintro ⟨L, h⟩`"
   rintro ⟨L, h⟩
-  hint "Use `ε = 1`: `obtain ⟨N, hN⟩ := {h} 1 (by norm_num)`."
+  hint "The terms are `1` and `-1`, which are `2` apart. Which tolerance `ε` makes it impossible
+  for both to be within `ε` of `L`?"
+  hint (hidden := true) "Use `ε = 1`."
+  hint (hidden := true) "`obtain ⟨N, hN⟩ := {h} 1 (by norm_num)`"
   obtain ⟨N, hN⟩ := h 1 (by norm_num)
-  hint "Look at the terms with index `N` and `N + 1`:
-  `have h1 : |(-1 : ℝ) ^ N - L| < 1 := {hN} N (by norm_num)` and similarly `h2` for `N + 1`."
+  hint "Find two terms beyond `N`, one equal to `1` and the other to `-1`."
+  hint (hidden := true) "Look at the terms with index `N` and `N + 1`."
+  hint (hidden := true) "`have h1 : |(-1 : ℝ) ^ N - L| < 1 := {hN} N (by norm_num)` and similarly
+  `h2` for `N + 1`."
   have h1 : |(-1 : ℝ) ^ N - L| < 1 := hN N (by norm_num)
   have h2 : |(-1 : ℝ) ^ (N + 1) - L| < 1 := hN (N + 1) (by norm_num)
-  hint "Express the next power through the previous one:
-  `have e : (-1 : ℝ) ^ (N + 1) = -(-1) ^ N := by ring`, then `rw [e] at {h2}`."
+  hint "How is `(-1) ^ (N + 1)` related to `(-1) ^ N`?"
+  hint (hidden := true) "`(-1) ^ (N + 1) = -(-1) ^ N`, which `ring` proves. Rewrite `{h2}` with it."
+  hint (hidden := true) "`have e : (-1 : ℝ) ^ (N + 1) = -(-1) ^ N := by ring`, then `rw [e] at {h2}`."
   have e : (-1 : ℝ) ^ (N + 1) = -(-1) ^ N := by ring
   rw [e] at h2
-  hint "Now split on the value of `(-1) ^ N`: `rcases neg_one_pow_eq_or ℝ N with hp | hp`."
+  hint "You don't know the value of `(-1) ^ N`, but there are only two possibilities."
+  hint (hidden := true) "Split on them: `rcases neg_one_pow_eq_or ℝ N with hp | hp`."
   rcases neg_one_pow_eq_or ℝ N with hp | hp
-  · hint "Substitute, unpack the bars and compute:
-    `rw [{hp}] at {h1} {h2}`, `rw [abs_lt] at {h1} {h2}`, `norm_num at {h1} {h2}`."
+  · hint "Turn `{h1}` and `{h2}` into plain inequalities about `L`."
+    hint (hidden := true) "Substitute `{hp}`, unpack the bars with `abs_lt`, then compute."
+    hint (hidden := true) "`rw [{hp}] at {h1} {h2}`, `rw [abs_lt] at {h1} {h2}`, `norm_num at {h1} {h2}`."
     rw [hp] at h1 h2
     rw [abs_lt] at h1 h2
     norm_num at h1 h2

@@ -41,37 +41,34 @@ disabled_theorems: Function.cantor_surjective
 # Intro
 
 Time to prove the theorem you have been borrowing. For any set `α`, no function
-`f : α → Set α` is surjective.
-
-The diagonal set this time is
-
-    D = {x | x ∉ f x}
-
-the elements that do not belong to their own image. If `f a = D` for some `a`, ask: is
-`a ∈ f a`?
-
-- If yes, then `a ∈ D` (because `f a = D`), so `a ∉ f a` by the definition of `D`.
-- If no, then `a` satisfies the defining condition of `D`, so `a ∈ D = f a`.
-
-Either way, a contradiction. `Function.cantor_surjective` is locked in this level.
+`f : α → Set α` is surjective. `Function.cantor_surjective` is locked in this level.
 -/
 
 /-- **Cantor's theorem.** No function $f : \alpha \to \mathcal{P}(\alpha)$ is surjective. -/
 theorem countable_boss {α : Type} (f : α → Set α) : ¬ Function.Surjective f := by
-  hint "Assume `f` is surjective and find `a` with `f a = {x | x ∉ f x}`."
+  hint "Mimic the diagonal argument: assume `f` is surjective and find a subset of `α` that `f`
+    misses."
+  hint (hidden := true) "Flip the diagonal: the set `{x | x ∉ f x}` of elements that do not belong
+    to their own image. Some `a` is sent to it."
   hint (hidden := true) "`intro hf`, then `obtain ⟨a, ha⟩ := hf {x | x ∉ f x}`."
   intro hf
   obtain ⟨a, ha⟩ := hf {x | x ∉ f x}
-  hint "Split into cases: `by_cases h : a ∈ f a`."
+  hint "Ask the diagonal question about `a`."
+  hint (hidden := true) "Is `a ∈ f a`? Split into cases."
+  hint (hidden := true) "Try `by_cases h : a ∈ f a`."
   by_cases h : a ∈ f a
-  · hint "Keep a copy of `h` and rewrite it with `ha`: `have h' := h`, then `rw [ha] at h'`."
+  · hint "If `a ∈ f a`, then `a` lies in the set `f a` is equal to. What does that say?"
+    hint (hidden := true) "Keep a copy of `h` and rewrite it with `ha`."
+    hint (hidden := true) "Try `have h' := h`, then `rw [ha] at h'`."
     have h' := h
     rw [ha] at h'
-    hint (hidden := true) "`h' : a ∈ {x | x ∉ f x}` means `a ∉ f a`, which contradicts `h`:
-      `exact h' h`."
+    hint "`h' : a ∈ {x | x ∉ f x}` means `a ∉ f a`."
+    hint (hidden := true) "That contradicts `h`: `exact h' h`."
     exact h' h
-  · hint "Show `a ∈ f a` to contradict `h`: `apply h`."
+  · hint "Contradict `h` by showing `a ∈ f a` after all."
+    hint (hidden := true) "Try `apply h`."
     apply h
+    hint "`f a` is a set you know another name for."
     hint (hidden := true) "`rw [ha]` turns the goal into `a ∈ {x | x ∉ f x}`, which is
       exactly `h`: then `exact h`."
     rw [ha]

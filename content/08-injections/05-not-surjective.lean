@@ -39,19 +39,24 @@ title: A function that isn't surjective
 
 # Intro
 
-Doubling an integer never gives an odd number. So `n ↦ 2n` on `ℤ` misses `1`, and isn't
-surjective.
+The statement says that doubling, `n ↦ 2n` on `ℤ`, is not surjective: some integer is never an
+output.
 -/
 
 /-- The function $n \mapsto 2n$ on $\mathbb{Z}$ is not surjective. -/
 theorem injections_not_surjective : ¬ Function.Surjective (fun n : ℤ ↦ 2 * n) := by
-  hint "Assume it's surjective: `intro h`."
+  hint "The goal is a negation. What can you assume?"
+  hint (hidden := true) "Try `intro h`."
   intro h
-  hint "Ask `h` for a preimage of `1`: `obtain ⟨n, hn⟩ := h 1`."
+  hint "Which integer is never of the form `2 * n`?"
+  hint (hidden := true) "Doubling never gives an odd number. Ask `h` for a preimage of `1`."
+  hint (hidden := true) "Try `obtain ⟨n, hn⟩ := h 1`."
   obtain ⟨n, hn⟩ := h 1
-  hint "Plug in with `dsimp at hn`. Then `hn : 2 * n = 1`, which `omega` knows is impossible."
+  hint "`hn` still has a `fun` in it."
+  hint (hidden := true) "Try `dsimp at hn`."
   dsimp at hn
-  hint (hidden := true) "`omega`."
+  hint "`hn : 2 * n = 1` is impossible for an integer `n`."
+  hint (hidden := true) "Try `omega`."
   omega
 
 /-!

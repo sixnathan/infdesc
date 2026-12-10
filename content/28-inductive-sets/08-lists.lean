@@ -58,8 +58,8 @@ functions:
       | nil, ys => ys
       | cons x xs, ys => cons x (append xs ys)
 
-`append` recurses on its *first* argument, so induct on `xs`. (Lean's built-in `List` works the
-same way; we use our own copy so that nothing is proved for us.)
+(Lean's built-in `List` works the same way; we use our own copy so that nothing is proved for
+us.) Induction on a list has the cases `| nil => ...` and `| cons x xs ih => ...`.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -108,15 +108,19 @@ def MyList.append {α : Type} : MyList α → MyList α → MyList α
 
 /-- The length of $xs$ followed by $ys$ is the sum of the lengths. -/
 theorem inductive_sets_lists {α : Type} (xs ys : MyList α) : (xs.append ys).length = xs.length + ys.length := by
-  hint "Induct on `xs`: the cases are `| nil => ...` and `| cons x xs ih => ...`."
+  hint "Which list should you induct on? Look at which argument `append` recurses on."
+  hint (hidden := true) "`append` recurses on its *first* argument, so induct on `xs`: the cases
+  are `| nil => ...` and `| cons x xs ih => ...`."
   induction xs with
   | nil =>
-    hint "Unfold `append` and `length` on `nil`, then `ring`."
+    hint "Use the defining equations for `nil`."
+    hint (hidden := true) "Unfold `append` and `length` on `nil`, then `ring`."
     hint (hidden := true) "Try `rw [MyList.append, MyList.length]` and then `ring`."
     rw [MyList.append, MyList.length]
     ring
   | cons x xs ih =>
-    hint "Unfold `append`, then `length` twice, and use `{ih}`."
+    hint "Unfold the definitions until `{ih}` applies."
+    hint (hidden := true) "Unfold `append`, then `length` twice, and use `{ih}`."
     hint (hidden := true) "Try `rw [MyList.append, MyList.length, MyList.length, {ih}]` and then `ring`."
     rw [MyList.append, MyList.length, MyList.length, ih]
     ring

@@ -45,16 +45,18 @@ Everything so far holds in *every* lattice. The motivating example is `Set α`, 
 $\subseteq$. There `≤` *is* `⊆`, `⊔` *is* `∪` and `⊓` *is* `∩`, by definition. So you can prove
 lattice statements about sets by chasing elements, as in the sets world.
 
-Show $s \sqcap t \le s \sqcup t$ that way: `intro x hx` works straight away because `≤` unfolds
-to `⊆`.
+Show $s \sqcap t \le s \sqcup t$ that way.
 -/
 
 /-- For sets, $s \sqcap t \le s \sqcup t$. -/
 theorem orders_sets {α : Type} (s t : Set α) : s ⊓ t ≤ s ⊔ t := by
-  hint "`≤` between sets means `⊆`. Introduce an element: `intro x hx`."
+  hint "`≤` between sets means `⊆`. How do you start a subset proof?"
+  hint (hidden := true) "Introduce an element: `intro x hx` works straight away, because `≤`
+  unfolds to `⊆`."
   intro x hx
-  hint "`{hx}` says `x ∈ s ∩ t`, and the goal is `x ∈ s ∪ t`. Go left and use the first half
-  of `{hx}`."
+  hint "`{hx}` says `x ∈ s ∩ t`, and the goal is `x ∈ s ∪ t`. Which side of the union will you
+  aim for?"
+  hint (hidden := true) "Go left and use the first half of `{hx}`."
   hint (hidden := true) "Try `left` and then `exact {hx}.1`."
   left
   exact hx.1

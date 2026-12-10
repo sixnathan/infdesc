@@ -46,8 +46,8 @@ $$\sum_{k<n} a_k\,c = \Bigl(\sum_{k<n} a_k\Bigr) c.$$
 
 * `Finset.sum_mul s f c : (∑ i ∈ s, f i) * c = ∑ i ∈ s, f i * c`
 
-Note the direction: the constant is *outside* on the left. To pull it out, rewrite right to left
-with `rw [← Finset.sum_mul]`, or rewrite the other side of the goal with `rw [Finset.sum_mul]`.
+Note the direction: in the lemma the constant is *outside* on the left-hand side. Recall that
+`rw [← h]` rewrites from right to left.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -58,9 +58,12 @@ def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a 
 /-- $\sum_{k<n} a_k\,c = \bigl(\sum_{k<n} a_k\bigr)c$. -/
 theorem series_constant_factor (a : ℕ → ℝ) (c : ℝ) (n : ℕ) :
     partialSum (fun k => a k * c) n = partialSum a n * c := by
-  hint "`unfold partialSum`, then `rw [Finset.sum_mul]` (which pushes the `c` on the right-hand
-  side into the sum)."
+  hint "Make the sums visible first."
+  hint (hidden := true) "`unfold partialSum`"
   unfold partialSum
+  hint "The two sides differ only in where `c` sits. Use `Finset.sum_mul` in one direction or the
+  other."
+  hint (hidden := true) "`rw [Finset.sum_mul]` pushes the `c` on the right-hand side into the sum."
   rw [Finset.sum_mul]
 
 /-!

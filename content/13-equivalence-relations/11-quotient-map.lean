@@ -52,11 +52,15 @@ So the quotient map is surjective. Recall that `Function.Surjective g` means
 
 /-- The quotient map $X \to X/{\approx}$ is surjective. -/
 theorem eqrel_quotient_map {X : Type*} (s : Setoid X) : Function.Surjective (Quotient.mk s) := by
-  hint "Take a class: `intro q`."
+  hint "Unfold surjectivity: take an arbitrary class."
+  hint (hidden := true) "Try `intro q`."
   intro q
-  hint "Get a representative: `obtain ⟨a, ha⟩ := Quotient.exists_rep q`."
+  hint "Every class has a representative."
+  hint (hidden := true) "`Quotient.exists_rep q` gives one."
+  hint (hidden := true) "Try `obtain ⟨a, ha⟩ := Quotient.exists_rep q`."
   obtain ⟨a, ha⟩ := Quotient.exists_rep q
-  hint (hidden := true) "`use a`"
+  hint "Which element does the quotient map send to `q`?"
+  hint (hidden := true) "Try `use a`."
   use a
 
 /-!

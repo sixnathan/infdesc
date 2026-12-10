@@ -41,9 +41,6 @@ title: Overlapping classes coincide
 
 Two equivalence classes are either **equal** or **disjoint**. Put differently: if they
 share an element `x`, they are equal.
-
-If `x ∈ cls R a` and `x ∈ cls R b`, then `R x a` and `R x b`, so `R a b` by symmetry and
-transitivity, and `cls_eq_of_rel` finishes.
 -/
 
 /-- The equivalence class of `a`: all elements related to `a`. -/
@@ -61,12 +58,16 @@ lemma cls_eq_of_rel {α : Type*} (R : α → α → Prop) (hR : Equivalence R) (
 /-- If two equivalence classes have a common element, they are equal. -/
 theorem eqrel_classes_overlap {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a b : X)
     (h : ∃ x, x ∈ cls R a ∧ x ∈ cls R b) : cls R a = cls R b := by
-  hint "Unpack the common element: `obtain ⟨x, hxa, hxb⟩ := h`."
+  hint "Unpack the common element."
+  hint (hidden := true) "Try `obtain ⟨x, hxa, hxb⟩ := h`."
   obtain ⟨x, hxa, hxb⟩ := h
-  hint "It's enough to show `R a b`: `apply cls_eq_of_rel R hR`."
+  hint "Which result turns equality of classes into a statement about `a` and `b`?"
+  hint (hidden := true) "By `cls_eq_of_rel`, it's enough to show `R a b`."
+  hint (hidden := true) "Try `apply cls_eq_of_rel R hR`."
   apply cls_eq_of_rel R hR
-  hint "`hxa : R x a`, `hxb : R x b`. Go from `a` back to `x`, then on to `b`."
-  hint (hidden := true) "`exact hR.trans (hR.symm hxa) hxb`"
+  hint "`hxa : R x a`, `hxb : R x b`. How do you get from `a` to `b`?"
+  hint (hidden := true) "Go from `a` back to `x` (symmetry), then on to `b` (transitivity)."
+  hint (hidden := true) "Try `exact hR.trans (hR.symm hxa) hxb`."
   exact hR.trans (hR.symm hxa) hxb
 
 /-!

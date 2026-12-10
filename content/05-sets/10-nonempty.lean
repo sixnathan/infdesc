@@ -44,16 +44,20 @@ blocked_theorems: Set.Nonempty.mono Set.MapsTo.nonempty
 A set is *inhabited* when it has at least one element. Lean calls this `A.Nonempty`, and by
 definition it means `∃ x, x ∈ A`.
 
-So the Chapter 1 strategies for `∃` apply: to *use* `hA : A.Nonempty`, take out a witness with
-`obtain ⟨x, hx⟩ := hA`; to *prove* `B.Nonempty`, give an element with `use x`.
+So the Chapter 1 strategies for `∃` apply: to *use* `h : S.Nonempty`, take out a witness with
+`obtain ⟨y, hy⟩ := h`; to *prove* `T.Nonempty`, give an element `t` with `use t`.
 -/
 
 /-- If $A$ is inhabited and $A \subseteq B$, then $B$ is inhabited. -/
 theorem sets_nonempty {α : Type} (A B : Set α) (hA : A.Nonempty) (h : A ⊆ B) : B.Nonempty := by
-  hint "First get your hands on an element of `A`: `obtain ⟨x, hx⟩ := hA`."
+  hint "To show that `B` has an element, you need an element to offer. Where can you get one?"
+  hint (hidden := true) "First get your hands on an element of `A`, from `hA`."
+  hint (hidden := true) "Try `obtain ⟨x, hx⟩ := hA`."
   obtain ⟨x, hx⟩ := hA
-  hint "That same `x` lives in `B`. Offer it as the witness with `use x`."
+  hint "Which element of `B` can you offer?"
+  hint (hidden := true) "That same `x` lives in `B`. Offer it as the witness with `use x`."
   use x
+  hint "Which hypothesis takes `x ∈ A` to `x ∈ B`?"
   hint (hidden := true) "`exact h hx`."
   exact h hx
 

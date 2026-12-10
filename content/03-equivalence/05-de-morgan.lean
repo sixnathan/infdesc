@@ -52,25 +52,36 @@ variable (p q : Prop)
 /-- De Morgan's law: $\neg(p \vee q) \Leftrightarrow \neg p \wedge \neg q$. -/
 theorem equivalence_de_morgan : ¬(p ∨ q) ↔ ¬p ∧ ¬q := by
   hint "Prove the two directions one at a time."
+  hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "Assume `¬(p ∨ q)`. You then need to prove two negations."
+  · hint "What can you assume in this direction, and what do you then have to prove?"
+    hint (hidden := true) "Assume `¬(p ∨ q)`. You then need to prove two negations."
     hint (hidden := true) "Try `intro h`, then `constructor`."
     intro h
     constructor
-    · hint (hidden := true) "Assume `p` with `intro hp`; then `apply h` and `left`."
+    · hint "To prove `¬p`, assume `p` and derive `False`. Which hypothesis can give `False`?"
+      hint (hidden := true) "Assume `p` with `intro hp`; then `apply h`, and prove `p ∨ q`."
+      hint (hidden := true) "Try `intro hp`, `apply h`, `left`, `exact hp`."
       intro hp
       apply h
       left
       exact hp
-    · intro hq
+    · hint "This is like the previous part."
+      hint (hidden := true) "Try `intro hq`, `apply h`, `right`, `exact hq`."
+      intro hq
       apply h
       right
       exact hq
-  · hint "Assume `¬p ∧ ¬q`, taking it apart. Then assume `p ∨ q`, splitting it into cases. `rintro` can do all of this at once."
+  · hint "What can you assume in this direction? Look at the shape of each assumption."
+    hint (hidden := true) "Assume `¬p ∧ ¬q`, taking it apart. Then assume `p ∨ q`, splitting it into cases. `rintro` can do all of this at once."
     hint (hidden := true) "Try `rintro ⟨hnp, hnq⟩ (hp | hq)`."
     rintro ⟨hnp, hnq⟩ (hp | hq)
-    · exact hnp hp
-    · exact hnq hq
+    · hint "Which two hypotheses clash?"
+      hint (hidden := true) "Try `exact hnp hp`."
+      exact hnp hp
+    · hint "Which two hypotheses clash?"
+      hint (hidden := true) "Try `exact hnq hq`."
+      exact hnq hq
 
 /-!
 # Conclusion

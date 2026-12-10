@@ -47,24 +47,29 @@ Lean's definition is phrased abstractly, so we work with it through characterisa
 
 `Nat.prime_def_lt : Nat.Prime p ↔ 2 ≤ p ∧ ∀ m < p, m ∣ p → m = 1`.
 
-To show `7` is prime by hand: rewrite with this, then check each `m < 7` in turn. The tactic
-`interval_cases m` splits into the cases `m = 0, 1, …, 6`, and `norm_num` can decide whether
-a specific number divides `7`.
+Two tools for checking finitely many cases: if the hypotheses bound `m`, say `hm : m < 3`,
+then `interval_cases m` splits the goal into one case for each possible value (`m = 0, 1, 2`).
+And `norm_num` can decide whether one specific number divides another.
 -/
 
 /-- $7$ is prime. -/
 theorem primes_prime_seven : Nat.Prime 7 := by
-  hint "Begin with `rw [Nat.prime_def_lt]`."
+  hint "`Nat.Prime` is abstract. Replace it with a characterisation you can check."
+  hint (hidden := true) "Try `rw [Nat.prime_def_lt]`."
   rw [Nat.prime_def_lt]
-  hint "Split the conjunction. The first half, `2 ≤ 7`, is a numerical fact."
+  hint "The goal is a conjunction."
+  hint (hidden := true) "Split it with `constructor`. The first half, `2 ≤ 7`, is a numerical
+    fact for `norm_num`."
   constructor
   · norm_num
   · hint "Introduce `m` and the bound `m < 7`, but leave `m ∣ 7 → m = 1` as the goal."
     hint (hidden := true) "`intro m hm`."
     intro m hm
-    hint "Now check all seven possibilities with `interval_cases m`. Each case, such as
-    `2 ∣ 7 → 2 = 1`, is a statement about specific numbers that `norm_num` can settle. Do them
-    all at once with `interval_cases m <;> norm_num`."
+    hint "Only finitely many values of `m` are possible. Check them all."
+    hint (hidden := true) "`interval_cases m` gives seven cases, such as `2 ∣ 7 → 2 = 1`, each a
+      statement about specific numbers that `norm_num` can settle. `t₁ <;> t₂` runs `t₂` on
+      every goal `t₁` produces."
+    hint (hidden := true) "Try `interval_cases m <;> norm_num`."
     interval_cases m <;> norm_num
 
 /-!

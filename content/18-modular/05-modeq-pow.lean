@@ -42,22 +42,25 @@ disabled_tactics: simp
 
 # Intro
 
-If `a ≡ b [ZMOD n]` then `a ^ k ≡ b ^ k [ZMOD n]` for every `k`. Induct on `k`, using
-`pow_succ` and the multiplication rule `Int.ModEq.mul`.
+If `a ≡ b [ZMOD n]` then `a ^ k ≡ b ^ k [ZMOD n]` for every `k`.
 -/
 
 /-- If $a \equiv b \pmod n$ then $a^k \equiv b^k \pmod n$ for all $k \in \mathbb{N}$. -/
 theorem modular_modeq_pow (n a b : ℤ) (h : a ≡ b [ZMOD n]) (k : ℕ) :
     a ^ k ≡ b ^ k [ZMOD n] := by
-  hint "Induction on `k`."
+  hint "The claim is about every natural number `k`."
+  hint (hidden := true) "Use induction on `k`: `induction k with | zero => … | succ k ih => …`."
   induction k with
   | zero =>
-    hint "Both sides are `1`: `rw [pow_zero, pow_zero]`."
+    hint "What are `a ^ 0` and `b ^ 0`?"
+    hint (hidden := true) "Both are `1`: `rw [pow_zero, pow_zero]`."
     rw [pow_zero, pow_zero]
   | succ k ih =>
-    hint "`rw [pow_succ, pow_succ]`, then multiply `ih` and `h`."
-    hint (hidden := true) "`exact ih.mul h`."
+    hint "Split one factor off each power."
+    hint (hidden := true) "Try `rw [pow_succ, pow_succ]`."
     rw [pow_succ, pow_succ]
+    hint "Combine `ih` with `h`."
+    hint (hidden := true) "Multiply the two congruences: `exact ih.mul h`."
     exact ih.mul h
 
 /-!

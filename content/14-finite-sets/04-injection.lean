@@ -52,10 +52,14 @@ Use it to prove: if there is an injection `Fin m → Fin n`, then `m ≤ n`.
 /-- If there is an injection $[m] \to [n]$, then $m \le n$. -/
 theorem finite_sets_injection (m n : ℕ) (f : Fin m → Fin n) (hf : Function.Injective f) :
     m ≤ n := by
-  hint "Start with `have h := Fintype.card_le_of_injective f hf`."
+  hint "What does the injection tell you about sizes?"
+  hint (hidden := true) "`Fintype.card_le_of_injective f hf : Fintype.card (Fin m) ≤
+    Fintype.card (Fin n)`. Record it with `have`."
+  hint (hidden := true) "Try `have h := Fintype.card_le_of_injective f hf`."
   have h := Fintype.card_le_of_injective f hf
-  hint "Now rewrite both sizes in `h` with `Fintype.card_fin`."
-  hint (hidden := true) "`rw [Fintype.card_fin, Fintype.card_fin] at h`, then `exact h`."
+  hint "Now turn both sizes in `h` into numbers."
+  hint (hidden := true) "Rewrite both with `Fintype.card_fin`."
+  hint (hidden := true) "Try `rw [Fintype.card_fin, Fintype.card_fin] at h`, then `exact h`."
   rw [Fintype.card_fin, Fintype.card_fin] at h
   exact h
 

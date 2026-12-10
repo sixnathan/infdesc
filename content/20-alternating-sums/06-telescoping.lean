@@ -44,26 +44,26 @@ blocked_theorems: Finset.sum_range_induction
 In a sum of differences $f(1) - f(0) + f(2) - f(1) + \cdots + f(n) - f(n-1)$ each term cancels
 part of the next, and only $f(n) - f(0)$ survives. Such a sum **telescopes**.
 
-Prove it by induction on $n$.
-
-* Base case: a sum over `range 0` is empty. `Finset.sum_range_zero` rewrites it to `0`.
-* Inductive step: peel off the last term with `Finset.sum_range_succ`, use the induction
-  hypothesis, and tidy up with `ring`.
+A sum over `range 0` is empty, and `Finset.sum_range_zero` rewrites it to `0`.
 -/
 
 /-- $\sum_{i=0}^{n-1} \bigl(f(i+1) - f(i)\bigr) = f(n) - f(0)$. -/
 theorem alternating_sums_telescoping (f : ℕ → ℤ) (n : ℕ) :
     ∑ i ∈ Finset.range n, (f (i + 1) - f i) = f n - f 0 := by
-  hint "Induct on `n`."
+  hint "Going from `n` to `n + 1` adds one term to the sum and changes `f n` to `f (n + 1)` on the
+  right."
+  hint (hidden := true) "Induct on `n`."
   hint (hidden := true) "Type `induction n with`, then cases `| zero => ...` and
   `| succ n ih => ...`."
   induction n with
   | zero =>
-    hint "The sum is empty: `rw [Finset.sum_range_zero]`, then `ring`."
+    hint "The sum is empty."
+    hint (hidden := true) "Try `rw [Finset.sum_range_zero]`, then `ring`."
     rw [Finset.sum_range_zero]
     ring
   | succ n ih =>
     hint "Peel off the last term and use the induction hypothesis."
+    hint (hidden := true) "`Finset.sum_range_succ` peels off the last term; `ring` tidies up."
     hint (hidden := true) "Try `rw [Finset.sum_range_succ, {ih}]` and then `ring`."
     rw [Finset.sum_range_succ, ih]
     ring

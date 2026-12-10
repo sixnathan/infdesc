@@ -42,27 +42,37 @@ disabled_tactics: simp
 
 # Intro
 
-Not every fact about sets is a bare tautology: here a *hypothesis* `A ⊆ B` matters. Prove that
-`A ⊆ B` exactly when `A ∪ B = B`. You'll have to think about elements in each direction.
+Not every fact about sets is a bare tautology: here a *hypothesis* `A ⊆ B` matters. The
+statement says that `A ⊆ B` exactly when `A ∪ B = B`.
 -/
 
 /-- $A \subseteq B$ if and only if $A \cup B = B$. -/
 theorem setops_union_eq_right {α : Type} (A B : Set α) : A ⊆ B ↔ A ∪ B = B := by
-  hint "Two directions: `constructor`."
+  hint "How many directions does an `↔` have?"
+  hint (hidden := true) "`constructor`."
   constructor
-  · intro h
-    hint "To prove `A ∪ B = B`, use `apply Set.Subset.antisymm`."
+  · hint "Assume `A ⊆ B`. How did you prove two sets equal using `⊆`?"
+    hint (hidden := true) "`intro h`, then split the equality into two inclusions."
+    hint (hidden := true) "`intro h` then `apply Set.Subset.antisymm`."
+    intro h
     apply Set.Subset.antisymm
-    · hint "Take `x ∈ A ∪ B` and split into cases."
+    · hint "Think about elements. Where can an element of `A ∪ B` come from?"
+      hint (hidden := true) "Take `x ∈ A ∪ B` and split into cases."
+      hint (hidden := true) "`intro x hx`, `rcases hx with ha | hb`, then `exact h ha` and
+        `exact hb`."
       intro x hx
       rcases hx with ha | hb
       · exact h ha
       · exact hb
-    · hint "This is `Set.subset_union_right`."
+    · hint "Have you seen this inclusion before?"
+      hint (hidden := true) "This is `Set.subset_union_right`."
       exact Set.subset_union_right
-  · intro h x hx
-    hint "Here `h : A ∪ B = B`. Since `x ∈ A`, `x ∈ A ∪ B`; then rewrite with `h`.
-      Try `have hx' : x ∈ A ∪ B := Set.subset_union_left hx`."
+  · hint "Assume `A ∪ B = B` and take an element of `A`."
+    hint (hidden := true) "`intro h x hx`."
+    intro h x hx
+    hint "Here `h : A ∪ B = B`. Where else does `x` live, and how can `h` help?"
+    hint (hidden := true) "Since `x ∈ A`, `x ∈ A ∪ B`; then rewrite with `h`."
+    hint (hidden := true) "Try `have hx' : x ∈ A ∪ B := Set.subset_union_left hx`."
     have hx' : x ∈ A ∪ B := Set.subset_union_left hx
     hint (hidden := true) "`rw [h] at hx'` then `exact hx'`."
     rw [h] at hx'

@@ -43,22 +43,21 @@ disabled_tactics: simp
 # Intro
 
 Congruences can be added: if `a ≡ b` and `c ≡ d` modulo `n`, then `a + c ≡ b + d`.
-
-Informally: `b - a = n * k` and `d - c = n * l`, so `(b + d) - (a + c) = n * (k + l)`.
-
-Tip: `rw [Int.modEq_iff_dvd] at *` converts the goal and all hypotheses at once.
 -/
 
 /-- If $a \equiv b$ and $c \equiv d \pmod n$, then $a + c \equiv b + d \pmod n$. -/
 theorem modular_modeq_add (n a b c d : ℤ) (h1 : a ≡ b [ZMOD n]) (h2 : c ≡ d [ZMOD n]) :
     a + c ≡ b + d [ZMOD n] := by
-  hint "Convert everything to divisibility."
-  hint (hidden := true) "`rw [Int.modEq_iff_dvd] at *`."
+  hint "Work with the divisibility form of every congruence in sight."
+  hint (hidden := true) "`rw [Int.modEq_iff_dvd] at *` converts the goal and all hypotheses at once."
   rw [Int.modEq_iff_dvd] at *
-  hint "Unpack `h1` and `h2`, then name the multiplier."
-  hint (hidden := true) "`obtain ⟨k, hk⟩ := h1`, `obtain ⟨l, hl⟩ := h2`, `use k + l`, `linarith`."
+  hint "Each hypothesis says that a difference is a multiple of `n`. Unpack them."
+  hint (hidden := true) "`obtain ⟨k, hk⟩ := h1`, then `obtain ⟨l, hl⟩ := h2`."
   obtain ⟨k, hk⟩ := h1
   obtain ⟨l, hl⟩ := h2
+  hint "Now `b - a = n * k` and `d - c = n * l`. Which multiple of `n` is
+  `(b + d) - (a + c)`?"
+  hint (hidden := true) "It is `n * (k + l)`: `use k + l`, then `linarith`."
   use k + l
   linarith
 

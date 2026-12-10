@@ -40,17 +40,21 @@ blocked_theorems: Set.prod_inter
 
 # Intro
 
-The product distributes over intersection. Use the fast route from "Set identities are
-tautologies", with `Set.mem_prod` added to the list of lemmas.
+The product distributes over intersection.
 -/
 
 /-- $A \times (B \cap C) = (A \times B) \cap (A \times C)$. -/
 theorem setops_prod_inter {α β : Type} (A : Set α) (B C : Set β) :
     A ×ˢ (B ∩ C) = (A ×ˢ B) ∩ (A ×ˢ C) := by
-  hint "`ext p` to compare pairs."
+  hint "This is a set identity. Remember the fast route from the level on set identities
+    and tautologies?"
+  hint (hidden := true) "Compare pairs: `ext p`."
   ext p
-  hint "Unfold with `simp only [Set.mem_prod, Set.mem_inter_iff]`."
+  hint "Unfold all the memberships."
+  hint (hidden := true) "Add `Set.mem_prod` to the list of lemmas for `simp only`."
+  hint (hidden := true) "`simp only [Set.mem_prod, Set.mem_inter_iff]`."
   simp only [Set.mem_prod, Set.mem_inter_iff]
+  hint "Is what's left pure logic?"
   hint (hidden := true) "`tauto`."
   tauto
 

@@ -46,10 +46,6 @@ A relation is **transitive** if relations chain together:
     IsTransitive R  :=  ∀ x y z, R x y → R y z → R x z
 
 `=`, `≤`, `<` and `⊆` are transitive; "is a parent of" is not.
-
-Divisibility is transitive: if `b = a * k` and `c = b * l`, then `c = a * (k * l)`.
-`rintro a b c ⟨k, hk⟩ ⟨l, hl⟩` introduces everything and takes both divisibility facts apart
-in one go.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -63,13 +59,17 @@ def IsTransitive {α : Type*} (R : α → α → Prop) : Prop := ∀ x y z, R x 
 
 /-- Divisibility on $\mathbb{Z}$ is transitive. -/
 theorem relations_transitive : IsTransitive (fun a b : ℤ => a ∣ b) := by
-  hint "Introduce and unpack: `rintro a b c ⟨k, hk⟩ ⟨l, hl⟩`."
+  hint "Introduce everything, and take both divisibility facts apart."
+  hint (hidden := true) "`rintro` can introduce and destructure in one go."
+  hint (hidden := true) "Try `rintro a b c ⟨k, hk⟩ ⟨l, hl⟩`."
   rintro a b c ⟨k, hk⟩ ⟨l, hl⟩
   hint "Now `hk : b = a * k` and `hl : c = b * l`. What multiplier takes `a` to `c`?"
-  hint (hidden := true) "`use k * l`"
+  hint (hidden := true) "`c = b * l = (a * k) * l`."
+  hint (hidden := true) "Try `use k * l`."
   use k * l
-  hint "Substitute `hl` and then `hk`, and finish with `ring`."
-  hint (hidden := true) "`rw [hl, hk]` and then `ring`."
+  hint "Substitute what you know about `c` and `b`."
+  hint (hidden := true) "Rewrite with `hl` and then `hk`, and finish with `ring`."
+  hint (hidden := true) "Try `rw [hl, hk]` and then `ring`."
   rw [hl, hk]
   ring
 

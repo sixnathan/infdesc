@@ -44,13 +44,7 @@ The definition of `plus` tells us at once that `plus m 0 = m`: adding zero **on 
 does nothing. But what about adding zero on the left, `plus 0 n`? The definition recurses on
 the *second* argument, so neither equation applies to `plus 0 n` directly.
 
-This calls for induction on `n`.
-
-* Base case: `plus 0 0 = 0` is an instance of `plus_zero`.
-* Step: assuming `plus 0 k = k`, we have `plus 0 (k + 1) = plus 0 k + 1 = k + 1`.
-
-In the step, rewrite with `plus_succ` first, then with the induction hypothesis `ih`. You can
-put several rewrites in one `rw [a, b, c]`.
+You can put several rewrites in one `rw [a, b, c]`; they are done from left to right.
 -/
 
 /-- Addition built from the successor function, by recursion on the second argument:
@@ -67,15 +61,18 @@ open Peano
 
 /-- For every natural number $n$, $0 + n = n$ (for the recursively defined addition). -/
 theorem Peano.zero_plus (n : ℕ) : plus 0 n = n := by
-  hint "Induction on `n`: `induction n with | zero => ... | succ k ih => ...`."
+  hint "Neither equation applies to `plus 0 n` directly. What can you do with `n`?"
+  hint (hidden := true) "Use induction on `n`."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint (hidden := true) "`rw [plus_zero]`"
+    hint "`plus 0 0 = 0` is an instance of one of the two equations."
+    hint (hidden := true) "Try `rw [plus_zero]`."
     rw [plus_zero]
   | succ k ih =>
-    hint "The goal is `plus 0 (k + 1) = k + 1`. Unwind the left side with `plus_succ`, then
-      use `ih`."
-    hint (hidden := true) "`rw [plus_succ, ih]`"
+    hint "The goal is `plus 0 (k + 1) = k + 1`. Which equation applies to the left side?"
+    hint (hidden := true) "Unwind the left side with `plus_succ`, then use `ih`."
+    hint (hidden := true) "Try `rw [plus_succ, ih]`."
     rw [plus_succ, ih]
 
 /-!

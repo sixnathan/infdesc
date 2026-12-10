@@ -46,17 +46,21 @@ The book defines `|X| ≤ |Y|` to mean there is an injection `X → Y`. Mathlib:
 
     Cardinal.mk_le_of_injective (hf : Function.Injective f) : #α ≤ #β
 
-Show `|ℕ| ≤ |ℤ|` using the inclusion `n ↦ (n : ℤ)`.
+You can name the function `f` when applying it: `apply Cardinal.mk_le_of_injective (f := g)`.
+Here, show `|ℕ| ≤ |ℤ|`.
 -/
 
 open Cardinal
 
 /-- $|\mathbb{N}| \le |\mathbb{Z}|$. -/
 theorem cardinality_injection : #ℕ ≤ #ℤ := by
-  hint "Name the injection:
-    `apply Cardinal.mk_le_of_injective (f := fun n : ℕ => (n : ℤ))`."
+  hint "Which obvious function `ℕ → ℤ` is injective?"
+  hint (hidden := true) "The inclusion `n ↦ (n : ℤ)`. Name it when applying
+    `Cardinal.mk_le_of_injective`."
+  hint (hidden := true) "`apply Cardinal.mk_le_of_injective (f := fun n : ℕ => (n : ℤ))`"
   apply Cardinal.mk_le_of_injective (f := fun n : ℕ => (n : ℤ))
-  hint "Prove injectivity: `intro a b h`."
+  hint "Prove injectivity: take two inputs with the same image."
+  hint (hidden := true) "`intro a b h`"
   intro a b h
   hint (hidden := true) "Simplify `h` with `dsimp at h`, so `h : (a : ℤ) = (b : ℤ)`; then
     `exact_mod_cast h`."

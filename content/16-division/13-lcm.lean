@@ -47,15 +47,16 @@ The **least common multiple** `Nat.lcm a b` is the gcd's mirror image:
 
 - `Nat.dvd_lcm_left a b : a ∣ Nat.lcm a b` and `Nat.dvd_lcm_right a b : b ∣ Nat.lcm a b`;
 - `Nat.lcm_dvd : a ∣ m → b ∣ m → Nat.lcm a b ∣ m`: it divides every common multiple.
-
-Since `a * b` is a common multiple of `a` and `b`, the lcm must divide it.
 -/
 
 /-- $\operatorname{lcm}(a, b) \mid ab$. -/
 theorem division_lcm (a b : ℕ) : Nat.lcm a b ∣ a * b := by
-  hint "`apply Nat.lcm_dvd` and show that `a` and `b` each divide `a * b`."
+  hint "Is `a * b` a multiple of both `a` and `b`?"
+  hint (hidden := true) "The lcm divides every common multiple: use `Nat.lcm_dvd`."
+  hint (hidden := true) "Try `apply Nat.lcm_dvd`."
   apply Nat.lcm_dvd
-  · hint (hidden := true) "`exact dvd_mul_right a b`."
+  · hint "A library fact from earlier in this world says this."
+    hint (hidden := true) "`exact dvd_mul_right a b`."
     exact dvd_mul_right a b
   · hint (hidden := true) "`exact dvd_mul_left b a`."
     exact dvd_mul_left b a

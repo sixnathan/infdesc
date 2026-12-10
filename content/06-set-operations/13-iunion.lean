@@ -48,15 +48,20 @@ A *family* of sets is a set `A i` for each index `i` in an index type `I`; in Le
 
     Set.mem_iUnion : x ∈ ⋃ i, A i ↔ ∃ i, x ∈ A i
 
-So an indexed union is an existential quantifier, and you prove membership with `use`.
+So an indexed union is an existential quantifier.
 -/
 
 /-- Each set of a family is contained in its union: $A_i \subseteq \bigcup_{j \in I} A_j$. -/
 theorem setops_subset_iUnion {α I : Type} (A : I → Set α) (i : I) : A i ⊆ ⋃ j, A j := by
-  hint "Take an element of `A i`."
+  hint "What does `⊆` ask you to do?"
+  hint (hidden := true) "Take an element of `A i`: `intro x hx`."
   intro x hx
-  hint "Rewrite with `Set.mem_iUnion` to see the `∃`."
+  hint "What does membership of `⋃ j, A j` mean?"
+  hint (hidden := true) "Rewrite with `Set.mem_iUnion` to see the `∃`."
+  hint (hidden := true) "`rw [Set.mem_iUnion]`."
   rw [Set.mem_iUnion]
+  hint "What does an `∃` goal ask you to provide?"
+  hint (hidden := true) "Which index do you know `x` lies in?"
   hint (hidden := true) "`use i`."
   use i
 

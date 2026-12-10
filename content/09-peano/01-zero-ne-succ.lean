@@ -48,18 +48,19 @@ is the theorem `Nat.succ_ne_zero`:
 
 (Lean sometimes writes `n + 1` as `n.succ`, "the successor of `n`". They mean the same thing.)
 
-Remember that `a ≠ b` is shorthand for `a = b → False`. So to prove `0 ≠ n + 1`, assume
-`h : 0 = n + 1` and derive `False`. The axiom is stated the other way round, `n + 1 ≠ 0`, but
-`h.symm` turns `h` around.
+Remember that `a ≠ b` is shorthand for `a = b → False`.
 -/
 
 /-- For every natural number $n$, $0 \neq n + 1$. -/
 theorem peano_zero_ne_succ (n : ℕ) : 0 ≠ n + 1 := by
-  hint "A `≠` goal is an implication in disguise. Start with `intro h`."
+  hint "A `≠` goal is an implication in disguise."
+  hint (hidden := true) "Assume `0 = n + 1` and derive `False`."
+  hint (hidden := true) "Try `intro h`."
   intro h
-  hint "Now `h : 0 = n + 1` and you need `False`. The axiom `Nat.succ_ne_zero n` turns a proof
-    of `n + 1 = 0` into `False`, and `h.symm` is such a proof."
-  hint (hidden := true) "`exact Nat.succ_ne_zero n h.symm`"
+  hint "Now `h : 0 = n + 1` and you need `False`. Which axiom produces `False`?"
+  hint (hidden := true) "The axiom `Nat.succ_ne_zero n` turns a proof of `n + 1 = 0` into
+    `False`, and `h.symm` turns `h` around into such a proof."
+  hint (hidden := true) "Try `exact Nat.succ_ne_zero n h.symm`."
   exact Nat.succ_ne_zero n h.symm
 
 /-!

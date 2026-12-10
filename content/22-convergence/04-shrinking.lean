@@ -45,19 +45,16 @@ This is the scratch work behind the most important example of the chapter, $\fra
 
 **Claim.** If $ε > 0$, $\frac{1}{ε} < N$ and $N \le n$, then $\frac{1}{n+1} < ε$.
 
-**Informal proof.** Multiply out: $\frac1ε < N$ means $1 < Nε$, and we want $1 < ε(n+1)$. Since
-$N \le n$ and $ε > 0$, we get $Nε \le nε < ε(n + 1)$.
-
 Lean lemma for multiplying out a fraction in an inequality:
 
 * `div_lt_iff₀ (hc : 0 < c) : a / c < b ↔ a < b * c`
 
-Rewrite with it in the hypothesis and in the goal; for the goal you need `0 < n + 1`, and
-`(by positivity)` can supply that inline.
+It can be used with `rw`, in the goal or at a hypothesis. A side condition such as `0 < x + 1`
+can be supplied inline as `(by positivity)`.
 
-For $Nε \le nε$ use `gcongr` (met in the Inequalities world): it proves an inequality between two
-expressions of the same shape by comparing the parts that differ. Here it reduces
-`N * ε ≤ n * ε` to `N ≤ n` (as reals), finds that among the hypotheses, and checks `0 ≤ ε` itself.
+Recall `gcongr` from the Inequalities world: it proves an inequality between two expressions of
+the same shape by comparing the parts that differ. For instance it reduces `a * c ≤ b * c` to
+`a ≤ b`, finds that among the hypotheses, and checks `0 ≤ c` itself.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -66,15 +63,21 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
 /-- If $ε > 0$ and $\frac{1}{ε} < N \le n$, then $\frac{1}{n+1} < ε$. -/
 theorem convergence_shrinking (ε : ℝ) (N n : ℕ) (hε : 0 < ε) (hN : 1 / ε < N) (hn : N ≤ n) :
     1 / ((n : ℝ) + 1) < ε := by
-  hint "First move `{hn}` into the reals: `have hN' : (N : ℝ) ≤ n := Nat.cast_le.mpr {hn}`."
+  hint "Fractions are awkward in inequalities. Plan on paper: what do `{hN}` and the goal say
+  once the denominators are multiplied out?"
+  hint (hidden := true) "`{hN}` becomes `1 < N * ε` and the goal `1 < ε * (n + 1)`. Since `N ≤ n`
+  and `ε > 0`, `N * ε ≤ n * ε < ε * (n + 1)`. First move `{hn}` into the reals."
+  hint (hidden := true) "`have hN' : (N : ℝ) ≤ n := Nat.cast_le.mpr {hn}`"
   have hN' : (N : ℝ) ≤ n := Nat.cast_le.mpr hn
-  hint "Multiply out the fraction in `{hN}`: `rw [div_lt_iff₀ {hε}] at {hN}`."
+  hint "Now multiply out the fraction in `{hN}`."
+  hint (hidden := true) "`rw [div_lt_iff₀ {hε}] at {hN}`"
   rw [div_lt_iff₀ hε] at hN
-  hint "Now the goal: `rw [div_lt_iff₀ (by positivity)]`."
+  hint "Now multiply out the fraction in the goal."
+  hint (hidden := true) "`rw [div_lt_iff₀ (by positivity)]`"
   rw [div_lt_iff₀ (by positivity)]
-  hint "You need `N * ε ≤ n * ε`. Ask for it with
-  `have h2 : (N : ℝ) * ε ≤ n * ε := by gcongr`. (`gcongr` compares the two sides piece by piece:
-  only `N` and `n` differ, and `hN'` compares those.)"
+  hint "Which inequality between `N * ε` and `n * ε` would let `linarith` finish?"
+  hint (hidden := true) "You need `N * ε ≤ n * ε`; `gcongr` proves it from `hN'`."
+  hint (hidden := true) "`have h2 : (N : ℝ) * ε ≤ n * ε := by gcongr`"
   have h2 : (N : ℝ) * ε ≤ n * ε := by gcongr
   hint (hidden := true) "`linarith` finishes."
   linarith

@@ -44,18 +44,20 @@ The image of a countable set under any function is countable: if `s` is listed a
 `a₀, a₁, a₂, …`, then `f '' s` is listed (perhaps with repeats) as `f a₀, f a₁, f a₂, …`.
 
     Set.Countable.image (hs : s.Countable) (f : α → β) : (f '' s).Countable
-
-Combine it with the union rule.
 -/
 
 /-- If $s$ and $t$ are countable, so is $f[s] \cup t$. -/
 theorem countable_image {α β : Type} (f : α → β) (s : Set α) (t : Set β) (hs : s.Countable)
     (ht : t.Countable) : (f '' s ∪ t).Countable := by
-  hint "The goal is a union, so start with `apply Set.Countable.union`."
+  hint "What shape is the goal? Which closure property produces that shape?"
+  hint (hidden := true) "The goal is a union: reduce it to two goals with `Set.Countable.union`."
+  hint (hidden := true) "Try `apply Set.Countable.union`."
   apply Set.Countable.union
-  · hint "This is the image part: `exact Set.Countable.image hs f`."
+  · hint "This is the image of a countable set."
+    hint (hidden := true) "Try `exact Set.Countable.image hs f`."
     exact Set.Countable.image hs f
-  · exact ht
+  · hint (hidden := true) "This is `ht`."
+    exact ht
 
 /-!
 # Conclusion

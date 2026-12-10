@@ -45,13 +45,7 @@ Two independent machines fail with probabilities $p$ and $q$. The chance that *n
 should be $(1-p)(1-q)$. Prove it: if $A$ and $B$ are independent then
 $$\mathbb{P}[A^c \cap B^c] = (1 - \mathbb{P}[A])(1 - \mathbb{P}[B]).$$
 
-Everything you need is in your inventory. One route:
-
-1. `Indep.compl_right h` says $A$ and $B^c$ are independent; unfold `Indep` in it.
-2. Split the event $B^c$ along $A$ with `prob_split Bᶜ A`.
-3. The pieces are written $B^c \cap A$ and $B^c \cap A^c$; flip them with `Finset.inter_comm`
-   so they match step 1 and the goal.
-4. Use the complement rule, and let `linarith` finish.
+Everything you need is in your inventory.
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -197,16 +191,25 @@ lemma expect_indicator {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A : Finset Ω)
 /-- If $A$ and $B$ are independent, then $\mathbb{P}[A^c \cap B^c] = (1 - \mathbb{P}[A])(1 - \mathbb{P}[B])$. -/
 theorem probability_neither {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] {A B : Finset Ω} (h : Indep A B) :
     prob (Aᶜ ∩ Bᶜ) = (1 - prob A) * (1 - prob B) := by
-  hint "Start from the previous independence result: `have h1 := Indep.compl_right {h}`."
+  hint "Plan: split the event `Bᶜ` along `A`. One piece is `Aᶜ ∩ Bᶜ`; what do you know about the
+  other?"
+  hint (hidden := true) "The other piece is `A ∩ Bᶜ`, and `A` and `Bᶜ` are independent by the
+  previous level."
+  hint (hidden := true) "`have h1 := Indep.compl_right {h}`"
   have h1 := Indep.compl_right h
-  hint "Make `{h1}` an equation of probabilities with `unfold Indep at {h1}`."
+  hint "Make `{h1}` an equation of probabilities."
+  hint (hidden := true) "`unfold Indep at {h1}`"
   unfold Indep at h1
-  hint "Now split `Bᶜ` along `A`: `have t := prob_split Bᶜ A`."
+  hint "Now split `Bᶜ` along `A`."
+  hint (hidden := true) "`have t := prob_split Bᶜ A`"
   have t := prob_split Bᶜ A
-  hint "Flip both intersections in `t` and substitute what you know."
+  hint "The pieces in `t` are written `Bᶜ ∩ A` and `Bᶜ ∩ Aᶜ`. Make them match `{h1}` and the goal."
+  hint (hidden := true) "Flip both intersections in `t` with `Finset.inter_comm`, then substitute
+  `{h1}` and the complement rule."
   hint (hidden := true) "Try `rw [Finset.inter_comm Bᶜ A, Finset.inter_comm Bᶜ Aᶜ, {h1}, prob_compl] at t`."
   rw [Finset.inter_comm Bᶜ A, Finset.inter_comm Bᶜ Aᶜ, h1, prob_compl] at t
-  hint "`t` now pins down `prob (Aᶜ ∩ Bᶜ)`. Finish with `linarith`."
+  hint "`t` now pins down `prob (Aᶜ ∩ Bᶜ)`."
+  hint (hidden := true) "Finish with `linarith`."
   linarith
 
 /-!

@@ -50,22 +50,28 @@ and it never sends two different pairs to the same number:
 
     Nat.pair_eq_pair : Nat.pair a b = Nat.pair c d ↔ a = c ∧ b = d
 
-Use the injection `p ↦ Nat.pair p.1 p.2` to show `ℕ × ℕ` is countable. (`p.1` and `p.2` are the
-two coordinates of the pair `p`.)
+For a pair `p`, `p.1` and `p.2` are its two coordinates. A pattern `⟨a, b⟩` in `intro`, `rintro`
+or `obtain` splits a pair into its coordinates as it is introduced.
 -/
 
 /-- $\mathbb{N} \times \mathbb{N}$ is countable. -/
 theorem countable_pairs : Countable (ℕ × ℕ) := by
-  hint "Start as usual with `rw [countable_iff_exists_injective]`."
+  hint "Start as usual by unfolding `Countable`."
+  hint (hidden := true) "Try `rw [countable_iff_exists_injective]`."
   rw [countable_iff_exists_injective]
-  hint "Give the labelling: `use fun p => Nat.pair p.1 p.2`."
+  hint "You need an injective labelling `ℕ × ℕ → ℕ`. Which new definition turns a pair into a
+    single number?"
+  hint (hidden := true) "Send `p` to `Nat.pair p.1 p.2`."
+  hint (hidden := true) "Try `use fun p => Nat.pair p.1 p.2`."
   use fun p => Nat.pair p.1 p.2
-  hint "Take two pairs, split them into coordinates right away:
-    `rintro ⟨a, b⟩ ⟨c, d⟩ h`."
+  hint "Take two pairs with the same label. It helps to split them into coordinates right away."
+  hint (hidden := true) "Try `rintro ⟨a, b⟩ ⟨c, d⟩ h`."
   rintro ⟨a, b⟩ ⟨c, d⟩ h
-  hint "Now `h : Nat.pair a b = Nat.pair c d`. Rewrite it with `Nat.pair_eq_pair`."
+  hint "What does `Nat.pair a b = Nat.pair c d` tell you about the coordinates?"
+  hint (hidden := true) "Try `rw [Nat.pair_eq_pair] at h`."
   rw [Nat.pair_eq_pair] at h
-  hint "Now `h : a = c ∧ b = d`. Substitute both equations: `obtain ⟨rfl, rfl⟩ := h`."
+  hint "Now `h : a = c ∧ b = d`. Substitute both equations away."
+  hint (hidden := true) "Try `obtain ⟨rfl, rfl⟩ := h`."
   obtain ⟨rfl, rfl⟩ := h
   hint (hidden := true) "Both sides are now `(a, b)`: `rfl`."
   rfl

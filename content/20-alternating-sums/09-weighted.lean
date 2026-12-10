@@ -42,32 +42,35 @@ new_theorems: pow_mul neg_one_sq
 
 Now a sum where the terms do not all have the same size:
 $$0 - 1 + 2 - 3 + \cdots + (2n-2) - (2n-1) = -n.$$
-Grouping in pairs, each pair $(2k) - (2k+1)$ contributes $-1$, and there are $n$ pairs.
 
-The induction is like the one two levels ago. The extra difficulty is the sign
-$(-1)^{2n}$, which you must recognise as $1$. Two lemmas turn it into $1^n$:
+Two new lemmas about powers:
 
-* `pow_mul : a ^ (m * n) = (a ^ m) ^ n`, so $(-1)^{2n} = ((-1)^2)^n$;
+* `pow_mul : a ^ (m * n) = (a ^ m) ^ n`;
 * `neg_one_sq : (-1) ^ 2 = 1`.
-
-Then `norm_num` simplifies `1 ^ n` to `1` and also pushes the casts such as `↑(2 * n + 1)`
-through the arithmetic. `ring` finishes.
 -/
 
 /-- $\sum_{i=0}^{2n-1} (-1)^i\, i = -n$. -/
 theorem alternating_sums_weighted (n : ℕ) :
     ∑ i ∈ Finset.range (2 * n), (-1 : ℤ) ^ i * i = -n := by
-  hint "Induct on `n`."
+  hint "Group the terms in pairs: each pair $(2k) - (2k+1)$ contributes $-1$."
+  hint (hidden := true) "So induct on `n`, as two levels ago. The base case is `rfl`."
+  hint (hidden := true) "Try `induction n with`, then `| zero => rfl` and `| succ n ih => ...`."
   induction n with
   | zero => rfl
   | succ n ih =>
-    hint "As before: rewrite `2 * (n + 1)` as `2 * n + 1 + 1`, peel off two terms, use `{ih}`."
+    hint "As before: write the sum as the sum over `range (2 * n)` plus two new terms."
+    hint (hidden := true) "Rewrite `2 * (n + 1)` as `2 * n + 1 + 1`, peel off two terms with
+    `Finset.sum_range_succ`, use `{ih}`."
     hint (hidden := true) "Try `rw [show 2 * (n + 1) = 2 * n + 1 + 1 by ring, Finset.sum_range_succ,
     Finset.sum_range_succ, {ih}]`."
     rw [show 2 * (n + 1) = 2 * n + 1 + 1 by ring, Finset.sum_range_succ, Finset.sum_range_succ, ih]
-    hint "Now rewrite the signs: `rw [pow_succ, pow_mul, neg_one_sq]`."
+    hint "The sign $(-1)^{2n}$ is really $1$."
+    hint (hidden := true) "`pow_succ`, `pow_mul` and `neg_one_sq` turn the signs into `1 ^ n`
+    and `1 ^ n * -1`."
+    hint (hidden := true) "Try `rw [pow_succ, pow_mul, neg_one_sq]`."
     rw [pow_succ, pow_mul, neg_one_sq]
-    hint "Let `norm_num` clean up `1 ^ n` and the casts, then `ring`."
+    hint "What is left is bookkeeping: `1 ^ n` and casts such as `↑(2 * n + 1)`."
+    hint (hidden := true) "Let `norm_num` clean up `1 ^ n` and the casts, then `ring`."
     norm_num
     ring
 

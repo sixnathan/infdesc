@@ -51,28 +51,36 @@ elements of $s$ to the same place.
 Here `Set.MapsTo f ↑s ↑t` means `∀ x, x ∈ s → f x ∈ t` (the arrows `↑` view the finsets as
 sets).
 
-The claim: among any 6 natural numbers, two leave the same remainder on division by 5. The
-pigeons are the numbers, the holes are the remainders $0, \ldots, 4$, i.e. `Finset.range 5`, and
-$f(x) = x \bmod 5$.
+The claim: among any 6 natural numbers, two leave the same remainder on division by 5.
 
-When you `apply` the lemma, tell Lean which `t` you mean by writing `(t := Finset.range 5)`.
+When you `apply` a lemma whose implicit argument Lean cannot guess from the goal, you can name it,
+as in `apply foo (t := u)`.
 -/
 
 /-- Among any six natural numbers, two have the same remainder modulo 5. -/
 theorem counting_pigeonhole (s : Finset ℕ) (h : s.card = 6) :
     ∃ x ∈ s, ∃ y ∈ s, x ≠ y ∧ x % 5 = y % 5 := by
-  hint "Apply the pigeonhole principle with the remainders as holes."
+  hint "This is a pigeonhole argument. What are the pigeons, and what are the holes?"
+  hint (hidden := true) "The pigeons are the numbers in `s`, the holes are the remainders
+  `0, …, 4`, i.e. `Finset.range 5`, and each number flies to `x % 5`. Apply the pigeonhole lemma,
+  naming `t`."
   hint (hidden := true) "Try `apply Finset.exists_ne_map_eq_of_card_lt_of_maps_to (t := Finset.range 5)`."
   apply Finset.exists_ne_map_eq_of_card_lt_of_maps_to (t := Finset.range 5)
-  · hint "First: there are fewer holes than pigeons. Rewrite the two sizes, then `norm_num`."
+  · hint "First: there are fewer holes than pigeons."
+    hint (hidden := true) "Rewrite the two sizes, then `norm_num`."
     hint (hidden := true) "Try `rw [Finset.card_range, {h}]` and then `norm_num`."
     rw [Finset.card_range, h]
     norm_num
-  · hint "Second: every pigeon lands in a hole. Introduce `x` and the fact that it is in `s`."
+  · hint "Second: every pigeon lands in a hole."
+    hint (hidden := true) "Introduce `x` and the fact that it is in `s`: `intro x hx`."
     intro x hx
-    hint "The goal says `x % 5` lies in `↑(Finset.range 5)`. Unfold that with
-    `simp only [Finset.coe_range, Set.mem_Iio]`; then it says `x % 5 < 5`."
+    hint "The goal says `x % 5` lies in `↑(Finset.range 5)`. Unfold that into an inequality."
+    hint (hidden := true) "`Finset.coe_range` and `Set.mem_Iio` do the unfolding, with
+    `simp only`."
+    hint (hidden := true) "Try `simp only [Finset.coe_range, Set.mem_Iio]`."
     simp only [Finset.coe_range, Set.mem_Iio]
+    hint "A remainder on division by 5 is less than 5."
+    hint (hidden := true) "`omega` knows about `%`."
     omega
 
 /-!

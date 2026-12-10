@@ -56,18 +56,23 @@ Use `(Nat.dvd_add_right h).mp` and `.mpr` to go each way.
 
 /-- $\gcd(bq + a, b) = \gcd(a, b)$. -/
 theorem division_euclid_step (a b q : ℕ) : Nat.gcd (b * q + a) b = Nat.gcd a b := by
-  hint "As before: `apply dvd_antisymm`, then `apply Nat.dvd_gcd` in each part."
+  hint "This is an equation between two gcds. You have seen how to prove those."
+  hint (hidden := true) "Show each side divides the other, and that a number divides a gcd by
+    showing it divides both arguments."
+  hint (hidden := true) "Try `apply dvd_antisymm`, then `apply Nat.dvd_gcd` in each part."
   apply dvd_antisymm
   · apply Nat.dvd_gcd
-    · hint "Let `d = Nat.gcd (b * q + a) b`. You know `d ∣ b * q + a` and `d ∣ b`; the second
-      gives `d ∣ b * q`, and then `Nat.dvd_add_right` strips off `b * q`."
+    · hint "Let `d = Nat.gcd (b * q + a) b`. What do you know `d` divides?"
+      hint (hidden := true) "You know `d ∣ b * q + a` and `d ∣ b`; the second gives `d ∣ b * q`,
+        and then `Nat.dvd_add_right` strips off `b * q`."
       hint (hidden := true) "`have h : Nat.gcd (b * q + a) b ∣ b * q := (Nat.gcd_dvd_right _ _).mul_right q`,
       then `exact (Nat.dvd_add_right h).mp (Nat.gcd_dvd_left _ _)`."
       have h : Nat.gcd (b * q + a) b ∣ b * q := (Nat.gcd_dvd_right _ _).mul_right q
       exact (Nat.dvd_add_right h).mp (Nat.gcd_dvd_left _ _)
     · exact Nat.gcd_dvd_right _ _
   · apply Nat.dvd_gcd
-    · hint "Now go the other way: `Nat.gcd a b` divides `b * q` and `a`, so it divides the sum."
+    · hint "Now go the other way. What do you know `Nat.gcd a b` divides?"
+      hint (hidden := true) "`Nat.gcd a b` divides `b * q` and `a`, so it divides the sum."
       hint (hidden := true) "`exact dvd_add ((Nat.gcd_dvd_right a b).mul_right q) (Nat.gcd_dvd_left a b)`."
       exact dvd_add ((Nat.gcd_dvd_right a b).mul_right q) (Nat.gcd_dvd_left a b)
     · exact Nat.gcd_dvd_right a b

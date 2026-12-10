@@ -45,9 +45,6 @@ disabled_tactics: field_simp
 $$\mathbb{P}[A \mid B] = \frac{\mathbb{P}[B \mid A]\,\mathbb{P}[A]}{\mathbb{P}[B]}.$$
 It is how evidence updates beliefs: from "how likely is a positive test if you are ill" to "how
 likely are you ill given a positive test".
-
-The proof: the numerator $\mathbb{P}[B \mid A]\,\mathbb{P}[A]$ is $\mathbb{P}[B \cap A]$, and
-$B \cap A = A \cap B$.
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -153,9 +150,12 @@ lemma condProb_mul {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (
 /-- Bayes's theorem. -/
 theorem probability_bayes {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (hA : prob A ≠ 0) :
     condProb A B = condProb B A * prob A / prob B := by
-  hint "Unfold `condProb`."
+  hint "Look inside `condProb`."
+  hint (hidden := true) "`unfold condProb`"
   unfold condProb
-  hint "Cancel `prob A` with `div_mul_cancel₀`, then swap the intersection with `Finset.inter_comm`."
+  hint "What does the numerator on the right simplify to? Compare it with the left."
+  hint (hidden := true) "Cancel `prob A` with `div_mul_cancel₀`, then swap the intersection with
+  `Finset.inter_comm`."
   hint (hidden := true) "Try `rw [div_mul_cancel₀ _ {hA}, Finset.inter_comm]`."
   rw [div_mul_cancel₀ _ hA, Finset.inter_comm]
 

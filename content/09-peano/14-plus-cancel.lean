@@ -49,12 +49,7 @@ Final challenge of the world: prove that addition can be **cancelled**.
 You are not allowed to translate to Lean's `+` this time (`plus_eq_add` is disabled). Do it
 from the axioms and the lemmas about `plus`.
 
-A plan: induct on `m`, and only then introduce the hypothesis.
-
-* Base case: rewrite the hypothesis with `zero_plus` (twice). Writing `rw [...] at h` rewrites
-  in `h` instead of the goal.
-* Step: in the hypothesis `plus (j + 1) n = plus (j + 1) k`, move the successors outside with
-  `succ_plus`. Then a Peano axiom strips them off, and the induction hypothesis applies.
+Writing `rw [...] at h` rewrites in a hypothesis `h` instead of the goal.
 -/
 
 /-- Addition built from the successor function, by recursion on the second argument:
@@ -91,23 +86,33 @@ lemma Peano.plus_eq_add (m n : ℕ) : plus m n = m + n := by
 
 /-- Addition is cancellative: if $m + n = m + k$ then $n = k$. -/
 theorem peano_plus_cancel (m n k : ℕ) : plus m n = plus m k → n = k := by
-  hint "Start with `induction m with | zero => ... | succ j ih => ...`, before introducing the
-    hypothesis."
+  hint "Which variable should you induct on? And should the hypothesis be introduced before or
+    after?"
+  hint (hidden := true) "Induct on `m`, and only then introduce the hypothesis: that way the
+    induction hypothesis is an implication you can use for the same `n` and `k`."
+  hint (hidden := true) "Try `induction m with | zero => ... | succ j ih => ...`."
   induction m with
   | zero =>
-    hint "Introduce the hypothesis with `intro h`, then simplify it with `zero_plus`."
+    hint "Introduce the hypothesis."
+    hint (hidden := true) "Try `intro h`."
     intro h
-    hint (hidden := true) "`rw [zero_plus, zero_plus] at h` and then `exact h`."
+    hint "Simplify `h : plus 0 n = plus 0 k`."
+    hint (hidden := true) "Rewrite `h` with `zero_plus`, twice."
+    hint (hidden := true) "Try `rw [zero_plus, zero_plus] at h` and then `exact h`."
     rw [zero_plus, zero_plus] at h
     exact h
   | succ j ih =>
-    hint "Here `ih : plus j n = plus j k → n = k`. Introduce the new hypothesis with `intro h`."
+    hint "Here `ih : plus j n = plus j k → n = k`. Introduce the new hypothesis."
+    hint (hidden := true) "Try `intro h`."
     intro h
-    hint "Move the successors out of the first argument: `rw [succ_plus, succ_plus] at h`."
+    hint "`h : plus (j + 1) n = plus (j + 1) k`. Which lemma deals with a successor in the first
+      argument?"
+    hint (hidden := true) "Move the successors outside with `succ_plus`, on both sides of `h`."
+    hint (hidden := true) "Try `rw [succ_plus, succ_plus] at h`."
     rw [succ_plus, succ_plus] at h
-    hint "Now `h : plus j n + 1 = plus j k + 1`. Which axiom removes the `+ 1`? Then feed the
-      result to `ih`."
-    hint (hidden := true) "`exact ih (Nat.succ.inj h)`"
+    hint "Now `h : plus j n + 1 = plus j k + 1`. Which axiom removes the `+ 1`?"
+    hint (hidden := true) "`Nat.succ.inj h : plus j n = plus j k`, which is what `ih` needs."
+    hint (hidden := true) "Try `exact ih (Nat.succ.inj h)`."
     exact ih (Nat.succ.inj h)
 
 /-!

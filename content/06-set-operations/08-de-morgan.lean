@@ -43,21 +43,31 @@ disabled_tactics: simp tauto
 # Intro
 
 De Morgan's laws in logic say `¬(p ∨ q) ↔ ¬p ∧ ¬q` and `¬(p ∧ q) ↔ ¬p ∨ ¬q`. Each gives a law
-for sets. Prove the first one by hand: it's good practice with `∨`, `∧` and `¬` all at once.
+for sets. Here is the first one, to be proved by hand: it's good practice with `∨`, `∧` and `¬`
+all at once.
 -/
 
 /-- De Morgan: $(A \cup B)^c = A^c \cap B^c$. -/
 theorem setops_compl_union {α : Type} (A B : Set α) : (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ := by
-  hint "Start with `ext x`."
+  hint "How do you prove two sets are equal?"
+  hint (hidden := true) "`ext x`."
   ext x
-  hint "Unfold everything: `rw [Set.mem_compl_iff, Set.mem_inter_iff, Set.mem_compl_iff,
+  hint "Unfold every membership."
+  hint (hidden := true) "You need `Set.mem_compl_iff` (three times), `Set.mem_inter_iff` and
+    `Set.mem_union`."
+  hint (hidden := true) "`rw [Set.mem_compl_iff, Set.mem_inter_iff, Set.mem_compl_iff,
     Set.mem_compl_iff, Set.mem_union]`."
   rw [Set.mem_compl_iff, Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_compl_iff, Set.mem_union]
+  hint "Two directions."
+  hint (hidden := true) "`constructor`."
   constructor
-  · hint "Assume `h : ¬(x ∈ A ∨ x ∈ B)`. For `x ∉ A`, assume `x ∈ A` and contradict `h`."
+  · hint "Assume the left side. What do you then need to show?"
+    hint (hidden := true) "`intro h`, then `constructor` for the two halves. For `x ∉ A`, assume
+      `x ∈ A` and contradict `h`."
     intro h
     constructor
     · intro ha
+      hint "The goal is `False`. Which hypothesis could produce it?"
       hint (hidden := true) "`left` would prove `x ∈ A ∨ x ∈ B` from `ha`. So: `exact h (Or.inl ha)`,
         or `apply h` then `left` then `exact ha`."
       apply h
@@ -67,8 +77,10 @@ theorem setops_compl_union {α : Type} (A B : Set α) : (A ∪ B)ᶜ = Aᶜ ∩ 
       apply h
       right
       exact hb
-  · hint "Assume both `x ∉ A` and `x ∉ B` (`rintro ⟨hna, hnb⟩`), then assume `x ∈ A ∨ x ∈ B`
-      and split into cases."
+  · hint "What do you get to assume here, and what does `¬` let you assume too?"
+    hint (hidden := true) "Assume both `x ∉ A` and `x ∉ B`, then assume `x ∈ A ∨ x ∈ B` and split
+      into cases."
+    hint (hidden := true) "`rintro ⟨hna, hnb⟩ h` then `rcases h with ha | hb`."
     rintro ⟨hna, hnb⟩ h
     rcases h with ha | hb
     · exact hna ha

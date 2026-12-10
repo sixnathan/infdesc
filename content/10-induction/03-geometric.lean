@@ -45,9 +45,7 @@ we avoid it and prove
 
 $$\sum_{i=0}^{n-1} 2^i + 1 = 2^n.$$
 
-Sometimes the induction hypothesis doesn't appear as a neat subterm you can `rw`. Then hand it
-to `linarith`, which combines hypotheses linearly. It needs to know that
-`2 ^ (k + 1) = 2 ^ k * 2`; that is
+New theorem:
 
     pow_succ a n : a ^ (n + 1) = a ^ n * a
 -/
@@ -65,19 +63,25 @@ open Nat
 
 /-- For every $n$: $\sum_{i=0}^{n-1} 2^i + 1 = 2^n$. -/
 theorem induction_geometric (n : ℕ) : sumBelow (fun i => 2 ^ i) n + 1 = 2 ^ n := by
-  hint "Induction on `n`."
+  hint "The statement is about every natural number `n`."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint (hidden := true) "`rw [sumBelow_zero]` and then `ring`."
+    hint "The left side contains an empty sum."
+    hint (hidden := true) "Try `rw [sumBelow_zero]` and then `ring`."
     rw [sumBelow_zero]
     ring
   | succ k ih =>
-    hint "Peel off the last term with `sumBelow_succ`, and rewrite `2 ^ (k + 1)` with
-      `pow_succ`."
+    hint "Unfold both sides of the goal one step."
+    hint (hidden := true) "Peel off the last term with `sumBelow_succ`, and rewrite
+      `2 ^ (k + 1)` with `pow_succ`."
+    hint (hidden := true) "Try `rw [sumBelow_succ, pow_succ]`."
     rw [sumBelow_succ, pow_succ]
-    hint "Now `ih : sumBelow (fun i => 2 ^ i) k + 1 = 2 ^ k` isn't literally inside the goal, but the
-      goal follows from it by linear arithmetic."
-    hint (hidden := true) "`linarith`"
+    hint "`ih : sumBelow (fun i => 2 ^ i) k + 1 = 2 ^ k` isn't literally inside the goal, so
+      `rw [ih]` won't work. Can the goal still follow from it?"
+    hint (hidden := true) "The goal follows from `ih` by linear arithmetic, treating
+      `sumBelow …` and `2 ^ k` as unknowns."
+    hint (hidden := true) "Try `linarith`."
     linarith
 
 /-!

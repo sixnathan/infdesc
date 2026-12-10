@@ -49,15 +49,8 @@ the real numbers, in the form of the monotone convergence theorem:
 * `monotone_convergence s B hmono hbdd : ∃ L, ConvergesTo s L` for `hmono : ∀ n, s n ≤ s (n + 1)`
   and `hbdd : ∀ n, s n ≤ B`.
 
-**Plan.** Apply it to the partial sums of `a`, with bound `M`.
-
-1. *Increasing*: as in the level *Non-negative terms*.
-2. *Bounded by M*: $\sum_{k<n} a_k \le \sum_{k<n} b_k \le M$. The first step is term-by-term
-   comparison; the second is `le_limit_of_monotone` (previous level) applied to the partial sums
-   of `b`, which are increasing because $b_k \ge a_k \ge 0$.
-
-`le_limit_of_monotone` wants the general form `∀ m n, m ≤ n → s m ≤ s n`. To get it from the
-step-by-step form, use
+The previous level is available as `le_limit_of_monotone`. It wants an increasing sequence in
+the general form `∀ m n, m ≤ n → s m ≤ s n`. To get that from the step-by-step form, use
 
 * `monotone_nat_of_le_succ hstep hmn : s m ≤ s n` for `hstep : ∀ n, s n ≤ s (n + 1)` and
   `hmn : m ≤ n`.
@@ -95,23 +88,30 @@ theorem le_limit_of_monotone (s : ℕ → ℝ) (L : ℝ) (hmono : ∀ m n, m ≤
 $\sum a_k$ converges. -/
 theorem series_comparison_test (a b : ℕ → ℝ) (M : ℝ) (ha : ∀ k, 0 ≤ a k) (hab : ∀ k, a k ≤ b k)
     (hb : ConvergesTo (partialSum b) M) : ∃ L, ConvergesTo (partialSum a) L := by
-  hint "Reduce to the monotone convergence theorem: `apply monotone_convergence (partialSum a) M`."
+  hint "Plan: apply the monotone convergence theorem to the partial sums of `a`, with bound `M`."
+  hint (hidden := true) "`apply monotone_convergence (partialSum a) M`"
   apply monotone_convergence (partialSum a) M
-  · hint "First goal: the partial sums of `a` increase. `intro n`, `unfold partialSum`,
-    `rw [Finset.sum_range_succ_comm]`, then use `{ha} n`."
+  · hint "First goal: the partial sums of `a` increase. You did this in *Non-negative terms*."
+    hint (hidden := true) "`intro n`, `unfold partialSum`, `rw [Finset.sum_range_succ_comm]`, then
+    use `{ha} n` and `linarith`."
     intro n
     unfold partialSum
     rw [Finset.sum_range_succ_comm]
     have := ha n
     linarith
-  · hint "Second goal: every partial sum of `a` is at most `M`. `intro n`, then collect the facts."
+  · hint "Second goal: every partial sum of `a` is at most `M`. Find something in between."
+    hint (hidden := true) "`∑ a ≤ ∑ b ≤ M`: the first step is term-by-term comparison, the second
+    is `le_limit_of_monotone` applied to the partial sums of `b`. Start with `intro n`."
     intro n
-    hint "Compare with `b` term by term:
-    `have h1 : partialSum a n ≤ partialSum b n := Finset.sum_le_sum (fun k _ => {hab} k)`."
+    hint "First compare the partial sums of `a` and `b`."
+    hint (hidden := true) "Compare term by term with `Finset.sum_le_sum`."
+    hint (hidden := true) "`have h1 : partialSum a n ≤ partialSum b n := Finset.sum_le_sum (fun k _ => {hab} k)`"
     have h1 : partialSum a n ≤ partialSum b n := Finset.sum_le_sum (fun k _ => hab k)
-    hint "Now show the partial sums of `b` increase one step at a time:
-    `have hstep : ∀ m, partialSum b m ≤ partialSum b (m + 1) := by` …"
+    hint "To use `le_limit_of_monotone` on `b`, you need its partial sums to increase. Why do they?"
+    hint (hidden := true) "Because `b k ≥ a k ≥ 0`. Show it one step at a time first."
+    hint (hidden := true) "`have hstep : ∀ m, partialSum b m ≤ partialSum b (m + 1) := by` …"
     have hstep : ∀ m, partialSum b m ≤ partialSum b (m + 1) := by
+      hint "As in the first goal, but with `b`."
       hint (hidden := true) "`intro m`, `unfold partialSum`, `rw [Finset.sum_range_succ_comm]`, then
       `have := {ha} m`, `have := {hab} m` and `linarith`."
       intro m
@@ -120,12 +120,14 @@ theorem series_comparison_test (a b : ℕ → ℝ) (M : ℝ) (ha : ∀ k, 0 ≤ 
       have := ha m
       have := hab m
       linarith
-    hint "Upgrade to the general form:
-    `have hmono : ∀ i j, i ≤ j → partialSum b i ≤ partialSum b j := fun i j hij => monotone_nat_of_le_succ {hstep} hij`."
+    hint "`le_limit_of_monotone` wants the general form of *increasing*."
+    hint (hidden := true) "Upgrade `{hstep}` with `monotone_nat_of_le_succ`."
+    hint (hidden := true) "`have hmono : ∀ i j, i ≤ j → partialSum b i ≤ partialSum b j := fun i j hij => monotone_nat_of_le_succ {hstep} hij`"
     have hmono : ∀ i j, i ≤ j → partialSum b i ≤ partialSum b j :=
       fun i j hij => monotone_nat_of_le_succ hstep hij
-    hint "Finally the limit bounds the partial sums of `b`:
-    `have h2 := le_limit_of_monotone (partialSum b) M {hmono} {hb} n`, then `linarith`."
+    hint "Now the limit `M` bounds the partial sums of `b`."
+    hint (hidden := true) "`have h2 := le_limit_of_monotone (partialSum b) M {hmono} {hb} n`, then
+    `linarith`."
     have h2 := le_limit_of_monotone (partialSum b) M hmono hb n
     linarith
 

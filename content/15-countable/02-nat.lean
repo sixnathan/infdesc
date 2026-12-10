@@ -40,17 +40,21 @@ blocked_theorems: instCountableNat Encodable.countable Countable.of_linearOrder_
 
 # Intro
 
-The simplest countable infinite set is `ℕ` itself: label each `n` by `n`. The labelling function
-is the identity `id : ℕ → ℕ`, `id n = n`, and the identity is certainly injective.
+The simplest countable infinite set is `ℕ` itself. Lean's identity function is
+`id : ℕ → ℕ`, with `id n = n`.
 -/
 
 /-- $\mathbb{N}$ is countable. -/
 theorem countable_nat : Countable ℕ := by
-  hint "Unfold with `rw [countable_iff_exists_injective]`."
+  hint "Start by unfolding what `Countable` means."
+  hint (hidden := true) "Try `rw [countable_iff_exists_injective]`."
   rw [countable_iff_exists_injective]
-  hint "Use the identity function: `use id`."
+  hint "Which labelling of the natural numbers is obviously injective?"
+  hint (hidden := true) "Label each `n` by `n` itself, using the identity function `id`."
+  hint (hidden := true) "Try `use id`."
   use id
-  hint "To prove injectivity, take `a` and `b` with `id a = id b`: `intro a b h`."
+  hint "Injectivity is a `∀`: take two inputs with the same image."
+  hint (hidden := true) "Try `intro a b h`."
   intro a b h
   hint (hidden := true) "`id a` is just `a`, so `h` already says `a = b`: `exact h`."
   exact h

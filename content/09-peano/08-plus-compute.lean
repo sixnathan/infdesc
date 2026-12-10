@@ -56,8 +56,8 @@ They are available as theorems:
 
 (Their full names are `Peano.plus_zero` and `Peano.plus_succ`; the short names work here.)
 
-Let's check that two plus two is four. Lean understands `2` as `1 + 1` when a rewrite needs
-it, so `rw [plus_succ]` can rewrite `plus 2 2` as `plus 2 1 + 1`.
+Let's check that two plus two is four. Lean understands a numeral like `3` as `2 + 1` when a
+rewrite needs it, so `rw [plus_succ]` can rewrite `plus m 3` as `plus m 2 + 1`.
 -/
 
 /-- Addition built from the successor function, by recursion on the second argument:
@@ -74,12 +74,15 @@ open Peano
 
 /-- Using only the recursive definition: $2 + 2 = 4$. -/
 theorem peano_plus_compute : plus 2 2 = 4 := by
-  hint "Unwind the second argument with `rw [plus_succ]`, as often as you can."
+  hint "Which of the two equations applies to `plus 2 2`?"
+  hint (hidden := true) "The second argument `2` is `1 + 1`, so `plus_succ` unwinds it."
+  hint (hidden := true) "Try `rw [plus_succ]`."
   rw [plus_succ]
-  hint "Again: `rw [plus_succ]`."
+  hint "Keep unwinding the second argument."
+  hint (hidden := true) "Try `rw [plus_succ]` again."
   rw [plus_succ]
   hint "Now the second argument is `0`. Which equation handles that?"
-  hint (hidden := true) "`rw [plus_zero]`"
+  hint (hidden := true) "Try `rw [plus_zero]`."
   rw [plus_zero]
 
 /-!

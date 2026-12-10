@@ -42,9 +42,7 @@ disabled_tactics: simp decide norm_num
 # Intro
 
 The final fact of this world: reversing a list twice gives back the list. It sounds obvious, but
-the proof needs everything built so far. In the inductive step, `reverse_append` splits the
-reverse of `rev(xs) ++ [x]`, the induction hypothesis handles `rev(rev(xs))`, and what is left
-computes by `rfl`.
+the proof needs everything built so far.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -125,14 +123,20 @@ lemma MyList.reverse_append {α : Type} (xs ys : MyList α) :
 
 /-- Reversing a list twice gives the original list. -/
 theorem inductive_sets_reverse_reverse {α : Type} (xs : MyList α) : xs.reverse.reverse = xs := by
-  hint "Induct on `xs`."
+  hint "Which list should you induct on? Look at which argument the functions recurse on."
+  hint (hidden := true) "Induct on `xs`."
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-    hint "Unfold the inner `reverse` and split with `MyList.reverse_append`."
+    hint "Unfolding the inner `reverse` gives the reverse of an `append`. Which inventory item
+    handles that?"
+    hint (hidden := true) "Unfold the inner `reverse`, split with `MyList.reverse_append`, and use
+    the induction hypothesis for `rev(rev(xs))`."
     hint (hidden := true) "Try `rw [MyList.reverse, MyList.reverse_append, {ih}]`."
     rw [MyList.reverse, MyList.reverse_append, ih]
-    hint "The goal is `(cons x nil).reverse.append xs = cons x xs`. Lean can compute the left side: `rfl`."
+    hint "The goal is `(cons x nil).reverse.append xs = cons x xs`. Nothing about `xs` needs to be
+    known to compute the left side."
+    hint (hidden := true) "Lean can compute the left side: `rfl`."
     rfl
 
 /-!

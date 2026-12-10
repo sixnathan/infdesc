@@ -43,10 +43,8 @@ disabled_tactics: simp norm_num field_simp
 
 If $A$ and $B$ cannot happen together (they are **disjoint**), then
 $$\mathbb{P}[A \cup B] = \mathbb{P}[A] + \mathbb{P}[B].$$
-This is the sum principle from the counting world, divided by $|\Omega|$.
-
-Plan: unfold `prob`, apply `Finset.card_union_of_disjoint h`, use `push_cast` to turn
-`↑(A.card + B.card)` into `↑A.card + ↑B.card`, and finish with
+This is the sum principle from the counting world, divided by $|\Omega|$. A new lemma for
+splitting a fraction:
 
     add_div : (a + b) / c = a / c + b / c
 -/
@@ -84,13 +82,16 @@ lemma prob_le_one {Ω : Type} [Fintype Ω] (A : Finset Ω) : prob A ≤ 1 := by
 /-- If $A$ and $B$ are disjoint then $\mathbb{P}[A \cup B] = \mathbb{P}[A] + \mathbb{P}[B]$. -/
 theorem probability_disjoint_union {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (h : Disjoint A B) :
     prob (A ∪ B) = prob A + prob B := by
-  hint "Unfold `prob` and use the sum principle `Finset.card_union_of_disjoint {h}`."
+  hint "Look inside `prob`. How many outcomes does `A ∪ B` have?"
+  hint (hidden := true) "Unfold `prob` and use the sum principle `Finset.card_union_of_disjoint {h}`."
   hint (hidden := true) "Try `unfold prob` then `rw [Finset.card_union_of_disjoint {h}]`."
   unfold prob
   rw [Finset.card_union_of_disjoint h]
-  hint "Push the cast inside the sum with `push_cast`."
+  hint "The cast `↑(A.card + B.card)` is in the way."
+  hint (hidden := true) "Push the cast inside the sum with `push_cast`."
   push_cast
-  hint "Split the fraction with `rw [add_div]`."
+  hint "Now split the fraction."
+  hint (hidden := true) "`rw [add_div]`"
   rw [add_div]
 
 /-!

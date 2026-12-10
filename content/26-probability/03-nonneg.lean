@@ -42,9 +42,9 @@ disabled_tactics: simp norm_num field_simp
 # Intro
 
 A probability is a number of outcomes divided by a number of outcomes, so it can't be
-negative. After unfolding `prob`, the goal is `0 ≤ ↑A.card / ↑(Fintype.card Ω)`. The tactic
-`positivity` proves goals of the form `0 ≤ e` or `0 < e` by looking at how `e` is built: a cast
-of a natural number is nonnegative, and so is a quotient of nonnegatives.
+negative. The tactic `positivity` proves goals of the form `0 ≤ e` or `0 < e` by looking at how
+`e` is built: for instance, a cast of a natural number is nonnegative, and so is a quotient of
+nonnegatives.
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -67,7 +67,8 @@ lemma prob_empty {Ω : Type} [Fintype Ω] : prob (∅ : Finset Ω) = 0 := by
 
 /-- For every event $A$, $0 \le \mathbb{P}[A]$. -/
 theorem probability_nonneg {Ω : Type} [Fintype Ω] (A : Finset Ω) : 0 ≤ prob A := by
-  hint "Unfold `prob` and call `positivity`."
+  hint "Write the probability as the fraction it is. How is that fraction built?"
+  hint (hidden := true) "Unfold `prob` and call `positivity`."
   unfold prob
   positivity
 

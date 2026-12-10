@@ -54,12 +54,15 @@ produces two goals: one with `hp : p`, and one with `hp : ¬p`.
 
 /-- If $q$ follows from $p$ and also from $\neg p$, then $q$ is true. -/
 theorem propositional_by_cases (p q : Prop) (h1 : p → q) (h2 : ¬p → q) : q := by
-  hint "Split into two cases: `p` is true, or `p` is false."
+  hint "Each hypothesis needs something about `p` before it gives `q`. What do you know about `p`?"
+  hint (hidden := true) "Split into two cases: `p` is true, or `p` is false."
   hint (hidden := true) "Try `by_cases hp : p`."
   by_cases hp : p
-  · hint (hidden := true) "Try `exact h1 hp`."
+  · hint "Which hypothesis applies in this case?"
+    hint (hidden := true) "Try `exact h1 hp`."
     exact h1 hp
-  · hint (hidden := true) "Try `exact h2 hp`."
+  · hint "Which hypothesis applies in this case?"
+    hint (hidden := true) "Try `exact h2 hp`."
     exact h2 hp
 
 /-!

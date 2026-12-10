@@ -42,17 +42,18 @@ disabled_tactics: simp
 
 # Intro
 
-Composition is associative: `(h ∘ g) ∘ f` and `h ∘ (g ∘ f)` both send `x` to `h (g (f x))`.
-After `funext x`, both sides unfold to the same thing by definition, so `rfl` finishes. (If you
-want to *see* that, call `dsimp` first.)
+Composition is associative: `(h ∘ g) ∘ f` and `h ∘ (g ∘ f)` are the same function.
 -/
 
 /-- $(h \circ g) \circ f = h \circ (g \circ f)$. -/
 theorem functions_comp_assoc {W X Y Z : Type} (f : W → X) (g : X → Y) (h : Y → Z) :
     (h ∘ g) ∘ f = h ∘ (g ∘ f) := by
-  hint "`funext x` first."
+  hint "Two functions are equal. How do you start?"
+  hint (hidden := true) "`funext x`."
   funext x
-  hint "Both sides are `h (g (f x))` by definition. `rfl`."
+  hint "What does each side send `x` to? (`dsimp` will show you.)"
+  hint (hidden := true) "Both sides are `h (g (f x))` by definition."
+  hint (hidden := true) "`rfl`."
   rfl
 
 /-!

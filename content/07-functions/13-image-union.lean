@@ -42,29 +42,39 @@ disabled_tactics: simp
 
 # Intro
 
-Images preserve unions. Expect a proof by cases in each direction.
+Images preserve unions.
 -/
 
 /-- $f[A \cup B] = f[A] \cup f[B]$. -/
 theorem functions_image_union {X Y : Type} (f : X → Y) (A B : Set X) :
     f '' (A ∪ B) = f '' A ∪ f '' B := by
-  hint "`ext y` and `constructor`."
+  hint "How do you prove two sets are equal?"
+  hint (hidden := true) "`ext y` and `constructor`."
   ext y
   constructor
-  · hint "Unpack: `rintro ⟨x, hx, rfl⟩`, then split `hx` with `rcases hx with ha | hb`."
+  · hint "Unpack the element of the image. Where can its input come from?"
+    hint (hidden := true) "Unpack with `rintro` and `rfl`, then split `hx` into cases."
+    hint (hidden := true) "`rintro ⟨x, hx, rfl⟩`, then `rcases hx with ha | hb`."
     rintro ⟨x, hx, rfl⟩
     rcases hx with ha | hb
-    · hint (hidden := true) "`left` then `exact ⟨x, ha, rfl⟩`."
+    · hint "Which side of the union is `f x` in?"
+      hint (hidden := true) "`left` then `exact ⟨x, ha, rfl⟩`."
       left
       exact ⟨x, ha, rfl⟩
-    · right
+    · hint "And here?"
+      hint (hidden := true) "`right` then `exact ⟨x, hb, rfl⟩`."
+      right
       exact ⟨x, hb, rfl⟩
-  · hint "Now `y` is in one of two images: `rintro (⟨x, ha, rfl⟩ | ⟨x, hb, rfl⟩)` splits the
-      cases and unpacks them in one step."
+  · hint "Now `y` is in one of two images. Can you split and unpack in one step?"
+    hint (hidden := true) "`rintro` accepts `|` patterns inside brackets."
+    hint (hidden := true) "`rintro (⟨x, ha, rfl⟩ | ⟨x, hb, rfl⟩)`."
     rintro (⟨x, ha, rfl⟩ | ⟨x, hb, rfl⟩)
-    · hint (hidden := true) "`exact ⟨x, Or.inl ha, rfl⟩`, or `use x`, `constructor`, `left`, ..."
+    · hint "What witness, and why is it in `A ∪ B`?"
+      hint (hidden := true) "`exact ⟨x, Or.inl ha, rfl⟩`, or `use x`, `constructor`, `left`, ..."
       exact ⟨x, Or.inl ha, rfl⟩
-    · exact ⟨x, Or.inr hb, rfl⟩
+    · hint "Same again, on the other side."
+      hint (hidden := true) "`exact ⟨x, Or.inr hb, rfl⟩`."
+      exact ⟨x, Or.inr hb, rfl⟩
 
 /-!
 # Conclusion

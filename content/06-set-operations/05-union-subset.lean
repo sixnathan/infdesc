@@ -42,20 +42,28 @@ disabled_tactics: simp
 
 # Intro
 
-*Using* a hypothesis `hx : x ∈ A ∪ B` means a proof by cases: either `x ∈ A` or `x ∈ B`, and you
-must handle both. That's `rcases hx with ha | hb` (or `obtain ha | hb := hx`).
+If two sets both lie inside `C`, so does their union.
+
+*Using* a hypothesis `h : x ∈ S ∪ T` means a proof by cases: either `x ∈ S` or `x ∈ T`, and you
+must handle both. Since membership of a union is an `∨`, you can split it with `rcases` or
+`obtain` as in Chapter 1.
 -/
 
 /-- If $A \subseteq C$ and $B \subseteq C$, then $A \cup B \subseteq C$. -/
 theorem setops_union_subset {α : Type} (A B C : Set α) (hA : A ⊆ C) (hB : B ⊆ C) :
     A ∪ B ⊆ C := by
-  hint "Take an element of `A ∪ B`."
+  hint "What does `⊆` ask you to do?"
+  hint (hidden := true) "Take an element of `A ∪ B`: `intro x hx`."
   intro x hx
-  hint "Split into the two cases with `rcases hx with ha | hb`."
+  hint "What do you know about `x`? Can you split it into cases?"
+  hint (hidden := true) "`hx` is an `∨`. Split it into the two cases."
+  hint (hidden := true) "`rcases hx with ha | hb`."
   rcases hx with ha | hb
-  · hint (hidden := true) "`exact hA ha`."
+  · hint "Which hypothesis gets you from `A` into `C`?"
+    hint (hidden := true) "`hA : A ⊆ C` can be applied to `ha`: `exact hA ha`."
     exact hA ha
-  · hint (hidden := true) "`exact hB hb`."
+  · hint "And from `B` into `C`?"
+    hint (hidden := true) "`exact hB hb`."
     exact hB hb
 
 /-!

@@ -48,9 +48,12 @@ Chapter 2: implication between properties is containment between sets.
 theorem sets_subset_of_imp {α : Type} (P Q : α → Prop) (h : ∀ x, P x → Q x) :
     {x | P x} ⊆ {x | Q x} := by
   hint "Take an element of the left-hand set."
+  hint (hidden := true) "Try `intro x hx`."
   intro x hx
-  hint "Unfold both memberships with `rw [Set.mem_ofPred_eq] at hx ⊢`, then use `h`."
+  hint "What do the memberships in `hx` and in the goal mean?"
+  hint (hidden := true) "Unfold both memberships with `rw [Set.mem_ofPred_eq] at hx ⊢`."
   rw [Set.mem_ofPred_eq] at hx ⊢
+  hint "Which hypothesis turns `P x` into `Q x`?"
   hint (hidden := true) "`h x` is a proof of `P x → Q x`. Try `exact h x hx`."
   exact h x hx
 

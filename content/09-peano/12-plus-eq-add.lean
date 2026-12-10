@@ -41,13 +41,12 @@ disabled_tactics: omega decide norm_num linarith nlinarith positivity simp
 # Intro
 
 Lean's own `+` on `ℕ` is defined by the very same recursion as `plus`. So the two should
-agree, and induction proves it:
+agree:
 
     plus m n = m + n
 
-In each case, after rewriting, you'll be left with a goal whose two sides are equal **by
-definition** of Lean's `+`, such as `m = m + 0`. `rfl` checks such goals: it unfolds the
-definitions until both sides look the same.
+When the two sides of a goal are equal **by definition** of Lean's `+`, such as `a = a + 0`,
+`rfl` checks it: it unfolds the definitions until both sides look the same.
 -/
 
 /-- Addition built from the successor function, by recursion on the second argument:
@@ -64,17 +63,21 @@ open Peano
 
 /-- The recursive `plus` agrees with Lean's addition on `ℕ`. -/
 theorem Peano.plus_eq_add (m n : ℕ) : plus m n = m + n := by
-  hint "Induction on `n`."
+  hint "Both additions recurse on their second argument."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint "Rewrite with `plus_zero`; what is left holds by definition, so `rfl` closes it."
-    hint (hidden := true) "`rw [plus_zero]` and then `rfl`."
+    hint "Simplify the left side with one of the equations for `plus`."
+    hint (hidden := true) "Rewrite with `plus_zero`; what is left, `m = m + 0`, holds by
+      definition."
+    hint (hidden := true) "Try `rw [plus_zero]` and then `rfl`."
     rw [plus_zero]
     rfl
   | succ k ih =>
-    hint "Unwind with `plus_succ` and use `ih`. The remaining goal `m + k + 1 = m + (k + 1)`
-      holds by definition of `+`."
-    hint (hidden := true) "`rw [plus_succ, ih]` and then `rfl`."
+    hint "Unwind the left side and use the induction hypothesis."
+    hint (hidden := true) "After `plus_succ` and `ih`, the remaining goal
+      `m + k + 1 = m + (k + 1)` holds by definition of `+`."
+    hint (hidden := true) "Try `rw [plus_succ, ih]` and then `rfl`."
     rw [plus_succ, ih]
     rfl
 

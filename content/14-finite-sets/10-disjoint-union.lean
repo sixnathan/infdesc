@@ -52,9 +52,12 @@ This is the *addition principle* of counting.
 /-- If $s$ and $t$ are disjoint with $|s| = 3$ and $|t| = 4$, then $|s \cup t| = 7$. -/
 theorem finite_sets_disjoint_union (s t : Finset ℕ) (h : Disjoint s t) (hs : s.card = 3)
     (ht : t.card = 4) : (s ∪ t).card = 7 := by
-  hint "Rewrite the size of the union with `rw [Finset.card_union_of_disjoint h]`."
+  hint "The sets are disjoint. What does that tell you about the size of their union?"
+  hint (hidden := true) "Rewrite with `Finset.card_union_of_disjoint h`."
+  hint (hidden := true) "Try `rw [Finset.card_union_of_disjoint h]`."
   rw [Finset.card_union_of_disjoint h]
-  hint (hidden := true) "Now `rw [hs, ht]` finishes the job."
+  hint "Substitute the sizes you know."
+  hint (hidden := true) "Try `rw [hs, ht]`."
   rw [hs, ht]
 
 /-!

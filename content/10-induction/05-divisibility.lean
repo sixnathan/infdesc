@@ -42,30 +42,35 @@ disabled_tactics: decide omega
 
 Induction can prove divisibility facts too. **Claim.** $3 \mid n^3 + 2n$ for every $n$.
 
-Step: if $k^3 + 2k = 3c$, then
-$(k+1)^3 + 2(k+1) = (k^3 + 2k) + 3(k^2 + k + 1) = 3(c + k^2 + k + 1)$.
-
-Recall that `a ∣ b` (type `∣` as `\mid`) means there is a `c` with `b = a * c`. So you can
-take apart the hypothesis with `obtain ⟨c, hc⟩ := ih`, and prove the goal with `use`.
+Recall that `a ∣ b` (type `∣` as `\mid`) means there is a `c` with `b = a * c`. So a
+hypothesis `h : a ∣ b` can be taken apart with `obtain`, and a goal `a ∣ b` proved with
+`use`.
 -/
 
 open Nat
 
 /-- For every natural number $n$, $3$ divides $n^3 + 2n$. -/
 theorem induction_divisibility (n : ℕ) : 3 ∣ n ^ 3 + 2 * n := by
-  hint "Induction on `n`."
+  hint "The claim is about every natural number `n`."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint "`0 ^ 3 + 2 * 0` is `0`, and `3 ∣ 0`. `norm_num` can check this."
+    hint "`0 ^ 3 + 2 * 0` is `0`."
+    hint (hidden := true) "`3 ∣ 0`, and `norm_num` can check this."
+    hint (hidden := true) "Try `norm_num`."
     norm_num
   | succ k ih =>
-    hint "Unpack the hypothesis: `obtain ⟨c, hc⟩ := ih`."
+    hint "What does `ih` give you?"
+    hint (hidden := true) "`ih : 3 ∣ k ^ 3 + 2 * k` gives a `c` with `k ^ 3 + 2 * k = 3 * c`."
+    hint (hidden := true) "Try `obtain ⟨c, hc⟩ := ih`."
     obtain ⟨c, hc⟩ := ih
     hint "Which multiple of `3` is `(k + 1) ^ 3 + 2 * (k + 1)`? Expand it and compare with `hc`."
-    hint (hidden := true) "`use c + k ^ 2 + k + 1`"
+    hint (hidden := true) "`(k + 1) ^ 3 + 2 * (k + 1) = (k ^ 3 + 2 * k) + 3 * (k ^ 2 + k + 1)`."
+    hint (hidden := true) "Try `use c + k ^ 2 + k + 1`."
     use c + k ^ 2 + k + 1
-    hint "This follows from `hc` linearly (treating `k ^ 3` and `k ^ 2` as unknowns)."
-    hint (hidden := true) "`linarith`"
+    hint "How does the goal follow from `hc`?"
+    hint (hidden := true) "Linearly, treating `k ^ 3` and `k ^ 2` as unknowns."
+    hint (hidden := true) "Try `linarith`."
     linarith
 
 /-!

@@ -51,14 +51,19 @@ turns the goal `A = ∅` into exactly that, when you rewrite with it.
 
 /-- No object has a property and also fails to have it: $\{x \mid P(x) \wedge \neg P(x)\} = \varnothing$. -/
 theorem sets_eq_empty {α : Type} (P : α → Prop) : {x | P x ∧ ¬P x} = ∅ := by
-  hint "Rewrite the goal into a statement about elements:
-    `rw [Set.eq_empty_iff_forall_notMem]`."
+  hint "Can you turn the goal into a statement about elements? Which new theorem does that?"
+  hint (hidden := true) "Try `rw [Set.eq_empty_iff_forall_notMem]`."
   rw [Set.eq_empty_iff_forall_notMem]
   hint "`x ∉ A` means `x ∈ A → False`. Introduce `x` and the membership."
+  hint (hidden := true) "Try `intro x hx`."
   intro x hx
+  hint "What does `hx` say? Unfold it."
+  hint (hidden := true) "Try `rw [Set.mem_ofPred_eq] at hx`."
   rw [Set.mem_ofPred_eq] at hx
   hint "Now `hx` says `P x ∧ ¬P x`. Take it apart and find the contradiction."
+  hint (hidden := true) "Try `obtain ⟨hP, hnP⟩ := hx`."
   obtain ⟨hP, hnP⟩ := hx
+  hint "Which two hypotheses contradict each other?"
   hint (hidden := true) "`hnP hP` is a proof of `False`: `exact hnP hP`."
   exact hnP hP
 

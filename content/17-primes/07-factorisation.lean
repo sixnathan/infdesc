@@ -54,20 +54,22 @@ We record a factorisation as a *list* of primes `[p₁, p₂, …, pₖ]`, whose
 - `Nat.exists_prime_and_dvd : n ≠ 1 → ∃ p, Nat.Prime p ∧ p ∣ n`: every number other than `1`
   has a prime factor. (You proved the case `n ≥ 2` by strong induction in the Strong
   induction world.)
-
-Proof by strong induction: if `n = 1` use the empty list; otherwise pick a prime factor `p`,
-write `n = p * k` with `k < n`, factorise `k`, and put `p` in front.
 -/
 
 /-- Every $n \ge 1$ is a product of a list of primes. -/
 theorem primes_factorisation (n : ℕ) (hn : 1 ≤ n) :
     ∃ l : List ℕ, (∀ p ∈ l, Nat.Prime p) ∧ l.prod = n := by
-  hint "Strong induction on `n` again."
+  hint "Split off one prime factor of `n`, and factorise what is left, which is smaller."
+  hint (hidden := true) "That is strong induction on `n`."
+  hint (hidden := true) "Try `induction n using Nat.strong_induction_on with | _ n ih => …`."
   induction n using Nat.strong_induction_on with
   | _ n ih =>
-    hint "Treat `n = 1` separately: `by_cases h1 : n = 1`."
+    hint "Which `n` has no prime factor?"
+    hint (hidden := true) "Treat `n = 1` separately."
+    hint (hidden := true) "Try `by_cases h1 : n = 1`."
     by_cases h1 : n = 1
-    · hint "Use the empty list `[]`."
+    · hint "Which list of primes has product `1`?"
+      hint (hidden := true) "Use the empty list `[]`."
       hint (hidden := true) "`use []`, then `constructor`; for the first part `intro p hp` and
       `exact absurd hp List.not_mem_nil`; for the second `rw [List.prod_nil, h1]`."
       use []
@@ -75,10 +77,14 @@ theorem primes_factorisation (n : ℕ) (hn : 1 ≤ n) :
       · intro p hp
         exact absurd hp List.not_mem_nil
       · rw [List.prod_nil, h1]
-    · hint "Pick a prime factor `p` of `n` and write `n = p * k`."
+    · hint "`n ≠ 1`. What does that give you?"
+      hint (hidden := true) "Pick a prime factor `p` of `n` with `Nat.exists_prime_and_dvd`, and
+        write `n = p * k`."
       hint (hidden := true) "`obtain ⟨p, hp, k, rfl⟩ := Nat.exists_prime_and_dvd h1`."
       obtain ⟨p, hp, k, rfl⟩ := Nat.exists_prime_and_dvd h1
-      hint "To use the induction hypothesis on `k` you need `k < p * k` and `1 ≤ k`."
+      hint "You want to factorise `k`. What does the induction hypothesis need?"
+      hint (hidden := true) "To use the induction hypothesis on `k` you need `k < p * k` and
+        `1 ≤ k`."
       hint (hidden := true) "`have hk : 1 ≤ k := by rcases Nat.eq_zero_or_pos k with rfl | hk; · linarith; · exact hk`,
       then `have hp2 := hp.two_le` and `have hlt : k < p * k := by nlinarith`."
       have hk : 1 ≤ k := by
@@ -88,7 +94,8 @@ theorem primes_factorisation (n : ℕ) (hn : 1 ≤ n) :
       have hp2 := hp.two_le
       have hlt : k < p * k := by nlinarith
       obtain ⟨l, hl, hprod⟩ := ih k hlt hk
-      hint "Put `p` in front of `l`: `use p :: l`."
+      hint "You have a factorisation `l` of `k`. How do you get one of `p * k`?"
+      hint (hidden := true) "Put `p` in front of `l`: `use p :: l`."
       use p :: l
       constructor
       · hint "A member of `p :: l` is `p` or a member of `l`."

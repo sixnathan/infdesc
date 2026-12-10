@@ -82,7 +82,8 @@ open BTree
 
 /-- The tree `node leaf (node leaf leaf)` has 3 leaves. -/
 theorem inductive_sets_trees : (node leaf (node leaf leaf)).leaves = 3 := by
-  hint "The left-hand side is a concrete computation. Ask Lean to carry it out with `rfl`."
+  hint "The left-hand side is a concrete computation."
+  hint (hidden := true) "Ask Lean to carry it out with `rfl`."
   rfl
 
 /-!

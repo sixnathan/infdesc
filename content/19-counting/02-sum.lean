@@ -48,17 +48,19 @@ Lean's `Disjoint A B` says the two finsets have no element in common. The sum pr
 
     Finset.card_union_of_disjoint : Disjoint A B → (A ∪ B).card = A.card + B.card
 
-It takes the disjointness proof as an argument, so you write
-`rw [Finset.card_union_of_disjoint h]`.
+It takes the disjointness proof as an argument: given `hXY : Disjoint X Y` you write
+`rw [Finset.card_union_of_disjoint hXY]`.
 -/
 
 /-- If $A$ and $B$ are disjoint with $|A| = 3$ and $|B| = 4$, then $|A \cup B| = 7$. -/
 theorem counting_sum (A B : Finset ℕ) (h : Disjoint A B) (hA : A.card = 3) (hB : B.card = 4) :
     (A ∪ B).card = 7 := by
-  hint "Use the sum principle, giving it the disjointness hypothesis `{h}`."
+  hint "`A` and `B` don't overlap. What does that tell you about the size of `A ∪ B`?"
+  hint (hidden := true) "Use the sum principle, giving it the disjointness hypothesis `{h}`."
   hint (hidden := true) "Try `rw [Finset.card_union_of_disjoint {h}]`."
   rw [Finset.card_union_of_disjoint h]
-  hint "Now substitute the sizes you know, with `rw [{hA}, {hB}]`."
+  hint "You know both sizes on the left."
+  hint (hidden := true) "Try `rw [{hA}, {hB}]`."
   rw [hA, hB]
 
 /-!

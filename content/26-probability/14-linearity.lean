@@ -49,7 +49,9 @@ $$\mathbb{E}[X] = \frac{1}{|\Omega|} \sum_{\omega \in \Omega} X(\omega),$$
 defined here as `expect X`. (`∑ ω, X ω` sums over all of `Ω`.)
 
 The key property: $\mathbb{E}[X + Y] = \mathbb{E}[X] + \mathbb{E}[Y]$, always, with no
-independence needed. Prove it with `Finset.sum_add_distrib` and `add_div`.
+independence needed.
+
+* `Finset.sum_add_distrib : ∑ i ∈ s, (f i + g i) = ∑ i ∈ s, f i + ∑ i ∈ s, g i`
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -177,9 +179,11 @@ lemma Indep.compl_right {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] 
 /-- $\mathbb{E}[X + Y] = \mathbb{E}[X] + \mathbb{E}[Y]$. -/
 theorem probability_linearity {Ω : Type} [Fintype Ω] (X Y : Ω → ℚ) :
     expect (fun ω => X ω + Y ω) = expect X + expect Y := by
-  hint "Unfold `expect`."
+  hint "Look inside `expect`."
+  hint (hidden := true) "`unfold expect`"
   unfold expect
-  hint "Split the sum and then the fraction."
+  hint "The left-hand side is one fraction whose numerator is a sum of sums."
+  hint (hidden := true) "Split the sum and then the fraction."
   hint (hidden := true) "Try `rw [Finset.sum_add_distrib, add_div]`."
   rw [Finset.sum_add_distrib, add_div]
 

@@ -51,11 +51,14 @@ always predictable, so use it to clean up routine steps and then finish by hand.
 
 /-- Every object either has property $P$ or doesn't: $\{x \mid P(x) \vee \neg P(x)\}$ is the universal set. -/
 theorem sets_univ {α : Type} (P : α → Prop) : {x | P x ∨ ¬P x} = Set.univ := by
-  hint "Compare elements with `ext x`."
+  hint "How do you prove that two sets are equal?"
+  hint (hidden := true) "Compare elements with `ext x`."
   ext x
-  hint "Let the simplifier unfold both memberships: `simp`."
+  hint "Both memberships can be unfolded. Which new tactic does routine unfolding for you?"
+  hint (hidden := true) "Let the simplifier unfold both memberships: `simp`."
   simp
-  hint "What's left is the law of excluded middle. `tauto` proves it; or use `by_cases h : P x`."
+  hint "What's left is a law of logic. Which one?"
+  hint (hidden := true) "It is the law of excluded middle. `tauto` proves it; or use `by_cases h : P x`."
   hint (hidden := true) "Type `tauto`."
   tauto
 

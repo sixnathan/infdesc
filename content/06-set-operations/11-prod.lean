@@ -55,12 +55,17 @@ A pair `p : α × β` has components `p.1` and `p.2`:
 /-- If $B \subseteq C$, then $A \times B \subseteq A \times C$. -/
 theorem setops_prod_mono {α β : Type} (A : Set α) (B C : Set β) (h : B ⊆ C) :
     A ×ˢ B ⊆ A ×ˢ C := by
-  hint "The elements are pairs. Take one: `intro p hp`."
+  hint "What does `⊆` ask you to do? The elements here are pairs."
+  hint (hidden := true) "Take a pair: `intro p hp`."
   intro p hp
-  hint "Unfold with `rw [Set.mem_prod] at hp ⊢`."
+  hint "What does membership of a product mean?"
+  hint (hidden := true) "Unfold `hp` and the goal with `Set.mem_prod`."
+  hint (hidden := true) "`rw [Set.mem_prod] at hp ⊢`."
   rw [Set.mem_prod] at hp ⊢
-  hint "Split `hp` into its two components."
+  hint "`hp` is a conjunction. Take it apart."
+  hint (hidden := true) "`obtain ⟨ha, hb⟩ := hp`."
   obtain ⟨ha, hb⟩ := hp
+  hint "You need both components. Which hypothesis moves `p.2` from `B` to `C`?"
   hint (hidden := true) "`exact ⟨ha, h hb⟩`."
   exact ⟨ha, h hb⟩
 

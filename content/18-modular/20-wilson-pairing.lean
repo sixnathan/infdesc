@@ -48,14 +48,13 @@ the nonzero classes other than `-1`:
 `(Finset.univ.erase 0).erase (-1)`
 
 (`Finset.univ` is the set of all classes, `s.erase a` removes `a` from `s`, and
-`Finset.mem_erase : a ∈ s.erase b ↔ a ≠ b ∧ a ∈ s`). Pair each `x` with `x⁻¹`. A pair
-`{x, x⁻¹}` multiplies to `1`, and no `x` is paired with itself, except `x = 1`, whose factor
-is `1` anyway: by the previous level, `x⁻¹ = x` forces `x = 1` or `x = -1`, and `-1` was
-removed. So the whole product is `1`. This is
+`Finset.mem_erase : a ∈ s.erase b ↔ a ≠ b ∧ a ∈ s`). Their product is `1`.
+
+New: a product whose factors can be paired off is `1` when every pair multiplies to `1`:
 
 `Finset.prod_involution g h1 h2 h3 h4 : ∏ x ∈ s, f x = 1`
 
-for a pairing `g x hx` of `s` (here `x⁻¹`; `hx : x ∈ s`), given four facts:
+for a pairing `g x hx` of `s` (`hx : x ∈ s`), given four facts:
 
 1. `h1 : ∀ x hx, f x * f (g x hx) = 1`: pairs multiply to `1`;
 2. `h2 : ∀ x hx, f x ≠ 1 → g x hx ≠ x`: only `1` may be its own partner;
@@ -70,16 +69,20 @@ Field facts: `mul_inv_cancel₀ : a ≠ 0 → a * a⁻¹ = 1`, `inv_ne_zero : a 
 /-- If $p$ is prime, the product of the classes modulo $p$ other than $0$ and $-1$ is $1$. -/
 theorem prod_pairing_eq_one (p : ℕ) [Fact (Nat.Prime p)] :
     ∏ x ∈ (Finset.univ.erase (0 : ZMod p)).erase (-1), x = 1 := by
-  hint "Pair `x` with `x⁻¹`: `refine Finset.prod_involution (fun x _ => x⁻¹) ?_ ?_ ?_ ?_`."
+  hint "Pair the classes off so that each pair multiplies to `1`. Who is the partner of `x`?"
+  hint (hidden := true) "Pair `x` with `x⁻¹` using `Finset.prod_involution`. Only `x = 1` and
+  `x = -1` are their own inverse (previous level), and `-1` was removed."
+  hint (hidden := true) "Try `refine Finset.prod_involution (fun x _ => x⁻¹) ?_ ?_ ?_ ?_`."
   refine Finset.prod_involution (fun x _ => x⁻¹) ?_ ?_ ?_ ?_
-  · hint "Pairs multiply to `1`. `intro x hx`, and unpack `hx` with
-    `rw [Finset.mem_erase, Finset.mem_erase] at hx`."
+  · hint "Pairs multiply to `1`. Introduce `x` and its membership, and unpack the membership."
+    hint (hidden := true) "`intro x hx`, then `rw [Finset.mem_erase, Finset.mem_erase] at hx`."
     intro x hx
     rw [Finset.mem_erase, Finset.mem_erase] at hx
     hint "`hx : x ≠ -1 ∧ x ≠ 0 ∧ x ∈ Finset.univ`, and `mul_inv_cancel₀` needs `x ≠ 0`."
     hint (hidden := true) "`exact mul_inv_cancel₀ hx.2.1`."
     exact mul_inv_cancel₀ hx.2.1
-  · hint "Nobody but `1` is their own partner. `intro x hx h1 h2`, and unpack `hx` again."
+  · hint "Nobody but `1` is their own partner. Introduce everything and unpack the membership."
+    hint (hidden := true) "`intro x hx h1 h2`, then `rw [Finset.mem_erase, Finset.mem_erase] at hx`."
     intro x hx h1 h2
     rw [Finset.mem_erase, Finset.mem_erase] at hx
     hint "From `h2 : x⁻¹ = x`, get `x * x = 1`."
@@ -91,23 +94,26 @@ have h3 : x * x = 1 := by
     have h3 : x * x = 1 := by
       calc x * x = x * x⁻¹ := by rw [h2]
         _ = 1 := mul_inv_cancel₀ hx.2.1
-    hint "Now use the previous level: `rcases self_inverse_mod_prime p x h3 with h4 | h4`."
+    hint "Now `x * x = 1`: use the previous level."
+    hint (hidden := true) "Try `rcases self_inverse_mod_prime p x h3 with h4 | h4`."
     rcases self_inverse_mod_prime p x h3 with h4 | h4
     · exact h1 h4
     · exact hx.1 h4
-  · hint "Partners stay in the set. `intro x hx`, and unpack the memberships everywhere:
-    `rw [Finset.mem_erase, Finset.mem_erase] at *`."
+  · hint "Partners stay in the set. Introduce `x` and unpack all the memberships."
+    hint (hidden := true) "`intro x hx`, then `rw [Finset.mem_erase, Finset.mem_erase] at *`."
     intro x hx
     rw [Finset.mem_erase, Finset.mem_erase] at *
-    hint "Three things to show: `x⁻¹ ≠ -1`, `x⁻¹ ≠ 0`, `x⁻¹ ∈ Finset.univ`. The last two are
-    `inv_ne_zero hx.2.1` and `Finset.mem_univ _`: `refine ⟨?_, inv_ne_zero hx.2.1, Finset.mem_univ _⟩`."
+    hint "Three things to show: `x⁻¹ ≠ -1`, `x⁻¹ ≠ 0`, `x⁻¹ ∈ Finset.univ`. The last two are quick."
+    hint (hidden := true) "They are `inv_ne_zero hx.2.1` and `Finset.mem_univ _`:
+    `refine ⟨?_, inv_ne_zero hx.2.1, Finset.mem_univ _⟩`."
     refine ⟨?_, inv_ne_zero hx.2.1, Finset.mem_univ _⟩
     hint "If `x⁻¹ = -1`, then `x = (x⁻¹)⁻¹ = (-1)⁻¹ = -1`, but `x ≠ -1`."
     hint (hidden := true) "`intro h`, `apply hx.1`, `rw [← inv_inv x, h, inv_neg, inv_one]`."
     intro h
     apply hx.1
     rw [← inv_inv x, h, inv_neg, inv_one]
-  · hint "The partner of the partner: `intro x hx`, then `inv_inv x`."
+  · hint "The partner of the partner is `x⁻¹⁻¹`."
+    hint (hidden := true) "`intro x hx`, then `exact inv_inv x`."
     intro x hx
     exact inv_inv x
 

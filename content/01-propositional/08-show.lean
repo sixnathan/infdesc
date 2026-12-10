@@ -44,10 +44,10 @@ Sometimes the goal is written in a way that hides its structure. The `show` tact
 restate the goal in an equivalent form, as long as Lean agrees that the two forms mean the same
 thing by definition.
 
-For example, `¬¬p` is by definition `¬p → False`, so you may write
+For example, `¬a` is by definition `a → False`, so on a goal `¬a` you may write
 
 ```
-show ¬p → False
+show a → False
 ```
 
 to make the implication visible. It is also good for readability: it tells the reader of the
@@ -56,12 +56,15 @@ proof what is being proved next.
 
 /-- If $p$ is true, then $\neg\neg p$ is true. -/
 theorem propositional_show (p : Prop) (hp : p) : ¬¬p := by
-  hint "Unfold one negation by restating the goal with `show`."
+  hint "The goal hides its structure. What does `¬¬p` mean by definition?"
+  hint (hidden := true) "`¬¬p` means `¬p → False`. Restate the goal that way with `show`."
   hint (hidden := true) "Try `show ¬p → False`."
   show ¬p → False
-  hint "Now it is an implication: assume its hypothesis."
+  hint "What is the shape of the goal now?"
+  hint (hidden := true) "It is an implication: assume its hypothesis."
   hint (hidden := true) "Try `intro hnp`."
   intro hnp
+  hint "You have `¬p` and `p`. How do they combine to give `False`?"
   hint (hidden := true) "Try `exact hnp hp`."
   exact hnp hp
 

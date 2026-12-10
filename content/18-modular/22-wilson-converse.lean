@@ -45,12 +45,7 @@ blocked_theorems: Nat.prime_iff_fac_equiv_neg_one Nat.prime_of_fac_equiv_neg_one
 is, when `n ∣ (n - 1)! + 1`.
 
 You proved the forward direction by pairing each number in `1, …, p - 1` with its inverse
-modulo `p`. The converse is easier: if `n` is not prime, it has a divisor `m` with
-`1 < m < n`; then `m ∣ (n - 1)!`, so `m` can't also divide `(n - 1)! + 1`. (The book argues
-via its Exercise 7.3.37 instead: for composite `n > 4`, even `n ∣ (n - 1)!`.)
-
-Strategy: rewrite with `Nat.prime_def_lt`. For a divisor `m < n`, show `m ∣ (n - 1)! + 1`
-and `m ∣ (n - 1)!`, hence `m ∣ 1`. Watch out for `m = 0` (then `0 ∣ n` forces `n = 0`).
+modulo `p`. Now the converse.
 -/
 
 open scoped Nat
@@ -58,14 +53,16 @@ open scoped Nat
 /-- If $n \ge 2$ and $n \mid (n-1)! + 1$, then $n$ is prime. -/
 theorem modular_wilson_converse (n : ℕ) (hn : 2 ≤ n) (h : n ∣ (n - 1)! + 1) :
     Nat.Prime n := by
-  hint "Start with `rw [Nat.prime_def_lt]` and `refine ⟨hn, ?_⟩`."
+  hint "Use a description of primality in terms of the divisors `m < n`."
+  hint (hidden := true) "`rw [Nat.prime_def_lt]`, then `refine ⟨hn, ?_⟩` and `intro m hm hmn`."
   rw [Nat.prime_def_lt]
   refine ⟨hn, ?_⟩
   intro m hm hmn
-  hint "`m` divides `n`, which divides `(n - 1)! + 1`."
+  hint "Plan: show that `m` divides both `(n - 1)! + 1` and `(n - 1)!`, so it divides `1`."
+  hint (hidden := true) "`m` divides `n`, which divides `(n - 1)! + 1`."
   hint (hidden := true) "`have h1 : m ∣ (n - 1)! + 1 := dvd_trans hmn h`."
   have h1 : m ∣ (n - 1)! + 1 := dvd_trans hmn h
-  hint "Deal with `m = 0` separately."
+  hint "Before showing `m ∣ (n - 1)!`, deal with `m = 0` separately."
   hint (hidden := true) "`rcases Nat.eq_zero_or_pos m with rfl | hm0`."
   rcases Nat.eq_zero_or_pos m with rfl | hm0
   · hint "`0 ∣ n` means `n = 0`: `Nat.eq_zero_of_zero_dvd`."
@@ -80,6 +77,8 @@ theorem modular_wilson_converse (n : ℕ) (hn : 2 ≤ n) (h : n ∣ (n - 1)! + 1
 
 /-!
 # Conclusion
+
+The book argues via its Exercise 7.3.37 instead: for composite `n > 4`, even `n ∣ (n - 1)!`.
 
 For example `4 ∤ 3! + 1 = 7`, while `5 ∣ 4! + 1 = 25` and `7 ∣ 6! + 1 = 721`.
 Wilson's theorem is a perfect primality test in principle, and a hopeless one in practice:

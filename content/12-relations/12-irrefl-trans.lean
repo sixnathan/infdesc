@@ -40,9 +40,7 @@ title: Strict orders are antisymmetric
 # Intro
 
 A relation that is irreflexive and transitive is called a **strict order** (like `<`). It is
-automatically antisymmetric, for a rather cheeky reason: `R x y` and `R y x` never hold
-together, because transitivity would give `R x x`. So the conclusion `x = y` follows
-*vacuously*, from a contradiction.
+automatically antisymmetric, though for a rather cheeky reason.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -63,12 +61,16 @@ def IsIrreflexive {α : Type*} (R : α → α → Prop) : Prop := ∀ x, ¬ R x 
 /-- An irreflexive transitive relation is antisymmetric. -/
 theorem relations_irrefl_trans {X : Type*} (R : X → X → Prop) (hi : IsIrreflexive R)
     (ht : IsTransitive R) : IsAntisymmetric R := by
-  hint "Introduce `x`, `y` and both hypotheses."
+  hint "Unfold what antisymmetry asks for."
+  hint (hidden := true) "Try `intro x y hxy hyx`."
   intro x y hxy hyx
-  hint "The situation is impossible. Switch to proving `False` with `exfalso`."
+  hint "Can `R x y` and `R y x` both hold?"
+  hint (hidden := true) "They can't, so the situation is impossible: switch to proving `False`."
+  hint (hidden := true) "Try `exfalso`."
   exfalso
-  hint "`ht x y x hxy hyx : R x x`, which `hi x` refutes."
-  hint (hidden := true) "`exact hi x (ht x y x hxy hyx)`"
+  hint "Chain `hxy` and `hyx` together."
+  hint (hidden := true) "`ht x y x hxy hyx : R x x`, which `hi x` refutes."
+  hint (hidden := true) "Try `exact hi x (ht x y x hxy hyx)`."
   exact hi x (ht x y x hxy hyx)
 
 /-!

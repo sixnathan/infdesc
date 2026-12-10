@@ -48,19 +48,21 @@ blocked_theorems: left_distrib Distrib.left_distrib LeftDistribClass.left_distri
 
     Equiv.prodSumDistrib α β γ : α × (β ⊕ γ) ≃ α × β ⊕ α × γ
 
-There are several sums and products to unfold. `rw` rewrites the first match it finds each
-time, so order your rewrites with care, or just repeat `Cardinal.add_def` and `Cardinal.mul_def`
-until no `+` or `*` is left.
+Remember that `rw` rewrites the first match it finds each time.
 -/
 
 open Cardinal
 
 /-- $|\alpha| \cdot (|\beta| + |\gamma|) = |\alpha| \cdot |\beta| + |\alpha| \cdot |\gamma|$. -/
 theorem cardinal_arithmetic_distrib {α β γ : Type} : #α * (#β + #γ) = #α * #β + #α * #γ := by
-  hint "Unfold everything: start with `rw [Cardinal.add_def]` and keep going."
+  hint "As in the commutativity levels: unfold until both sides are cardinalities of types."
+  hint (hidden := true) "There are several sums and products to unfold. Start with
+    `rw [Cardinal.add_def]` and repeat `Cardinal.add_def` and `Cardinal.mul_def` until no `+` or `*`
+    is left."
   hint (hidden := true) "`rw [Cardinal.add_def, Cardinal.mul_def, Cardinal.mul_def,
     Cardinal.mul_def, Cardinal.add_def]`."
   rw [Cardinal.add_def, Cardinal.mul_def, Cardinal.mul_def, Cardinal.mul_def, Cardinal.add_def]
+  hint "Now you need a bijection between the two types."
   hint (hidden := true) "`exact Cardinal.mk_congr (Equiv.prodSumDistrib α β γ)`."
   exact Cardinal.mk_congr (Equiv.prodSumDistrib α β γ)
 

@@ -42,18 +42,16 @@ blocked_theorems: two_mul_le_add_sq
 
 # Intro
 
-**Informal proof.** For real numbers `x` and `y`, `(x - y)^2 ≥ 0`. Expanding gives
-`x^2 - 2xy + y^2 ≥ 0`, which rearranges to `2xy ≤ x^2 + y^2`.
-
 `nlinarith` is a stronger `linarith` that also multiplies hypotheses together, so it can handle
 some non-linear goals. It works best when you hand it the key fact. The theorem
 `sq_nonneg a : 0 ≤ a ^ 2` is now in your inventory: pass the instance you need in square
-brackets, like `nlinarith [sq_nonneg (x - y)]`.
+brackets, like `nlinarith [sq_nonneg (a + b)]`.
 -/
 
 /-- For all real numbers $x, y$: $2xy \le x^2 + y^2$. -/
 theorem numbers_nlinarith (x y : ℝ) : 2 * x * y ≤ x ^ 2 + y ^ 2 := by
-  hint "The key fact is that `(x - y) ^ 2` is non-negative. Give it to `nlinarith`."
+  hint "Squares are non-negative. Which square, expanded, contains the term `2 * x * y`?"
+  hint (hidden := true) "`(x - y) ^ 2 = x ^ 2 - 2 * x * y + y ^ 2` is non-negative. Give that fact to `nlinarith`."
   hint (hidden := true) "Try `nlinarith [sq_nonneg (x - y)]`."
   nlinarith [sq_nonneg (x - y)]
 

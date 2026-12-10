@@ -1,7 +1,7 @@
 // Settings and progress, kept in localStorage.
 //
 // Progress is keyed by stable level ids, so content updates never lose it:
-//   { schema: 2, levels: { [levelId]: { proof, solved, hash, solvedAt, updatedAt, help } },
+//   { schema: 2, levels: { [levelId]: { proof, solved, hash, solvedAt, updatedAt, help, reveal } },
 //     worlds: { [worldId]: { readIntro } }, last: levelId }
 // `hash` is the level's content hash the proof was solved against. When the game's hash for that
 // level differs, the level "needs re-check": it still counts as solved for unlocking, and the
@@ -112,7 +112,8 @@ export function migrate(raw) {
 			hash: typeof v.hash === 'string' ? v.hash : null,
 			solvedAt: v.solvedAt ?? null,
 			updatedAt: v.updatedAt ?? null,
-			help: Number.isInteger(v.help) ? v.help : 0
+			help: Number.isInteger(v.help) ? v.help : 0,
+			reveal: cleanReveal(v.reveal)
 		};
 	}
 	for (const [id, v] of Object.entries(p.worlds ?? {})) if (v && typeof v === 'object') out.worlds[id] = { readIntro: !!v.readIntro, goAhead: !!v.goAhead };
@@ -134,7 +135,7 @@ globalThis.addEventListener?.('pagehide', () => save(true));
 export const levelProgress = (id) => progress.levels[id];
 
 function entry(id) {
-	return (progress.levels[id] ??= { proof: '', solved: false, hash: null, solvedAt: null, updatedAt: null, help: 0 });
+	return (progress.levels[id] ??= { proof: '', solved: false, hash: null, solvedAt: null, updatedAt: null, help: 0, reveal: {} });
 }
 
 export function saveProof(id, proof) {
@@ -168,6 +169,22 @@ export function markUnsolved(id) {
 export function setHelp(id, n) {
 	entry(id).help = n;
 	save();
+}
+
+/** How many hints the player has asked for at one proof step (keyed by that step's first hint). */
+export function hintsRevealed(id, key) {
+	return progress.levels[id]?.reveal?.[key] ?? 0;
+}
+
+export function revealHint(id, key, n) {
+	(entry(id).reveal ??= {})[key] = n;
+	save();
+}
+
+function cleanReveal(r) {
+	const out = {};
+	if (r && typeof r === 'object') for (const [k, n] of Object.entries(r)) if (Number.isInteger(n) && n > 0) out[k] = n;
+	return out;
 }
 
 export function setLast(id) {
@@ -232,6 +249,8 @@ export function mergeProgress(incoming) {
 			e.updatedAt = v.updatedAt;
 		}
 		e.help = Math.max(e.help ?? 0, v.help ?? 0);
+		e.reveal ??= {};
+		for (const [k, n] of Object.entries(v.reveal ?? {})) e.reveal[k] = Math.max(e.reveal[k] ?? 0, n);
 	}
 	for (const [id, v] of Object.entries(incoming.worlds)) {
 		if (v.readIntro) (progress.worlds[id] ??= {}).readIntro = true;

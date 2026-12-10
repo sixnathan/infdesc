@@ -48,8 +48,8 @@ A relation `R` is **reflexive** if every element is related to itself:
 
 Equality and `≤` are reflexive; `<` and `≠` are not.
 
-Divisibility is reflexive: `a = a * 1`. To prove `IsReflexive R`, start with `intro a`;
-Lean unfolds the definition for you.
+To prove `IsReflexive R` you can `intro` an element straight away: Lean unfolds the
+definition for you.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -57,13 +57,16 @@ def IsReflexive {α : Type*} (R : α → α → Prop) : Prop := ∀ x, R x x
 
 /-- Divisibility on $\mathbb{Z}$ is reflexive. -/
 theorem relations_reflexive : IsReflexive (fun a b : ℤ => a ∣ b) := by
-  hint "Take an arbitrary integer: `intro a`."
+  hint "Reflexivity is a statement about every integer."
+  hint (hidden := true) "Try `intro a`."
   intro a
-  hint "To show `a ∣ a`, give the multiplier with `use`."
-  hint (hidden := true) "`use 1`"
+  hint "To show `a ∣ a`, which multiplier works?"
+  hint (hidden := true) "`a = a * 1`."
+  hint (hidden := true) "Try `use 1`."
   use 1
-  hint "The goal `a = a * 1` is algebra. `ring` (from the Numbers world) proves equations
-    that follow from the rules of algebra."
+  hint "The goal is pure algebra."
+  hint (hidden := true) "`ring` (from the Numbers world) proves equations that follow from the
+    rules of algebra. Try `ring`."
   ring
 
 /-!

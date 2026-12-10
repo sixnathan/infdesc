@@ -49,11 +49,13 @@ To prove `a ∣ b`, give the `k` with `use`. Let's start with an easy one: `3 �
 
 /-- $3$ divides $12$. -/
 theorem relations_divides : (3 : ℤ) ∣ 12 := by
-  hint "Which `k` has `12 = 3 * k`? Provide it with `use`."
-  hint (hidden := true) "`use 4`"
+  hint "Which multiplier `k` has `12 = 3 * k`?"
+  hint (hidden := true) "Provide it with `use`."
+  hint (hidden := true) "Try `use 4`."
   use 4
-  hint "Left to check: `12 = 3 * 4`. `norm_num` (from the Numbers world) verifies numerical
-    facts like this."
+  hint "Left to check: `12 = 3 * 4`, a numerical fact."
+  hint (hidden := true) "`norm_num` (from the Numbers world) verifies numerical facts like
+    this. Try `norm_num`."
   norm_num
 
 /-!

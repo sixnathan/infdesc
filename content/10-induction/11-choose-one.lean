@@ -58,16 +58,21 @@ open Nat
 
 /-- For every $n$: $\binom{n}{1} = n$. -/
 theorem induction_choose_one (n : ℕ) : n.choose 1 = n := by
-  hint "Induction on `n`."
+  hint "The statement is about every natural number `n`."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint "`choose 0 1 = 0` holds by definition: `rfl`."
+    hint "`choose 0 1` is covered by one of the defining equations."
+    hint (hidden := true) "It holds by definition. Try `rfl`."
     rfl
   | succ k ih =>
-    hint "Pascal's rule applies to `(k + 1).choose 1`: `rw [choose_succ_succ]`."
+    hint "Which rule applies to `(k + 1).choose 1`?"
+    hint (hidden := true) "`1` is `0 + 1`, so Pascal's rule applies."
+    hint (hidden := true) "Try `rw [choose_succ_succ]`."
     rw [choose_succ_succ]
     hint "Now you see `k.choose 0` and `k.choose 1`."
-    hint (hidden := true) "`rw [ih, choose_zero_right]` and then `ring`."
+    hint (hidden := true) "`ih` handles one of them, `choose_zero_right` the other."
+    hint (hidden := true) "Try `rw [ih, choose_zero_right]` and then `ring`."
     rw [ih, choose_zero_right]
     ring
 

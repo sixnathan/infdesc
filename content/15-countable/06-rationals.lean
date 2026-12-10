@@ -49,18 +49,23 @@ denominator:
 
     Rat.num_div_den q : (q.num : ℚ) / (q.den : ℚ) = q
 
-So `(a, b) ↦ a / b` is a surjection `ℤ × ℕ → ℚ`, and `ℤ × ℕ` is countable (Lean knows this).
+Lean knows that products of countable types, such as `ℤ × ℕ`, are countable.
 -/
 
 /-- $\mathbb{Q}$ is countable. -/
 theorem countable_rationals : Countable ℚ := by
-  hint "Same strategy as for `ℤ`:
+  hint "The same idea as for `ℤ` works: map a countable type onto `ℚ`."
+  hint (hidden := true) "Every rational is an integer divided by a natural, so `(a, b) ↦ a / b` is
+    a surjection `ℤ × ℕ → ℚ`."
+  hint (hidden := true) "Try
     `apply Function.Surjective.countable (f := fun p : ℤ × ℕ => (p.1 : ℚ) / p.2)`."
   apply Function.Surjective.countable (f := fun p : ℤ × ℕ => (p.1 : ℚ) / p.2)
+  hint (hidden := true) "Take an arbitrary rational: `intro q`."
   intro q
-  hint "Pick the pair (numerator, denominator) of `q`."
-  hint (hidden := true) "`use (q.num, q.den)`, then `exact Rat.num_div_den q`."
+  hint "Which pair maps to `q`?"
+  hint (hidden := true) "Pick the numerator and denominator of `q`: `use (q.num, q.den)`."
   use (q.num, q.den)
+  hint (hidden := true) "This is `Rat.num_div_den q`."
   exact Rat.num_div_den q
 
 /-!

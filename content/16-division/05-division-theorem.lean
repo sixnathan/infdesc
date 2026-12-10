@@ -45,34 +45,36 @@ blocked_theorems: Nat.mod_add_div Nat.div_add_mod' Nat.mod_add_div'
 The **division theorem**: if `b > 0`, every natural number `a` can be written as
 `a = q * b + r` with a remainder `0 ≤ r < b`. (The quotient and remainder are unique too, but
 here we prove existence.)
-
-Proof by induction on `a`:
-
-- For `a = 0`, take `q = 0` and `r = 0`.
-- Suppose `a = q * b + r` with `r < b`. Then `a + 1 = q * b + (r + 1)`. If `r + 1 < b`
-  we are done. Otherwise `r + 1 = b`, and `a + 1 = (q + 1) * b + 0`.
 -/
 
 /-- For $b > 0$, every $a \in \mathbb{N}$ can be written as $a = qb + r$ with $r < b$. -/
 theorem division_theorem (a b : ℕ) (hb : 0 < b) : ∃ q r, a = q * b + r ∧ r < b := by
-  hint "Induct on `a`: `induction a with | zero => … | succ a ih => …`. (Induction, from the
-  Induction world: prove the case `0`, then prove the case `a + 1` using `ih`, the case `a`.)"
+  hint "Think of counting up from `0`: how do the quotient and remainder of `a + 1` come from
+    those of `a`?"
+  hint (hidden := true) "Induct on `a`. In the step, add one to the remainder; if it reaches `b`,
+    add one to the quotient instead and reset the remainder to `0`."
+  hint (hidden := true) "Try `induction a with | zero => … | succ a ih => …`. (Induction, from the
+    Induction world: prove the case `0`, then prove the case `a + 1` using `ih`, the case `a`.)"
   induction a with
   | zero =>
-    hint "Zero is `0 * b + 0`."
+    hint "Which quotient and remainder give `0`?"
+    hint (hidden := true) "Zero is `0 * b + 0`."
     hint (hidden := true) "`use 0, 0`, then prove the two parts (`constructor`, `ring`, …)."
     use 0, 0
     constructor
     · ring
     · exact hb
   | succ a ih =>
-    hint "Unpack the induction hypothesis to get `q`, `r` and the two facts about them."
-    hint (hidden := true) "`obtain ⟨q, r, h, hr⟩ := ih`."
+    hint "What does the induction hypothesis give you?"
+    hint (hidden := true) "Unpack it to get `q`, `r` and the two facts about them:
+      `obtain ⟨q, r, h, hr⟩ := ih`."
     obtain ⟨q, r, h, hr⟩ := ih
-    hint "Now split on whether `r + 1 < b`."
+    hint "`a + 1 = q * b + (r + 1)`. When is `r + 1` a valid remainder?"
+    hint (hidden := true) "Split on whether `r + 1 < b`."
     hint (hidden := true) "`by_cases hr' : r + 1 < b`."
     by_cases hr' : r + 1 < b
-    · hint "The remainder grows by one; the quotient stays."
+    · hint "Here `r + 1` is a valid remainder."
+      hint (hidden := true) "The remainder grows by one; the quotient stays."
       hint (hidden := true) "`use q, r + 1`, then `constructor`; the equation follows from `h`
       by `rw [h]` and `ring`, or by `linarith`."
       use q, r + 1
@@ -80,8 +82,9 @@ theorem division_theorem (a b : ℕ) (hb : 0 < b) : ∃ q r, a = q * b + r ∧ r
       · rw [h]
         ring
       · exact hr'
-    · hint "Here `r + 1 = b` (since `r < b`). The quotient goes up by one and the remainder
-      resets to `0`."
+    · hint "Here `r + 1` is too big. What exactly is it?"
+      hint (hidden := true) "`r + 1 = b` (since `r < b`). The quotient goes up by one and the
+        remainder resets to `0`."
       hint (hidden := true) "First `have hrb : r + 1 = b := by omega`, then `use q + 1, 0`."
       have hrb : r + 1 = b := by omega
       use q + 1, 0

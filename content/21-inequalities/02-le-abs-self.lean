@@ -46,13 +46,15 @@ Whatever the sign of `x`, we always have $-|x| \le x \le |x|$. In Lean:
 * `neg_abs_le x : -|x| ≤ x`
 
 These are typically fed straight to `linarith` as extra facts, using the syntax
-`linarith [le_abs_self x]`.
+`linarith [fact₁, fact₂]`, for example `linarith [le_abs_self a, neg_abs_le b]`.
 -/
 
 /-- If $|x| < 3$, then $x < 3$. -/
 theorem inequalities_le_abs_self (x : ℝ) (h : |x| < 3) : x < 3 := by
-  hint "Chain `x ≤ |x|` with `|x| < 3`. You can hand the first fact to `linarith` directly:
-  `linarith [le_abs_self x]`."
+  hint "How does `x` compare with `|x|`?"
+  hint (hidden := true) "Chain `x ≤ |x|` with `{h}`. The first fact is `le_abs_self x`; hand it
+  to `linarith`."
+  hint (hidden := true) "Try `linarith [le_abs_self x]`."
   linarith [le_abs_self x]
 
 /-!

@@ -46,16 +46,20 @@ In Lean this is
 
     Finset.card_sdiff_add_card_inter s t : (s \ t).card + (s ∩ t).card = s.card
 
-Use it to count the students who take French but not German, with the numbers from the first
+Here we count the students who take French but not German, with the numbers from the first
 level of this world.
 -/
 
 /-- If $|A| = 10$ and $|A \cap B| = 3$ then $|A \setminus B| = 7$. -/
 theorem alternating_sums_difference (A B : Finset ℕ) (hA : A.card = 10) (hAB : (A ∩ B).card = 3) :
     (A \ B).card = 7 := by
-  hint "Record the splitting of `A` along `B`, then use `omega`."
-  hint (hidden := true) "Try `have h := Finset.card_sdiff_add_card_inter A B`, then `omega`."
+  hint "The elements of `A` split into those outside `B` and those inside `B`."
+  hint (hidden := true) "Record that splitting as a hypothesis, with
+  `Finset.card_sdiff_add_card_inter`."
+  hint (hidden := true) "Try `have h := Finset.card_sdiff_add_card_inter A B`."
   have h := Finset.card_sdiff_add_card_inter A B
+  hint "The rest is arithmetic."
+  hint (hidden := true) "Try `omega`."
   omega
 
 /-!

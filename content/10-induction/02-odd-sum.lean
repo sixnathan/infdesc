@@ -44,8 +44,8 @@ Add up the first few odd numbers: $1$, $1 + 3 = 4$, $1 + 3 + 5 = 9$, $1+3+5+7 = 
 
 $$\sum_{i=0}^{n-1} (2i + 1) = n^2.$$
 
-This time the sum has `n` terms, so the base case is an empty sum, and `sumBelow_zero`
-says an empty sum is `0`.
+This time the sum has `n` terms. New in your inventory: `sumBelow_zero f : sumBelow f 0 = 0`,
+an empty sum is `0`.
 -/
 
 /-- `sumBelow f n` is `f 0 + f 1 + ⋯ + f (n - 1)`, defined by recursion on `n`. -/
@@ -61,17 +61,20 @@ open Nat
 
 /-- The sum of the first $n$ odd numbers is $n^2$. -/
 theorem induction_odd_sum (n : ℕ) : sumBelow (fun i => 2 * i + 1) n = n ^ 2 := by
-  hint "Induction on `n`."
+  hint "Same method as the last level."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint "The left side is an empty sum: `rw [sumBelow_zero]`. Then the goal `0 = 0 ^ 2`
-      is a calculation."
-    hint (hidden := true) "`rw [sumBelow_zero]` and then `ring` (or `norm_num`)."
+    hint "The left side is an empty sum."
+    hint (hidden := true) "Rewrite with `sumBelow_zero`. Then the goal `0 = 0 ^ 2` is a
+      calculation."
+    hint (hidden := true) "Try `rw [sumBelow_zero]` and then `ring` (or `norm_num`)."
     rw [sumBelow_zero]
     ring
   | succ k ih =>
-    hint "Peel off the last term, then use `ih`."
-    hint (hidden := true) "`rw [sumBelow_succ, ih]` and then `ring`."
+    hint "Make `ih` usable in the goal."
+    hint (hidden := true) "Peel off the last term with `sumBelow_succ`, then use `ih`."
+    hint (hidden := true) "Try `rw [sumBelow_succ, ih]` and then `ring`."
     rw [sumBelow_succ, ih]
     ring
 

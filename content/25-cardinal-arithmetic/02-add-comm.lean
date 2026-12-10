@@ -48,16 +48,18 @@ and "right". Mathlib names that bijection
 
     Equiv.sumComm α β : α ⊕ β ≃ β ⊕ α
 
-Strategy: unfold both sums into disjoint unions with `Cardinal.add_def`, then use
-`Cardinal.mk_congr`. (The general `add_comm` is locked here.)
+(The general `add_comm` is locked here.)
 -/
 
 open Cardinal
 
 /-- For all cardinals, $|\alpha| + |\beta| = |\beta| + |\alpha|$. -/
 theorem cardinal_arithmetic_add_comm {α β : Type} : #α + #β = #β + #α := by
-  hint "Unfold both sums: `rw [Cardinal.add_def, Cardinal.add_def]`."
+  hint "Turn both sides into cardinalities of types, so that a bijection can compare them."
+  hint (hidden := true) "Unfold both sums with `Cardinal.add_def`."
+  hint (hidden := true) "`rw [Cardinal.add_def, Cardinal.add_def]`"
   rw [Cardinal.add_def, Cardinal.add_def]
+  hint "Two types in bijection have the same cardinality."
   hint (hidden := true) "`exact Cardinal.mk_congr (Equiv.sumComm α β)`."
   exact Cardinal.mk_congr (Equiv.sumComm α β)
 

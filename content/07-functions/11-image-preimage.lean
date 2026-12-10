@@ -49,10 +49,13 @@ on all of it (some elements of `B` may not be outputs of `f` at all).
 
 /-- $f[f^{-1}[B]] \subseteq B$. -/
 theorem functions_image_preimage {X Y : Type} (f : X → Y) (B : Set Y) : f '' (f ⁻¹' B) ⊆ B := by
-  hint "Unpack an element of the image: `rintro y ⟨x, hx, rfl⟩`."
+  hint "Take an element of the image. What do you know about it?"
+  hint (hidden := true) "Unpack it, with `rfl` to substitute the equation away."
+  hint (hidden := true) "`rintro y ⟨x, hx, rfl⟩`."
   rintro y ⟨x, hx, rfl⟩
-  hint "`hx : x ∈ f ⁻¹' B` means `f x ∈ B` by definition. You can `change f x ∈ B at hx`, or just
-    use it."
+  hint "What does `hx` mean, by definition?"
+  hint (hidden := true) "`hx : x ∈ f ⁻¹' B` means `f x ∈ B`. You can `change f x ∈ B at hx`, or
+    just use it."
   hint (hidden := true) "`exact hx`."
   exact hx
 

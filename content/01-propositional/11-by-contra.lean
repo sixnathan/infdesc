@@ -52,10 +52,12 @@ goal to `False`.
 
 /-- Double negation elimination: if $\neg\neg p$ then $p$. -/
 theorem propositional_by_contra (p : Prop) (h : ¬¬p) : p := by
-  hint "Assume `p` is false and look for a contradiction."
+  hint "There is nothing to split and no hypothesis that ends in `p`. What other strategy proves `p`?"
+  hint (hidden := true) "Assume `p` is false and look for a contradiction."
   hint (hidden := true) "Try `by_contra hnp`."
   by_contra hnp
-  hint "`h` says that `¬p` leads to `False`, and you have `hnp : ¬p`."
+  hint "Which hypothesis can produce `False`?"
+  hint (hidden := true) "`h` says that `¬p` leads to `False`, and you have `hnp : ¬p`."
   hint (hidden := true) "Try `exact h hnp`."
   exact h hnp
 

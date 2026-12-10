@@ -57,11 +57,15 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
 hold. -/
 theorem convergence_eventually_both (P Q : ℕ → Prop) (N₁ N₂ : ℕ) (h1 : ∀ n ≥ N₁, P n)
     (h2 : ∀ n ≥ N₂, Q n) : ∃ N, ∀ n ≥ N, P n ∧ Q n := by
-  hint "The right threshold is the larger of the two: `use max N₁ N₂`."
+  hint "Which threshold `N` is late enough for both `{h1}` and `{h2}`?"
+  hint (hidden := true) "The larger of the two: `use max N₁ N₂`."
   use max N₁ N₂
+  hint (hidden := true) "`intro n hn`"
   intro n hn
-  hint "Split `{hn}`: `rw [ge_iff_le, max_le_iff] at {hn}`."
+  hint "`{hn}` is about `max N₁ N₂`; you need facts about `N₁` and `N₂` separately."
+  hint (hidden := true) "Split `{hn}`: `rw [ge_iff_le, max_le_iff] at {hn}`."
   rw [ge_iff_le, max_le_iff] at hn
+  hint "Each half of the goal comes from one of `{h1}`, `{h2}`."
   hint (hidden := true) "`exact ⟨{h1} n {hn}.1, {h2} n {hn}.2⟩`"
   exact ⟨h1 n hn.1, h2 n hn.2⟩
 

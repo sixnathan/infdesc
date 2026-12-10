@@ -39,22 +39,23 @@ title: A function that isn't injective
 
 # Intro
 
-To show `f` is *not* injective, the book says: find two different inputs with the same output.
-Squaring sends `1` and `-1` to the same place.
-
-In Lean, assume `h : Function.Injective f` and derive `False`. Feeding `h` a proof of
-`f 1 = f (-1)` gives `1 = -1`.
+To show `f` is *not* injective, it's enough to find two different inputs with the same output.
 -/
 
 /-- The function $x \mapsto x^2$ on $\mathbb{Z}$ is not injective. -/
 theorem injections_not_injective : ¬ Function.Injective (fun x : ℤ ↦ x ^ 2) := by
-  hint "Assume it is injective: `intro h`."
+  hint "The goal is a negation. What can you assume?"
+  hint (hidden := true) "Assume the function is injective, and derive `False`."
+  hint (hidden := true) "Try `intro h`."
   intro h
-  hint "Apply `h` to the equation `(fun x : ℤ ↦ x ^ 2) 1 = (fun x : ℤ ↦ x ^ 2) (-1)`, which
-    `norm_num` can check:
-    `have h1 : (1 : ℤ) = -1 := h (by norm_num)`."
+  hint "Which two different integers have the same square?"
+  hint (hidden := true) "`1` and `-1` do. Feeding `h` a proof of
+    `(fun x : ℤ ↦ x ^ 2) 1 = (fun x : ℤ ↦ x ^ 2) (-1)`, which `norm_num` can check, gives
+    `1 = -1`."
+  hint (hidden := true) "Try `have h1 : (1 : ℤ) = -1 := h (by norm_num)`."
   have h1 : (1 : ℤ) = -1 := h (by norm_num)
-  hint (hidden := true) "`h1` is false. `norm_num at h1` (or `linarith`)."
+  hint "`h1` is false."
+  hint (hidden := true) "Try `norm_num at h1` (or `linarith`)."
   norm_num at h1
 
 /-!

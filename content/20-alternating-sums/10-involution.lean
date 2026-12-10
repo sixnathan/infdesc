@@ -56,43 +56,55 @@ four goals, in this order:
 3. `g x ∈ s`, so $g$ maps $s$ into $s$;
 4. `g (g x) = x`, so $g$ is an involution.
 
-(The map takes a membership proof as a second argument, hence the `fun i _ => ...` below.)
+(The map takes a membership proof as a second argument, so you write it as `fun i _ => ...`.)
 
-Here $s = \{0, \ldots, n\}$, $f(i) = n - 2i$ and $g(i) = n - i$. Since $n - i$ is a subtraction in
-`ℕ` that gets cast to `ℤ`, you will need
+A subtraction in `ℕ` that gets cast to `ℤ` is handled by
 
     Nat.cast_sub : m ≤ n → ((n - m : ℕ) : ℤ) = n - m
 -/
 
 /-- $\sum_{i=0}^{n} (n - 2i) = 0$. -/
 theorem alternating_sums_involution (n : ℕ) : ∑ i ∈ Finset.range (n + 1), ((n : ℤ) - 2 * i) = 0 := by
-  hint "Pair the term `i` with the term `n - i`: `apply Finset.sum_involution (fun i _ => n - i)`."
+  hint "Pair each term with another one that cancels it."
+  hint (hidden := true) "The term for `i` is `n - 2i`; the term for `n - i` is `n - 2(n - i)`, its
+  negative. So pair `i` with `n - i`."
+  hint (hidden := true) "Try `apply Finset.sum_involution (fun i _ => n - i)`."
   apply Finset.sum_involution (fun i _ => n - i)
-  · hint "Paired terms cancel. You will need `i ≤ n`, which comes from `hi`. Start with `intro i hi`
-    and `rw [Finset.mem_range] at hi`."
+  · hint "Paired terms cancel. You will need `i ≤ n`, which comes from the membership hypothesis."
+    hint (hidden := true) "Start with `intro i hi` and `rw [Finset.mem_range] at hi`."
     intro i hi
     rw [Finset.mem_range] at hi
-    hint "Now push the cast through the subtraction: `rw [Nat.cast_sub (by omega)]`, then `ring`."
+    hint "Now push the cast through the subtraction."
+    hint (hidden := true) "`Nat.cast_sub` does it; its side condition follows `by omega`. Then
+    `ring`."
+    hint (hidden := true) "Try `rw [Nat.cast_sub (by omega)]`, then `ring`."
     rw [Nat.cast_sub (by omega)]
     ring
-  · hint "Nonzero terms are not fixed. Introduce everything: `intro i hi h1 h2`. Then show the term
-    is zero after all, contradicting `h1`."
+  · hint "Nonzero terms are not fixed: a fixed point would have to have term zero."
+    hint (hidden := true) "Introduce everything with `intro i hi h1 h2`. Then show the term is
+    zero after all, contradicting `h1`."
     intro i hi h1 h2
-    hint "Use `apply {h1}` to turn the goal into `n - 2 * i = 0`."
+    hint "`{h1}` says the term is not zero. Aim to show that it is."
+    hint (hidden := true) "Try `apply {h1}`."
     apply h1
     rw [Finset.mem_range] at hi
-    hint "From `{h2} : n - i = i` (in `ℕ`), `omega` gets `2 * i = n`. Record that, then rewrite."
+    hint "`{h2} : n - i = i` says `i` is a fixed point. What does that tell you about `n`?"
+    hint (hidden := true) "From `{h2}`, `omega` gets `2 * i = n`. Record that as `h3`."
+    hint (hidden := true) "Try `have h3 : 2 * i = n := by omega`."
     have h3 : 2 * i = n := by omega
+    hint "Now replace `n` using `{h3}`."
     hint (hidden := true) "Try `rw [← {h3}]`, then `push_cast` and `ring`."
     rw [← h3]
     push_cast
     ring
-  · hint "The map stays inside `range (n + 1)`. Rewrite membership everywhere and use `omega`."
+  · hint "The map stays inside `range (n + 1)`."
+    hint (hidden := true) "Rewrite membership everywhere with `Finset.mem_range` and use `omega`."
     hint (hidden := true) "Try `intro i hi`, `rw [Finset.mem_range] at hi ⊢`, `omega`."
     intro i hi
     rw [Finset.mem_range] at hi ⊢
     omega
   · hint "Applying the map twice gives back `i`: `n - (n - i) = i` when `i ≤ n`."
+    hint (hidden := true) "Try `intro i hi`, `rw [Finset.mem_range] at hi`, `omega`."
     intro i hi
     rw [Finset.mem_range] at hi
     omega

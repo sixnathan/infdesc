@@ -41,8 +41,8 @@ title: One solution gives many
 
 A **linear Diophantine equation** asks for integer solutions of `a * x + b * y = c`.
 
-If you have found one solution `(x₀, y₀)`, you get infinitely many for free: moving `x` up by
-`b * t` and `y` down by `a * t` changes the left side by `a * b * t - b * a * t = 0`.
+If you have found one solution `(x₀, y₀)`, you get infinitely many for free, as this level
+shows.
 
 (The book goes further and shows that, after dividing by the gcd, every solution has this
 form.)
@@ -51,8 +51,12 @@ form.)
 /-- If $ax_0 + by_0 = c$ then $a(x_0 + bt) + b(y_0 - at) = c$ for every integer $t$. -/
 theorem division_diophantine_family (a b c x₀ y₀ : ℤ) (h : a * x₀ + b * y₀ = c) :
     ∀ t : ℤ, a * (x₀ + b * t) + b * (y₀ - a * t) = c := by
-  hint "Introduce `t`. Then rewrite `c` using `h` (backwards) and let `ring` finish."
+  hint "The goal starts with `∀ t`."
+  hint (hidden := true) "Try `intro t`."
   intro t
+  hint "How much does the left side change compared with `a * x₀ + b * y₀`?"
+  hint (hidden := true) "It changes by `a * b * t - b * a * t = 0`. Replace `c` using `h`
+    (backwards), and the goal becomes an identity."
   hint (hidden := true) "`rw [← h]` and then `ring`."
   rw [← h]
   ring

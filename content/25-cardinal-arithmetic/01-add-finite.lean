@@ -50,18 +50,23 @@ For finite sets this is the addition principle. The cardinality of `Fin n` is th
 
     Cardinal.mk_fin n : #(Fin n) = n
 
-Show `|[2] ⊔ [3]| = 5`. Strategy: rewrite the disjoint union *backwards* into a sum of cardinals
-with `rw [← Cardinal.add_def]`, compute both sizes, and finish with `norm_cast`, which moves the
-equation `↑2 + ↑3 = 5` back into `ℕ`.
+Show `|[2] ⊔ [3]| = 5`.
+
+The tactic `norm_cast` moves an equation between casts of natural numbers, such as
+`(↑4 : Cardinal) = ↑1 + ↑3`, back into `ℕ`, and closes it there if it can.
 -/
 
 open Cardinal
 
 /-- $|[2] \sqcup [3]| = 5$. -/
 theorem cardinal_arithmetic_add_finite : #(Fin 2 ⊕ Fin 3) = 5 := by
-  hint "Turn the disjoint union into a sum: `rw [← Cardinal.add_def]`."
+  hint "You know how to compute the size of each part. Turn the disjoint union into a sum of
+    cardinals."
+  hint (hidden := true) "Use `Cardinal.add_def` backwards."
+  hint (hidden := true) "`rw [← Cardinal.add_def]`"
   rw [← Cardinal.add_def]
-  hint "Now compute `#(Fin 2)` and `#(Fin 3)`: `rw [Cardinal.mk_fin, Cardinal.mk_fin]`."
+  hint "Now compute `#(Fin 2)` and `#(Fin 3)`."
+  hint (hidden := true) "`rw [Cardinal.mk_fin, Cardinal.mk_fin]`"
   rw [Cardinal.mk_fin, Cardinal.mk_fin]
   hint (hidden := true) "The goal is `↑2 + ↑3 = 5` among cardinals; `norm_cast` reduces it to
     `2 + 3 = 5` in `ℕ` and closes it."

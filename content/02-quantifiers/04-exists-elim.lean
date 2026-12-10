@@ -50,19 +50,22 @@ obtain ⟨x, hx⟩ := h
 ```
 
 gives you an object `x` and a hypothesis `hx : P x`. As before, patterns nest:
-`obtain ⟨x, hp, hq⟩ := h` for `h : ∃ x, P x ∧ Q x`.
+`obtain ⟨y, hA, hB⟩ := h` for `h : ∃ y, A y ∧ B y`.
 -/
 
 variable (α : Type) (P Q R : α → Prop)
 
 /-- If some $x$ satisfies $P(x) \wedge Q(x)$, then some $x$ satisfies $Q(x) \vee R(x)$. -/
 theorem quantifiers_exists_elim (h : ∃ x, P x ∧ Q x) : ∃ x, Q x ∨ R x := by
-  hint "First get your hands on the object that `h` promises."
+  hint "To prove an `∃`, you need an object. Where could one come from?"
+  hint (hidden := true) "Get your hands on the object that `h` promises, and split its two properties."
   hint (hidden := true) "Try `obtain ⟨x, hp, hq⟩ := h`."
   obtain ⟨x, hp, hq⟩ := h
-  hint "Now `x` is a good witness for the goal."
-  hint (hidden := true) "Try `use x`, then `left` and `exact hq`."
+  hint "Which object can you offer as the witness?"
+  hint (hidden := true) "Try `use x`."
   use x
+  hint "Which side of the `∨` do you have a proof of?"
+  hint (hidden := true) "Try `left`, then `exact hq`."
   left
   exact hq
 

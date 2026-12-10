@@ -47,22 +47,28 @@ $$a \le b \iff a \sqcup b = b.$$
 (The book uses this to show that a lattice could equally be defined as a set with two operations
 satisfying certain equations.)
 
-Prove both directions. For `←`, rewrite the goal backwards with the hypothesis, so that `b`
-becomes `a ⊔ b`.
+Prove both directions.
 -/
 
 /-- In a lattice, $a \le b$ if and only if $a \sqcup b = b$. -/
 theorem orders_le_iff_sup {α : Type} [Lattice α] (a b : α) : a ≤ b ↔ a ⊔ b = b := by
-  hint "Split the `↔` with `constructor`."
+  hint "Two directions."
+  hint (hidden := true) "Split the `↔` with `constructor`."
   constructor
-  · intro h
-    hint "Antisymmetry: `a ⊔ b ≤ b` holds because both `a` and `b` are below `b`, and
-    `b ≤ a ⊔ b` always holds."
+  · hint (hidden := true) "`intro h`"
+    intro h
+    hint "An equation in a lattice: show each side is below the other."
+    hint (hidden := true) "Antisymmetry: `a ⊔ b ≤ b` holds because both `a` and `b` are below `b`,
+    and `b ≤ a ⊔ b` always holds."
     hint (hidden := true) "Try `exact LE.le.antisymm (sup_le {h} le_rfl) le_sup_right`."
     exact LE.le.antisymm (sup_le h le_rfl) le_sup_right
-  · intro h
-    hint "Replace `b` in the goal by `a ⊔ b`: `rw [← {h}]`."
+  · hint (hidden := true) "`intro h`"
+    intro h
+    hint "Can you use `{h}` to rewrite the goal into something you know?"
+    hint (hidden := true) "Replace `b` in the goal by `a ⊔ b`, rewriting backwards with `{h}`."
+    hint (hidden := true) "`rw [← {h}]`"
     rw [← h]
+    hint (hidden := true) "`exact le_sup_left`"
     exact le_sup_left
 
 /-!

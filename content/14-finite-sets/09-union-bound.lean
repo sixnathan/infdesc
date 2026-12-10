@@ -49,10 +49,12 @@ The union of two finite sets is finite, and at most as big as the two sizes adde
 /-- If $|s| = 3$ and $|t| = 4$, then $|s \cup t| \le 7$. -/
 theorem finite_sets_union_bound (s t : Finset ℕ) (hs : s.card = 3) (ht : t.card = 4) :
     (s ∪ t).card ≤ 7 := by
-  hint "Begin with `have h := Finset.card_union_le s t`."
+  hint "Which theorem bounds the size of a union?"
+  hint (hidden := true) "Try `have h := Finset.card_union_le s t`."
   have h := Finset.card_union_le s t
-  hint (hidden := true) "Rewrite the known sizes, `rw [hs, ht] at h`, and finish with
-    `exact h` (or let `omega` do both steps)."
+  hint "Substitute the sizes you know."
+  hint (hidden := true) "Try `rw [hs, ht] at h`, then `exact h` (or let `omega` do both
+    steps)."
   rw [hs, ht] at h
   exact h
 

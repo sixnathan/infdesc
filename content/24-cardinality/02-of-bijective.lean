@@ -53,7 +53,10 @@ open Cardinal
 /-- If $f : \alpha \to \beta$ is a bijection, then $|\alpha| = |\beta|$. -/
 theorem cardinality_of_bijective {α β : Type} (f : α → β) (hf : Function.Bijective f) :
     #α = #β := by
-  hint "Combine the two: `exact Cardinal.mk_congr (Equiv.ofBijective f hf)`."
+  hint "You have a bijective function, and you know how to get from an `Equiv` to equal
+    cardinals."
+  hint (hidden := true) "Build the `Equiv` with `Equiv.ofBijective`, then use `Cardinal.mk_congr`."
+  hint (hidden := true) "`exact Cardinal.mk_congr (Equiv.ofBijective f hf)`"
   exact Cardinal.mk_congr (Equiv.ofBijective f hf)
 
 /-!

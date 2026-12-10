@@ -49,12 +49,13 @@ goal that follows from the hypotheses by propositional logic alone (∧, ∨, �
 False).
 
 The statement below is *Peirce's law*. It is hard to prove by hand, but it is a tautology:
-try a truth table on paper with the two variables `p` and `q`, then let `tauto` do the work.
+try a truth table on paper with the two variables `p` and `q`.
 -/
 
 /-- Peirce's law: $((p \Rightarrow q) \Rightarrow p) \Rightarrow p$. -/
 theorem propositional_tauto (p q : Prop) : ((p → q) → p) → p := by
-  hint "This is a tautology, so `tauto` can prove it."
+  hint "What kind of formula is this, and what in this level deals with such formulas?"
+  hint (hidden := true) "This is a tautology, so `tauto` can prove it."
   hint (hidden := true) "Try `tauto`."
   tauto
 

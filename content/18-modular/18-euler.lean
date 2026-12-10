@@ -44,11 +44,10 @@ blocked_theorems: ZMod.pow_totient pow_card_eq_one pow_card_eq_one' Nat.ModEq.po
 
 **Euler's theorem.** If `a` is coprime to `n`, then `a ^ φ(n) ≡ 1 (mod n)`.
 
-You proved it in `ZMod n` as `units_pow_totient`; what is left is translation.
+Useful translations between `ℤ` and `ZMod n`:
 
-* Congruence modulo `n` is equality in `ZMod n` (`ZMod.intCast_eq_intCast_iff`). After
-  rewriting with it backwards, tidy the casts with `Int.cast_pow`, `Int.cast_natCast` and
-  `Int.cast_one`.
+* Congruence modulo `n` is equality in `ZMod n` (`ZMod.intCast_eq_intCast_iff`). Casts move
+  inwards with `Int.cast_pow`, `Int.cast_natCast` and `Int.cast_one`.
 * A natural number `a` coprime to `n` gives a unit `ZMod.unitOfCoprime a h : (ZMod n)ˣ`,
   whose value is `a` itself: `ZMod.coe_unitOfCoprime a h : (ZMod.unitOfCoprime a h : ZMod n) = a`.
 * An equation `h1 : u ^ k = 1` between units gives one between their values with
@@ -61,11 +60,16 @@ open scoped Nat
 /-- Euler's theorem: if $a \perp n$, then $a^{\varphi(n)} \equiv 1 \pmod n$. -/
 theorem modular_euler (n a : ℕ) [NeZero n] (h : Nat.Coprime a n) :
     (a : ℤ) ^ φ n ≡ 1 [ZMOD n] := by
-  hint "Move to `ZMod n`: `rw [← ZMod.intCast_eq_intCast_iff]`."
+  hint "You proved this in `ZMod n` as `units_pow_totient`; what is left is translation. Move
+  the goal to `ZMod n`."
+  hint (hidden := true) "Try `rw [← ZMod.intCast_eq_intCast_iff]`."
   rw [← ZMod.intCast_eq_intCast_iff]
-  hint "Tidy the casts: `rw [Int.cast_pow, Int.cast_natCast, Int.cast_one]`."
+  hint "Tidy the casts."
+  hint (hidden := true) "Try `rw [Int.cast_pow, Int.cast_natCast, Int.cast_one]`."
   rw [Int.cast_pow, Int.cast_natCast, Int.cast_one]
-  hint "Apply `units_pow_totient` to the unit `ZMod.unitOfCoprime a h`, and take values."
+  hint "Which unit of `ZMod n` has value `a`?"
+  hint (hidden := true) "Apply `units_pow_totient` to the unit `ZMod.unitOfCoprime a h`, and take
+  values with `congrArg Units.val`."
   hint (hidden := true) "`have h1 := congrArg Units.val (units_pow_totient n (ZMod.unitOfCoprime a h))`."
   have h1 := congrArg Units.val (units_pow_totient n (ZMod.unitOfCoprime a h))
   hint "Clean up `h1`."

@@ -51,9 +51,13 @@ Here are two different-looking rules for the same function `ℤ → ℤ`.
 
 /-- The functions $x \mapsto (x+1)^2$ and $x \mapsto x^2 + 2x + 1$ on $\mathbb{Z}$ are equal. -/
 theorem functions_funext : (fun x : ℤ ↦ (x + 1) ^ 2) = (fun x ↦ x ^ 2 + 2 * x + 1) := by
-  hint "Compare the functions at an arbitrary input: `funext x`."
+  hint "How do you show two functions are equal?"
+  hint (hidden := true) "Compare them at an arbitrary input."
+  hint (hidden := true) "`funext x`."
   funext x
-  hint "Now it's an identity of integers. `ring` proves it."
+  hint "What kind of statement is left? Which tactic proves those?"
+  hint (hidden := true) "It's an identity of integers, a job for algebra."
+  hint (hidden := true) "`ring`."
   ring
 
 /-!

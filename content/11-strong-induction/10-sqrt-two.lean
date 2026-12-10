@@ -40,51 +40,64 @@ title: "Boss: the square root of two"
 # Intro
 
 Time for the namesake of the book. If $\sqrt 2 = a/b$ for natural numbers $a, b$ with
-$b > 0$, then $a^2 = 2b^2$. We show this is impossible **by infinite descent**.
-
-Suppose $a^2 = 2b^2$ with $b > 0$. Then $a^2$ is even, so $a$ is even, $a = c + c$. Then
-$4c^2 = 2b^2$, so $b^2 = 2c^2$: the pair $(b, c)$ is another solution, and $0 < c < b$.
-So every solution has a smaller one, and by `infinite_descent` there are none.
-
-Use the property `P b := 0 < b ∧ ∃ a, a ^ 2 = 2 * b ^ 2`. Your inventory has
-`infinite_descent` and `even_of_even_sq`.
+$b > 0$, then $a^2 = 2b^2$. The statement below says that this is impossible.
 -/
 
 /-- There are no natural numbers $a, b$ with $b > 0$ and $a^2 = 2b^2$; that is, $\sqrt2$ is
 irrational. -/
 theorem strong_sqrt_two : ¬ ∃ a b : ℕ, 0 < b ∧ a ^ 2 = 2 * b ^ 2 := by
-  hint "Prove the descent step first:
+  hint "Which result of this world shows that something has no instances at all?"
+  hint (hidden := true) "Infinite descent, with the property
+    `P b := 0 < b ∧ ∃ a, a ^ 2 = 2 * b ^ 2`. Prove first that every solution has a smaller
+    one."
+  hint (hidden := true) "Try
     `have step : ∀ b, (0 < b ∧ ∃ a, a ^ 2 = 2 * b ^ 2) → ∃ c < b, (0 < c ∧ ∃ a, a ^ 2 = 2 * c ^ 2) := by`"
   have step : ∀ b, (0 < b ∧ ∃ a, a ^ 2 = 2 * b ^ 2) →
       ∃ c < b, (0 < c ∧ ∃ a, a ^ 2 = 2 * c ^ 2) := by
-    hint "Unpack: `rintro b ⟨hb, a, hab⟩`."
+    hint "Unpack the hypothesis."
+    hint (hidden := true) "Try `rintro b ⟨hb, a, hab⟩`."
     rintro b ⟨hb, a, hab⟩
-    hint "Show that `a ^ 2` is even: `have hsq : Even (a ^ 2) := by` and give `b ^ 2` as the
-      witness."
+    hint "What does `hab` tell you about `a ^ 2`?"
+    hint (hidden := true) "`a ^ 2` is even, with witness `b ^ 2`."
+    hint (hidden := true) "Try `have hsq : Even (a ^ 2) := by`."
     have hsq : Even (a ^ 2) := by
-      hint (hidden := true) "`use b ^ 2`, `rw [hab]`, `ring`."
+      hint "`Even (a ^ 2)` means `∃ r, a ^ 2 = r + r`."
+      hint (hidden := true) "Try `use b ^ 2`, `rw [hab]`, `ring`."
       use b ^ 2
       rw [hab]
       ring
-    hint "So `a` is even: `obtain ⟨c, rfl⟩ := even_of_even_sq a hsq`."
+    hint "So what about `a`?"
+    hint (hidden := true) "`a` is even, by `even_of_even_sq`. Substitute `a = c + c`."
+    hint (hidden := true) "Try `obtain ⟨c, rfl⟩ := even_of_even_sq a hsq`."
     obtain ⟨c, rfl⟩ := even_of_even_sq a hsq
-    hint "Now `hab : (c + c) ^ 2 = 2 * b ^ 2`. Derive `b ^ 2 = 2 * c ^ 2` with `linarith`."
+    hint "Now `hab : (c + c) ^ 2 = 2 * b ^ 2`. What does that say about `b ^ 2`?"
+    hint (hidden := true) "`b ^ 2 = 2 * c ^ 2`, which follows from `hab` by `linarith`."
+    hint (hidden := true) "Try `have hbc : b ^ 2 = 2 * c ^ 2 := by linarith`."
     have hbc : b ^ 2 = 2 * c ^ 2 := by linarith
-    hint "The smaller solution is `c`."
+    hint "Which number gives the smaller solution?"
+    hint (hidden := true) "Try `use c`."
     use c
     constructor
-    · hint "`c < b` follows from `b ^ 2 = 2 * c ^ 2` and `0 < b`, by non-linear reasoning."
-      hint (hidden := true) "`nlinarith`"
+    · hint "Why is `c < b`?"
+      hint (hidden := true) "It follows from `b ^ 2 = 2 * c ^ 2` and `0 < b`, by non-linear
+        reasoning."
+      hint (hidden := true) "Try `nlinarith`."
       nlinarith
     · constructor
-      · hint (hidden := true) "`nlinarith`"
+      · hint "Why is `0 < c`?"
+        hint (hidden := true) "Non-linear reasoning again, from `hbc` and `hb`."
+        hint (hidden := true) "Try `nlinarith`."
         nlinarith
-      · hint "The partner of `c` is `b`."
-        hint (hidden := true) "`use b`"
+      · hint "Which `a` goes with `c`?"
+        hint (hidden := true) "The partner of `c` is `b`, by `hbc`."
+        hint (hidden := true) "Try `use b`."
         use b
-  hint "Now take apart a supposed solution and let `infinite_descent` do the rest."
+  hint "Take apart a supposed solution."
+  hint (hidden := true) "Try `rintro ⟨a, b, hb, hab⟩`."
   rintro ⟨a, b, hb, hab⟩
-  hint (hidden := true) "`exact infinite_descent _ step b ⟨hb, a, hab⟩`"
+  hint "Now use `step`."
+  hint (hidden := true) "`infinite_descent _ step b` says `b` is not part of a solution."
+  hint (hidden := true) "Try `exact infinite_descent _ step b ⟨hb, a, hab⟩`."
   exact infinite_descent _ step b ⟨hb, a, hab⟩
 
 /-!

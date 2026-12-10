@@ -59,9 +59,12 @@ theorem quantifiers_use (h : ∀ x, P x) (a : α) : ∃ x, P x ∨ Q x := by
   hint "Which object can you offer as the witness?"
   hint (hidden := true) "Try `use a`."
   use a
-  hint "Now prove `P a ∨ Q a` for the specific `a` you chose."
-  hint (hidden := true) "Try `left`, then `exact h a`."
+  hint "Now prove `P a ∨ Q a` for the specific `a` you chose. Which side can you prove?"
+  hint (hidden := true) "`h` gives `P` for every object, so go left."
+  hint (hidden := true) "Try `left`."
   left
+  hint "`h` holds for every object, including `a`."
+  hint (hidden := true) "Try `exact h a`."
   exact h a
 
 /-!

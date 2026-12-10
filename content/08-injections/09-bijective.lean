@@ -43,21 +43,26 @@ new_definitions: Function.Bijective
 A *bijection* is a function that is both injective and surjective:
 
     Function.Bijective f  means  Function.Injective f ∧ Function.Surjective f
-
-So `constructor` splits the goal into the two halves.
 -/
 
 /-- The function $x \mapsto 3 - x$ on $\mathbb{Z}$ is a bijection. -/
 theorem injections_bijective : Function.Bijective (fun x : ℤ ↦ 3 - x) := by
-  hint "Split into injective and surjective: `constructor`."
+  hint "A bijection is two properties at once."
+  hint (hidden := true) "Split the goal into injective and surjective."
+  hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "Injective: `intro a b h`, `dsimp at h`, then `linarith`."
+  · hint "Injective: proceed as in the first level of this world."
+    hint (hidden := true) "Take `a` and `b` with the same output, plug in, and solve."
+    hint (hidden := true) "Try `intro a b h`, `dsimp at h`, then `linarith`."
     intro a b h
     dsimp at h
     linarith
-  · hint "Surjective: `intro y`. Solve `3 - x = y` for `x`."
+  · hint "Surjective: take an arbitrary `y`."
+    hint (hidden := true) "Try `intro y`."
     intro y
-    hint (hidden := true) "`use 3 - y`, then `dsimp` and `ring`."
+    hint "Which input does the function send to `y`?"
+    hint (hidden := true) "Solve `3 - x = y` for `x`."
+    hint (hidden := true) "Try `use 3 - y`, then `dsimp` and `ring`."
     use 3 - y
     dsimp
     ring

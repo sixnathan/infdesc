@@ -47,17 +47,15 @@ coprime to `n`. These are exactly the classes with a multiplicative inverse, the
 `ZMod n`. Lean writes this set `(ZMod n)ˣ` (type `ˣ` as `\^x`); its elements can be
 multiplied, and every `u` has an inverse `u⁻¹`.
 
-The first step of the proof: if `u` is a unit, then multiplying by `u` just shuffles the
-units. The map `x ↦ u * x` is a bijection of `(ZMod n)ˣ` (the book's `yᵢ ≠ yⱼ` for `i ≠ j`),
-so the products `∏ x, u * x` and `∏ x, x` over all units have the same factors in a
-different order:
+The first step of the proof: if `u` is a unit, multiplying every unit by `u` just shuffles
+the units, so the products `∏ x, u * x` and `∏ x, x` over all units are equal.
+
+New: a product can be reindexed along a bijection,
 
 `Fintype.prod_bijective e he f g h : ∏ x, f x = ∏ x, g x`
 
-for a bijection `e` (proof `he`) with `h : ∀ x, f x = g (e x)`.
-
-Useful: `mul_left_cancel : a * b = a * c → b = c` and
-`mul_inv_cancel_left a b : a * (a⁻¹ * b) = b`.
+for a bijection `e` (proof `he`) with `h : ∀ x, f x = g (e x)`. Also new:
+`mul_left_cancel : a * b = a * c → b = c` and `mul_inv_cancel_left a b : a * (a⁻¹ * b) = b`.
 
 (`[NeZero n]` says `n ≠ 0`, so that `ZMod n` is finite.)
 -/
@@ -65,20 +63,26 @@ Useful: `mul_left_cancel : a * b = a * c → b = c` and
 /-- If $u$ is a unit modulo $n$, then $\prod_x ux = \prod_x x$, the products over all units. -/
 theorem prod_units_mul_left (n : ℕ) [NeZero n] (u : (ZMod n)ˣ) :
     ∏ x : (ZMod n)ˣ, u * x = ∏ x : (ZMod n)ˣ, x := by
-  hint "Reindex along the map `x ↦ u * x`: `apply Fintype.prod_bijective (fun x => u * x)`."
+  hint "Which bijection of the units turns each `x` into `u * x`?"
+  hint (hidden := true) "Reindex along `x ↦ u * x` with `Fintype.prod_bijective`."
+  hint (hidden := true) "Try `apply Fintype.prod_bijective (fun x => u * x)`."
   apply Fintype.prod_bijective (fun x => u * x)
   · hint "Bijective means injective and surjective: `constructor`."
     constructor
-    · hint "Injective: `intro x y h`; then `h : u * x = u * y`, and you can cancel `u`."
-      hint (hidden := true) "`exact mul_left_cancel h`."
+    · hint "Injective: if `u * x = u * y`, why is `x = y`?"
+      hint (hidden := true) "`intro x y h`, then cancel `u` in `h` with `mul_left_cancel`."
+      hint (hidden := true) "`intro x y h`, then `exact mul_left_cancel h`."
       intro x y h
       exact mul_left_cancel h
-    · hint "Surjective: `intro y`. Which `x` has `u * x = y`?"
-      hint (hidden := true) "`use u⁻¹ * y`, then `exact mul_inv_cancel_left u y`."
+    · hint "Surjective: given `y`, which `x` has `u * x = y`?"
+      hint (hidden := true) "`intro y`, then `use u⁻¹ * y`."
       intro y
       use u⁻¹ * y
+      hint "Cancel `u` against `u⁻¹`."
+      hint (hidden := true) "Try `exact mul_inv_cancel_left u y`."
       exact mul_inv_cancel_left u y
-  · hint "The factors match: `intro x`, and both sides are `u * x` by definition (`rfl`)."
+  · hint "Check that the factors match."
+    hint (hidden := true) "`intro x`, then `rfl`: both sides are `u * x` by definition."
     intro x
     rfl
 

@@ -48,14 +48,14 @@ number of `k` with `0 ≤ k < n` that are coprime to `n`. Lean's definition unfo
 
 `Nat.totient_eq_card_coprime n : φ n = {a ∈ Finset.range n | n.Coprime a}.card`,
 
-the size of a finite set. For example `φ(6) = 2` (only `1` and `5`), and `φ(1) = 1`.
+the size of a finite set. For example `φ(6) = 2` (only `1` and `5`), and `φ(1) = 1`. This level
+computes `φ(p)` for a prime `p`.
 
-For a prime `p`, every `k` with `0 < k < p` is coprime to `p`, so `φ(p) = p - 1`. Prove it
-by identifying the set with `Finset.range p` with `0` removed, which has `p - 1` elements:
+New: removing an element from a finite set lowers its size by one,
 
-`Finset.card_erase_of_mem : a ∈ s → (s.erase a).card = s.card - 1`,
+`Finset.card_erase_of_mem : a ∈ s → (s.erase a).card = s.card - 1`;
 
-together with `Finset.card_range n : (Finset.range n).card = n` from the Finite Sets world.
+recall `Finset.card_range n : (Finset.range n).card = n` from the Finite Sets world.
 
 To compare two finite sets, `ext a` reduces to membership, and `simp` unfolds the membership
 conditions (`a ∈ Finset.range p` becomes `a < p`).
@@ -65,15 +65,20 @@ open scoped Nat
 
 /-- If $p$ is prime, then $\varphi(p) = p - 1$. -/
 theorem modular_totient (p : ℕ) (hp : Nat.Prime p) : φ p = p - 1 := by
-  hint "Unfold the totient: `rw [Nat.totient_eq_card_coprime]`."
+  hint "Turn `φ p` into the size of a finite set."
+  hint (hidden := true) "Try `rw [Nat.totient_eq_card_coprime]`."
   rw [Nat.totient_eq_card_coprime]
-  hint "Identify the set: `have h : {a ∈ Finset.range p | p.Coprime a} = (Finset.range p).erase 0 := by`."
+  hint "Which `a < p` are coprime to the prime `p`? Describe the set more simply."
+  hint (hidden := true) "All of them except `0`: the set is `(Finset.range p).erase 0`, which has
+  `p - 1` elements."
+  hint (hidden := true) "State it: `have h : {a ∈ Finset.range p | p.Coprime a} = (Finset.range p).erase 0 := by`."
   have h : {a ∈ Finset.range p | p.Coprime a} = (Finset.range p).erase 0 := by
-    hint "`ext a`, then `simp` to unfold the memberships."
+    hint "Compare the two sets element by element."
+    hint (hidden := true) "`ext a`, then `simp` to unfold the memberships."
     ext a
     simp
-    hint "Coprime to the prime `p` means not divisible by it: `rw [Nat.Prime.coprime_iff_not_dvd hp]`,
-    then `constructor`."
+    hint "Coprime to the prime `p` means not divisible by `p`."
+    hint (hidden := true) "`rw [Nat.Prime.coprime_iff_not_dvd hp]`, then `constructor`."
     rw [Nat.Prime.coprime_iff_not_dvd hp]
     constructor
     · hint "If `a = 0`, then `p ∣ a`."
@@ -90,7 +95,8 @@ theorem modular_totient (p : ℕ) (hp : Nat.Prime p) : φ p = p - 1 := by
       intro h
       have := Nat.le_of_dvd (by omega) h
       omega
-  hint "Now count: `rw [h, Finset.card_erase_of_mem, Finset.card_range]`."
+  hint "Now count the elements of `(Finset.range p).erase 0`."
+  hint (hidden := true) "Try `rw [h, Finset.card_erase_of_mem, Finset.card_range]`."
   rw [h, Finset.card_erase_of_mem, Finset.card_range]
   hint "Left to show: `0 ∈ Finset.range p`. `simp` turns it into `0 < p`."
   hint (hidden := true) "`simp`, then `exact hp.pos`."

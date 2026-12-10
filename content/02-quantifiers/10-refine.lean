@@ -48,10 +48,10 @@ parts: for `∃ x, P x ∧ Q x` the parts are a witness, a proof of `P` and a pr
 Lean turns each hole into a new goal:
 
 ```
-refine ⟨a, ha, ?_⟩
+refine ⟨b, ?_, hq⟩
 ```
 
-provides the witness `a` and the proof `ha` of the first part, and leaves the second part to
+provides the witness `b` and the proof `hq` of the second part, and leaves the first part to
 prove.
 -/
 
@@ -60,9 +60,11 @@ variable (α : Type) (P Q : α → Prop)
 /-- If $P(a)$ holds and $P(x) \Rightarrow Q(x)$ for every $x$, then some $x$ satisfies
 $P(x) \wedge Q(x)$. -/
 theorem quantifiers_refine (a : α) (ha : P a) (h : ∀ x, P x → Q x) : ∃ x, P x ∧ Q x := by
-  hint "Give the witness and the first part now, and leave a hole for the second."
+  hint "The goal needs a witness, a proof of `P`, and a proof of `Q`. Which of these do you already have?"
+  hint (hidden := true) "Give the witness `a` and the first part `ha` now, and leave a hole for the second."
   hint (hidden := true) "Try `refine ⟨a, ha, ?_⟩`."
   refine ⟨a, ha, ?_⟩
+  hint "What does `h` say about `a`?"
   hint (hidden := true) "Try `exact h a ha`."
   exact h a ha
 

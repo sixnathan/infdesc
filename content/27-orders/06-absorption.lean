@@ -50,12 +50,15 @@ Prove the first. Besides the lemmas you know, you will need reflexivity:
 
 /-- In a lattice, $a \sqcup (a \sqcap b) = a$. -/
 theorem orders_absorption {α : Type} [Lattice α] (a b : α) : a ⊔ (a ⊓ b) = a := by
-  hint "Antisymmetry again."
+  hint "An equation in a partial order: how do you prove it?"
+  hint (hidden := true) "Antisymmetry again: `apply LE.le.antisymm`."
   apply LE.le.antisymm
   · hint "A supremum is below `a` if both its parts are. One part is `a` itself."
     hint (hidden := true) "Try `exact sup_le le_rfl inf_le_left`."
     exact sup_le le_rfl inf_le_left
-  · exact le_sup_left
+  · hint "`a` is one part of the supremum."
+    hint (hidden := true) "`exact le_sup_left`"
+    exact le_sup_left
 
 /-!
 # Conclusion

@@ -54,32 +54,38 @@ truth values `Prop` (with `False`, `True` and `¬`). In Lean: `[BooleanAlgebra �
 * `inf_top_eq : a ⊓ ⊤ = a`.
 
 Show that complements are **unique**: any $b$ that behaves like a complement of $a$ *is* $a^c$.
-The chain:
-$$b = b \sqcap \top = b \sqcap (a \sqcup a^c) = (b \sqcap a) \sqcup (b \sqcap a^c) = (a^c \sqcap a) \sqcup (a^c \sqcap b) = a^c \sqcap (a \sqcup b) = a^c.$$
-In the fourth step $b \sqcap a = \bot = a^c \sqcap a$; the rest is commutativity.
-
-    calc b = b ⊓ ⊤ := by ...
-      _ = b ⊓ (a ⊔ aᶜ) := by ...
-      _ = (b ⊓ a) ⊔ (b ⊓ aᶜ) := by ...
-      _ = (aᶜ ⊓ a) ⊔ (aᶜ ⊓ b) := by ...
-      _ = aᶜ ⊓ (a ⊔ b) := by ...
-      _ = aᶜ := by ...
 -/
 
 /-- In a Boolean algebra, if $a \sqcap b = \bot$ and $a \sqcup b = \top$ then $b = a^c$. -/
 theorem orders_complement_unique {α : Type} [BooleanAlgebra α] (a b : α) (h1 : a ⊓ b = ⊥)
     (h2 : a ⊔ b = ⊤) : b = aᶜ := by
-  hint "Write the `calc` chain from the introduction."
-  calc b = b ⊓ ⊤ := by rw [inf_top_eq]
-    _ = b ⊓ (a ⊔ aᶜ) := by rw [sup_compl_eq_top]
-    _ = (b ⊓ a) ⊔ (b ⊓ aᶜ) := by rw [inf_sup_left]
+  hint "Strategy: a `calc` chain from `b` to `aᶜ`, much like the cancellation level. Start by
+  writing `b` as `b ⊓ ⊤`. Where can `⊤` lead?"
+  hint (hidden := true) "The chain: `b = b ⊓ ⊤ = b ⊓ (a ⊔ aᶜ) = (b ⊓ a) ⊔ (b ⊓ aᶜ) =
+  (aᶜ ⊓ a) ⊔ (aᶜ ⊓ b) = aᶜ ⊓ (a ⊔ b) = aᶜ`. In the fourth step `b ⊓ a = ⊥ = aᶜ ⊓ a`; the rest
+  is commutativity."
+  hint (hidden := true) "Type it as `calc b = b ⊓ ⊤ := by ...`, then one line `_ = ... := by ...`
+  per further step, and fill in the steps one at a time."
+  calc b = b ⊓ ⊤ := by
+        hint (hidden := true) "`rw [inf_top_eq]`"
+        rw [inf_top_eq]
+    _ = b ⊓ (a ⊔ aᶜ) := by
+        hint (hidden := true) "`rw [sup_compl_eq_top]`"
+        rw [sup_compl_eq_top]
+    _ = (b ⊓ a) ⊔ (b ⊓ aᶜ) := by
+        hint (hidden := true) "`rw [inf_sup_left]`"
+        rw [inf_sup_left]
     _ = (aᶜ ⊓ a) ⊔ (aᶜ ⊓ b) := by
         hint "Turn `b ⊓ a` into `⊥` (via `{h1}`) and `aᶜ ⊓ a` into `⊥` (via `inf_compl_eq_bot`), and
         swap `b ⊓ aᶜ`."
         hint (hidden := true) "Try `rw [inf_comm b a, {h1}, inf_comm aᶜ a, inf_compl_eq_bot, inf_comm b aᶜ]`."
         rw [inf_comm b a, h1, inf_comm aᶜ a, inf_compl_eq_bot, inf_comm b aᶜ]
-    _ = aᶜ ⊓ (a ⊔ b) := by rw [inf_sup_left]
-    _ = aᶜ := by rw [h2, inf_top_eq]
+    _ = aᶜ ⊓ (a ⊔ b) := by
+        hint (hidden := true) "`rw [inf_sup_left]`"
+        rw [inf_sup_left]
+    _ = aᶜ := by
+        hint (hidden := true) "`rw [{h2}, inf_top_eq]`"
+        rw [h2, inf_top_eq]
 
 /-!
 # Conclusion

@@ -49,12 +49,15 @@ variable (α : Type) (P : α → Prop)
 
 /-- If some $x$ satisfies $\neg P(x)$, then it is not the case that $P(x)$ for all $x$. -/
 theorem quantifiers_not_forall (h : ∃ x, ¬ P x) : ¬ ∀ x, P x := by
-  hint "The goal is a negation. Assume `∀ x, P x` and aim for `False`."
+  hint "The goal is a negation. What does that let you assume?"
+  hint (hidden := true) "Assume `∀ x, P x` and aim for `False`."
   hint (hidden := true) "Try `intro hall`."
   intro hall
-  hint (hidden := true) "Try `obtain ⟨x, hx⟩ := h`."
+  hint "What does `h` give you?"
+  hint (hidden := true) "Name the counterexample: try `obtain ⟨x, hx⟩ := h`."
   obtain ⟨x, hx⟩ := h
-  hint "Now `hall x : P x` and `hx : ¬ P x`."
+  hint "Which of your facts contradict each other?"
+  hint (hidden := true) "`hall x : P x` and `hx : ¬ P x`."
   hint (hidden := true) "Try `exact hx (hall x)`."
   exact hx (hall x)
 

@@ -42,10 +42,6 @@ new_theorems: one_div_add_one_lt sub_zero
 
 Now the real thing: $\frac{1}{n+1} \to 0$.
 
-**Informal proof.** Let $ε > 0$. By the Archimedean property, choose $N \in \mathbb{N}$ with
-$N > \frac1ε$. For $n \ge N$, $\left|\frac{1}{n+1} - 0\right| = \frac{1}{n+1} < ε$ by the previous
-level.
-
 You may use the result of the previous level as
 
 * `one_div_add_one_lt ε N n hε hN hn : 1 / ((n : ℝ) + 1) < ε`
@@ -53,9 +49,6 @@ You may use the result of the previous level as
 (for `hε : 0 < ε`, `hN : 1 / ε < N`, `hn : N ≤ n`). To simplify `|1 / (n + 1) - 0|`, use
 `sub_zero a : a - 0 = a`, and then remove the bars with `abs_of_pos h : |a| = a`, valid for
 `h : 0 < a` (from the Inequalities world).
-
-Note how the proof is written *forwards* but discovered *backwards*: the scratch work told us
-which `N` to choose.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -73,21 +66,28 @@ theorem one_div_add_one_lt (ε : ℝ) (N n : ℕ) (hε : 0 < ε) (hN : 1 / ε < 
 
 /-- $\frac{1}{n+1} \to 0$. -/
 theorem convergence_one_over_n : ConvergesTo (fun n => 1 / ((n : ℝ) + 1)) 0 := by
-  hint "`intro ε hε`, then get `N` from the Archimedean property:
-  `obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)`."
+  hint "Which `N` will work? Look at the hypotheses of `one_div_add_one_lt`."
+  hint (hidden := true) "You want `N` with `1 / ε < N`. After `intro ε hε`, the Archimedean
+  property provides one."
+  hint (hidden := true) "`intro ε hε`, then `obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)`."
   intro ε hε
   obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)
-  hint "This `N` is the one: `use N`, then `intro n hn`."
+  hint "Is this `N` the one you need?"
+  hint (hidden := true) "`use N`, then `intro n hn`."
   use N
   intro n hn
-  hint "Simplify `|1 / (n + 1) - 0|`. First `rw [sub_zero]`, then remove the bars with
-  `rw [abs_of_pos (by positivity)]`."
+  hint "Simplify the left-hand side until it matches the conclusion of the previous level."
+  hint (hidden := true) "Get rid of the `- 0` with `sub_zero`, then remove the bars with
+  `abs_of_pos`."
+  hint (hidden := true) "`rw [sub_zero, abs_of_pos (by positivity)]`"
   rw [sub_zero, abs_of_pos (by positivity)]
+  hint "This is the previous level."
   hint (hidden := true) "`exact one_div_add_one_lt ε N n {hε} {hN} {hn}`"
   exact one_div_add_one_lt ε N n hε hN hn
 
 /-!
 # Conclusion
 
-This is the archetypal ε–N proof. Almost every limit you compute by hand reduces to it.
+Note how the proof is written *forwards* but discovered *backwards*: the scratch work told us
+which `N` to choose. This is the archetypal ε–N proof. Almost every limit you compute by hand reduces to it.
 -/

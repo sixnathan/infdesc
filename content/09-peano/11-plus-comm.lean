@@ -43,13 +43,6 @@ disabled_tactics: omega decide norm_num linarith nlinarith positivity simp unfol
 
 Order doesn't matter when adding: `plus m n = plus n m`. We know this is true, but with our
 home-made `plus` it needs a proof.
-
-Induct on `n`.
-
-* Base case: `plus m 0 = plus 0 m`. One side is handled by the definition, the other by
-  `zero_plus`.
-* Step: `plus m (k + 1) = plus (k + 1) m`. Unwind the left side with `plus_succ`, the right
-  side with `succ_plus`, and the induction hypothesis finishes it.
 -/
 
 /-- Addition built from the successor function, by recursion on the second argument:
@@ -76,15 +69,20 @@ lemma Peano.succ_plus (m n : ℕ) : plus (m + 1) n = plus m n + 1 := by
 
 /-- Addition is commutative: $m + n = n + m$. -/
 theorem Peano.plus_comm (m n : ℕ) : plus m n = plus n m := by
-  hint "Induction on `n` again."
+  hint "Which variable should you induct on?"
+  hint (hidden := true) "Induction on `n` again."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint (hidden := true) "`rw [plus_zero, zero_plus]`"
+    hint "Goal: `plus m 0 = plus 0 m`. Which facts do you know about adding `0`?"
+    hint (hidden := true) "The left side is handled by the definition, the right side by
+      `zero_plus`."
+    hint (hidden := true) "Try `rw [plus_zero, zero_plus]`."
     rw [plus_zero, zero_plus]
   | succ k ih =>
-    hint "Goal: `plus m (k + 1) = plus (k + 1) m`. Use `plus_succ` on the left and
-      `succ_plus` on the right, then `ih`."
-    hint (hidden := true) "`rw [plus_succ, succ_plus, ih]`"
+    hint "Goal: `plus m (k + 1) = plus (k + 1) m`. Move the successors out on both sides."
+    hint (hidden := true) "Use `plus_succ` on the left and `succ_plus` on the right, then `ih`."
+    hint (hidden := true) "Try `rw [plus_succ, succ_plus, ih]`."
     rw [plus_succ, succ_plus, ih]
 
 /-!

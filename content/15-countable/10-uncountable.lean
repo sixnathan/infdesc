@@ -48,21 +48,24 @@ A non-empty countable set can be listed: there is a surjection `ℕ → α`.
 
     Function.cantor_surjective (f : α → Set α) : ¬ Function.Surjective f
 
-Together they show that `Set ℕ`, the power set of `ℕ`, is **uncountable**. (You will prove
-Cantor's theorem yourself in the boss level; for now, use it.)
-
-Strategy: assume `Set ℕ` is countable, list it by a surjection `ℕ → Set ℕ`, and let Cantor
-object.
+Show that `Set ℕ`, the power set of `ℕ`, is **uncountable**. (You will prove Cantor's theorem
+yourself in the boss level; for now, use it.)
 -/
 
 /-- The power set of $\mathbb{N}$ is uncountable. -/
 theorem countable_uncountable : ¬ Countable (Set ℕ) := by
-  hint "Assume it is countable: `intro h`."
+  hint "The goal is a negation. How do you prove `¬ P`?"
+  hint (hidden := true) "Assume `Set ℕ` is countable: `intro h`."
   intro h
-  hint "Get a listing: `obtain ⟨f, hf⟩ := exists_surjective_nat (Set ℕ)`."
+  hint "A countable set can be listed. Which theorem gives you a listing?"
+  hint (hidden := true) "`exists_surjective_nat (Set ℕ)` gives a surjection `ℕ → Set ℕ`. Take it
+    apart with `obtain`."
+  hint (hidden := true) "Try `obtain ⟨f, hf⟩ := exists_surjective_nat (Set ℕ)`."
   obtain ⟨f, hf⟩ := exists_surjective_nat (Set ℕ)
+  hint "You have a surjection from `ℕ` onto its own power set. Who objects?"
   hint (hidden := true) "`Function.cantor_surjective f` says `f` is not surjective, but `hf`
-    says it is: `exact Function.cantor_surjective f hf`."
+    says it is."
+  hint (hidden := true) "Try `exact Function.cantor_surjective f hf`."
   exact Function.cantor_surjective f hf
 
 /-!

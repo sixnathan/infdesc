@@ -43,32 +43,46 @@ disabled_tactics: simp
 Let's compute an actual image. Adding `1` to every non-negative integer gives exactly the
 integers that are at least `1`.
 
-After `rintro ⟨m, hm, rfl⟩` you may see `(fun n ↦ n + 1) m` in the goal. `dsimp` plugs `m` in.
-For the other direction, think: which `m` is sent to `n`?
+If you see something like `(fun n ↦ n + 1) m` in the goal, `dsimp` plugs `m` in.
 -/
 
 /-- $\{n + 1 \mid n \in \mathbb{Z},\ n \ge 0\} = \{n \in \mathbb{Z} \mid n \ge 1\}$. -/
 theorem functions_image_concrete :
     (fun n : ℤ ↦ n + 1) '' {n | 0 ≤ n} = {n | 1 ≤ n} := by
-  hint "Two sets are equal: `ext n`, then `constructor`."
+  hint "How do you prove two sets are equal?"
+  hint (hidden := true) "Compare elements, in both directions."
+  hint (hidden := true) "`ext n`, then `constructor`."
   ext n
   constructor
-  · hint "Unpack the image: `rintro ⟨m, hm, rfl⟩`."
+  · hint "What do you know about an element of an image?"
+    hint (hidden := true) "Unpack it, substituting the equation away with `rfl`."
+    hint (hidden := true) "`rintro ⟨m, hm, rfl⟩`."
     rintro ⟨m, hm, rfl⟩
-    hint "Unfold the set-builder memberships with `rw [Set.mem_ofPred_eq] at hm ⊢`, plug in with
-      `dsimp`, and finish with `linarith`."
+    hint "Make the memberships and the function application plain, then it's an inequality."
+    hint (hidden := true) "Unfold the set-builder memberships with `Set.mem_ofPred_eq`, plug in
+      with `dsimp`, and finish with `linarith`."
+    hint (hidden := true) "`rw [Set.mem_ofPred_eq] at hm ⊢`, `dsimp`, `linarith`."
     rw [Set.mem_ofPred_eq] at hm ⊢
     dsimp
     linarith
-  · intro hn
+  · hint "Introduce the hypothesis and unfold its set-builder membership."
+    hint (hidden := true) "`intro hn` then `rw [Set.mem_ofPred_eq] at hn`."
+    intro hn
     rw [Set.mem_ofPred_eq] at hn
-    hint "`n` is the image of `n - 1`: `use n - 1`."
+    hint "The goal says `n` is an output. Of which input?"
+    hint (hidden := true) "Which `m` does `fun n ↦ n + 1` send to `n`?"
+    hint (hidden := true) "`use n - 1`."
     use n - 1
-    hint "Two things to check: `n - 1 ∈ {n | 0 ≤ n}`, and that `n - 1 + 1 = n`."
+    hint "What is there to check?"
+    hint (hidden := true) "Two things: `n - 1 ∈ {n | 0 ≤ n}`, and that `n - 1 + 1 = n`. Split
+      with `constructor`."
     constructor
-    · rw [Set.mem_ofPred_eq]
+    · hint "Unfold the membership. What's left is an inequality."
+      hint (hidden := true) "`rw [Set.mem_ofPred_eq]` then `linarith`."
+      rw [Set.mem_ofPred_eq]
       linarith
-    · hint (hidden := true) "`dsimp` if you like, then `ring`."
+    · hint "What kind of statement is this?"
+      hint (hidden := true) "`dsimp` if you like, then `ring`."
       ring
 
 /-!

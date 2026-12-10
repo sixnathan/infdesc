@@ -48,8 +48,8 @@ The **height** of a tree is the length of its longest path from the root down to
       | node l r => max (height l) (height r) + 1
 
 Every step down a longest path passes a node, so the height is at most the number of nodes.
-After unfolding, the goal involves `max`. `omega` understands `max` and `min` on natural
-numbers, so it can finish once the induction hypotheses are available.
+
+Note that `omega` understands `max` and `min` on natural numbers.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -82,13 +82,18 @@ open BTree
 
 /-- The height of a tree is at most its number of nodes. -/
 theorem inductive_sets_height (t : BTree) : t.height ≤ t.nodes := by
-  hint "Induct on `t`."
+  hint "How do you prove something about every tree?"
+  hint (hidden := true) "Induct on `t`."
   induction t with
   | leaf =>
-    hint "Both sides are `0`."
+    hint "Both sides are concrete numbers."
+    hint (hidden := true) "Both sides are `0`: `rfl`."
     rfl
   | node l r ihl ihr =>
-    hint "Unfold `height` and `nodes`, then `omega` (it uses `{ihl}` and `{ihr}` from the context)."
+    hint "Unfold the definitions. The goal then involves `max`, which is no problem for one of
+    your tactics."
+    hint (hidden := true) "Unfold `height` and `nodes`, then `omega` (it uses `{ihl}` and `{ihr}`
+    from the context)."
     hint (hidden := true) "Try `rw [BTree.height, BTree.nodes]` and then `omega`."
     rw [BTree.height, BTree.nodes]
     omega

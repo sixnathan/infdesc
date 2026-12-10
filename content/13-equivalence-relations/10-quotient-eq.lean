@@ -58,12 +58,15 @@ These are the quotient versions of the two levels about `cls`.
 /-- In the quotient, $[a] = [b]$ if and only if $a \approx b$. -/
 theorem eqrel_quotient_eq {X : Type*} (s : Setoid X) (a b : X) :
     (⟦a⟧ : Quotient s) = ⟦b⟧ ↔ a ≈ b := by
-  hint "Split the `↔` with `constructor`."
+  hint "An `↔` has two directions."
+  hint (hidden := true) "Try `constructor`."
   constructor
-  · hint (hidden := true) "`intro h` and then `exact Quotient.exact h`."
+  · hint "Which of the new theorems goes from equal classes to `≈`?"
+    hint (hidden := true) "Try `intro h` and then `exact Quotient.exact h`."
     intro h
     exact Quotient.exact h
-  · hint (hidden := true) "`intro h` and then `exact Quotient.sound h`."
+  · hint "And which goes from `≈` to equal classes?"
+    hint (hidden := true) "Try `intro h` and then `exact Quotient.sound h`."
     intro h
     exact Quotient.sound h
 

@@ -59,9 +59,11 @@ variable (α β : Type) (R : α → β → Prop)
 /-- If it is not the case that every $x$ has some $y$ with $R(x, y)$, then some $x$ has
 $\neg R(x, y)$ for all $y$. -/
 theorem equivalence_push_hyp (h : ¬ ∀ x, ∃ y, R x y) : ∃ x, ∀ y, ¬ R x y := by
-  hint "Push the negation in `h` all the way inside."
+  hint "Can you make `h` look more like the goal?"
+  hint (hidden := true) "Push the negation in `h` all the way inside."
   hint (hidden := true) "Try `push Not at h`."
   push Not at h
+  hint "Compare `h` with the goal."
   hint (hidden := true) "Try `exact h`."
   exact h
 

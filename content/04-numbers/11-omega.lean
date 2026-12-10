@@ -48,15 +48,12 @@ and `r` with `a = q * b + r` and `0 ≤ r < b`. Lean writes `a / b` for the quot
 The tactic `omega` proves goals about natural numbers and integers that use `+`, `-`,
 multiplication by constants, `/` and `%` by constants, and comparisons. It is complete for
 this kind of problem: if such a statement is true, `omega` proves it.
-
-Informally: if `n` leaves remainder 3 on division by 4, then `n = 4q + 3 = 2(2q + 1) + 1` is
-odd, so it leaves remainder 1 on division by 2.
 -/
 
 /-- If $n$ leaves remainder $3$ when divided by $4$, then it leaves remainder $1$ when divided
 by $2$. -/
 theorem numbers_omega (n : ℕ) (h : n % 4 = 3) : n % 2 = 1 := by
-  hint "This is linear arithmetic with remainders: a job for `omega`."
+  hint "The statement involves only remainders by constants. Which tactic from this level handles that?"
   hint (hidden := true) "Try `omega`."
   omega
 

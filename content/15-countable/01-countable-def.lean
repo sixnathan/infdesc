@@ -49,16 +49,17 @@ theorem
     countable_iff_exists_injective α : Countable α ↔ ∃ f : α → ℕ, Function.Injective f
 
 unfolds it. (Finite sets are countable too: "countable" means "finite or listable".)
-
-Strategy: rewrite the goal with this `↔`, then provide the injection you are given.
 -/
 
 /-- If $\alpha$ injects into $\mathbb{N}$, then $\alpha$ is countable. -/
 theorem countable_countable_def {α : Type} (f : α → ℕ) (hf : Function.Injective f) :
     Countable α := by
-  hint "Unfold the definition: `rw [countable_iff_exists_injective]`."
+  hint "`Countable α` is hard to work with directly. Is there a theorem that says what it means?"
+  hint (hidden := true) "`countable_iff_exists_injective` turns the goal into an `∃`. Rewrite with it."
+  hint (hidden := true) "Try `rw [countable_iff_exists_injective]`."
   rw [countable_iff_exists_injective]
-  hint "Now you need an injective `f : α → ℕ`. You have one: `use f`."
+  hint "You need an injective function `α → ℕ`. Look at your hypotheses."
+  hint (hidden := true) "Try `use f`."
   use f
 
 /-!

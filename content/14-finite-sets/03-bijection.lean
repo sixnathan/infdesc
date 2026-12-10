@@ -49,21 +49,22 @@ Lean's version of "bijections preserve size" is
     Fintype.card_of_bijective : Function.Bijective f → Fintype.card α = Fintype.card β
 
 for `f : α → β`. Below `f : Fin n → α` is a bijection, and you must show `α` has `n` elements.
-
-Strategy: the theorem gives `Fintype.card (Fin n) = Fintype.card α`. Rewrite the left side with
-`Fintype.card_fin` and flip the equation around.
 -/
 
 /-- If $f : [n] \to \alpha$ is a bijection then $|\alpha| = n$. -/
 theorem finite_sets_bijection {α : Type} [Fintype α] (n : ℕ) (f : Fin n → α)
     (hf : Function.Bijective f) : Fintype.card α = n := by
-  hint "Record what the bijection tells you:
-    `have h := Fintype.card_of_bijective hf`."
+  hint "What does the bijection `hf` tell you about sizes?"
+  hint (hidden := true) "`Fintype.card_of_bijective hf : Fintype.card (Fin n) = Fintype.card α`.
+    Record it with `have`."
+  hint (hidden := true) "Try `have h := Fintype.card_of_bijective hf`."
   have h := Fintype.card_of_bijective hf
-  hint "Now `h : Fintype.card (Fin n) = Fintype.card α`. Simplify its left side with
-    `rw [Fintype.card_fin] at h`."
+  hint "`h : Fintype.card (Fin n) = Fintype.card α`. Can you simplify its left side?"
+  hint (hidden := true) "`Fintype.card_fin` says `Fintype.card (Fin n) = n`."
+  hint (hidden := true) "Try `rw [Fintype.card_fin] at h`."
   rw [Fintype.card_fin] at h
-  hint (hidden := true) "`h` is the goal with its two sides swapped: `exact h.symm`."
+  hint "Compare `h` with the goal."
+  hint (hidden := true) "`h` is the goal with its two sides swapped. Try `exact h.symm`."
   exact h.symm
 
 /-!

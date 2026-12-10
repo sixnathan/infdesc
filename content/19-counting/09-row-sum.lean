@@ -50,16 +50,18 @@ So a row of Pascal's triangle adds up to a power of two. In Lean:
 
 The sum is over `Finset.range (n + 1)`, that is, $m = 0, 1, \ldots, n$. Type `∑` as `\sum`.
 
-This level has a factor of 3 inside the sum. To pull a constant factor out of a sum, use
+To move a constant factor across a sum, use
 
     Finset.mul_sum : a * ∑ i ∈ s, f i = ∑ i ∈ s, a * f i
 
-from right to left, that is, `rw [← Finset.mul_sum]`.
+The arrow in `rw [← Finset.mul_sum]` uses it from right to left, pulling the factor out.
 -/
 
 /-- $\sum_{m=0}^{n} 3\binom{n}{m} = 3 \cdot 2^n$. -/
 theorem counting_row_sum (n : ℕ) : ∑ m ∈ Finset.range (n + 1), 3 * n.choose m = 3 * 2 ^ n := by
-  hint "Pull the constant 3 out of the sum: `rw [← Finset.mul_sum]`."
+  hint "This is not quite a row of Pascal's triangle yet: every term carries a factor 3."
+  hint (hidden := true) "Pull the 3 out of the sum with `Finset.mul_sum`, used from right to left."
+  hint (hidden := true) "Try `rw [← Finset.mul_sum]`."
   rw [← Finset.mul_sum]
   hint "Now the sum is exactly a row of Pascal's triangle."
   hint (hidden := true) "Try `rw [Nat.sum_range_choose]`."

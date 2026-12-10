@@ -48,8 +48,9 @@ A relation is **symmetric** if it works both ways:
 
 Equality and "is a sibling of" are symmetric; `≤` and `∣` are not.
 
-Consider the relation "`a + b` is even" on `ℤ`, written `2 ∣ a + b`. It is symmetric because
-`a + b = b + a`, which is `add_comm a b`.
+Consider the relation "`a + b` is even" on `ℤ`, written `2 ∣ a + b`.
+
+New in your inventory: `add_comm x y : x + y = y + x`.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -60,11 +61,15 @@ def IsSymmetric {α : Type*} (R : α → α → Prop) : Prop := ∀ x y, R x y �
 
 /-- The relation $a \sim b \iff 2 \mid a + b$ on $\mathbb{Z}$ is symmetric. -/
 theorem relations_symmetric : IsSymmetric (fun a b : ℤ => 2 ∣ a + b) := by
-  hint "Introduce `a`, `b` and the hypothesis: `intro a b h`."
+  hint "Unfold what symmetry asks for."
+  hint (hidden := true) "Try `intro a b h`."
   intro a b h
-  hint "The goal is `2 ∣ b + a` and `h : 2 ∣ a + b`. Swap the sum with `rw [add_comm]`."
+  hint "The goal is `2 ∣ b + a` and `h : 2 ∣ a + b`. How do they differ?"
+  hint (hidden := true) "Swap the sum in the goal using `add_comm`."
+  hint (hidden := true) "Try `rw [add_comm]`."
   rw [add_comm]
-  hint (hidden := true) "`exact h`"
+  hint "The goal now matches a hypothesis."
+  hint (hidden := true) "Try `exact h`."
   exact h
 
 /-!

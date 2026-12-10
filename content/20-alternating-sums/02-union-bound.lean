@@ -43,15 +43,18 @@ disabled_theorems: Finset.card_union_le
 Since $|A \cap B| \ge 0$, inclusion–exclusion immediately gives the **union bound**
 $$|A \cup B| \le |A| + |B|.$$
 
-Prove it from `Finset.card_union_add_card_inter`. (Mathlib has the bound as a lemma of its own,
-but it is switched off for this level.)
+(Mathlib has the bound as a lemma of its own, but it is switched off for this level.)
 -/
 
 /-- For finite sets, $|A \cup B| \le |A| + |B|$. -/
 theorem alternating_sums_union_bound (A B : Finset ℕ) : (A ∪ B).card ≤ A.card + B.card := by
-  hint "Same opening move as before: state inclusion–exclusion for `A` and `B`."
-  hint (hidden := true) "Try `have h := Finset.card_union_add_card_inter A B`, then `omega`."
+  hint "Inclusion–exclusion is an equation, and the size of a set is never negative."
+  hint (hidden := true) "State inclusion–exclusion for `A` and `B` as a hypothesis, as in the
+  previous level."
+  hint (hidden := true) "Try `have h := Finset.card_union_add_card_inter A B`."
   have h := Finset.card_union_add_card_inter A B
+  hint "The rest is arithmetic."
+  hint (hidden := true) "Try `omega`."
   omega
 
 /-!

@@ -40,23 +40,26 @@ disabled_tactics: omega decide
 
 # Intro
 
-Does `6 * x + 9 * y = 4` have integer solutions? No: whatever `x` and `y` are, the left side
-is a multiple of `3`, and `4` is not.
+Does `6 * x + 9 * y = 4` have integer solutions? No, and this level asks you to prove it.
 
-Proof by contradiction: assume a solution, deduce `3 ∣ 4`, and refute that by computation.
-`norm_num` can decide divisibility between specific numbers.
+`norm_num` can decide divisibility between specific numbers: `norm_num at h` turns a false
+statement such as `h : (5 : ℤ) ∣ 7` into `False`, closing the goal.
 -/
 
 /-- The equation $6x + 9y = 4$ has no integer solutions. -/
 theorem division_diophantine_none : ¬ ∃ x y : ℤ, 6 * x + 9 * y = 4 := by
-  hint "Assume a solution: `rintro ⟨x, y, h⟩`."
+  hint "The goal is a negation. Assume a solution exists."
+  hint (hidden := true) "Try `rintro ⟨x, y, h⟩`."
   rintro ⟨x, y, h⟩
-  hint "Now show `(3 : ℤ) ∣ 4`."
+  hint "Whatever `x` and `y` are, what do you know about the left side `6 * x + 9 * y`?"
+  hint (hidden := true) "It is a multiple of `3`, so `h` gives `(3 : ℤ) ∣ 4`. Prove that with
+    `have`."
   hint (hidden := true) "`have h3 : (3 : ℤ) ∣ 4 := by use 2 * x + 3 * y; linarith`."
   have h3 : (3 : ℤ) ∣ 4 := by
     use 2 * x + 3 * y
     linarith
-  hint "`norm_num at h3` knows that `3` does not divide `4`."
+  hint "`h3` is false. Which tactic can decide divisibility between specific numbers?"
+  hint (hidden := true) "Try `norm_num at h3`."
   norm_num at h3
 
 /-!

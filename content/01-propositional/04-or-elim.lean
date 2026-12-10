@@ -56,14 +56,16 @@ produces two goals. In the first you have `hp : p`; in the second you have `hq :
 
 /-- Disjunction is symmetric: if $p \vee q$ then $q \vee p$. -/
 theorem propositional_or_elim (p q : Prop) (h : p ∨ q) : q ∨ p := by
-  hint "You do not know which of `p`, `q` holds, so split into cases."
+  hint "What can you do with a hypothesis of the form `p ∨ q`?"
+  hint (hidden := true) "You do not know which of `p`, `q` holds, so split into cases."
   hint (hidden := true) "Try `rcases h with hp | hq`."
   rcases h with hp | hq
   · hint "In this case you know `p`. Which side of the goal is that?"
     hint (hidden := true) "Try `right`, then `exact hp`."
     right
     exact hp
-  · hint (hidden := true) "Try `left`, then `exact hq`."
+  · hint "In this case you know `q`. Which side of the goal is that?"
+    hint (hidden := true) "Try `left`, then `exact hq`."
     left
     exact hq
 

@@ -47,18 +47,20 @@ of type `α` satisfying a property `P` is written `{x | P x}` (read "the set of 
 
 By definition, an object `a` belongs to `{x | P x}` exactly when `P a` is true. Lean records this
 as the theorem `Set.mem_ofPred_eq`, which says `(a ∈ {x | P x}) = P a`. Because it is an equation,
-you can rewrite with it: `rw [Set.mem_ofPred_eq]` turns a goal `a ∈ {x | P x}` into `P a`.
+you can rewrite with it: `rw [Set.mem_ofPred_eq]` turns a goal `b ∈ {n | n > 3}` into `b > 3`.
 
 Type `∈` as `\in`.
 -/
 
 /-- If `a` has property `P`, then `a ∈ {x | P x}`. -/
 theorem sets_mem_ofPred {α : Type} (P : α → Prop) (a : α) (h : P a) : a ∈ {x | P x} := by
-  hint "Membership in a set-builder set just means having the property. Rewrite the goal with
-    `Set.mem_ofPred_eq`."
+  hint "Membership in a set-builder set just means having the property. Which theorem in your
+    inventory says so?"
+  hint (hidden := true) "Rewrite the goal with `Set.mem_ofPred_eq`."
   hint (hidden := true) "Type `rw [Set.mem_ofPred_eq]`."
   rw [Set.mem_ofPred_eq]
-  hint "Now the goal is exactly `h`."
+  hint "Compare the goal with your hypotheses."
+  hint (hidden := true) "The goal is exactly `h`: `exact h`."
   exact h
 
 /-!

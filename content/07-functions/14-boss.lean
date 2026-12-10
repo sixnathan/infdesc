@@ -43,24 +43,30 @@ blocked_theorems: Set.image_image
 
 # Intro
 
-Pushing `A` forward along `g ∘ f` is the same as pushing it along `f` and then along `g`. You'll
-need to unpack images, give witnesses, and unfold the composition (`dsimp`, or `change`).
+Pushing `A` forward along `g ∘ f` is the same as pushing it along `f` and then along `g`.
 -/
 
 /-- $(g \circ f)[A] = g[f[A]]$. -/
 theorem functions_boss {X Y Z : Type} (f : X → Y) (g : Y → Z) (A : Set X) :
     (g ∘ f) '' A = g '' (f '' A) := by
-  hint "`ext z` and `constructor`."
+  hint "How do you prove two sets are equal?"
+  hint (hidden := true) "`ext z` and `constructor`."
   ext z
   constructor
-  · hint "Unpack with `rintro ⟨x, hx, rfl⟩`."
+  · hint "What do you know about an element of an image?"
+    hint (hidden := true) "Unpack it with `rintro`, using `rfl` for the equation."
+    hint (hidden := true) "`rintro ⟨x, hx, rfl⟩`."
     rintro ⟨x, hx, rfl⟩
-    hint "The goal is `(g ∘ f) x ∈ g '' (f '' A)`. Which element of `f '' A` does `g` send to
-      `g (f x)`?"
+    hint "The goal is `(g ∘ f) x ∈ g '' (f '' A)`. What witness does it need?"
+    hint (hidden := true) "Which element of `f '' A` does `g` send to `g (f x)`? And why is it
+      in `f '' A`?"
     hint (hidden := true) "`exact ⟨f x, ⟨x, hx, rfl⟩, rfl⟩`."
     exact ⟨f x, ⟨x, hx, rfl⟩, rfl⟩
-  · hint "Unpack twice: `rintro ⟨y, ⟨x, hx, rfl⟩, rfl⟩`."
+  · hint "This time the element is in an image of an image. How much is there to unpack?"
+    hint (hidden := true) "Unpack twice, with nested brackets."
+    hint (hidden := true) "`rintro ⟨y, ⟨x, hx, rfl⟩, rfl⟩`."
     rintro ⟨y, ⟨x, hx, rfl⟩, rfl⟩
+    hint "What witness, and what does `(g ∘ f) x` mean by definition?"
     hint (hidden := true) "`exact ⟨x, hx, rfl⟩`: `(g ∘ f) x` is `g (f x)` by definition."
     exact ⟨x, hx, rfl⟩
 

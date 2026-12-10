@@ -42,28 +42,29 @@ new_theorems: Nat.Prime.pos
 
 Here is the heart of Euclid's argument: any prime factor `p` of `n! + 1` is bigger than `n`.
 
-Suppose not: `p ≤ n`. Then `p ∣ n!` by the previous level, and `p ∣ n! + 1`, so `p ∣ 1`. But
-no prime divides `1`.
-
-You'll want `Nat.Prime.pos hp : 0 < p`, `Nat.dvd_factorial`, `Nat.dvd_add_right` and
-`Nat.dvd_one`.
+One new fact: `Nat.Prime.pos hp : 0 < p`.
 -/
 
 open scoped Nat
 
 /-- If a prime $p$ divides $n! + 1$ then $p > n$. -/
 theorem primes_factorial_succ (n p : ℕ) (hp : Nat.Prime p) (h : p ∣ n ! + 1) : n < p := by
-  hint "Argue by contradiction: `by_contra hc` gives `hc : ¬ n < p`. Turn it into `p ≤ n`."
+  hint "Suppose not. What would go wrong if `p ≤ n`?"
+  hint (hidden := true) "Argue by contradiction: `by_contra hc` gives `hc : ¬ n < p`. Turn it
+    into `p ≤ n`."
   hint (hidden := true) "`by_contra hc`, then `have hc' : p ≤ n := by omega`."
   by_contra hc
   have hc' : p ≤ n := by omega
-  hint "Now `p ∣ n !`."
+  hint "What did the previous level say about small numbers and `n !`?"
+  hint (hidden := true) "`p ∣ n !`, by `Nat.dvd_factorial`."
   hint (hidden := true) "`have h1 : p ∣ n ! := Nat.dvd_factorial hp.pos hc'`."
   have h1 : p ∣ n ! := Nat.dvd_factorial hp.pos hc'
-  hint "Strip `n !` off `h` to get `p ∣ 1`."
+  hint "`p` divides both `n !` and `n ! + 1`. What else must it divide?"
+  hint (hidden := true) "Strip `n !` off `h` with `Nat.dvd_add_right` to get `p ∣ 1`."
   hint (hidden := true) "`have h2 : p ∣ 1 := (Nat.dvd_add_right h1).mp h`."
   have h2 : p ∣ 1 := (Nat.dvd_add_right h1).mp h
-  hint "And a prime can't divide `1`."
+  hint "Can a prime divide `1`?"
+  hint (hidden := true) "No: `Nat.dvd_one` gives `p = 1`, but `p ≥ 2`."
   hint (hidden := true) "`have h3 := Nat.dvd_one.mp h2`, `have h4 := hp.two_le`, `omega`."
   have h3 := Nat.dvd_one.mp h2
   have h4 := hp.two_le

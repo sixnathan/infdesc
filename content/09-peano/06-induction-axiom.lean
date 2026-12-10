@@ -49,10 +49,10 @@ As a rule of proof: to show a property `P n` for every `n`, it is enough to show
 * the **base case** `P 0`, and
 * the **induction step**: for every `k`, if `P k` (the **induction hypothesis**) then `P (k + 1)`.
 
-The `induction` tactic applies this rule. `induction n` produces the two goals; you name the
-pieces like this:
+The `induction` tactic applies this rule. For a natural number `a`, `induction a` produces the
+two goals; you name the pieces like this:
 
-    induction n with
+    induction a with
     | zero => ...
     | succ k ih => ...
 
@@ -66,15 +66,17 @@ In this level you prove the induction axiom itself, for an arbitrary property `P
 natural number $n$. -/
 theorem peano_induction_axiom (P : ℕ → Prop) (h0 : P 0) (hs : ∀ k, P k → P (k + 1)) (n : ℕ) :
     P n := by
-  hint "Do induction on `n`: `induction n with`, then `| zero => ...` and `| succ k ih => ...`."
+  hint "The goal is about an arbitrary `n`. Use the new tactic."
+  hint (hidden := true) "Try `induction n with`, then `| zero => ...` and `| succ k ih => ...`."
   induction n with
   | zero =>
-    hint "The base case is `P 0`, which you have already."
-    hint (hidden := true) "`exact h0`"
+    hint "The base case is `P 0`. Look at your hypotheses."
+    hint (hidden := true) "Try `exact h0`."
     exact h0
   | succ k ih =>
-    hint "The goal is `P (k + 1)`, and `ih : P k`. The step hypothesis `hs` gets you across."
-    hint (hidden := true) "`exact hs k ih`"
+    hint "The goal is `P (k + 1)`, and `ih : P k`. Which hypothesis gets you across?"
+    hint (hidden := true) "The step hypothesis `hs k` turns `P k` into `P (k + 1)`."
+    hint (hidden := true) "Try `exact hs k ih`."
     exact hs k ih
 
 /-!

@@ -53,9 +53,12 @@ Below `s` is finite and `t` countable. Show `s ∪ t` is countable.
 /-- The union of a finite set and a countable set is countable. -/
 theorem countable_union {α : Type} (s t : Set α) (hs : s.Finite) (ht : t.Countable) :
     (s ∪ t).Countable := by
-  hint "First get `s.Countable`: `have hs' := Set.Finite.countable hs`."
+  hint "The union rule needs both sets to be countable. What do you know about `s`?"
+  hint (hidden := true) "Turn `hs : s.Finite` into `s.Countable` with `Set.Finite.countable`."
+  hint (hidden := true) "Try `have hs' := Set.Finite.countable hs`."
   have hs' := Set.Finite.countable hs
-  hint (hidden := true) "Now `exact Set.Countable.union hs' ht`."
+  hint "Now both sets are countable."
+  hint (hidden := true) "Try `exact Set.Countable.union hs' ht`."
   exact Set.Countable.union hs' ht
 
 /-!

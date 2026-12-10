@@ -43,7 +43,6 @@ disabled_tactics: simp decide norm_num
 
 Joining three lists does not depend on the bracketing:
 $$(xs \mathbin{+\!\!+} ys) \mathbin{+\!\!+} zs = xs \mathbin{+\!\!+} (ys \mathbin{+\!\!+} zs).$$
-Induct on `xs`, the list that `append` recurses on.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -106,11 +105,13 @@ lemma MyList.append_nil {α : Type} (xs : MyList α) : xs.append MyList.nil = xs
 /-- `append` is associative. -/
 theorem inductive_sets_append_assoc {α : Type} (xs ys zs : MyList α) :
     (xs.append ys).append zs = xs.append (ys.append zs) := by
-  hint "Induct on `xs`."
+  hint "Which list should you induct on? Look at which argument the functions recurse on."
+  hint (hidden := true) "Induct on `xs`."
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-    hint "Unfold `append` until `{ih}` applies. Three unfoldings: two on the left, one on the right."
+    hint "Unfold `append` until `{ih}` applies."
+    hint (hidden := true) "Three unfoldings: two on the left, one on the right."
     hint (hidden := true) "Try `rw [MyList.append, MyList.append, MyList.append, {ih}]`."
     rw [MyList.append, MyList.append, MyList.append, ih]
 

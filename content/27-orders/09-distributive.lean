@@ -51,13 +51,15 @@ Those that do are **distributive lattices**, `[DistribLattice α]` in Lean. The 
 
 (Lean reads `⊓` as binding tighter than `⊔`, like `*` and `+`.)
 
-Use distributivity to factor out $a$ from three terms.
+Show that $a$ can be factored out of three terms.
 -/
 
 /-- In a distributive lattice, $(a \sqcap b) \sqcup (a \sqcap c) \sqcup (a \sqcap d) = a \sqcap (b \sqcup c \sqcup d)$. -/
 theorem orders_distributive {α : Type} [DistribLattice α] (a b c d : α) :
     (a ⊓ b) ⊔ (a ⊓ c) ⊔ (a ⊓ d) = a ⊓ (b ⊔ c ⊔ d) := by
-  hint "Expand the right-hand side: rewriting with `inf_sup_left` splits `a ⊓ (_ ⊔ d)`. Do it twice."
+  hint "Which side is easier to change: expand the right, or factor the left?"
+  hint (hidden := true) "Expand the right-hand side: rewriting with `inf_sup_left` splits
+  `a ⊓ (_ ⊔ d)`. Do it twice."
   hint (hidden := true) "Try `rw [inf_sup_left, inf_sup_left]`."
   rw [inf_sup_left, inf_sup_left]
 

@@ -43,13 +43,12 @@ new_tactics: linarith
 The tactic `linarith` proves a goal that follows from the hypotheses by *linear* arithmetic:
 adding inequalities together and multiplying them by positive constants. It works with `<`,
 `≤`, `=`, `≥`, `>` (and proves `False` from contradictory hypotheses).
-
-Here, informally: `x < y` and `y ≤ 3` (since `2y ≤ 6`), so `x < 3`.
 -/
 
 /-- If $x < y$ and $2y \le 6$, then $x < 3$. -/
 theorem numbers_linarith (x y : ℚ) (h1 : x < y) (h2 : 2 * y ≤ 6) : x < 3 := by
-  hint "The goal follows from `h1` and `h2` by linear arithmetic."
+  hint "How does the goal follow from `h1` and `h2`? What does `h2` tell you about `y`?"
+  hint (hidden := true) "`h2` gives `y ≤ 3`, and `x < y`, so `x < 3`. Combining inequalities like this is linear arithmetic."
   hint (hidden := true) "Try `linarith`."
   linarith
 

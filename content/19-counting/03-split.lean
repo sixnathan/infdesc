@@ -50,23 +50,23 @@ In Lean, `{x ∈ s | p x}` is the finset of elements of `s` satisfying `p`. The 
       {x ∈ s | p x}.card + {x ∈ s | ¬ p x}.card = s.card
 
 says exactly this. Its `s` is implicit, so Lean works it out from the goal. If you want to state
-the fact as a `have`, name `s` explicitly:
+the fact as a `have`, name `s` explicitly, for example
 
-    have h := Finset.card_filter_add_card_filter_not (s := s) (fun x => x % 2 = 0)
-
-Then `omega` can do the arithmetic.
+    have ht := Finset.card_filter_add_card_filter_not (s := t) (fun y => y < 5)
 -/
 
 /-- If a set of 10 natural numbers contains exactly 4 even numbers, it contains exactly 6 odd
 ones. -/
 theorem counting_split (s : Finset ℕ) (hs : s.card = 10) (he : {x ∈ s | x % 2 = 0}.card = 4) :
     {x ∈ s | ¬ x % 2 = 0}.card = 6 := by
-  hint "Sort `s` into even and odd elements. Record the sum principle for this split as a
-  hypothesis, then let `omega` finish."
+  hint "Every element of `s` is either even or odd, and not both."
+  hint (hidden := true) "Record the sum principle for the even/odd split of `s` as a hypothesis,
+  with `Finset.card_filter_add_card_filter_not`."
   hint (hidden := true) "Try
   `have h := Finset.card_filter_add_card_filter_not (s := s) (fun x => x % 2 = 0)`."
   have h := Finset.card_filter_add_card_filter_not (s := s) (fun x => x % 2 = 0)
-  hint "Now `{h}`, `{hs}` and `{he}` together pin down the number you want. `omega` will see it."
+  hint "Now `{h}`, `{hs}` and `{he}` together pin down the number you want."
+  hint (hidden := true) "The rest is arithmetic: `omega`."
   omega
 
 /-!

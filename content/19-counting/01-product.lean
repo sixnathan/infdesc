@@ -53,16 +53,19 @@ product principle is the lemma `Finset.card_product`:
 We also need to count `Finset.range n`, the finset $\{0, 1, \ldots, n-1\}$. The lemma
 `Finset.card_range` says `(Finset.range n).card = n`.
 
-Rewrite with both lemmas to count the grid $\{0,\ldots,n-1\} \times \{0,\ldots,m-1\}$.
+Count the points of the grid $\{0,\ldots,n-1\} \times \{0,\ldots,m-1\}$.
 -/
 
 /-- The grid $\{0,\ldots,n-1\}\times\{0,\ldots,m-1\}$ has $nm$ points. -/
 theorem counting_product (n m : ℕ) : (Finset.range n ×ˢ Finset.range m).card = n * m := by
-  hint "The goal counts a product. Rewrite it with `Finset.card_product`."
+  hint "The goal counts the elements of a product of two finsets. Which principle counts those?"
+  hint (hidden := true) "The product principle is `Finset.card_product`. Rewrite with it."
   hint (hidden := true) "Try `rw [Finset.card_product]`."
   rw [Finset.card_product]
-  hint "Now both factors count a `Finset.range`. `Finset.card_range` handles them; you can
-  rewrite with it twice in one go: `rw [Finset.card_range, Finset.card_range]`."
+  hint "Now both factors count a `Finset.range`."
+  hint (hidden := true) "`Finset.card_range` counts them. You can rewrite with it twice in one
+  `rw`."
+  hint (hidden := true) "Try `rw [Finset.card_range, Finset.card_range]`."
   rw [Finset.card_range, Finset.card_range]
 
 /-!

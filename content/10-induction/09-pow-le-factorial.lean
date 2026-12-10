@@ -41,30 +41,32 @@ title: Factorials beat powers
 
 Factorials grow faster than powers: $2^n \le (n+1)!$.
 
-Step: $2^{k+1} = 2^k \cdot 2 \le (k+1)! \cdot 2 \le (k+1)! \cdot (k+2) = (k+2)!$.
-
-The step multiplies two inequalities, which is non-linear. `nlinarith` is `linarith`'s big
-brother: it also tries multiplying hypotheses together.
+`nlinarith` is `linarith`'s big brother: it also tries multiplying hypotheses together, so it
+can prove some non-linear inequalities.
 -/
 
 open Nat
 
 /-- For every $n$: $2^n \le (n+1)!$. -/
 theorem induction_pow_le_factorial (n : ℕ) : 2 ^ n ≤ (n + 1) ! := by
-  hint "Induction on `n`."
+  hint "The statement is about every natural number `n`."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint "Unfold the factorial with `factorial_succ` and `factorial_zero`, then calculate."
-    hint (hidden := true) "`rw [factorial_succ, factorial_zero]` and then `norm_num`."
+    hint "Calculate both sides."
+    hint (hidden := true) "Unfold the factorial with `factorial_succ` and `factorial_zero`."
+    hint (hidden := true) "Try `rw [factorial_succ, factorial_zero]` and then `norm_num`."
     rw [factorial_succ, factorial_zero]
     norm_num
   | succ k ih =>
-    hint "Rewrite with `factorial_succ` and `pow_succ` so that `(k + 1) !` and `2 ^ k` both
-      appear."
+    hint "Make `(k + 1) !` and `2 ^ k`, the two sides of `ih`, appear in the goal."
+    hint (hidden := true) "Rewrite with `factorial_succ` and `pow_succ`."
+    hint (hidden := true) "Try `rw [factorial_succ, pow_succ]`."
     rw [factorial_succ, pow_succ]
-    hint "Now the goal is `2 ^ k * 2 ≤ (k + 1 + 1) * (k + 1) !`. Multiply `ih` by a suitable
-      inequality: `nlinarith` will search for that."
-    hint (hidden := true) "`nlinarith`"
+    hint "The goal is `2 ^ k * 2 ≤ (k + 1 + 1) * (k + 1) !`. How does it follow from `ih`?"
+    hint (hidden := true) "Informally: `2 ^ k * 2 ≤ (k + 1) ! * 2 ≤ (k + 1) ! * (k + 2)`. That
+      multiplies two inequalities, which is non-linear."
+    hint (hidden := true) "Try `nlinarith`."
     nlinarith
 
 /-!

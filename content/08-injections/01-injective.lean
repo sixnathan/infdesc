@@ -44,18 +44,19 @@ A function `f : X → Y` is *injective* when different inputs give different out
 to work with the contrapositive form, which is how Lean defines it:
 
     Function.Injective f  means  ∀ a b, f a = f b → a = b
-
-The book's strategy: to prove `f` injective, take `a` and `b` with `f a = f b`, and deduce
-`a = b`. In Lean: `intro a b h`.
 -/
 
 /-- The function $x \mapsto 2x + 3$ on $\mathbb{Z}$ is injective. -/
 theorem injections_injective : Function.Injective (fun x : ℤ ↦ 2 * x + 3) := by
-  hint "Take two inputs with the same output: `intro a b h`."
+  hint "Unfold the definition: what does the goal ask for?"
+  hint (hidden := true) "Take two inputs `a` and `b` with the same output, and deduce `a = b`."
+  hint (hidden := true) "Try `intro a b h`."
   intro a b h
-  hint "`h` still has the `fun`s in it. Plug in the inputs with `dsimp at h`."
+  hint "`h` still has the `fun`s in it."
+  hint (hidden := true) "Plug in the inputs with `dsimp at h`."
   dsimp at h
-  hint "Now `h : 2 * a + 3 = 2 * b + 3`. Finish with `linarith` (or `omega`)."
+  hint "Now `h : 2 * a + 3 = 2 * b + 3`, a linear equation."
+  hint (hidden := true) "Try `linarith` (or `omega`)."
   linarith
 
 /-!

@@ -51,20 +51,22 @@ obtain ⟨hp, hq⟩ := h
 
 takes `h` apart into two new hypotheses, `hp : p` and `hq : q`. You choose the names inside
 the angle brackets `⟨ ⟩` (type `\<` and `\>`).
-
-Here you know `p ∧ q` and must prove `q ∧ p`: take the hypothesis apart, then put the pieces
-back together in the other order.
 -/
 
 /-- Conjunction is symmetric: if $p \wedge q$ then $q \wedge p$. -/
 theorem propositional_and_elim (p q : Prop) (h : p ∧ q) : q ∧ p := by
-  hint "First take `h` apart into its two halves."
+  hint "What does the hypothesis `h` give you?"
+  hint (hidden := true) "Take `h` apart into its two halves."
   hint (hidden := true) "Try `obtain ⟨hp, hq⟩ := h`."
   obtain ⟨hp, hq⟩ := h
-  hint "Now you have both halves. Split the goal with `constructor`."
+  hint "Now you have both halves. What is the shape of the goal?"
+  hint (hidden := true) "The goal is a conjunction: split it with `constructor`."
   constructor
-  · exact hq
-  · exact hp
+  · hint "Which hypothesis proves `q`?"
+    hint (hidden := true) "Try `exact hq`."
+    exact hq
+  · hint (hidden := true) "Try `exact hp`."
+    exact hp
 
 /-!
 # Conclusion

@@ -52,7 +52,8 @@ side conditions (such as `0 ≤ x`, needed for squaring to preserve order) by it
 
 /-- If $0 \le x \le y$ then $x^2 + 1 \le y^2 + 1$. -/
 theorem inequalities_gcongr (x y : ℝ) (hx : 0 ≤ x) (h : x ≤ y) : x ^ 2 + 1 ≤ y ^ 2 + 1 := by
-  hint "Both sides are `_ ^ 2 + 1`. Try `gcongr`."
+  hint "Both sides have the same shape, `_ ^ 2 + 1`."
+  hint (hidden := true) "Try `gcongr`."
   gcongr
 
 /-!

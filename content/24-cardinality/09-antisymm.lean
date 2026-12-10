@@ -42,11 +42,7 @@ title: Injections both ways
 In the language of cardinals, Cantor–Schröder–Bernstein says: if `#α ≤ #β` and `#β ≤ #α`, then
 `#α = #β`. In other words, `≤` on cardinals is *antisymmetric*.
 
-Let us prove it from injections. Schröder–Bernstein hands you a bijection `h`, and a bijection
-gives equal cardinalities, as in the second level of this world.
-
-Strategy: unpack the existence statement with `obtain ⟨h, hh⟩ := ...`, then turn `h` into an
-`Equiv` with `Equiv.ofBijective`.
+Let us prove it from injections.
 -/
 
 open Cardinal
@@ -54,8 +50,12 @@ open Cardinal
 /-- Injections in both directions give equal cardinalities. -/
 theorem cardinality_antisymm {α β : Type} (f : α → β) (g : β → α) (hf : Function.Injective f)
     (hg : Function.Injective g) : #α = #β := by
-  hint "Get the bijection: `obtain ⟨h, hh⟩ := Function.Embedding.schroeder_bernstein hf hg`."
+  hint "Which theorem gives you a bijection from injections both ways?"
+  hint (hidden := true) "Schröder–Bernstein gives an existence statement; unpack it with
+    `obtain`."
+  hint (hidden := true) "`obtain ⟨h, hh⟩ := Function.Embedding.schroeder_bernstein hf hg`"
   obtain ⟨h, hh⟩ := Function.Embedding.schroeder_bernstein hf hg
+  hint "A bijection gives equal cardinalities, as in the second level of this world."
   hint (hidden := true) "`exact Cardinal.mk_congr (Equiv.ofBijective h hh)`."
   exact Cardinal.mk_congr (Equiv.ofBijective h hh)
 

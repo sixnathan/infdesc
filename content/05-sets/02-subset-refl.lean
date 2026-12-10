@@ -55,8 +55,11 @@ In Lean the matching move is `intro x hx`: Lean unfolds `⊆` for you.
 
 /-- Every set is a subset of itself: $A \subseteq A$. -/
 theorem sets_subset_refl {α : Type} (A : Set α) : A ⊆ A := by
-  hint "Start like the book does: let `x` be an element of `A`. Try `intro x hx`."
+  hint "`A ⊆ A` is a \"for all ... implies ...\" statement. How does the book start proving one?"
+  hint (hidden := true) "Let `x` be an element of `A`."
+  hint (hidden := true) "Try `intro x hx`."
   intro x hx
+  hint "Compare the goal with your hypotheses."
   hint (hidden := true) "You need `x ∈ A` and you have `hx : x ∈ A`. Use `exact hx`."
   exact hx
 

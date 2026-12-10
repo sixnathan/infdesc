@@ -45,14 +45,10 @@ Any event $B$ splits $A$ into two disjoint pieces: the part inside $B$ and the p
 $$\mathbb{P}[A] = \mathbb{P}[A \cap B] + \mathbb{P}[A \cap B^c].$$
 This is the simplest case of the **law of total probability**.
 
-Plan: prove two facts and combine them with `prob_union_of_disjoint`.
+Useful tools:
 
-1. `e : A = (A ∩ B) ∪ (A ∩ Bᶜ)`. By `ext x`, then `simp` (which unfolds membership in
-   `∩`, `∪` and `ᶜ`), then `tauto`.
-2. `d : Disjoint (A ∩ B) (A ∩ Bᶜ)`. `Finset.disjoint_left` says
-   `Disjoint s t ↔ ∀ x, x ∈ s → x ∉ t`. Rewrite with it, introduce `x hx hx'`, run
-   `simp at hx hx'` and you will see the contradiction.
-3. `rw [← prob_union_of_disjoint _ _ d, ← e]`.
+* `Finset.disjoint_left : Disjoint s t ↔ ∀ x, x ∈ s → x ∉ t`;
+* `simp` unfolds membership in `∩`, `∪` and `ᶜ`, at the goal or at hypotheses (`simp at hx`).
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -113,14 +109,16 @@ lemma prob_mono {Ω : Type} [Fintype Ω] {A B : Finset Ω} (h : A ⊆ B) : prob 
 /-- $\mathbb{P}[A] = \mathbb{P}[A \cap B] + \mathbb{P}[A \cap B^c]$. -/
 theorem probability_split {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) :
     prob A = prob (A ∩ B) + prob (A ∩ Bᶜ) := by
-  hint "First prove the set equation `e`."
+  hint "Plan: write `A` as a union of two disjoint pieces, then use additivity
+  (`prob_union_of_disjoint`)."
+  hint (hidden := true) "First prove the set equation `A = (A ∩ B) ∪ (A ∩ Bᶜ)`."
   hint (hidden := true) "Try `have e : A = (A ∩ B) ∪ (A ∩ Bᶜ) := by` followed by `ext x`, `simp`,
   `tauto`."
   have e : A = (A ∩ B) ∪ (A ∩ Bᶜ) := by
     ext x
     simp
     tauto
-  hint "Next, the two pieces are disjoint."
+  hint "Next, show that the two pieces are disjoint."
   hint (hidden := true) "Try `have d : Disjoint (A ∩ B) (A ∩ Bᶜ) := by` followed by
   `rw [Finset.disjoint_left]`, `intro x hx hx'`, `simp at hx hx'`, `exact hx'.2 hx.2`."
   have d : Disjoint (A ∩ B) (A ∩ Bᶜ) := by
@@ -128,7 +126,8 @@ theorem probability_split {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finse
     intro x hx hx'
     simp at hx hx'
     exact hx'.2 hx.2
-  hint "Now fold the right-hand side into one probability, then use `{e}`."
+  hint "Now combine `{d}` and `{e}` with additivity."
+  hint (hidden := true) "Fold the right-hand side into one probability, then use `{e}`."
   hint (hidden := true) "Try `rw [← prob_union_of_disjoint _ _ {d}, ← {e}]`."
   rw [← prob_union_of_disjoint _ _ d, ← e]
 

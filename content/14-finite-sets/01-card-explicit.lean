@@ -45,14 +45,13 @@ between braces, just as on paper: `({2, 3, 5, 7} : Finset ℕ)`.
 
 Its size, the number of distinct elements, is written `s.card` (read "the cardinality of `s`").
 On paper this is `|s|`.
-
-For a set given by an explicit list, Lean can simply count. Both `rfl` ("this holds by
-computation") and `decide` will do it.
 -/
 
 /-- The set $\{2, 3, 5, 7\}$ has exactly $4$ elements. -/
 theorem finite_sets_card_explicit : ({2, 3, 5, 7} : Finset ℕ).card = 4 := by
-  hint "Lean can count the elements of an explicit list itself. Try `rfl` (or `decide`)."
+  hint "The set is written out explicitly. Lean can count its elements by itself."
+  hint (hidden := true) "`rfl` (\"this holds by computation\") or `decide` will do it."
+  hint (hidden := true) "Try `rfl`."
   rfl
 
 /-!

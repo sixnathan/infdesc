@@ -97,12 +97,16 @@ lemma prob_compl {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] (A : Fi
 
 /-- If $A \subseteq B$ then $\mathbb{P}[A] \le \mathbb{P}[B]$. -/
 theorem probability_mono {Ω : Type} [Fintype Ω] {A B : Finset Ω} (h : A ⊆ B) : prob A ≤ prob B := by
-  hint "Unfold `prob`, then `apply div_le_div_of_nonneg_right`."
+  hint "Both probabilities are fractions with the same denominator. How do you compare them?"
+  hint (hidden := true) "Unfold `prob`, then `apply div_le_div_of_nonneg_right`."
   unfold prob
   apply div_le_div_of_nonneg_right
-  · hint (hidden := true) "Try `exact_mod_cast Finset.card_le_card {h}`."
+  · hint "Compare the numerators: a subset has no more elements."
+    hint (hidden := true) "Try `exact_mod_cast Finset.card_le_card {h}`."
     exact_mod_cast Finset.card_le_card h
-  · positivity
+  · hint "The denominator is a cast of a natural number."
+    hint (hidden := true) "`positivity`"
+    positivity
 
 /-!
 # Conclusion

@@ -55,19 +55,26 @@ intersection.
 /-- If $A_i \subseteq B$ for every $i$, then $\bigcup_i A_i \subseteq B$, and $\bigcap_i A_i \subseteq A_j$ for each $j$. -/
 theorem setops_iUnion_iInter {α I : Type} (A : I → Set α) (B : Set α) (h : ∀ i, A i ⊆ B)
     (j : I) : (⋃ i, A i) ⊆ B ∧ (⋂ i, A i) ⊆ A j := by
-  hint "Two claims: `constructor`."
+  hint "How many claims are there?"
+  hint (hidden := true) "Two claims: `constructor`."
   constructor
-  · hint "Take `x` in the union and unfold with `rw [Set.mem_iUnion] at hx`."
+  · hint "Take an element of the union. What does its membership mean?"
+    hint (hidden := true) "`intro x hx`, then unfold `hx` with `Set.mem_iUnion`."
+    hint (hidden := true) "`intro x hx` then `rw [Set.mem_iUnion] at hx`."
     intro x hx
     rw [Set.mem_iUnion] at hx
-    hint "`hx` is an existential. Take out the index: `obtain ⟨i, hi⟩ := hx`."
+    hint "`hx` is an existential. How do you use one?"
+    hint (hidden := true) "Take out the index: `obtain ⟨i, hi⟩ := hx`."
     obtain ⟨i, hi⟩ := hx
+    hint "Which hypothesis gets you from `A i` into `B`?"
     hint (hidden := true) "`exact h i hi`."
     exact h i hi
-  · hint "Take `x` in the intersection and unfold with `rw [Set.mem_iInter] at hx`."
+  · hint "Take an element of the intersection. What does its membership mean?"
+    hint (hidden := true) "`intro x hx` then `rw [Set.mem_iInter] at hx`."
     intro x hx
     rw [Set.mem_iInter] at hx
-    hint (hidden := true) "`hx` is a `∀`. `exact hx j`."
+    hint "`hx` is a `∀`. How do you use one?"
+    hint (hidden := true) "Specialise it to `j`: `exact hx j`."
     exact hx j
 
 /-!

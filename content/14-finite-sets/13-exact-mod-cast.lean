@@ -49,7 +49,9 @@ match.
 /-- If $|s| + 1 < |t|$ in $\mathbb{N}$, then the same holds in $\mathbb{Z}$. -/
 theorem finite_sets_exact_mod_cast (s t : Finset ℕ) (h : s.card + 1 < t.card) :
     (s.card : ℤ) + 1 < t.card := by
-  hint "The hypothesis `h` is the goal without casts. Try `exact_mod_cast h`."
+  hint "Compare the hypothesis `h` with the goal."
+  hint (hidden := true) "`h` is the goal without casts."
+  hint (hidden := true) "Try `exact_mod_cast h`."
   exact_mod_cast h
 
 /-!

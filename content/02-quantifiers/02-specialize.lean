@@ -42,23 +42,25 @@ disabled_tactics: tauto
 # Intro
 
 When you want to use a universal hypothesis for one particular object, you can replace it by
-that instance. If `h : ∀ x, P x → Q x` and `a` is an object, then
+that instance. If `h : ∀ y, R y` and `b` is an object, then
 
 ```
-specialize h a
+specialize h b
 ```
 
-turns `h` into `h : P a → Q a`.
+turns `h` into `h : R b`.
 -/
 
 variable (α : Type) (P Q : α → Prop)
 
 /-- If every $x$ with $P(x)$ satisfies $Q(x)$, and $P(a)$ holds, then $Q(a)$ holds. -/
 theorem quantifiers_specialize (h : ∀ x, P x → Q x) (a : α) (ha : P a) : Q a := by
-  hint "Specialise `h` to the object `a`."
+  hint "`h` talks about every `x`. Which particular object does the goal care about?"
+  hint (hidden := true) "Specialise `h` to the object `a`."
   hint (hidden := true) "Try `specialize h a`."
   specialize h a
-  hint "Now `h` is an ordinary implication."
+  hint "Now `h` is an ordinary implication. Do you have a proof of its hypothesis?"
+  hint (hidden := true) "Apply `h` to `ha`."
   hint (hidden := true) "Try `exact h ha`."
   exact h ha
 

@@ -43,22 +43,30 @@ blocked_theorems: Function.Surjective.of_comp_iff
 # Intro
 
 If `f` hits everything in `Y` and `g` hits everything in `Z`, then `g ∘ f` hits everything in
-`Z`. Work backwards from `z`: first find `y` with `g y = z`, then `x` with `f x = y`.
+`Z`.
 -/
 
 /-- If $f$ and $g$ are surjective, so is $g \circ f$. -/
 theorem injections_surjective_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
     (hf : Function.Surjective f) (hg : Function.Surjective g) :
     Function.Surjective (g ∘ f) := by
-  hint "Take `z`: `intro z`."
+  hint "Take an arbitrary element of `Z`."
+  hint (hidden := true) "Try `intro z`."
   intro z
-  hint "Get `y` with `g y = z`: `obtain ⟨y, hy⟩ := hg z`."
+  hint "Work backwards from `z`. Which hypothesis tells you something about `z`?"
+  hint (hidden := true) "Surjectivity of `g` gives `y` with `g y = z`."
+  hint (hidden := true) "Try `obtain ⟨y, hy⟩ := hg z`."
   obtain ⟨y, hy⟩ := hg z
-  hint "Now get `x` with `f x = y`."
+  hint "Keep working backwards."
+  hint (hidden := true) "Surjectivity of `f` gives `x` with `f x = y`."
+  hint (hidden := true) "Try `obtain ⟨x, hx⟩ := hf y`."
   obtain ⟨x, hx⟩ := hf y
-  hint "`x` is the input you need."
+  hint "Which input does `g ∘ f` send to `z`?"
+  hint (hidden := true) "Try `use x`."
   use x
-  hint (hidden := true) "The goal is `(g ∘ f) x = z`. `dsimp` then `rw [hx, hy]`."
+  hint "The goal is `(g ∘ f) x = z`."
+  hint (hidden := true) "Unfold `∘` with `dsimp`, then rewrite with `hx` and `hy`."
+  hint (hidden := true) "Try `dsimp` then `rw [hx, hy]`."
   dsimp
   rw [hx, hy]
 

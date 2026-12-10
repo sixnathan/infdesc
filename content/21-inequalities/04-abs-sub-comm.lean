@@ -50,8 +50,11 @@ to flip; `rw [abs_sub_comm]` alone flips the first one Lean finds.
 
 /-- If the distance from $x$ to $y$ is less than $1$, so is the distance from $y$ to $x$. -/
 theorem inequalities_abs_sub_comm (x y : ℝ) (h : |x - y| < 1) : |y - x| < 1 := by
-  hint "Rewrite the goal with `rw [abs_sub_comm y x]`; then it is exactly `{h}`."
+  hint "`{h}` measures the same distance as the goal, in the other direction."
+  hint (hidden := true) "Flip the goal with `abs_sub_comm`; then it is exactly `{h}`."
+  hint (hidden := true) "Try `rw [abs_sub_comm y x]`."
   rw [abs_sub_comm y x]
+  hint (hidden := true) "`exact {h}`"
   exact h
 
 /-!

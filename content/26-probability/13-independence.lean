@@ -46,11 +46,7 @@ Events $A$ and $B$ are **independent** when knowing one tells you nothing about 
 $$\mathbb{P}[A \cap B] = \mathbb{P}[A]\,\mathbb{P}[B].$$
 Here this is `Indep A B`.
 
-If $A$ is independent of $B$, it should also be independent of "not $B$". Prove it, using
-`prob_split A B` and the complement rule `prob_compl`.
-
-On paper:
-$$\mathbb{P}[A \cap B^c] = \mathbb{P}[A] - \mathbb{P}[A \cap B] = \mathbb{P}[A] - \mathbb{P}[A]\,\mathbb{P}[B] = \mathbb{P}[A]\,(1 - \mathbb{P}[B]).$$
+If $A$ is independent of $B$, it should also be independent of "not $B$".
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -166,14 +162,20 @@ lemma bayes {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (hA : pr
 /-- If $A$ and $B$ are independent, so are $A$ and $B^c$. -/
 theorem probability_independence {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] {A B : Finset Ω} (h : Indep A B) :
     Indep A Bᶜ := by
-  hint "Unfold `Indep` in the hypothesis and in the goal: `unfold Indep at {h} ⊢`."
+  hint "`Indep` is a definition, in the hypothesis and in the goal."
+  hint (hidden := true) "`unfold Indep at {h} ⊢`"
   unfold Indep at h ⊢
-  hint "Bring in the splitting `have t := prob_split A B`, and rewrite it with `{h}`."
+  hint "Plan on paper: express `prob (A ∩ Bᶜ)` through `prob A` and `prob (A ∩ B)`. Which earlier
+  level relates them?"
+  hint (hidden := true) "`prob (A ∩ Bᶜ) = prob A - prob (A ∩ B) = prob A - prob A * prob B`. Bring in
+  the splitting `have t := prob_split A B`, and rewrite it with `{h}`."
   hint (hidden := true) "Try `have t := prob_split A B` and then `rw [{h}] at t`."
   have t := prob_split A B
   rw [h] at t
-  hint "Apply the complement rule to the goal, then `linarith` can finish: it treats
-  `prob A * prob B` as a single quantity."
+  hint "The goal mentions `prob Bᶜ`. Get rid of it."
+  hint (hidden := true) "Apply the complement rule to the goal, then `linarith` can finish: it
+  treats `prob A * prob B` as a single quantity."
+  hint (hidden := true) "`rw [prob_compl]`, then `linarith`."
   rw [prob_compl]
   linarith
 

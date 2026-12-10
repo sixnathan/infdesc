@@ -90,8 +90,8 @@ const en = {
 	'level.hints': 'Hints',
 	'level.messages': 'Messages',
 	'level.noHints': 'No hints for this step.',
-	'level.moreHelp': 'Show more help',
-	'level.moreHelpLeft': 'Show more help ({n} left)',
+	'level.firstHint': 'Show a hint',
+	'level.moreHelpLeft': 'Another hint ({n} left)',
 	'level.solved': 'Level complete',
 	'level.solvedBefore': 'Solved before',
 	'level.next': 'Next level',
@@ -132,7 +132,11 @@ const en = {
 	'goals.goal': 'Goal',
 	'goals.loading': 'Waiting for Lean…',
 
-	'msg.unsolved': 'Unsolved goals remain.',
+	'msg.unsolved': 'unsolved goals',
+	'msg.error': 'error',
+	'msg.warning': 'warning',
+	'msg.information': 'info',
+	'msg.hint': 'hint',
 	'msg.line': 'line {n}',
 
 	'inv.title': 'Inventory',

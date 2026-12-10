@@ -57,9 +57,10 @@ so probabilities are rational numbers. We also assume `[Nonempty Ω]`: there is 
 outcome.
 
 The **sure event** is all of $\Omega$, written `Finset.univ`. Show that it has probability 1.
-You will need:
 
-* `unfold prob` to replace `prob` by its definition;
+Tools:
+
+* `unfold prob` replaces `prob` by its definition;
 * `Finset.card_univ : Finset.univ.card = Fintype.card Ω`;
 * `div_self : a ≠ 0 → a / a = 1`;
 * `Fintype.card_ne_zero : Fintype.card Ω ≠ 0` (this is where `Nonempty Ω` is used).
@@ -71,11 +72,14 @@ def prob {Ω : Type} [Fintype Ω] (A : Finset Ω) : ℚ := A.card / Fintype.card
 
 /-- The sure event has probability $1$: $\mathbb{P}[\Omega] = 1$. -/
 theorem probability_sure_event {Ω : Type} [Fintype Ω] [Nonempty Ω] : prob (Finset.univ : Finset Ω) = 1 := by
-  hint "Start by unfolding the definition: `unfold prob`."
+  hint "`prob` is a definition. Look inside it."
+  hint (hidden := true) "`unfold prob`"
   unfold prob
-  hint "Count `Finset.univ` with `rw [Finset.card_univ]`."
+  hint "How many outcomes does `Finset.univ` have?"
+  hint (hidden := true) "`rw [Finset.card_univ]`"
   rw [Finset.card_univ]
-  hint "The goal has the form `a / a = 1`. `apply div_self` reduces it to `a ≠ 0`."
+  hint "The goal has the form `a / a = 1`. When is that true?"
+  hint (hidden := true) "`apply div_self` reduces it to `a ≠ 0`."
   apply div_self
   hint "The goal is `(Fintype.card Ω : ℚ) ≠ 0`, which is `Fintype.card_ne_zero` up to a cast."
   hint (hidden := true) "Try `exact_mod_cast Fintype.card_ne_zero`."

@@ -53,9 +53,12 @@ To work with the divisibility version, rewrite with
 
 /-- $38 \equiv 3 \pmod 7$. -/
 theorem modular_modeq_intro : (38 : ℤ) ≡ 3 [ZMOD 7] := by
-  hint "Turn the congruence into a divisibility: `rw [Int.modEq_iff_dvd]`."
+  hint "A congruence is easier to work with in its divisibility form."
+  hint (hidden := true) "Rewrite with `Int.modEq_iff_dvd`."
+  hint (hidden := true) "Try `rw [Int.modEq_iff_dvd]`."
   rw [Int.modEq_iff_dvd]
-  hint "Now `7 ∣ 3 - 38`. Since `3 - 38 = -35`, the multiplier is `-5`."
+  hint "Now `7 ∣ 3 - 38`. What is `3 - 38` as a multiple of `7`?"
+  hint (hidden := true) "`3 - 38 = -35 = 7 * (-5)`, so the multiplier is `-5`."
   hint (hidden := true) "`use -5`, and if anything is left, `ring` checks the arithmetic."
   use -5
   ring

@@ -47,17 +47,24 @@ Two numbers are **coprime** when their gcd is `1`: they share no common factor e
 In Lean, `Nat.Coprime a b` is defined to mean `Nat.gcd a b = 1`, and `unfold Nat.Coprime`
 reveals that.
 
-Consecutive numbers are always coprime: anything dividing `n` and `n + 1` divides their
-difference, `1`. You'll want `Nat.dvd_one : n ∣ 1 ↔ n = 1`.
+Show that consecutive numbers are always coprime. A new fact about `1`:
+
+    Nat.dvd_one : n ∣ 1 ↔ n = 1
 -/
 
 /-- For every $n$, $n$ and $n + 1$ are coprime. -/
 theorem division_coprime_succ (n : ℕ) : Nat.Coprime n (n + 1) := by
-  hint "Start with `unfold Nat.Coprime` to see what you must prove."
+  hint "What does `Nat.Coprime` mean?"
+  hint (hidden := true) "Try `unfold Nat.Coprime` to see what you must prove."
   unfold Nat.Coprime
-  hint "It is enough to show `Nat.gcd n (n + 1) ∣ 1`. Apply `Nat.dvd_one.mp`."
+  hint "Facts about the gcd are about divisibility. Can you turn `_ = 1` into a divisibility
+    goal?"
+  hint (hidden := true) "It is enough to show `Nat.gcd n (n + 1) ∣ 1`, by `Nat.dvd_one`."
+  hint (hidden := true) "Try `apply Nat.dvd_one.mp`."
   apply Nat.dvd_one.mp
-  hint "The gcd divides `n` and `n + 1`. Use `Nat.dvd_add_right` to cancel the `n`."
+  hint "Anything dividing both `n` and `n + 1` divides their difference."
+  hint (hidden := true) "The gcd divides `n` and `n + 1`. Use `Nat.dvd_add_right` to cancel the
+    `n`."
   hint (hidden := true) "`exact (Nat.dvd_add_right (Nat.gcd_dvd_left n (n + 1))).mp (Nat.gcd_dvd_right n (n + 1))`."
   exact (Nat.dvd_add_right (Nat.gcd_dvd_left n (n + 1))).mp (Nat.gcd_dvd_right n (n + 1))
 

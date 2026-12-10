@@ -43,27 +43,30 @@ Time for the boss of this world.
 
 *De Morgan's laws* describe how negation interacts with "and" and "or". One of them says:
 if `p` and `q` are not both true, then at least one of them is false.
-
-Think about the informal proof before you start: either `p` is true or it is not...
 -/
 
 /-- De Morgan's law: $\neg(p \wedge q)$ implies $\neg p \vee \neg q$. -/
 theorem propositional_boss (p q : Prop) (h : ¬(p ∧ q)) : ¬p ∨ ¬q := by
-  hint "You cannot decide which side to prove until you know whether `p` holds. Split into cases."
+  hint "Can you tell yet which side of the goal to prove?"
+  hint (hidden := true) "You cannot decide which side to prove until you know whether `p` holds. Split into cases."
   hint (hidden := true) "Try `by_cases hp : p`."
   by_cases hp : p
-  · hint "If `p` is true, then `q` must be false. Which side of the goal is that?"
+  · hint "If `p` is true, which of `¬p` and `¬q` can still hold?"
+    hint (hidden := true) "If `p` is true, then `q` must be false. Which side of the goal is that?"
     hint (hidden := true) "Try `right`."
     right
+    hint "How do you prove a negation?"
     hint (hidden := true) "To prove `¬q`, assume `q`: try `intro hq`."
     intro hq
-    hint "Now you have both `p` and `q`, which contradicts `h`."
+    hint "Which hypothesis can produce `False`?"
+    hint (hidden := true) "Now you have both `p` and `q`, which contradicts `h`."
     hint (hidden := true) "Try `apply h`, then prove `p ∧ q` with `constructor`."
     apply h
     constructor
     · exact hp
     · exact hq
-  · hint (hidden := true) "Here `hp : ¬p` is exactly the left side. Try `left`."
+  · hint "In this case `p` is false. Which side of the goal is that?"
+    hint (hidden := true) "Here `hp : ¬p` is exactly the left side. Try `left`."
     left
     exact hp
 

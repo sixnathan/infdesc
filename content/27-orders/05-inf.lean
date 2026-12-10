@@ -47,21 +47,28 @@ The infimum $a \sqcap b$ is the greatest lower bound, the mirror image of the su
 * `inf_le_right : a ⊓ b ≤ b`;
 * `le_inf : a ≤ b → a ≤ c → a ≤ b ⊓ c`.
 
-Show one half of associativity: $a \sqcap (b \sqcap c) \le (a \sqcap b) \sqcap c$. You will need
-`le_trans` to pass through the middle, e.g. `a ⊓ (b ⊓ c) ≤ b ⊓ c ≤ b`.
+Show one half of associativity: $a \sqcap (b \sqcap c) \le (a \sqcap b) \sqcap c$.
 -/
 
 /-- In a lattice, $a \sqcap (b \sqcap c) \le (a \sqcap b) \sqcap c$. -/
 theorem orders_inf {α : Type} [Lattice α] (a b c : α) : a ⊓ (b ⊓ c) ≤ (a ⊓ b) ⊓ c := by
-  hint "To get below an infimum, get below both parts: `apply le_inf`."
+  hint "The right side is a *greatest* lower bound. How do you get below it?"
+  hint (hidden := true) "To get below an infimum, get below both parts: `apply le_inf`."
   apply le_inf
-  · hint "Again an infimum on the right: `apply le_inf`."
+  · hint "Again an infimum on the right."
+    hint (hidden := true) "`apply le_inf`"
     apply le_inf
-    · exact inf_le_left
-    · hint "`a ⊓ (b ⊓ c)` is below `b ⊓ c`, which is below `b`. Chain these with `le_trans`."
+    · hint "Which `inf_le` lemma is this?"
+      hint (hidden := true) "`exact inf_le_left`"
+      exact inf_le_left
+    · hint "No single lemma does this. Pass through something in the middle."
+      hint (hidden := true) "`a ⊓ (b ⊓ c)` is below `b ⊓ c`, which is below `b`. Chain these with
+      `le_trans`."
       hint (hidden := true) "Try `exact le_trans inf_le_right inf_le_left`."
       exact le_trans inf_le_right inf_le_left
-  · hint (hidden := true) "Try `exact le_trans inf_le_right inf_le_right`."
+  · hint "Pass through the middle again."
+    hint (hidden := true) "`a ⊓ (b ⊓ c) ≤ b ⊓ c ≤ c`."
+    hint (hidden := true) "Try `exact le_trans inf_le_right inf_le_right`."
     exact le_trans inf_le_right inf_le_right
 
 /-!

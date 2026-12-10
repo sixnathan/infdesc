@@ -46,35 +46,42 @@ blocked_theorems: Nat.even_or_odd'
 so you just have to prove `P 0` without help, and that case shows up naturally when you split
 into cases.
 
-In Lean:
+In Lean, for a natural number `a`:
 
-    induction n using Nat.strong_induction_on with
-    | _ n ih => ...
+    induction a using Nat.strong_induction_on with
+    | _ a ih => ...
 
-and then `ih : ∀ m < n, P m`. To use it at a smaller number `m`, write `ih m hm` where
-`hm : m < n` (often `(by omega)` will provide `hm`).
+and then `ih : ∀ m < a, P m`. To use it at a smaller number `m`, write `ih m hm` where
+`hm : m < a` (often `(by omega)` will provide `hm`).
 
-**Example.** Every number is even or odd. If `n < 2`, check directly. Otherwise `n - 2` is
-smaller, so it is `2k` or `2k + 1`, and then `n` is `2(k + 1)` or `2(k + 1) + 1`.
+The statement below says that every number is even or odd.
 -/
 
 /-- Every natural number $n$ can be written as $2k$ or $2k+1$. -/
 theorem strong_even_or_odd (n : ℕ) : ∃ k, n = 2 * k ∨ n = 2 * k + 1 := by
-  hint "Start strong induction: `induction n using Nat.strong_induction_on with`, then on
-    the next line `| _ n ih =>`."
+  hint "Use the new kind of induction."
+  hint (hidden := true) "Try `induction n using Nat.strong_induction_on with`, then on the next
+    line `| _ n ih =>`."
   induction n using Nat.strong_induction_on with
   | _ n ih =>
-    hint "`ih` covers every `m < n`. Split into the small cases and the rest:
-      `by_cases h : n < 2`."
+    hint "`ih` covers every `m < n`. Which smaller number would tell you the parity of `n`? For
+      which `n` does it exist?"
+    hint (hidden := true) "`n - 2` would do, but only when `n ≥ 2`. Split into the small cases
+      and the rest."
+    hint (hidden := true) "Try `by_cases h : n < 2`."
     by_cases h : n < 2
-    · hint "If `n` is `0` or `1`, then `k = 0` works."
-      hint (hidden := true) "`use 0` and then `omega`."
+    · hint "Which `k` works when `n` is `0` or `1`?"
+      hint (hidden := true) "`k = 0` works."
+      hint (hidden := true) "Try `use 0` and then `omega`."
       use 0
       omega
-    · hint "Apply `ih` to `n - 2`: `obtain ⟨k, hk⟩ := ih (n - 2) (by omega)`."
+    · hint "Which smaller number tells you about the parity of `n`?"
+      hint (hidden := true) "`n - 2 < n`, so apply `ih` to `n - 2`."
+      hint (hidden := true) "Try `obtain ⟨k, hk⟩ := ih (n - 2) (by omega)`."
       obtain ⟨k, hk⟩ := ih (n - 2) (by omega)
       hint "Now `n - 2` is `2 * k` or `2 * k + 1`. Which `k` works for `n`?"
-      hint (hidden := true) "`use k + 1` and then `omega`."
+      hint (hidden := true) "If `n - 2 = 2 * k`, then `n = 2 * (k + 1)`."
+      hint (hidden := true) "Try `use k + 1` and then `omega`."
       use k + 1
       omega
 

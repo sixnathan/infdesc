@@ -49,13 +49,18 @@ you compose with it, on either side.
 
 /-- $f \circ \mathrm{id}_X = f$ and $\mathrm{id}_Y \circ f = f$. -/
 theorem functions_id {X Y : Type} (f : X → Y) : f ∘ id = f ∧ id ∘ f = f := by
-  hint "Two equations: `constructor`."
+  hint "How many equations are there?"
+  hint (hidden := true) "Two equations: `constructor`."
   constructor
-  · hint "`funext x`, then both sides are `f x` by definition."
+  · hint "Two functions are equal. How do you start?"
+    hint (hidden := true) "`funext x`."
     funext x
-    hint (hidden := true) "`rfl`."
+    hint "What is each side, by definition?"
+    hint (hidden := true) "Both sides are `f x` by definition: `rfl`."
     rfl
-  · funext x
+  · hint "Just like the first equation."
+    hint (hidden := true) "`funext x` then `rfl`."
+    funext x
     rfl
 
 /-!

@@ -43,12 +43,12 @@ new_theorems: Nat.le_induction
 Some statements only become true from some point on. For example $2n + 1 < 2^n$ fails for
 $n = 0, 1, 2$, but holds for every $n \ge 3$.
 
-Induction can start at any base: prove the statement for $3$, and prove the step from $k$ to
-$k + 1$ for every $k \ge 3$. In Lean, if `hn : 3 ≤ n`, write
+Induction can start at any base $b$: prove the statement for $b$, and prove the step from $k$
+to $k + 1$ for every $k \ge b$. In Lean, if `ha : 5 ≤ a`, write
 
-    induction n, hn using Nat.le_induction with
-    | base => ...            -- the statement for 3
-    | succ k hk ih => ...    -- hk : 3 ≤ k, ih : the statement for k
+    induction a, ha using Nat.le_induction with
+    | base => ...            -- the statement for 5
+    | succ k hk ih => ...    -- hk : 5 ≤ k, ih : the statement for k
 
 `using Nat.le_induction` tells `induction` to use this variant of the induction principle.
 -/
@@ -57,16 +57,19 @@ open Nat
 
 /-- For every natural number $n \geq 3$, $2n + 1 < 2^n$. -/
 theorem induction_later_base (n : ℕ) (hn : 3 ≤ n) : 2 * n + 1 < 2 ^ n := by
-  hint "Start the induction at `3`: `induction n, hn using Nat.le_induction with`, then
+  hint "The statement only holds from `3` on. Where should the induction start?"
+  hint (hidden := true) "Start the induction at `3`, using `Nat.le_induction` with `hn`."
+  hint (hidden := true) "Try `induction n, hn using Nat.le_induction with`, then
     `| base => ...` and `| succ k hk ih => ...`."
   induction n, hn using Nat.le_induction with
   | base =>
     hint "Base case: `7 < 8`."
-    hint (hidden := true) "`norm_num`"
+    hint (hidden := true) "Try `norm_num`."
     norm_num
   | succ k hk ih =>
-    hint "Rewrite with `pow_succ`, then linear arithmetic, using `ih` and `hk`."
-    hint (hidden := true) "`rw [pow_succ]` and then `linarith`."
+    hint "Write `2 ^ (k + 1)` in terms of `2 ^ k`, then combine your hypotheses."
+    hint (hidden := true) "After `pow_succ`, the goal follows linearly from `ih` and `hk`."
+    hint (hidden := true) "Try `rw [pow_succ]` and then `linarith`."
     rw [pow_succ]
     linarith
 

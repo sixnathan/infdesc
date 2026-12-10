@@ -57,7 +57,7 @@ open Cardinal
 
 /-- If there is a bijection $\alpha \to \beta$, then $|\alpha| = |\beta|$. -/
 theorem cardinality_mk_congr {α β : Type} (e : α ≃ β) : #α = #β := by
-  hint "This is exactly `Cardinal.mk_congr e`."
+  hint "Which theorem turns an equivalence into an equality of cardinals?"
   hint (hidden := true) "Type `exact Cardinal.mk_congr e` (since `Cardinal` is open, `exact
     mk_congr e` also works)."
   exact Cardinal.mk_congr e

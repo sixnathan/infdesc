@@ -53,7 +53,7 @@ which Lean has a checking procedure and which comes out true.
 
 /-- $3$ does not divide $100$. -/
 theorem numbers_decide : ¬ (3 : ℕ) ∣ 100 := by
-  hint "This is a finite check. Let Lean decide it."
+  hint "This is a finite check about specific numbers. Which tactic from this level runs such a check?"
   hint (hidden := true) "Try `decide`."
   decide
 

@@ -49,8 +49,7 @@ Written out, `∃! x, P x` is `∃ x, P x ∧ ∀ y, P y → y = x`, and that is
 is phrased.
 
 **Strategy (proving unique existence).** Exhibit a witness `a`, show `P a`, then let `y` be
-arbitrary with `P y` and prove `y = a`. The anonymous constructor with `refine` fits this
-shape perfectly.
+arbitrary with `P y` and prove `y = a`.
 -/
 
 variable (α : Type) (P : α → Prop)
@@ -59,12 +58,15 @@ variable (α : Type) (P : α → Prop)
 $x$ satisfying $P(x)$. -/
 theorem quantifiers_exists_unique (h : ∀ x y, P x → P y → x = y) (a : α) (ha : P a) :
     ∃ x, P x ∧ ∀ y, P y → y = x := by
-  hint "Provide the witness `a` and the existence part `ha`, leaving uniqueness as a hole."
+  hint "The goal has three parts: a witness, existence and uniqueness. Which can you supply right away?"
+  hint (hidden := true) "Provide the witness `a` and the existence part `ha`, leaving uniqueness as a hole with `refine`."
   hint (hidden := true) "Try `refine ⟨a, ha, ?_⟩`."
   refine ⟨a, ha, ?_⟩
-  hint "Uniqueness: take an arbitrary `y` with `P y`."
+  hint "Uniqueness: what does the goal ask you to assume?"
+  hint (hidden := true) "Take an arbitrary `y` with `P y`."
   hint (hidden := true) "Try `intro y hy`."
   intro y hy
+  hint "Which hypothesis says that two objects satisfying `P` are equal?"
   hint (hidden := true) "Try `exact h y a hy ha`."
   exact h y a hy ha
 

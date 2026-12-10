@@ -44,33 +44,42 @@ blocked_theorems: Set.inter_iUnion
 Time to put it all together. Intersecting a set with a union of a family is the same as taking
 the union of the intersections. `tauto` won't help here because there's a quantifier hiding in
 `⋃`.
-
-You may find `rintro` with nested patterns handy, e.g. `rintro ⟨hb, i, hi⟩`, and remember that
-membership in `∩` and `⋃` can be taken apart directly with `obtain`.
 -/
 
 /-- $B \cap \bigcup_i A_i = \bigcup_i (B \cap A_i)$. -/
 theorem setops_boss {α I : Type} (A : I → Set α) (B : Set α) :
     B ∩ (⋃ i, A i) = ⋃ i, (B ∩ A i) := by
-  hint "Compare elements with `ext x`, then prove both directions."
+  hint "How do you prove two sets are equal?"
+  hint (hidden := true) "Compare elements with `ext x`, then prove both directions with
+    `constructor`."
   ext x
   constructor
-  · hint "Assume `x ∈ B ∩ ⋃ i, A i`. Split it: `intro hx`, then
-      `rw [Set.mem_inter_iff, Set.mem_iUnion] at hx`."
+  · hint "Assume the left side and unfold what it says."
+    hint (hidden := true) "`intro hx`, then rewrite `hx` with `Set.mem_inter_iff` and
+      `Set.mem_iUnion`."
+    hint (hidden := true) "`rw [Set.mem_inter_iff, Set.mem_iUnion] at hx`, then take it apart
+      with nested brackets: `obtain ⟨hb, i, hi⟩ := hx`."
     intro hx
     rw [Set.mem_inter_iff, Set.mem_iUnion] at hx
     obtain ⟨hb, i, hi⟩ := hx
-    hint "The goal is a union, so give an index: `rw [Set.mem_iUnion]` and `use i`."
+    hint "The goal is a union. What does it ask for?"
+    hint (hidden := true) "Unfold it and give an index."
+    hint (hidden := true) "`rw [Set.mem_iUnion]` and `use i`."
     rw [Set.mem_iUnion]
     use i
+    hint "Do you have both halves?"
     hint (hidden := true) "`exact ⟨hb, hi⟩`."
     exact ⟨hb, hi⟩
-  · hint "Now assume `x ∈ ⋃ i, B ∩ A i`. Unfold with `rw [Set.mem_iUnion]`, take out an index
-      `i`, and split `x ∈ B ∩ A i`."
+  · hint "Now assume the right side. What does it give you?"
+    hint (hidden := true) "Unfold with `Set.mem_iUnion`, take out an index `i`, and split
+      `x ∈ B ∩ A i`."
+    hint (hidden := true) "`intro hx`, `rw [Set.mem_iUnion] at hx`,
+      `obtain ⟨i, hb, hi⟩ := hx`, then `rw [Set.mem_inter_iff, Set.mem_iUnion]`."
     intro hx
     rw [Set.mem_iUnion] at hx
     obtain ⟨i, hb, hi⟩ := hx
     rw [Set.mem_inter_iff, Set.mem_iUnion]
+    hint "The goal pairs a membership with an existential. Can you build it in one go?"
     hint (hidden := true) "`exact ⟨hb, i, hi⟩`."
     exact ⟨hb, i, hi⟩
 

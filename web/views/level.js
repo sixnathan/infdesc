@@ -5,14 +5,14 @@
 // the imports are the same).
 import { h, icon, clear, debounce } from '../dom.js';
 import { t } from '../i18n.js';
-import { settings, setSetting, progress, levelProgress, saveProof, markSolved, markUnsolved, setLast, setHelp, setWorldGoAhead, on as onStore } from '../store.js';
+import { settings, setSetting, progress, levelProgress, saveProof, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
 import { game, isSolved, needsRecheck, prevLevel, nextLevel, worldRecommended, missingPrereqs, childWorlds, worldImports } from '../game.js';
 import { href, go } from '../router.js';
 import { renderMarkdown, highlightLean } from '../markdown.js';
 import { levelDocument, levelImports } from '../leveldoc.js';
 import { parseDiagnostics, verdict as judge, hintsAt, cmp } from '../messages.js';
 import { check, edit, processed, goalsAt, hoverAt, needsRestart, packInfo, onStatus, leanText, prefetch } from '../lean.js';
-import { renderGoals } from './goals.js';
+import { renderGoals, unsolvedGoals } from './goals.js';
 import { createTypewriter, splitSteps, joinSteps } from './typewriter.js';
 import { createInventory } from './inventory.js';
 import { levelList, worldNames } from './map.js';
@@ -482,24 +482,28 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		if (!level) return;
 		const entry = currentHints();
 		const list = entry?.hints ?? [];
-		const shownHidden = levelProgress(level.id)?.help ?? 0;
-		const visible = list.filter((x) => !x.hidden);
-		const hidden = list.filter((x) => x.hidden);
-		const items = [...visible, ...hidden.slice(0, shownHidden)];
+		// Nothing is shown until asked for: each click reveals the next hint at this step, in
+		// source order (the nudge first, the explicit tactic last).
+		const key = list[0]?.text ?? '';
+		const shown = Math.min(list.length, hintsRevealed(level.id, key));
+		const items = list.slice(0, shown);
+		const left = list.length - shown;
 		clear(
 			hintsBox,
 			h('h2.section-title', icon('bulb', 16), t('level.hints')),
-			items.length
-				? items.map((x) => h(`div.hint-card${x.hidden ? '.hint-hidden' : ''}`, renderMarkdown(x.text)))
-				: h('p.muted.small', parsed ? t('level.noHints') : t('level.waiting')),
-			hidden.length > shownHidden
-				? h(
-						'button.btn.btn-sm.more-help',
-						{ type: 'button', on: { click: () => (setHelp(level.id, shownHidden + 1), renderHints()) } },
-						icon('bulb', 14),
-						hidden.length - shownHidden > 1 ? t('level.moreHelpLeft', { n: hidden.length - shownHidden }) : t('level.moreHelp')
-					)
-				: null
+			items.map((x, i) => h(`div.hint-card${i ? '.hint-hidden' : ''}`, renderMarkdown(x.text))),
+			!parsed
+				? h('p.muted.small', t('level.waiting'))
+				: !list.length
+					? h('p.muted.small', t('level.noHints'))
+					: left
+						? h(
+								'button.btn.btn-sm.more-help',
+								{ type: 'button', on: { click: () => (revealHint(level.id, key, shown + 1), renderHints()) } },
+								icon('bulb', 14),
+								shown ? t('level.moreHelpLeft', { n: left }) : t('level.firstHint')
+							)
+						: null
 		);
 	}
 
@@ -592,8 +596,12 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 						h(
 							`button.msg.msg-${m.severity}`,
 							{ type: 'button', on: { click: () => inBody && editor?.goto(p.line, p.col) } },
-							h('span.msg-loc', inBody ? t('msg.line', { n: p.line + 1 }) : m.unsolved ? t('msg.unsolved') : ''),
-							h('pre.msg-text', m.message)
+							h(
+								'span.msg-head',
+								h(`span.msg-sev`, t(`msg.${m.severity}`)),
+								h('span.msg-loc', [m.unsolved ? t('msg.unsolved') : null, m.unsolved && inBody ? ' · ' : null, inBody ? t('msg.line', { n: p.line + 1 }) : null])
+							),
+							m.unsolved ? unsolvedGoals(m.message) : h('pre.msg-text', m.message)
 						)
 					);
 				})

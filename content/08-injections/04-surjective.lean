@@ -44,19 +44,19 @@ blocked_theorems: add_right_surjective AddAction.surjective_vadd
 A function `f : X → Y` is *surjective* when every element of the codomain is an output:
 
     Function.Surjective f  means  ∀ y, ∃ x, f x = y
-
-Strategy: take an arbitrary `y`, then find (on scrap paper, by solving `f x = y` for `x`) an input
-that works, and `use` it.
 -/
 
 /-- The function $x \mapsto x - 7$ on $\mathbb{Z}$ is surjective. -/
 theorem injections_surjective : Function.Surjective (fun x : ℤ ↦ x - 7) := by
-  hint "Take an arbitrary `y`: `intro y`."
+  hint "The definition starts with `∀ y`."
+  hint (hidden := true) "Try `intro y`."
   intro y
-  hint "Solve `x - 7 = y` for `x`, then `use` your answer."
-  hint (hidden := true) "`use y + 7`."
+  hint "Which input does the function send to `y`? Work it out on scrap paper."
+  hint (hidden := true) "Solve `x - 7 = y` for `x`, then `use` your answer."
+  hint (hidden := true) "Try `use y + 7`."
   use y + 7
-  hint "Plug in with `dsimp`, then `ring`."
+  hint "Check that your input works."
+  hint (hidden := true) "Plug in with `dsimp`, then `ring`."
   dsimp
   ring
 

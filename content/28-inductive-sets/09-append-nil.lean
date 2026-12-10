@@ -98,11 +98,13 @@ lemma MyList.length_append {α : Type} (xs ys : MyList α) :
 
 /-- Appending the empty list changes nothing. -/
 theorem inductive_sets_append_nil {α : Type} (xs : MyList α) : xs.append MyList.nil = xs := by
-  hint "Induct on `xs`."
+  hint "Which list should you induct on? Look at which argument the functions recurse on."
+  hint (hidden := true) "Induct on `xs`."
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-    hint "Unfold `append` once and use `{ih}`."
+    hint "Unfold the definition until `{ih}` applies."
+    hint (hidden := true) "Unfold `append` once and use `{ih}`."
     hint (hidden := true) "Try `rw [MyList.append, {ih}]`."
     rw [MyList.append, ih]
 

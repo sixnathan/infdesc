@@ -56,16 +56,22 @@ doesn't fail when a lemma is used zero times or many times.
 theorem sets_simp_only {α : Type} (P Q : α → Prop) (h : {x | P x} ⊆ {x | Q x}) :
     ∀ x, P x → Q x := by
   hint "Take `x` and the assumption `P x`."
+  hint (hidden := true) "Try `intro x hx`."
   intro x hx
-  hint "`h` needs a proof of `x ∈ {x | P x}`. Let's produce one and call it `hx'`:
-    `have hx' : x ∈ {x | P x} := by simp only [Set.mem_ofPred_eq]; exact hx`."
+  hint "`h` turns membership of `{x | P x}` into membership of `{x | Q x}`. What would you need to
+    feed it?"
+  hint (hidden := true) "`h` needs a proof of `x ∈ {x | P x}`. Produce one with `have`, unfolding the
+    membership with `simp only [Set.mem_ofPred_eq]`."
+  hint (hidden := true) "Try `have hx' : x ∈ {x | P x} := by simp only [Set.mem_ofPred_eq]; exact hx`."
   have hx' : x ∈ {x | P x} := by
     simp only [Set.mem_ofPred_eq]
     exact hx
-  hint "Now `h hx'` is a proof that `x ∈ {x | Q x}`. Name it with `have`, then unfold it with
-    `simp only [Set.mem_ofPred_eq] at ...`."
+  hint "Now feed `hx'` to `h`. What do you get?"
+  hint (hidden := true) "`h hx'` is a proof that `x ∈ {x | Q x}`. Name it with `have`, then unfold it
+    with `simp only [Set.mem_ofPred_eq] at ...`."
   have hq := h hx'
   simp only [Set.mem_ofPred_eq] at hq
+  hint "Compare `hq` with the goal."
   hint (hidden := true) "`exact hq`."
   exact hq
 

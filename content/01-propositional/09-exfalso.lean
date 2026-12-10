@@ -49,9 +49,11 @@ contradict each other: prove `False` from them, and the original goal follows.
 
 /-- If $p$ and $\neg p$ are both true, then any $q$ is true. -/
 theorem propositional_exfalso (p q : Prop) (hp : p) (hnp : ¬p) : q := by
-  hint "There is no way to prove `q` directly. But your hypotheses contradict each other."
+  hint "Nothing you have mentions `q`. Look at the hypotheses instead: what is odd about them?"
+  hint (hidden := true) "Your hypotheses contradict each other, so it is enough to prove `False`."
   hint (hidden := true) "Try `exfalso`."
   exfalso
+  hint "How do `hp` and `hnp` combine to give `False`?"
   hint (hidden := true) "Try `exact hnp hp`."
   exact hnp hp
 

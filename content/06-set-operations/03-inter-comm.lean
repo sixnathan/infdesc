@@ -42,24 +42,32 @@ disabled_tactics: simp tauto
 
 # Intro
 
-Combine the set-equality strategy (`ext x`) with what you know about `∩`. Proving the `↔` with
-`constructor` gives two directions; in each, take apart the hypothesis and rebuild the
-conjunction the other way round.
+Intersection doesn't care about the order of the two sets.
 
-A shortcut from Chapter 1: `rintro ⟨ha, hb⟩` introduces a hypothesis and splits it in one go.
+A shortcut from Chapter 1: `rintro ⟨h₁, h₂⟩` introduces a hypothesis that is a conjunction and
+splits it in one go.
 -/
 
 /-- $A \cap B = B \cap A$. -/
 theorem setops_inter_comm {α : Type} (A B : Set α) : A ∩ B = B ∩ A := by
-  hint "Compare elements: `ext x`."
+  hint "How do you prove two sets are equal?"
+  hint (hidden := true) "Compare their elements: `ext x`."
   ext x
-  hint "Unfold both sides with `rw [Set.mem_inter_iff, Set.mem_inter_iff]`, then `constructor`."
+  hint "Can you unfold what the two memberships mean?"
+  hint (hidden := true) "Rewrite both sides with `Set.mem_inter_iff`."
+  hint (hidden := true) "`rw [Set.mem_inter_iff, Set.mem_inter_iff]`."
   rw [Set.mem_inter_iff, Set.mem_inter_iff]
+  hint "The goal is an `↔`. How many directions are there?"
+  hint (hidden := true) "`constructor`."
   constructor
-  · hint "`rintro ⟨ha, hb⟩` then `exact ⟨hb, ha⟩`."
+  · hint "Take the hypothesis apart, then rebuild the conjunction the other way round."
+    hint (hidden := true) "`rintro ⟨ha, hb⟩` introduces and splits in one go."
+    hint (hidden := true) "`rintro ⟨ha, hb⟩` then `exact ⟨hb, ha⟩`."
     rintro ⟨ha, hb⟩
     exact ⟨hb, ha⟩
-  · rintro ⟨hb, ha⟩
+  · hint "Just like the first direction."
+    hint (hidden := true) "`rintro ⟨hb, ha⟩` then `exact ⟨ha, hb⟩`."
+    rintro ⟨hb, ha⟩
     exact ⟨ha, hb⟩
 
 /-!

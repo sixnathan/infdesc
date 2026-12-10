@@ -47,17 +47,13 @@ $$\mathbb{P}[A^c] = 1 - \mathbb{P}[A].$$
 This is often the quickest way to compute a probability: "at least one six in four rolls" is
 $1 - \mathbb{P}[\text{no six}]$.
 
-Work with sizes first.
+New lemmas:
 
-1. `Finset.card_compl_add_card A : Aᶜ.card + A.card = Fintype.card Ω`.
-2. Move it to `ℚ` and solve for `Aᶜ.card`:
+* `Finset.card_compl_add_card A : Aᶜ.card + A.card = Fintype.card Ω`;
+* `sub_div : (a - b) / c = a / c - b / c`.
 
-       have h' : (Aᶜ.card : ℚ) = Fintype.card Ω - A.card := by
-         have h2 : (Aᶜ.card : ℚ) + A.card = Fintype.card Ω := by exact_mod_cast h
-         linarith
-
-3. Unfold `prob`, rewrite with `h'`, split with `sub_div : (a - b) / c = a / c - b / c`, and
-   finish as in the first level with `div_self`.
+A fact about natural numbers moves into `ℚ` with `exact_mod_cast`: for `h : m + n = k` in `ℕ`,
+`have h2 : (m : ℚ) + n = k := by exact_mod_cast h`.
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -100,19 +96,22 @@ lemma prob_union_of_disjoint {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Fi
 
 /-- For every event $A$, $\mathbb{P}[A^c] = 1 - \mathbb{P}[A]$. -/
 theorem probability_complement {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] (A : Finset Ω) : prob Aᶜ = 1 - prob A := by
-  hint "Start with the count: `have h := Finset.card_compl_add_card A`."
+  hint "Work with sizes first: how are `Aᶜ.card` and `A.card` related?"
+  hint (hidden := true) "`have h := Finset.card_compl_add_card A`"
   have h := Finset.card_compl_add_card A
-  hint "Now express `Aᶜ.card` in `ℚ`, as in the introduction."
+  hint "Solve `{h}` for `Aᶜ.card`, in `ℚ` (where subtraction behaves)."
   hint (hidden := true) "Try `have h' : (Aᶜ.card : ℚ) = Fintype.card Ω - A.card := by` and on the
   next lines `have h2 : (Aᶜ.card : ℚ) + A.card = Fintype.card Ω := by exact_mod_cast {h}` and
   `linarith`."
   have h' : (Aᶜ.card : ℚ) = Fintype.card Ω - A.card := by
     have h2 : (Aᶜ.card : ℚ) + A.card = Fintype.card Ω := by exact_mod_cast h
     linarith
-  hint "Now `unfold prob` and `rw [{h'}, sub_div, div_self]`."
+  hint "Now look inside `prob` and use `{h'}`. Then split the fraction and simplify `a / a`."
+  hint (hidden := true) "`unfold prob` and `rw [{h'}, sub_div, div_self]`."
   unfold prob
   rw [h', sub_div, div_self]
   hint "Only the side condition of `div_self` is left."
+  hint (hidden := true) "As in the first level: `exact_mod_cast Fintype.card_ne_zero`."
   exact_mod_cast Fintype.card_ne_zero
 
 /-!

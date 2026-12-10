@@ -134,7 +134,8 @@ lemma prob_union {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) :
 /-- $\mathbb{P}[A \cup B] \le \mathbb{P}[A] + \mathbb{P}[B]$. -/
 theorem probability_union_bound {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) :
     prob (A ∪ B) ≤ prob A + prob B := by
-  hint "Rewrite with `prob_union`, then you need `0 ≤ prob (A ∩ B)`."
+  hint "Which formula for `prob (A ∪ B)` do you know?"
+  hint (hidden := true) "Rewrite with `prob_union`; then you need `0 ≤ prob (A ∩ B)`."
   rw [prob_union]
   hint (hidden := true) "Try `have h := prob_nonneg (A ∩ B)` and then `linarith`."
   have h := prob_nonneg (A ∩ B)

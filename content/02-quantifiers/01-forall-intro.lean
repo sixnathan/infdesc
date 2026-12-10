@@ -56,12 +56,16 @@ variable (α : Type) (P Q : α → Prop)
 
 /-- If every $x$ satisfies both $P(x)$ and $Q(x)$, then every $x$ satisfies $Q(x)$. -/
 theorem quantifiers_forall_intro (h : ∀ x, P x ∧ Q x) : ∀ x, Q x := by
-  hint "Start with an arbitrary `x`."
+  hint "The goal starts with `∀`. How do you prove a statement about every `x`?"
+  hint (hidden := true) "Start with an arbitrary `x`."
   hint (hidden := true) "Try `intro x`."
   intro x
-  hint "Now `h x` is a proof of `P x ∧ Q x`. Take it apart."
+  hint "What does `h` tell you about this particular `x`?"
+  hint (hidden := true) "`h x` is a proof of `P x ∧ Q x`. Take it apart."
   hint (hidden := true) "Try `obtain ⟨hp, hq⟩ := h x`."
   obtain ⟨hp, hq⟩ := h x
+  hint "Does one of your hypotheses say exactly what the goal says?"
+  hint (hidden := true) "Try `exact hq`."
   exact hq
 
 /-!

@@ -43,9 +43,6 @@ disabled_tactics: decide omega simp linarith
 To show a relation is **not** symmetric, find a counterexample: a pair with `R x y` but not
 `R y x`.
 
-For `≤` on `ℤ`: `0 ≤ 1` but not `1 ≤ 0`. In Lean, assume `h : IsSymmetric R` and apply it to
-the counterexample. `h 0 1` turns a proof of `0 ≤ 1` into a proof of `1 ≤ 0`.
-
 `norm_num` (from the Numbers world) checks numerical facts like `(0 : ℤ) ≤ 1`, and
 `norm_num at h1` simplifies a hypothesis; a false hypothesis such as `1 ≤ 0` becomes `False`
 and closes the goal.
@@ -62,12 +59,16 @@ def IsTransitive {α : Type*} (R : α → α → Prop) : Prop := ∀ x y z, R x 
 
 /-- The relation $\le$ on $\mathbb{Z}$ is not symmetric. -/
 theorem relations_not_symmetric : ¬ IsSymmetric (fun a b : ℤ => a ≤ b) := by
-  hint "Assume it is symmetric: `intro h`."
+  hint "The goal is a negation. What can you assume?"
+  hint (hidden := true) "Try `intro h`."
   intro h
-  hint "Apply `h` to the counterexample:
-    `have h1 : (1 : ℤ) ≤ 0 := h 0 1 (by norm_num)`."
+  hint "Find `x` and `y` with `x ≤ y` but not `y ≤ x`, and feed them to `h`."
+  hint (hidden := true) "`0 ≤ 1` but not `1 ≤ 0`. `h 0 1` turns a proof of `0 ≤ 1` into a
+    proof of `1 ≤ 0`."
+  hint (hidden := true) "Try `have h1 : (1 : ℤ) ≤ 0 := h 0 1 (by norm_num)`."
   have h1 : (1 : ℤ) ≤ 0 := h 0 1 (by norm_num)
-  hint (hidden := true) "`norm_num at h1`"
+  hint "`h1` is false."
+  hint (hidden := true) "Try `norm_num at h1`."
   norm_num at h1
 
 /-!

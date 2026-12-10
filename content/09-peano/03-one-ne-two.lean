@@ -43,22 +43,24 @@ disabled_tactics: omega decide norm_num linarith nlinarith positivity contradict
 Here is something you have believed your whole life: `1 ≠ 2`. Let's prove it from the
 axioms alone.
 
-To Lean, `1` is the successor of `0` and `2` is the successor of `1`. So if `1 = 2`, the
-injectivity axiom strips a successor from both sides and gives `0 = 1`. And `0 = 1` says `0`
-is a successor, which the third axiom forbids.
-
-Lean can see that `1` and `2` are successors without being told, so `Nat.succ.inj` works on
-`h : 1 = 2` directly.
+To Lean, `1` is the successor of `0` and `2` is the successor of `1`. Lean can see that a
+numeral like `5` is the successor of `4` without being told, so `Nat.succ.inj` works on an
+equation between numerals directly.
 -/
 
 /-- $1 \neq 2$, using only the Peano axioms. -/
 theorem peano_one_ne_two : (1 : ℕ) ≠ 2 := by
-  hint "Start by assuming `h : 1 = 2` with `intro h`."
+  hint "A `≠` goal is an implication in disguise."
+  hint (hidden := true) "Try `intro h`."
   intro h
-  hint "Strip the successors off: `have h' : 0 = 1 := Nat.succ.inj h`."
+  hint "`h : 1 = 2` is an equation between two successors. Which axiom applies?"
+  hint (hidden := true) "Injectivity strips a successor from both sides of `h` and gives
+    `0 = 1`."
+  hint (hidden := true) "Try `have h' : 0 = 1 := Nat.succ.inj h`."
   have h' : 0 = 1 := Nat.succ.inj h
   hint "`h'` says `0` is the successor of `0`. Which axiom does that break?"
-  hint (hidden := true) "`exact Nat.succ_ne_zero 0 h'.symm`"
+  hint (hidden := true) "`Nat.succ_ne_zero 0 : 0 + 1 ≠ 0`, and `h'.symm` turns `h'` around."
+  hint (hidden := true) "Try `exact Nat.succ_ne_zero 0 h'.symm`."
   exact Nat.succ_ne_zero 0 h'.symm
 
 /-!

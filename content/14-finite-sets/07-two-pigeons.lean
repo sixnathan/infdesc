@@ -47,17 +47,19 @@ Mathlib states it as
       Fintype.card β < Fintype.card α → ∃ x y, x ≠ y ∧ f x = f y
 
 Ten people, three possible favourite colours: two of them share a favourite.
-
-Strategy: `apply` the theorem. Lean then asks you only for its hypothesis, the size comparison.
 -/
 
 /-- Any function $[10] \to [3]$ sends two different inputs to the same output. -/
 theorem finite_sets_two_pigeons (f : Fin 10 → Fin 3) : ∃ i j, i ≠ j ∧ f i = f j := by
-  hint "The goal is exactly the conclusion of `Fintype.exists_ne_map_eq_of_card_lt`. Use
-    `apply Fintype.exists_ne_map_eq_of_card_lt`."
+  hint "Compare the goal with the new theorem in your inventory."
+  hint (hidden := true) "The goal is exactly the conclusion of
+    `Fintype.exists_ne_map_eq_of_card_lt`. `apply` it, and Lean asks you only for its
+    hypothesis, the size comparison."
+  hint (hidden := true) "Try `apply Fintype.exists_ne_map_eq_of_card_lt`."
   apply Fintype.exists_ne_map_eq_of_card_lt
   hint "Now show `Fintype.card (Fin 3) < Fintype.card (Fin 10)`."
-  hint (hidden := true) "`rw [Fintype.card_fin, Fintype.card_fin]` and then `norm_num`."
+  hint (hidden := true) "Turn the sizes into numbers with `Fintype.card_fin`."
+  hint (hidden := true) "Try `rw [Fintype.card_fin, Fintype.card_fin]` and then `norm_num`."
   rw [Fintype.card_fin, Fintype.card_fin]
   norm_num
 

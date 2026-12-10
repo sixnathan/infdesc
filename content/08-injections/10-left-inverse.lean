@@ -48,16 +48,19 @@ for every `x`. In Lean:
 
     Function.LeftInverse g f  means  ∀ x, g (f x) = x
 
-A function with a left inverse can't lose information, so it is injective. On paper: if
-`f a = f b`, then `a = g (f a) = g (f b) = b`. That's a chain of equations, so `calc` fits well.
+A function with a left inverse can't lose information, so it is injective.
 -/
 
 /-- If $f$ has a left inverse, then $f$ is injective. -/
 theorem injections_left_inverse {X Y : Type} (f : X → Y) (g : Y → X)
     (hg : Function.LeftInverse g f) : Function.Injective f := by
-  hint "`intro a b h`."
+  hint "Unfold what injectivity asks for."
+  hint (hidden := true) "Try `intro a b h`."
   intro a b h
-  hint "Follow the chain `a = g (f a) = g (f b) = b`. With `calc`:
+  hint "How can you get from `a` to `b`, passing through `g`?"
+  hint (hidden := true) "Follow the chain `a = g (f a) = g (f b) = b`. A chain of equations is
+    a job for `calc`."
+  hint (hidden := true) "Try:
 
     calc a = g (f a) := (hg a).symm
       _ = g (f b) := by rw [h]

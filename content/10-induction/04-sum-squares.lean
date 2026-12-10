@@ -39,12 +39,11 @@ title: Sums of squares
 
 # Intro
 
-Same technique, more algebra:
+Sums of squares need more algebra:
 
 $$6\sum_{i=0}^{n} i^2 = n(n+1)(2n+1).$$
 
-You have all the tools you need. In the induction step, `ring` does the heavy lifting once
-`ih` has been used.
+You have all the tools you need.
 -/
 
 /-- `sumBelow f n` is `f 0 + f 1 + ⋯ + f (n - 1)`, defined by recursion on `n`. -/
@@ -60,12 +59,15 @@ open Nat
 
 /-- For every $n$: $6\sum_{i=0}^{n} i^2 = n(n+1)(2n+1)$. -/
 theorem induction_sum_squares (n : ℕ) : 6 * sumBelow (fun i => i ^ 2) (n + 1) = n * (n + 1) * (2 * n + 1) := by
-  hint "Induction on `n`. The base case can be calculated with `rfl`."
+  hint "This has the same shape as the first level of this world."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`. The base
+    case can be calculated with `rfl`."
   induction n with
   | zero => rfl
   | succ k ih =>
-    hint "As in the first level: `sumBelow_succ`, then `mul_add`, then `ih`, then `ring`."
-    hint (hidden := true) "`rw [sumBelow_succ, mul_add, ih]` and then `ring`."
+    hint "Proceed as in the first level of this world."
+    hint (hidden := true) "`sumBelow_succ`, then `mul_add`, then `ih`, then `ring`."
+    hint (hidden := true) "Try `rw [sumBelow_succ, mul_add, ih]` and then `ring`."
     rw [sumBelow_succ, mul_add, ih]
     ring
 

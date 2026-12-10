@@ -52,7 +52,10 @@ So far we asked whether a whole type is countable. For a *subset* `s : Set α` L
 /-- A subset of a countable set is countable. -/
 theorem countable_subset {α : Type} (s t : Set α) (ht : t.Countable) (h : s ⊆ t) :
     s.Countable := by
-  hint "Apply the closure property: `exact Set.Countable.mono h ht`."
+  hint "`s` sits inside a set you already know is countable. Which closure property fits?"
+  hint (hidden := true) "`Set.Countable.mono` takes the inclusion first and the countable set
+    second."
+  hint (hidden := true) "Try `exact Set.Countable.mono h ht`."
   exact Set.Countable.mono h ht
 
 /-!

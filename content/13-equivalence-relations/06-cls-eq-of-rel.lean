@@ -39,11 +39,7 @@ title: Related elements share a class
 
 # Intro
 
-If `R a b`, then `a` and `b` have **the same** class. To prove two sets are equal, use
-`ext x` (from the Sets world) and show `x ∈ cls R a ↔ x ∈ cls R b`.
-
-* If `R x a`, then with `R a b`, transitivity gives `R x b`.
-* If `R x b`, then with `R b a` (symmetry), transitivity gives `R x a`.
+If `R a b`, then `a` and `b` have **the same** class.
 -/
 
 /-- The equivalence class of `a`: all elements related to `a`. -/
@@ -52,17 +48,24 @@ def cls {α : Type*} (R : α → α → Prop) (a : α) : Set α := {x | R x a}
 /-- If $a \sim b$ then $[a] = [b]$. -/
 theorem cls_eq_of_rel {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a b : X)
     (h : R a b) : cls R a = cls R b := by
-  hint "Use `ext x` to compare the sets element by element."
+  hint "Two sets are equal when they have the same elements."
+  hint (hidden := true) "`ext x` (from the Sets world) compares the sets element by element."
+  hint (hidden := true) "Try `ext x`."
   ext x
-  hint "`constructor` splits the `↔`."
+  hint "Split the `↔`."
+  hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "`intro hx`; then `hx : x ∈ cls R a`, which means `R x a`."
+  · hint "Introduce the hypothesis."
+    hint (hidden := true) "Try `intro hx`."
     intro hx
-    hint (hidden := true) "`exact hR.trans hx h`"
+    hint "`hx : x ∈ cls R a` means `R x a`, and you want `R x b`."
+    hint (hidden := true) "Transitivity, with `h : R a b`."
+    hint (hidden := true) "Try `exact hR.trans hx h`."
     exact hR.trans hx h
   · intro hx
-    hint "This time you need `R b a`, which is `hR.symm h`."
-    hint (hidden := true) "`exact hR.trans hx (hR.symm h)`"
+    hint "Now `hx` means `R x b`, and you want `R x a`."
+    hint (hidden := true) "This time you need `R b a`, which is `hR.symm h`."
+    hint (hidden := true) "Try `exact hR.trans hx (hR.symm h)`."
     exact hR.trans hx (hR.symm h)
 
 /-!

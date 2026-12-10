@@ -53,11 +53,14 @@ Here three sets sit in a circle of containments. Show the first two are equal.
 /-- If $A \subseteq B$, $B \subseteq C$ and $C \subseteq A$, then $A = B$. -/
 theorem sets_antisymm {α : Type} (A B C : Set α) (h1 : A ⊆ B) (h2 : B ⊆ C) (h3 : C ⊆ A) :
     A = B := by
-  hint "Prove the equality by double containment: `apply Set.Subset.antisymm`."
+  hint "How can you split an equality of sets into two easier goals?"
+  hint (hidden := true) "Prove the equality by double containment: `apply Set.Subset.antisymm`."
   apply Set.Subset.antisymm
   · hint "This containment is one of your hypotheses."
+    hint (hidden := true) "`exact h1`."
     exact h1
-  · hint "Go the long way round the circle: from `B` to `C` to `A`."
+  · hint "Which hypotheses lead from `B` back to `A`?"
+    hint (hidden := true) "Go the long way round the circle: from `B` to `C` to `A`."
     hint (hidden := true) "`exact Set.Subset.trans h2 h3` works. So does `intro x hx` followed by
       `exact h3 (h2 hx)`."
     exact Set.Subset.trans h2 h3

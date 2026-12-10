@@ -46,32 +46,37 @@ everyone moves from room `n` to room `n + 1`, and room `0` is free.
 
 So `ℕ` has the same cardinality as the positive naturals `{n : ℕ // 0 < n}`. (This *subtype*
 notation means: the type of natural numbers `n` together with a proof of `0 < n`. An element is
-written `⟨n, h⟩`.) The bijection is `n ↦ n + 1`.
-
-Strategy: reduce to an `Equiv`, build it with `Equiv.ofBijective`, then prove injectivity and
-surjectivity.
+written `⟨n, h⟩`.) Two elements of a subtype are equal when their underlying numbers are; the
+tactic `ext` reduces such an equality to one between the numbers.
 -/
 
 open Cardinal
 
 /-- $\mathbb{N}$ and $\mathbb{N}_{>0}$ have the same cardinality. -/
 theorem cardinality_hotel : #ℕ = #{n : ℕ // 0 < n} := by
-  hint "Reduce to building an equivalence: `apply Cardinal.mk_congr`."
+  hint "Equal cardinalities come from a bijection. Reduce the goal to building one."
+  hint (hidden := true) "`apply Cardinal.mk_congr`"
   apply Cardinal.mk_congr
-  hint "Build it from the shift `n ↦ n + 1`:
-    `apply Equiv.ofBijective (fun n => ⟨n + 1, by omega⟩)`.
+  hint "Which function does the hotel manager use? Build the equivalence from it."
+  hint (hidden := true) "The shift `n ↦ n + 1`, made into an `Equiv` with `Equiv.ofBijective`.
+    An element of the subtype is written `⟨n + 1, proof of 0 < n + 1⟩`."
+  hint (hidden := true) "`apply Equiv.ofBijective (fun n => ⟨n + 1, by omega⟩)`.
     The `by omega` proves `0 < n + 1`."
   apply Equiv.ofBijective (fun n => ⟨n + 1, by omega⟩)
-  hint "Split bijective into injective and surjective with `constructor`."
+  hint "Bijective means two things."
+  hint (hidden := true) "Split bijective into injective and surjective with `constructor`."
   constructor
-  · hint "Injective: `intro a b h`, then `simp at h` turns `⟨a + 1, _⟩ = ⟨b + 1, _⟩` into
+  · hint "Injective: take two inputs with the same image."
+    hint (hidden := true) "`intro a b h`, then `simp at h` turns `⟨a + 1, _⟩ = ⟨b + 1, _⟩` into
       `a = b`."
     intro a b h
     simp at h
     exact h
-  · hint "Surjective: take an element and split it, `rintro ⟨m, hm⟩`."
+  · hint "Surjective: take an element of the subtype, split into its number and proof."
+    hint (hidden := true) "`rintro ⟨m, hm⟩`"
     rintro ⟨m, hm⟩
-    hint "Which `n` is sent to `m`? `use m - 1`."
+    hint "Which guest ends up in room `m`?"
+    hint (hidden := true) "`use m - 1`"
     use m - 1
     hint (hidden := true) "Two elements of a subtype are equal when their numbers are:
       `ext` reduces the goal to `m - 1 + 1 = m`. Then `dsimp` and `omega` (which knows `0 < m`)."

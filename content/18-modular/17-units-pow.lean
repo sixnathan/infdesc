@@ -43,12 +43,8 @@ blocked_theorems: ZMod.pow_totient pow_card_eq_one pow_card_eq_one' Nat.ModEq.po
 
 # Intro
 
-The rest of the book's proof of Euler's theorem. By the previous level,
-
-`∏ x, x = ∏ x, u * x = u ^ φ(n) * ∏ x, x`
-
-(there are `φ(n)` factors `u`), and cancelling the product of all units leaves
-`u ^ φ(n) = 1`. The tools:
+The rest of the book's proof of Euler's theorem: if `u` is a unit modulo `n`, then
+`u ^ φ(n) = 1`. New tools:
 
 * `Finset.prod_mul_distrib : ∏ x ∈ s, f x * g x = (∏ x ∈ s, f x) * ∏ x ∈ s, g x`;
 * `Finset.prod_const b : ∏ _x ∈ s, b = b ^ s.card`;
@@ -62,13 +58,17 @@ open scoped Nat
 
 /-- If $u$ is a unit modulo $n$, then $u^{\varphi(n)} = 1$. -/
 theorem units_pow_totient (n : ℕ) [NeZero n] (u : (ZMod n)ˣ) : u ^ Nat.totient n = 1 := by
-  hint "Start from `have h := prod_units_mul_left n u`."
+  hint "Strategy: in `∏ x, u * x = ∏ x, x` (the previous level), pull out the `φ(n)` factors `u`
+  and cancel the product of all units."
+  hint (hidden := true) "Try `have h := prod_units_mul_left n u`."
   have h := prod_units_mul_left n u
   hint "Pull the `u`s out of the product on the left of `h`."
-  hint (hidden := true) "`rw [Finset.prod_mul_distrib, Finset.prod_const] at h`."
+  hint (hidden := true) "`Finset.prod_mul_distrib` splits the product, and `Finset.prod_const` turns
+  `∏ x, u` into a power."
+  hint (hidden := true) "Try `rw [Finset.prod_mul_distrib, Finset.prod_const] at h`."
   rw [Finset.prod_mul_distrib, Finset.prod_const] at h
-  hint "Now `h : u ^ Finset.univ.card * ∏ x, x = ∏ x, x`. Write the goal's exponent as the number
-  of units: `rw [← ZMod.card_units_eq_totient]`."
+  hint "Now `h : u ^ Finset.univ.card * ∏ x, x = ∏ x, x`. Make the goal's exponent match."
+  hint (hidden := true) "`φ n` is the number of units: `rw [← ZMod.card_units_eq_totient]`."
   rw [← ZMod.card_units_eq_totient]
   hint "Cancel the product in `h`: `mul_eq_right`."
   hint (hidden := true) "`exact mul_eq_right.mp h`."

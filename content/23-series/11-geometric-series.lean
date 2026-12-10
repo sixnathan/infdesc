@@ -43,11 +43,7 @@ new_theorems: exists_pow_lt_of_lt_one pow_le_pow_of_le_one
 Now an infinite sum: $\displaystyle\sum_{k=0}^{\infty} \left(\tfrac12\right)^k = 2$.
 
 By the geometric sum formula, the partial sums are $s_n = 2 - 2\left(\frac12\right)^n$ (given to
-you as `hsum`). So $|s_n - 2| = 2\left(\frac12\right)^n$, which we must make less than $ε$.
-
-**Informal proof.** Let $ε > 0$. Powers of $\frac12$ get arbitrarily small, so pick $N$ with
-$\left(\frac12\right)^N < \frac ε2$. For $n \ge N$, $\left(\frac12\right)^n \le \left(\frac12\right)^N$,
-so $|s_n - 2| = 2\left(\frac12\right)^n < ε$.
+you as `hsum`).
 
 Lemmas:
 
@@ -65,18 +61,27 @@ def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a 
 theorem series_geometric_series
     (hsum : ∀ n, partialSum (fun k => (1 / 2 : ℝ) ^ k) n = 2 - 2 * (1 / 2) ^ n) :
     ConvergesTo (partialSum (fun k => (1 / 2 : ℝ) ^ k)) 2 := by
+  hint "Scratch work: by `hsum`, `|s n - 2| = 2 * (1 / 2) ^ n`. How large must `n` be for this
+  to be less than `ε`?"
+  hint (hidden := true) "Powers of `1 / 2` get arbitrarily small: pick `N` with
+  `(1 / 2) ^ N < ε / 2`. Start with `intro ε hε`."
   intro ε hε
-  hint "Find `N` with `(1 / 2) ^ N < ε / 2`:
-  `obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (by positivity : 0 < ε / 2) (by norm_num : (1 / 2 : ℝ) < 1)`."
+  hint "Find `N` with `(1 / 2) ^ N < ε / 2`."
+  hint (hidden := true) "Use `exists_pow_lt_of_lt_one`."
+  hint (hidden := true) "`obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (by positivity : 0 < ε / 2) (by norm_num : (1 / 2 : ℝ) < 1)`"
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (by positivity : 0 < ε / 2) (by norm_num : (1 / 2 : ℝ) < 1)
+  hint (hidden := true) "`use N`, then `intro n hn`."
   use N
   intro n hn
-  hint "Replace the partial sum by its closed form: `rw [{hsum} n]`."
+  hint "Replace the partial sum by something you can compute with."
+  hint (hidden := true) "`rw [{hsum} n]`"
   rw [hsum n]
-  hint "Later powers are smaller:
-  `have hle : (1 / 2 : ℝ) ^ n ≤ (1 / 2) ^ N := pow_le_pow_of_le_one (by norm_num) (by norm_num) {hn}`."
+  hint "You know about `(1 / 2) ^ N`, but the goal is about `(1 / 2) ^ n` with `n ≥ N`."
+  hint (hidden := true) "Later powers are smaller: use `pow_le_pow_of_le_one`."
+  hint (hidden := true) "`have hle : (1 / 2 : ℝ) ^ n ≤ (1 / 2) ^ N := pow_le_pow_of_le_one (by norm_num) (by norm_num) {hn}`"
   have hle : (1 / 2 : ℝ) ^ n ≤ (1 / 2) ^ N := pow_le_pow_of_le_one (by norm_num) (by norm_num) hn
-  hint "You also need `0 < (1 / 2) ^ n` for the lower bound (`positivity`)."
+  hint "The bars give you two inequalities. Do you have everything for the lower bound?"
+  hint (hidden := true) "You also need `0 < (1 / 2) ^ n`: `have hpos : 0 < (1 / 2 : ℝ) ^ n := by positivity`."
   have hpos : 0 < (1 / 2 : ℝ) ^ n := by positivity
   hint (hidden := true) "`rw [abs_lt]`, `constructor`, and `linarith` twice."
   rw [abs_lt]

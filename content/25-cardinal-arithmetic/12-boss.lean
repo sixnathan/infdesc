@@ -45,30 +45,28 @@ blocked_theorems: Cardinal.mul_eq_self
 Show that `𝒫(ℕ) × 𝒫(ℕ)` has the same cardinality as `𝒫(ℕ)`: a pair of subsets of `ℕ` carries no
 more information than a single subset.
 
-Informal proof, in cardinal arithmetic:
-
-    |𝒫(ℕ) × 𝒫(ℕ)| = 2^ℵ₀ · 2^ℵ₀ = 2^(ℵ₀ + ℵ₀) = 2^ℵ₀ = |𝒫(ℕ)|.
-
-The middle step is the law of exponents you proved, available as
+The law of exponents you proved is available as
 
     Cardinal.power_add a b c : a ^ (b + c) = a ^ b * a ^ c
-
-and you will need it from right to left.
 -/
 
 open Cardinal
 
 /-- $|\mathcal{P}(\mathbb{N}) \times \mathcal{P}(\mathbb{N})| = |\mathcal{P}(\mathbb{N})|$. -/
 theorem cardinal_arithmetic_boss : #(Set ℕ × Set ℕ) = #(Set ℕ) := by
-  hint "First turn the product into a multiplication of cardinals."
+  hint "Plan it in cardinal arithmetic: write each side as a power of `2`, and use laws of
+    exponents and facts about `ℵ₀`."
+  hint (hidden := true) "`|𝒫(ℕ) × 𝒫(ℕ)| = 2^ℵ₀ · 2^ℵ₀ = 2^(ℵ₀ + ℵ₀) = 2^ℵ₀ = |𝒫(ℕ)|`. First turn
+    the product into a multiplication of cardinals."
   hint (hidden := true) "`rw [← Cardinal.mul_def]`."
   rw [← Cardinal.mul_def]
   hint "Next express each power set as a power of `2`."
   hint (hidden := true) "`rw [Cardinal.mk_set]` (it rewrites all three occurrences)."
   rw [Cardinal.mk_set]
   hint "Combine the product of powers into one power."
-  hint (hidden := true) "`rw [← Cardinal.power_add]`."
+  hint (hidden := true) "That is `Cardinal.power_add` from right to left: `rw [← Cardinal.power_add]`."
   rw [← Cardinal.power_add]
+  hint "What is `ℵ₀ + ℵ₀`?"
   hint (hidden := true) "Finish with `rw [Cardinal.mk_nat, Cardinal.aleph0_add_aleph0]`."
   rw [Cardinal.mk_nat, Cardinal.aleph0_add_aleph0]
 

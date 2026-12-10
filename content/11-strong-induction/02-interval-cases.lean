@@ -41,19 +41,20 @@ disabled_tactics: nlinarith
 
 # Intro
 
-Strong induction proofs often end up with a few small cases to check by hand. When `n` is a
-natural number with known bounds, the tactic `interval_cases n` makes one goal for each
-possible value, with `n` replaced by that value.
+Strong induction proofs often end up with a few small cases to check by hand. When `a` is a
+natural number with known bounds, the tactic `interval_cases a` makes one goal for each
+possible value, with `a` replaced by that value.
 
 You then need to close every goal. `t1 <;> t2` runs `t1` and then `t2` on **every** goal that
-`t1` produced, so `interval_cases n <;> omega` handles all cases at once.
+`t1` produced; for example `interval_cases a <;> norm_num` tries `norm_num` on every case.
 -/
 
 /-- If $n < 4$ and $n^2 = 9$, then $n = 3$. -/
 theorem strong_interval_cases (n : ℕ) (h : n < 4) (h2 : n * n = 9) : n = 3 := by
-  hint "`interval_cases n` tries `n = 0, 1, 2, 3`. Follow it with `<;> omega` to finish each
-    case."
-  hint (hidden := true) "`interval_cases n <;> omega`"
+  hint "`n` has only a few possible values."
+  hint (hidden := true) "`interval_cases n` tries `n = 0, 1, 2, 3`. Follow it with `<;>` and a
+    tactic that finishes each case."
+  hint (hidden := true) "Try `interval_cases n <;> omega`."
   interval_cases n <;> omega
 
 /-!

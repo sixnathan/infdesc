@@ -46,25 +46,29 @@ established, it can be used as often as we like.
 In Lean, `have` does this. Writing
 
 ```
-have hq : q := hpq hp
+have hb : b := hab ha
 ```
 
-adds a new hypothesis `hq : q`, proved by the term after `:=`. Here `hpq hp` means "apply the
-implication `hpq : p → q` to the proof `hp : p`" — this is *modus ponens*, the strategy for
+adds a new hypothesis `hb : b`, proved by the term after `:=`. Here `hab ha` means "apply the
+implication `hab : a → b` to the proof `ha : a`" — this is *modus ponens*, the strategy for
 using an implication.
 
-You can also write `have hq : q` on its own line, without `:=`; then Lean asks you to prove
-`q` first, and afterwards continues with `hq` available.
+You can also write `have hb : b` on its own line, without `:=`; then Lean asks you to prove
+`b` first, and afterwards continues with `hb` available.
 -/
 
 /-- If $p$, $p \Rightarrow q$ and $q \Rightarrow r$ all hold, then $q \wedge r$ holds. -/
 theorem propositional_have (p q r : Prop) (hp : p) (hpq : p → q) (hqr : q → r) : q ∧ r := by
-  hint "Both halves of the goal need `q`. Establish it once with `have`."
+  hint "Both halves of the goal need `q`. Could you establish it once, first?"
+  hint (hidden := true) "Use `have` to add `q` as a hypothesis. Which hypotheses together give `q`?"
   hint (hidden := true) "Try `have hq : q := hpq hp`."
   have hq : q := hpq hp
+  hint "What is the shape of the goal?"
+  hint (hidden := true) "Try `constructor`."
   constructor
   · exact hq
-  · hint "Apply `hqr` to `hq`."
+  · hint "Which hypothesis concludes `r`?"
+    hint (hidden := true) "Apply `hqr` to `hq`."
     hint (hidden := true) "Try `exact hqr hq`."
     exact hqr hq
 

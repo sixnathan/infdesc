@@ -101,7 +101,8 @@ export function renderGoals(result, opts = {}) {
 	return wrap;
 }
 
-function goalEl(g) {
+/** One goal as a card (also used for the goals listed in an "unsolved goals" error). */
+export function goalEl(g) {
 	const box = h('section.goal');
 	if (g.caseName) box.append(h('div.goal-head', h('span.goal-case', `case ${g.caseName}`)));
 	if (g.hyps.length) {
@@ -122,4 +123,11 @@ function goalEl(g) {
 	}
 	box.append(h('div.target', h('span.turnstile', { 'aria-label': t('goals.goal') }, '⊢'), h('code.target-type', g.target)));
 	return box;
+}
+
+/** Lean's "unsolved goals\n<goal>\n\n<goal>…" message as goal cards, like the goal panel. */
+export function unsolvedGoals(message) {
+	const body = message.replace(/^unsolved goals\n?/, '');
+	const goals = body.split(/\n\n(?=\S)/).filter((s) => s.trim());
+	return h('div.msg-goals', goals.map((s) => goalEl(parseGoal(s))));
 }

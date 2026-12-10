@@ -48,21 +48,22 @@ $\sqrt{xy} = uv$. The claim becomes $uv \le \frac{u^2 + v^2}{2}$. In fact this h
 real `u` and `v`, so the Lean statement does not even need $u, v \ge 0$; those conditions only
 matter for reading $uv$ as $\sqrt{xy}$.
 
-**Informal proof.** Squares are non-negative, so $0 \le (u - v)^2 = u^2 - 2uv + v^2$.
-Rearrange.
-
-The lemma `sq_nonneg a : 0 ≤ a ^ 2` (from the Numbers world) provides the square. `linarith` multiplies out the
-polynomial expressions in its hypotheses, so it can do the rearranging.
+Remember `sq_nonneg a : 0 ≤ a ^ 2` from the Numbers world. Also useful: `linarith` multiplies
+out the polynomial expressions in its hypotheses before combining them.
 -/
 
 /-- **AM–GM for two terms.** If $x = u^2$ and $y = v^2$, then $uv \le \frac{x + y}{2}$.
 For $u, v \ge 0$ this says $\sqrt{xy} \le \frac{x+y}{2}$. -/
 theorem inequalities_am_gm (x y u v : ℝ) (hx : x = u ^ 2) (hy : y = v ^ 2) :
     u * v ≤ (x + y) / 2 := by
-  hint "Replace `x` and `y` by the squares: `rw [{hx}, {hy}]`."
+  hint "Get rid of `x` and `y`."
+  hint (hidden := true) "Replace them by the squares: `rw [{hx}, {hy}]`."
   rw [hx, hy]
-  hint "The key fact is `0 ≤ (u - v) ^ 2`: `have h := sq_nonneg (u - v)`."
+  hint "Squares are never negative. Which square, expanded, involves `u * v`, `u ^ 2` and `v ^ 2`?"
+  hint (hidden := true) "The key fact is `0 ≤ (u - v) ^ 2 = u ^ 2 - 2 * u * v + v ^ 2`."
+  hint (hidden := true) "Try `have h := sq_nonneg (u - v)`."
   have h := sq_nonneg (u - v)
+  hint "Rearrange."
   hint (hidden := true) "`linarith` expands `(u - v) ^ 2` and finishes."
   linarith
 

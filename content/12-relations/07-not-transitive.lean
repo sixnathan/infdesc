@@ -40,10 +40,8 @@ disabled_tactics: decide omega simp
 
 # Intro
 
-`≠` is not transitive: `0 ≠ 1` and `1 ≠ 0`, but `0 ≠ 0` is false.
-
-Assume `h : IsTransitive R`. Then `h 0 1 0 h01 h10` proves `0 ≠ 0`, and a proof of `0 ≠ 0`
-applied to `rfl : 0 = 0` gives `False`.
+The statement says `≠` on `ℤ` is not transitive: `x ≠ y` and `y ≠ z` together don't force
+`x ≠ z`.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -57,11 +55,14 @@ def IsTransitive {α : Type*} (R : α → α → Prop) : Prop := ∀ x y z, R x 
 
 /-- The relation $\neq$ on $\mathbb{Z}$ is not transitive. -/
 theorem relations_not_transitive : ¬ IsTransitive (fun a b : ℤ => a ≠ b) := by
-  hint "Assume `h : IsTransitive _` with `intro h`."
+  hint "The goal is a negation. What can you assume?"
+  hint (hidden := true) "Try `intro h`."
   intro h
-  hint "Chain `0 ≠ 1` and `1 ≠ 0` with `h`, then apply the result to `rfl`. Each of
-    `(0 : ℤ) ≠ 1` and `(1 : ℤ) ≠ 0` can be proved `by norm_num`."
-  hint (hidden := true) "`exact h 0 1 0 (by norm_num) (by norm_num) rfl`"
+  hint "Find `x`, `y`, `z` with `x ≠ y` and `y ≠ z` but `x = z`."
+  hint (hidden := true) "Go out and come back: `0 ≠ 1` and `1 ≠ 0`, so `h` gives `0 ≠ 0`, and
+    applying that to `rfl : 0 = 0` gives `False`. Each of `(0 : ℤ) ≠ 1` and `(1 : ℤ) ≠ 0` can
+    be proved `by norm_num`."
+  hint (hidden := true) "Try `exact h 0 1 0 (by norm_num) (by norm_num) rfl`."
   exact h 0 1 0 (by norm_num) (by norm_num) rfl
 
 /-!

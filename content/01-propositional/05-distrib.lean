@@ -41,31 +41,34 @@ title: Nested patterns
 
 "And" distributes over "or", just like multiplication distributes over addition.
 
-Patterns can be nested. If `h : p ∧ (q ∨ r)`, then
+Patterns can be nested. If `h : a ∧ (b ∨ c)`, then
 
 ```
-obtain ⟨hp, hq | hr⟩ := h
+obtain ⟨ha, hb | hc⟩ := h
 ```
 
-takes the "and" apart *and* splits the "or" in one step, giving two goals: one with `hp` and
-`hq`, one with `hp` and `hr`.
-
-Remember that the goal here is an implication, so begin with `intro`.
+takes the "and" apart *and* splits the "or" in one step, giving two goals: one with `ha` and
+`hb`, one with `ha` and `hc`.
 -/
 
 /-- $p \wedge (q \vee r)$ implies $(p \wedge q) \vee (p \wedge r)$. -/
 theorem propositional_distrib (p q r : Prop) : p ∧ (q ∨ r) → (p ∧ q) ∨ (p ∧ r) := by
-  hint "The goal is an implication. Assume its left side with `intro h`."
+  hint "What is the shape of the goal?"
+  hint (hidden := true) "The goal is an implication. Assume its left side with `intro h`."
   intro h
-  hint "Now take `h` apart. You can do it in one line with a nested pattern."
+  hint "What can you get out of `h`?"
+  hint (hidden := true) "Take `h` apart. You can do it in one line with a nested pattern."
   hint (hidden := true) "Try `obtain ⟨hp, hq | hr⟩ := h`."
   obtain ⟨hp, hq | hr⟩ := h
-  · hint (hidden := true) "Try `left`, then `constructor`."
+  · hint "In this case you know `p` and `q`. Which side of the goal can you prove?"
+    hint (hidden := true) "Try `left`, then `constructor`."
     left
     constructor
     · exact hp
     · exact hq
-  · right
+  · hint "In this case you know `p` and `r`. Which side of the goal can you prove?"
+    hint (hidden := true) "Try `right`, then `constructor`."
+    right
     constructor
     · exact hp
     · exact hr

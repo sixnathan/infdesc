@@ -44,8 +44,7 @@ blocked_theorems: Nat.Prime.dvd_or_dvd Prime.dvd_or_dvd Prime.dvd_mul
 
 **Euclid's lemma.** If a prime `p` divides a product `a * b`, then `p ∣ a` or `p ∣ b`.
 
-Proof: if `p ∣ a`, done. Otherwise `p` and `a` are coprime, because the only divisors of `p`
-are `1` and `p`. Then the coprime-cancellation lemma from the Division world gives `p ∣ b`.
+Two facts you have available:
 
 - `Nat.Prime.coprime_iff_not_dvd hp : Nat.Coprime p n ↔ ¬ p ∣ n`
 - `Nat.Coprime.dvd_of_dvd_mul_left : Nat.Coprime k m → k ∣ m * n → k ∣ n`
@@ -54,12 +53,18 @@ are `1` and `p`. Then the coprime-cancellation lemma from the Division world giv
 /-- If $p$ is prime and $p \mid ab$ then $p \mid a$ or $p \mid b$. -/
 theorem primes_euclid_lemma (p a b : ℕ) (hp : Nat.Prime p) (h : p ∣ a * b) :
     p ∣ a ∨ p ∣ b := by
-  hint "Excluded middle: `by_cases ha : p ∣ a`."
+  hint "Either `p ∣ a` or not. One case is easy."
+  hint (hidden := true) "Try `by_cases ha : p ∣ a`."
   by_cases ha : p ∣ a
-  · left
+  · hint (hidden := true) "`left`, then `exact ha`."
+    left
     exact ha
-  · right
-    hint "First show `Nat.Coprime p a`."
+  · hint "If `p` does not divide `a`, which side of the `∨` must you prove?"
+    hint (hidden := true) "Try `right`."
+    right
+    hint "A prime that does not divide `a` shares no factor with it. Then recall the
+      coprime-cancellation lemma from the Division world."
+    hint (hidden := true) "First show `Nat.Coprime p a`, using `Nat.Prime.coprime_iff_not_dvd`."
     hint (hidden := true) "`have hc : Nat.Coprime p a := (Nat.Prime.coprime_iff_not_dvd hp).mpr ha`."
     have hc : Nat.Coprime p a := (Nat.Prime.coprime_iff_not_dvd hp).mpr ha
     hint (hidden := true) "`exact Nat.Coprime.dvd_of_dvd_mul_left hc h`."

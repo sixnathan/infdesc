@@ -43,11 +43,7 @@ new_theorems: not_le
 For a series with non-negative terms, the partial sums increase. If they converge, the limit is
 an upper bound for all of them. Let us prove that for any increasing sequence.
 
-**Informal proof.** Suppose $s_n > L$ for some $n$. Take $ε = s_n - L > 0$. For $m \ge N$ we
-have $s_m < L + ε = s_n$. But for $m = \max(N, n)$ we also have $s_m \ge s_n$, since $m \ge n$
-and the sequence is increasing. Contradiction.
-
-* `not_le : ¬ a ≤ b ↔ b < a` turns the negated goal from `by_contra` into a strict inequality.
+* `not_le : ¬ a ≤ b ↔ b < a` turns a negated `≤` into a strict inequality.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -58,13 +54,18 @@ def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a 
 /-- If $(s_n)$ is increasing and $s_n \to L$, then $s_n \le L$ for every $n$. -/
 theorem series_below_limit (s : ℕ → ℝ) (L : ℝ) (hmono : ∀ m n, m ≤ n → s m ≤ s n)
     (h : ConvergesTo s L) (n : ℕ) : s n ≤ L := by
-  hint "Suppose not: `by_contra hlt`, then `have hlt' : L < s n := not_le.mp {hlt}`."
+  hint "Suppose `s n` were above `L`. Why can't the later terms then get close to `L`?"
+  hint (hidden := true) "Argue by contradiction, and turn the negation into `L < s n`."
+  hint (hidden := true) "`by_contra hlt`, then `have hlt' : L < s n := not_le.mp {hlt}`."
   by_contra hlt
   have hlt' : L < s n := not_le.mp hlt
-  hint "Use the tolerance `ε = s n - L`: `obtain ⟨N, hN⟩ := {h} (s n - L) (by linarith)`."
+  hint "Choose a tolerance so that being within it of `L` forces a term below `s n`."
+  hint (hidden := true) "Use the tolerance `ε = s n - L`."
+  hint (hidden := true) "`obtain ⟨N, hN⟩ := {h} (s n - L) (by linarith)`"
   obtain ⟨N, hN⟩ := h (s n - L) (by linarith)
-  hint "Look at the index `max N n`: you get both `|s (max N n) - L| < s n - L` (from `{hN}`) and
-  `s n ≤ s (max N n)` (from `{hmono}`)."
+  hint "Find an index where `{hN}` applies and where `{hmono}` compares the term with `s n`."
+  hint (hidden := true) "Look at the index `max N n`: you get both `|s (max N n) - L| < s n - L`
+  (from `{hN}`) and `s n ≤ s (max N n)` (from `{hmono}`)."
   hint (hidden := true) "`have h1 := {hN} (max N n) (le_max_left N n)` and
   `have h2 := {hmono} n (max N n) (le_max_right N n)`."
   have h1 := hN (max N n) (le_max_left N n)

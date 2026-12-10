@@ -51,18 +51,21 @@ you are in, using a library lemma.
 * `abs_of_pos : 0 < a → |a| = a`
 * `abs_of_neg : a < 0 → |a| = -a`
 
-The usual workflow is: first prove the sign condition with `have`, then `rw` with the lemma
-applied to it.
+Each lemma needs a proof of its sign condition: with `h : a < 0`, the rewrite
+`rw [abs_of_neg h]` replaces `|a|` by `-a`.
 -/
 
 /-- If $x < 5$ then $|x - 5| = 5 - x$. -/
 theorem inequalities_magnitude (x : ℝ) (hx : x < 5) : |x - 5| = 5 - x := by
-  hint "Here `x - 5` is negative. Record that as a hypothesis first, e.g.
-  `have h : x - 5 < 0 := by linarith`."
+  hint "Which case of the definition are you in? Look at the sign of `x - 5`."
+  hint (hidden := true) "`x - 5` is negative. Record that as a hypothesis first."
+  hint (hidden := true) "Try `have h : x - 5 < 0 := by linarith`."
   have h : x - 5 < 0 := by linarith
-  hint "Now `rw [abs_of_neg {h}]` replaces `|x - 5|` by `-(x - 5)`."
+  hint "Now use the lemma for that case to remove the bars."
+  hint (hidden := true) "Try `rw [abs_of_neg {h}]`: it replaces `|x - 5|` by `-(x - 5)`."
   rw [abs_of_neg h]
-  hint (hidden := true) "What is left is pure algebra: `ring`."
+  hint "What is left has no magnitudes in it."
+  hint (hidden := true) "It is pure algebra: `ring`."
   ring
 
 /-!

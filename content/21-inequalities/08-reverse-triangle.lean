@@ -46,20 +46,21 @@ A useful consequence is the **reverse triangle inequality**:
 
 $$|x| - |y| \le |x - y|.$$
 
-**Informal proof.** Write $x = (x - y) + y$ and apply the triangle inequality:
-$|x| = |(x - y) + y| \le |x - y| + |y|$. Rearrange.
-
-In Lean, ask for the instance of `abs_add_le` you need, then simplify `x - y + y` to `x` with
-the lemma `sub_add_cancel a b : a - b + b = a`.
+You also get `sub_add_cancel a b : a - b + b = a`. You can ask for any instance of a lemma as a
+hypothesis, as in `have h := abs_add_le (2 * a) b`.
 -/
 
 /-- **Reverse triangle inequality.** For all real $x, y$: $|x| - |y| \le |x - y|$. -/
 theorem inequalities_reverse_triangle (x y : ℝ) : |x| - |y| ≤ |x - y| := by
-  hint "Get the triangle inequality for the pieces `x - y` and `y`:
-  `have h := abs_add_le (x - y) y`."
+  hint "Can you write `x` as a sum, one of whose pieces is `x - y`?"
+  hint (hidden := true) "`x = (x - y) + y`. Get the triangle inequality for the pieces `x - y`
+  and `y`."
+  hint (hidden := true) "Try `have h := abs_add_le (x - y) y`."
   have h := abs_add_le (x - y) y
-  hint "`{h}` mentions `|x - y + y|`. Clean it up with `rw [sub_add_cancel] at {h}`."
+  hint "`{h}` mentions `|x - y + y|`. That is just `|x|`."
+  hint (hidden := true) "Clean it up with `rw [sub_add_cancel] at {h}`."
   rw [sub_add_cancel] at h
+  hint "Rearrange."
   hint (hidden := true) "Now `linarith`."
   linarith
 

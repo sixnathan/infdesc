@@ -46,30 +46,31 @@ need: every `m` with `1 ≤ m ≤ n` divides `n! = 1 * 2 * ⋯ * n`.
 
 In Lean `n !` is `Nat.factorial n` (the notation needs `open scoped Nat`, already done
 here), with `Nat.factorial_succ n : (n + 1)! = (n + 1) * n !`.
-
-Induct on `n`. In the step, either `m = n + 1`, which divides `(n + 1) * n !` outright, or
-`m ≤ n`, and the induction hypothesis applies.
 -/
 
 open scoped Nat
 
 /-- If $0 < m \le n$ then $m \mid n!$. -/
 theorem primes_dvd_factorial (m n : ℕ) (hm : 0 < m) (h : m ≤ n) : m ∣ n ! := by
-  hint "Induct on `n`."
+  hint "`n !` is defined one step at a time. How do you prove facts about such things?"
+  hint (hidden := true) "Induct on `n`."
+  hint (hidden := true) "Try `induction n with | zero => … | succ n ih => …`."
   induction n with
   | zero =>
-    hint "`m ≤ 0` and `0 < m` can't both hold."
-    hint (hidden := true) "`omega`."
+    hint "Look at `hm` and `h` together."
+    hint (hidden := true) "`m ≤ 0` and `0 < m` can't both hold: `omega`."
     omega
   | succ n ih =>
-    hint "Unfold one step of the factorial, then split on whether `m = n + 1`."
+    hint "`(n + 1)! = (n + 1) * n !`. Which `m ≤ n + 1` are handled by `ih`, and which is not?"
+    hint (hidden := true) "Unfold one step of the factorial, then split on whether `m = n + 1`."
     hint (hidden := true) "`rw [Nat.factorial_succ]`, then `by_cases hmn : m = n + 1`."
     rw [Nat.factorial_succ]
     by_cases hmn : m = n + 1
     · hint (hidden := true) "`rw [hmn]` and `exact dvd_mul_right (n + 1) n !`."
       rw [hmn]
       exact dvd_mul_right (n + 1) n !
-    · hint "Now `m ≤ n`, so `ih` gives `m ∣ n !`; then `m` divides any multiple of it."
+    · hint "Now `m ≤ n`, so `ih` applies."
+      hint (hidden := true) "`ih` gives `m ∣ n !`; then `m` divides any multiple of it."
       hint (hidden := true) "`have hmn' : m ≤ n := by omega`, then
       `exact (ih hmn').mul_left (n + 1)`."
       have hmn' : m ≤ n := by omega

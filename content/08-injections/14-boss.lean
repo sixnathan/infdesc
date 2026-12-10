@@ -42,34 +42,40 @@ blocked_theorems: Function.bijective_iff_has_inverse
 
 The final result of the chapter: a function is a bijection exactly when it has a two-sided
 inverse, a single `g` that is both a left and a right inverse.
-
-For the forward direction, choose a right inverse from surjectivity, then use injectivity to show
-it's also a left inverse. The backward direction uses two results from this world.
 -/
 
 /-- $f$ is bijective if and only if it has an inverse $g$ with $g \circ f = \mathrm{id}$ and $f \circ g = \mathrm{id}$. -/
 theorem injections_boss {X Y : Type} (f : X → Y) :
     Function.Bijective f ↔ ∃ g : Y → X, Function.LeftInverse g f ∧ Function.RightInverse g f := by
-  hint "Two directions: `constructor`."
+  hint "An `↔` has two directions."
+  hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "Take apart the bijection: `rintro ⟨hi, hs⟩`."
+  · hint "Take apart the bijection."
+    hint (hidden := true) "Try `rintro ⟨hi, hs⟩`."
     rintro ⟨hi, hs⟩
-    hint "Get a right inverse from surjectivity: `choose g hg using hs`."
+    hint "Where can a candidate inverse come from?"
+    hint (hidden := true) "Surjectivity gives a right inverse, by the axiom of choice."
+    hint (hidden := true) "Try `choose g hg using hs`."
     choose g hg using hs
     use g
     constructor
-    · hint "Left inverse: take `x` and show `g (f x) = x`. Since `f` is injective, it's enough
-        to show `f (g (f x)) = f x`."
-      hint (hidden := true) "`intro x`, `apply hi`, then `exact hg (f x)`."
+    · hint "Left inverse: for each `x`, show `g (f x) = x`. Which hypothesis concludes an
+        equation between inputs?"
+      hint (hidden := true) "Since `f` is injective, it's enough to show `f (g (f x)) = f x`."
+      hint (hidden := true) "Try `intro x`, `apply hi`, then `exact hg (f x)`."
       intro x
       apply hi
       exact hg (f x)
-    · hint (hidden := true) "`exact hg`."
+    · hint "Right inverse: you already have it."
+      hint (hidden := true) "Try `exact hg`."
       exact hg
-  · hint "Take the inverse apart: `rintro ⟨g, hl, hr⟩`, then prove injectivity and surjectivity
-      using `Function.LeftInverse.injective` and `Function.RightInverse.surjective`."
+  · hint "Take the inverse apart."
+    hint (hidden := true) "Try `rintro ⟨g, hl, hr⟩`."
     rintro ⟨g, hl, hr⟩
-    hint (hidden := true) "`exact ⟨hl.injective, hr.surjective⟩`."
+    hint "Two results from this world, about left and right inverses, do the work."
+    hint (hidden := true) "`Function.LeftInverse.injective` and
+      `Function.RightInverse.surjective`, used with dot notation on `hl` and `hr`."
+    hint (hidden := true) "Try `exact ⟨hl.injective, hr.surjective⟩`."
     exact ⟨hl.injective, hr.surjective⟩
 
 /-!

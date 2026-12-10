@@ -191,9 +191,12 @@ lemma expect_const {Ω : Type} [Fintype Ω] [Nonempty Ω] (c : ℚ) : expect (fu
 /-- $\mathbb{E}[\mathbf{1}_A] = \mathbb{P}[A]$. -/
 theorem probability_indicator {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A : Finset Ω) :
     expect (fun ω => if ω ∈ A then 1 else 0) = prob A := by
-  hint "Unfold both definitions: `unfold expect prob`."
+  hint "Both sides are definitions."
+  hint (hidden := true) "Unfold both: `unfold expect prob`."
   unfold expect prob
-  hint "Turn the sum of ones into a count with `Finset.sum_boole`, then simplify the finset you get."
+  hint "The numerator on the left is a sum of ones and zeros. What does it count?"
+  hint (hidden := true) "Turn the sum into a count with `Finset.sum_boole`, then simplify the finset
+  you get."
   hint (hidden := true) "Try `rw [Finset.sum_boole, Finset.filter_mem_eq_inter, Finset.univ_inter]`."
   rw [Finset.sum_boole, Finset.filter_mem_eq_inter, Finset.univ_inter]
 

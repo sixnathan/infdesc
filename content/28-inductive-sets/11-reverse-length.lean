@@ -48,9 +48,8 @@ Reversing a list, recursively: to reverse `cons x xs`, reverse `xs` and put `x` 
       | nil => nil
       | cons x xs => append (reverse xs) (cons x nil)
 
-Reversal keeps the length. In the inductive step use `MyList.length_append` from your inventory.
-At the end the goal is `xs.length + (cons x nil).length = (cons x xs).length`. Both sides compute
-to the same thing, so `rfl` closes it.
+Reversal keeps the length. Results from earlier levels, such as `MyList.length_append`, are in
+your inventory.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -124,11 +123,14 @@ lemma MyList.append_assoc {α : Type} (xs ys zs : MyList α) :
 
 /-- A list and its reverse have the same length. -/
 theorem inductive_sets_reverse_length {α : Type} (xs : MyList α) : xs.reverse.length = xs.length := by
-  hint "Induct on `xs`."
+  hint "Which list should you induct on? Look at which argument the functions recurse on."
+  hint (hidden := true) "Induct on `xs`."
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-    hint "Unfold `reverse`, then split the length of the append with `MyList.length_append`, then use `{ih}`."
+    hint "After unfolding `reverse` you get the length of an `append`. Which inventory item helps?"
+    hint (hidden := true) "Unfold `reverse`, then split the length of the append with
+    `MyList.length_append`, then use `{ih}`. At the end both sides compute to the same thing."
     hint (hidden := true) "Try `rw [MyList.reverse, MyList.length_append, {ih}]` and then `rfl`."
     rw [MyList.reverse, MyList.length_append, ih]
     rfl

@@ -50,22 +50,22 @@ In Lean:
 
     Nat.choose_symm : k ≤ n → n.choose (n - k) = n.choose k
 
-Here it's cleaner to avoid subtraction: prove $\binom{n+k}{n} = \binom{n+k}{k}$. A good plan:
-
-1. `have h := Nat.choose_symm (show k ≤ n + k by omega)` gives
-   `h : (n + k).choose (n + k - k) = (n + k).choose k`.
-2. Rewrite `n + k - k` to `n` inside `h`, using `rw [show n + k - k = n by omega] at h`.
-3. Finish with `exact h`.
+Here we state it without subtraction: $\binom{n+k}{n} = \binom{n+k}{k}$.
 -/
 
 /-- $\binom{n+k}{n} = \binom{n+k}{k}$. -/
 theorem counting_symmetry (n k : ℕ) : (n + k).choose n = (n + k).choose k := by
-  hint "Instantiate the symmetry lemma with the inequality `k ≤ n + k`."
+  hint "The top number here is `n + k`. Get the symmetry lemma for it as a hypothesis."
+  hint (hidden := true) "Instantiate `Nat.choose_symm` with the inequality `k ≤ n + k`. You can
+  prove a small fact on the spot with `show P by tac`, for example `show k ≤ n + k by omega`."
   hint (hidden := true) "Try `have h := Nat.choose_symm (show k ≤ n + k by omega)`."
   have h := Nat.choose_symm (show k ≤ n + k by omega)
-  hint "`{h}` mentions `n + k - k`. Simplify it inside `{h}` with
-  `rw [show n + k - k = n by omega] at {h}`."
+  hint "`{h}` mentions `n + k - k`, which is just `n`."
+  hint (hidden := true) "Rewrite inside `{h}` with a `show … by omega` fact."
+  hint (hidden := true) "Try `rw [show n + k - k = n by omega] at {h}`."
   rw [show n + k - k = n by omega] at h
+  hint "Compare `{h}` with the goal."
+  hint (hidden := true) "Try `exact {h}`."
   exact h
 
 /-!

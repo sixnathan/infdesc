@@ -40,8 +40,6 @@ title: Same class, related elements
 # Intro
 
 The converse: if `cls R a = cls R b`, then `R a b`.
-
-Since `a ∈ cls R a`, rewriting with the equation gives `a ∈ cls R b`, which means `R a b`.
 -/
 
 /-- The equivalence class of `a`: all elements related to `a`. -/
@@ -50,10 +48,14 @@ def cls {α : Type*} (R : α → α → Prop) (a : α) : Set α := {x | R x a}
 /-- If $[a] = [b]$ then $a \sim b$. -/
 theorem rel_of_cls_eq {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a b : X)
     (h : cls R a = cls R b) : R a b := by
-  hint "First record `have ha : a ∈ cls R a := hR.refl a`."
+  hint "Which class is `a` certainly in?"
+  hint (hidden := true) "`a ∈ cls R a`, by reflexivity. Record that with `have`."
+  hint (hidden := true) "Try `have ha : a ∈ cls R a := hR.refl a`."
   have ha : a ∈ cls R a := hR.refl a
-  hint "Now rewrite with `h` inside `ha`."
-  hint (hidden := true) "`rw [h] at ha` and then `exact ha`."
+  hint "Use `h` to move `ha` into the other class."
+  hint (hidden := true) "Rewrite with `h` inside `ha`: then `ha : a ∈ cls R b`, which means
+    `R a b`."
+  hint (hidden := true) "Try `rw [h] at ha` and then `exact ha`."
   rw [h] at ha
   exact ha
 

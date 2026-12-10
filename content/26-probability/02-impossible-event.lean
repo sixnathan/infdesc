@@ -43,7 +43,7 @@ disabled_tactics: simp norm_num field_simp
 
 The **impossible event** $\varnothing$ contains no outcomes. Its probability is $0/|\Omega| = 0$.
 
-Three small steps do it:
+Tools:
 
 * `Finset.card_empty : (∅ : Finset α).card = 0`;
 * `push_cast` turns the cast `((0 : ℕ) : ℚ)` into the rational number `0`;
@@ -63,13 +63,16 @@ lemma prob_univ {Ω : Type} [Fintype Ω] [Nonempty Ω] : prob (Finset.univ : Fin
 
 /-- The impossible event has probability $0$. -/
 theorem probability_impossible_event {Ω : Type} [Fintype Ω] : prob (∅ : Finset Ω) = 0 := by
-  hint "Unfold `prob`, then count the empty set."
+  hint "Look inside `prob`, then count."
+  hint (hidden := true) "Unfold `prob`, then count the empty set with `Finset.card_empty`."
   hint (hidden := true) "Try `unfold prob` and then `rw [Finset.card_empty]`."
   unfold prob
   rw [Finset.card_empty]
-  hint "The numerator is `↑0`, a natural number zero viewed in `ℚ`. `push_cast` simplifies it."
+  hint "The numerator is `↑0`, a natural number zero viewed in `ℚ`. Simplify the cast."
+  hint (hidden := true) "`push_cast`"
   push_cast
-  hint "Finish with `rw [zero_div]`."
+  hint "What is `0` divided by anything?"
+  hint (hidden := true) "Finish with `rw [zero_div]`."
   rw [zero_div]
 
 /-!

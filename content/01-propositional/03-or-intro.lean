@@ -56,14 +56,17 @@ have learned so far.
 
 /-- If $p$ is true, then both $q \vee p$ and $p \vee r$ are true. -/
 theorem propositional_or_intro (p q r : Prop) (hp : p) : (q ∨ p) ∧ (p ∨ r) := by
-  hint "The goal is a conjunction, so start by splitting it."
+  hint "What is the outermost connective of the goal?"
+  hint (hidden := true) "The goal is a conjunction, so split it into two goals."
   hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "You know `p`, which is the *right* side of `q ∨ p`."
+  · hint "Which side of `q ∨ p` can you prove?"
+    hint (hidden := true) "You know `p`, which is the *right* side of `q ∨ p`."
     hint (hidden := true) "Try `right`, then `exact hp`."
     right
     exact hp
-  · hint "This time `p` is on the *left*."
+  · hint "Which side of `p ∨ r` can you prove?"
+    hint (hidden := true) "This time `p` is on the *left*."
     hint (hidden := true) "Try `left`, then `exact hp`."
     left
     exact hp

@@ -68,9 +68,12 @@ def IsIrreflexive {α : Type*} (R : α → α → Prop) : Prop := ∀ x, ¬ R x 
 
 /-- The relation $<$ on $\mathbb{Z}$ is irreflexive. -/
 theorem relations_irreflexive : IsIrreflexive (fun a b : ℤ => a < b) := by
-  hint "Introduce `a` and the hypothesis `h : a < a` (the goal `¬ a < a` is an implication)."
+  hint "Unfold what irreflexivity asks for. Remember that `¬ P` means `P → False`."
+  hint (hidden := true) "Introduce `a` and the hypothesis `h : a < a`."
+  hint (hidden := true) "Try `intro a h`."
   intro a h
-  hint (hidden := true) "`exact lt_irrefl a h`"
+  hint "Which theorem in your inventory refutes `a < a`?"
+  hint (hidden := true) "Try `exact lt_irrefl a h`."
   exact lt_irrefl a h
 
 /-!

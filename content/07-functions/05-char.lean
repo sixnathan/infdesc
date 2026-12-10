@@ -46,12 +46,12 @@ answers the question "is `x` in `A`?" with `1` (yes) or `0` (no):
 
     χ A x = if x ∈ A then 1 else 0
 
-The definition is given just above the theorem. To reason about it:
+The definition is given just above the theorem. Tools for reasoning about it:
 
 - `unfold χ` replaces `χ A x` by its definition;
-- `by_cases h : x ∈ A` splits into the two cases;
-- `rw [ite_eq_left h]` turns `if x ∈ A then a else b` into `a` when `h : x ∈ A`, and
-  `rw [ite_eq_right h]` turns it into `b` when `h : x ∉ A`.
+- `by_cases h : p` splits into the cases `h : p` and `h : ¬p`;
+- `rw [ite_eq_left h]` turns `if p then a else b` into `a` when `h : p`, and
+  `rw [ite_eq_right h]` turns it into `b` when `h : ¬p`.
 -/
 
 open Classical in
@@ -60,11 +60,16 @@ noncomputable def χ {X : Type} (A : Set X) (x : X) : ℕ := if x ∈ A then 1 e
 
 /-- $\chi_A(x) = 1$ if and only if $x \in A$. -/
 theorem functions_char {X : Type} (A : Set X) (x : X) : χ A x = 1 ↔ x ∈ A := by
-  hint "Unfold the definition with `unfold χ`."
+  hint "What is `χ A x`, really?"
+  hint (hidden := true) "Unfold the definition with `unfold χ`."
   unfold χ
-  hint "Now split on whether `x ∈ A`: `by_cases h : x ∈ A`."
+  hint "The value of the `if` depends on something you don't know. What can you do?"
+  hint (hidden := true) "Split on whether `x ∈ A`."
+  hint (hidden := true) "`by_cases h : x ∈ A`."
   by_cases h : x ∈ A
-  · hint "Here `x ∈ A`, so the `if` picks `1`. `rw [ite_eq_left h]`."
+  · hint "Here `x ∈ A`. Which branch does the `if` take?"
+    hint (hidden := true) "It picks `1`. Rewrite with `ite_eq_left`."
+    hint (hidden := true) "`rw [ite_eq_left h]`."
     rw [ite_eq_left h]
     hint (hidden := true) "Both sides are true: `exact ⟨fun _ ↦ h, fun _ ↦ rfl⟩`, or
       `constructor` then `intro` twice."
@@ -73,14 +78,21 @@ theorem functions_char {X : Type} (A : Set X) (x : X) : χ A x = 1 ↔ x ∈ A :
       exact h
     · intro _
       rfl
-  · hint "Here `x ∉ A`, so the `if` picks `0`. `rw [ite_eq_right h]`."
+  · hint "Here `x ∉ A`. Which branch does the `if` take?"
+    hint (hidden := true) "It picks `0`. Rewrite with `ite_eq_right`."
+    hint (hidden := true) "`rw [ite_eq_right h]`."
     rw [ite_eq_right h]
-    hint "Both sides are false. `constructor`, and in each direction derive a contradiction."
+    hint "Are the two sides true or false?"
+    hint (hidden := true) "Both sides are false. `constructor`, and in each direction derive a
+      contradiction."
     constructor
     · intro h0
+      hint "What's wrong with `h0`?"
       hint (hidden := true) "`h0 : 0 = 1` is false: `norm_num at h0`."
       norm_num at h0
     · intro hx
+      hint "Two hypotheses contradict each other."
+      hint (hidden := true) "`exact absurd hx h`."
       exact absurd hx h
 /-!
 # Conclusion

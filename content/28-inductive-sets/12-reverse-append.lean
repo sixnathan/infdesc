@@ -42,7 +42,6 @@ disabled_tactics: simp decide norm_num
 
 Reversing a join reverses the order of the pieces:
 $$\mathrm{rev}(xs \mathbin{+\!\!+} ys) = \mathrm{rev}(ys) \mathbin{+\!\!+} \mathrm{rev}(xs).$$
-You will need both `MyList.append_nil` (base case) and `MyList.append_assoc` (inductive step).
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -117,14 +116,18 @@ lemma MyList.append_assoc {α : Type} (xs ys zs : MyList α) :
 /-- $\mathrm{rev}(xs \mathbin{+\!\!+} ys) = \mathrm{rev}(ys) \mathbin{+\!\!+} \mathrm{rev}(xs)$. -/
 theorem inductive_sets_reverse_append {α : Type} (xs ys : MyList α) :
     (xs.append ys).reverse = ys.reverse.append xs.reverse := by
-  hint "Induct on `xs`."
+  hint "Which list should you induct on? Look at which argument the functions recurse on."
+  hint (hidden := true) "Induct on `xs`."
   induction xs with
   | nil =>
-    hint "Unfold `append` and `reverse` on `nil`, then use `MyList.append_nil`."
+    hint "Unfold the definitions on `nil`. Which earlier level finishes?"
+    hint (hidden := true) "Unfold `append` and `reverse` on `nil`, then use `MyList.append_nil`."
     hint (hidden := true) "Try `rw [MyList.append, MyList.reverse, MyList.append_nil]`."
     rw [MyList.append, MyList.reverse, MyList.append_nil]
   | cons x xs ih =>
-    hint "Unfold `append`, then `reverse` twice, use `{ih}`, and finish with associativity."
+    hint "Unfold the definitions until `{ih}` applies. Then compare the bracketing on both sides."
+    hint (hidden := true) "Unfold `append`, then `reverse` twice, use `{ih}`, and finish with
+    associativity (`MyList.append_assoc`)."
     hint (hidden := true) "Try `rw [MyList.append, MyList.reverse, MyList.reverse, {ih}, MyList.append_assoc]`."
     rw [MyList.append, MyList.reverse, MyList.reverse, ih, MyList.append_assoc]
 

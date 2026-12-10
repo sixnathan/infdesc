@@ -48,10 +48,12 @@ it cannot find. Look at the goals it leaves and deal with them one at a time.
 /-- If $0 \le a \le b$ and $0 \le c \le d$, then $ac \le bd$. -/
 theorem inequalities_gcongr_side (a b c d : ℝ) (ha : 0 ≤ a) (hc : 0 ≤ c) (hab : a ≤ b)
     (hcd : c ≤ d) : a * c ≤ b * d := by
-  hint "Use `gcongr`, then look at what remains."
+  hint "Both sides are products of corresponding factors."
+  hint (hidden := true) "Use `gcongr`, then look at what remains."
   gcongr
-  hint "`gcongr` needs `0 ≤ b`, which it could not see directly. It follows from `{ha}` and
-  `{hab}`."
+  hint "Which side condition is `gcongr` asking for? Can you derive it from your hypotheses?"
+  hint (hidden := true) "`gcongr` needs `0 ≤ b`, which it could not see directly. It follows
+  from `{ha}` and `{hab}`."
   hint (hidden := true) "`linarith`"
   linarith
 

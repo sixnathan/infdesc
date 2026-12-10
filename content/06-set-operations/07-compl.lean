@@ -48,24 +48,33 @@ The *complement* `Aᶜ` (type `\^c`) contains everything (of the ambient type) t
 
     Set.mem_compl_iff A x : x ∈ Aᶜ ↔ x ∉ A
 
-Taking the complement twice gets you back where you started. On the logic side this is double
-negation, and you'll need proof by contradiction (`by_contra`) for one direction.
+The statement says that taking the complement twice gets you back where you started.
 -/
 
 /-- $(A^c)^c = A$. -/
 theorem setops_compl_compl {α : Type} (A : Set α) : Aᶜᶜ = A := by
-  hint "Start with `ext x`, then unfold both complements with
-    `rw [Set.mem_compl_iff, Set.mem_compl_iff]`."
+  hint "How do you prove two sets are equal?"
+  hint (hidden := true) "`ext x`."
   ext x
+  hint "Unfold both complements."
+  hint (hidden := true) "`rw [Set.mem_compl_iff, Set.mem_compl_iff]`."
   rw [Set.mem_compl_iff, Set.mem_compl_iff]
+  hint "Two directions."
+  hint (hidden := true) "`constructor`."
   constructor
-  · hint "You know `¬ (x ∉ A)` and want `x ∈ A`. Assume the opposite: `by_contra hn`."
+  · hint "You will know `¬ (x ∉ A)` and want `x ∈ A`. What can you do when a direct proof
+      seems out of reach?"
+    hint (hidden := true) "Introduce the hypothesis, then assume the opposite of the goal."
+    hint (hidden := true) "`intro h` then `by_contra hn`."
     intro h
     by_contra hn
+    hint "Two hypotheses contradict each other."
     hint (hidden := true) "`exact h hn`."
     exact h hn
-  · hint "`x ∉ A → False`... introduce both hypotheses: `intro h hn`."
+  · hint "`x ∉ A` means `x ∈ A → False`. What can you introduce?"
+    hint (hidden := true) "Introduce both hypotheses: `intro h hn`."
     intro h hn
+    hint "Two hypotheses contradict each other."
     hint (hidden := true) "`exact hn h`."
     exact hn h
 

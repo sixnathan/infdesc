@@ -56,9 +56,11 @@ class exactly when they are congruent:
 /-- Adding $n$ does not change the class of $a$ in $\mathbb{Z}/n\mathbb{Z}$. -/
 theorem modular_zmod (a : ℤ) (n : ℕ) : ((a + n : ℤ) : ZMod n) = (a : ZMod n) := by
   hint "Turn the equation in `ZMod n` into a congruence, then into a divisibility."
-  hint (hidden := true) "`rw [ZMod.intCast_eq_intCast_iff, Int.modEq_iff_dvd]`."
+  hint (hidden := true) "Rewrite with `ZMod.intCast_eq_intCast_iff`, then with `Int.modEq_iff_dvd`."
+  hint (hidden := true) "Try `rw [ZMod.intCast_eq_intCast_iff, Int.modEq_iff_dvd]`."
   rw [ZMod.intCast_eq_intCast_iff, Int.modEq_iff_dvd]
-  hint "The goal is `↑n ∣ a - (a + ↑n)`."
+  hint "The goal is `↑n ∣ a - (a + ↑n)`. Simplify the difference."
+  hint (hidden := true) "`a - (a + n) = n * (-1)`."
   hint (hidden := true) "`use -1` and `ring`."
   use -1
   ring

@@ -48,19 +48,23 @@ finite type `α`. You will need
 
     Fintype.card_le_of_injective (f) : Function.Injective f → Fintype.card α ≤ Fintype.card β
     Fintype.card_fin : Fintype.card (Fin n) = n
-
-Strategy: suppose `f` were injective, deduce `5 ≤ 4`, and conclude with a contradiction.
 -/
 
 /-- No function $\{0,\ldots,4\} \to \{0,\ldots,3\}$ is injective. -/
 theorem counting_no_injection (f : Fin 5 → Fin 4) : ¬ Function.Injective f := by
-  hint "To prove a negation, assume the statement: `intro hf`."
+  hint "To prove a negation, assume the statement and derive a contradiction."
+  hint (hidden := true) "Try `intro hf`."
   intro hf
-  hint "Use `Fintype.card_le_of_injective f {hf}` to compare the sizes of the two types."
+  hint "An injection can't squeeze a bigger type into a smaller one. What does `{hf}` say about
+  the sizes?"
+  hint (hidden := true) "`Fintype.card_le_of_injective f {hf}` compares the sizes of the two
+  types."
   hint (hidden := true) "Try `have h := Fintype.card_le_of_injective f {hf}`."
   have h := Fintype.card_le_of_injective f hf
-  hint "Compute both sizes in `{h}` with `rw [Fintype.card_fin, Fintype.card_fin] at {h}`; then
-  `{h}` is the absurd `5 ≤ 4`."
+  hint "Compute both sizes in `{h}`."
+  hint (hidden := true) "`Fintype.card_fin` computes them; afterwards `{h}` is the absurd `5 ≤ 4`,
+  and `omega` finishes."
+  hint (hidden := true) "Try `rw [Fintype.card_fin, Fintype.card_fin] at {h}`, then `omega`."
   rw [Fintype.card_fin, Fintype.card_fin] at h
   omega
 

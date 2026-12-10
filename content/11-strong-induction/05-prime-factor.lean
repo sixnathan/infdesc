@@ -46,11 +46,7 @@ Strong induction shines when the smaller case isn't `n - 1`, or any fixed distan
 
 **Claim.** Every `n ≥ 2` has a prime factor.
 
-* If `n` is prime, it is its own prime factor.
-* If not, it has a divisor `m` with `2 ≤ m < n`. By the induction hypothesis, `m` has a prime
-  factor `p`, and then `p ∣ m ∣ n`.
-
-Two facts help:
+New in your inventory:
 
     Nat.exists_dvd_of_not_prime2 : 2 ≤ n → ¬ Nat.Prime n → ∃ m, m ∣ n ∧ 2 ≤ m ∧ m < n
     dvd_trans : a ∣ b → b ∣ c → a ∣ c
@@ -58,20 +54,32 @@ Two facts help:
 
 /-- Every natural number $n \geq 2$ is divisible by some prime. -/
 theorem strong_prime_factor (n : ℕ) (hn : 2 ≤ n) : ∃ p, Nat.Prime p ∧ p ∣ n := by
-  hint "Strong induction on `n`."
+  hint "The smaller number you'll need isn't `n - 1`. Which kind of induction fits?"
+  hint (hidden := true) "Strong induction on `n`."
+  hint (hidden := true) "Try `induction n using Nat.strong_induction_on with`, then
+    `| _ n ih =>`."
   induction n using Nat.strong_induction_on with
   | _ n ih =>
-    hint "Is `n` prime or not? `by_cases hp : Nat.Prime n`."
+    hint "What if `n` is itself prime?"
+    hint (hidden := true) "Split on whether `n` is prime."
+    hint (hidden := true) "Try `by_cases hp : Nat.Prime n`."
     by_cases hp : Nat.Prime n
-    · hint (hidden := true) "`use n` (Lean can see that `n ∣ n`)."
+    · hint "A prime is its own prime factor."
+      hint (hidden := true) "Try `use n` (Lean can see that `n ∣ n`)."
       use n
-    · hint "Get a proper divisor:
-        `obtain ⟨m, hmn, hm2, hmlt⟩ := Nat.exists_dvd_of_not_prime2 hn hp`."
+    · hint "A number `n ≥ 2` that isn't prime has a smaller divisor."
+      hint (hidden := true) "`Nat.exists_dvd_of_not_prime2` gives a divisor `m` with
+        `2 ≤ m < n`."
+      hint (hidden := true) "Try `obtain ⟨m, hmn, hm2, hmlt⟩ := Nat.exists_dvd_of_not_prime2 hn hp`."
       obtain ⟨m, hmn, hm2, hmlt⟩ := Nat.exists_dvd_of_not_prime2 hn hp
-      hint "Now apply `ih` to `m`."
-      hint (hidden := true) "`obtain ⟨p, hp, hpm⟩ := ih m hmlt hm2`"
+      hint "`m` is smaller than `n`."
+      hint (hidden := true) "Apply `ih` to `m`."
+      hint (hidden := true) "Try `obtain ⟨p, hp, hpm⟩ := ih m hmlt hm2`."
       obtain ⟨p, hp, hpm⟩ := ih m hmlt hm2
-      hint (hidden := true) "`use p` and then `exact ⟨hp, dvd_trans hpm hmn⟩`."
+      hint "You have `p ∣ m` and `m ∣ n`."
+      hint (hidden := true) "`p` is the prime factor you want, and `dvd_trans` chains the
+        divisibilities."
+      hint (hidden := true) "Try `use p` and then `exact ⟨hp, dvd_trans hpm hmn⟩`."
       use p
       exact ⟨hp, dvd_trans hpm hmn⟩
 

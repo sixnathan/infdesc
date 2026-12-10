@@ -45,10 +45,10 @@ Very often you `intro` a hypothesis only to take it apart with `obtain` on the n
 `rintro` does both at once: it introduces hypotheses and lets you write patterns for them.
 
 ```
-rintro h ⟨x, hx⟩
+rintro ha ⟨y, hy⟩
 ```
 
-introduces `h` as it is, and splits the second hypothesis (an `∃` or `∧`) into `x` and `hx`.
+introduces `ha` as it is, and splits the second hypothesis (an `∃` or `∧`) into `y` and `hy`.
 Patterns with `|` work too, giving one goal per case.
 -/
 
@@ -57,11 +57,15 @@ variable (α : Type) (P Q : α → Prop)
 /-- If $P(x) \Rightarrow Q(x)$ for all $x$, then the existence of an $x$ with $P(x)$ implies
 the existence of an $x$ with $Q(x)$. -/
 theorem quantifiers_rintro : (∀ x, P x → Q x) → (∃ x, P x) → ∃ x, Q x := by
-  hint "Introduce both hypotheses, taking the second apart as you go."
+  hint "There are two hypotheses to introduce. What shape is the second one?"
+  hint (hidden := true) "Introduce both, taking the second (an `∃`) apart as you go."
   hint (hidden := true) "Try `rintro h ⟨x, hx⟩`."
   rintro h ⟨x, hx⟩
-  hint (hidden := true) "Try `use x`, then `exact h x hx`."
+  hint "Which object can you offer as the witness?"
+  hint (hidden := true) "Try `use x`."
   use x
+  hint "What does `h` say about `x`?"
+  hint (hidden := true) "Try `exact h x hx`."
   exact h x hx
 
 /-!

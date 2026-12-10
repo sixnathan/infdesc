@@ -52,16 +52,19 @@ Mathlib's version covers all $n$ at once:
     Int.alternating_sum_range_choose :
       ∑ m ∈ range (n + 1), (-1) ^ m * ↑(n.choose m) = if n = 0 then 1 else 0
 
-Use it for the row $n + 1$, which is never row $0$.
+This level is about row $n + 1$, which is never row $0$.
 -/
 
 /-- For $n \ge 0$, $\sum_{m=0}^{n+1} (-1)^m \binom{n+1}{m} = 0$. -/
 theorem alternating_sums_row (n : ℕ) :
     ∑ m ∈ Finset.range (n + 2), (-1 : ℤ) ^ m * ((n + 1).choose m) = 0 := by
-  hint "Rewrite with `Int.alternating_sum_range_choose`. (Lean matches `n + 2` with `(n + 1) + 1`.)"
+  hint "This is Mathlib's alternating row sum, for the row `n + 1`."
+  hint (hidden := true) "Rewrite with `Int.alternating_sum_range_choose`. (Lean matches `n + 2`
+  with `(n + 1) + 1`.)"
+  hint (hidden := true) "Try `rw [Int.alternating_sum_range_choose]`."
   rw [Int.alternating_sum_range_choose]
-  hint "The goal is `(if n + 1 = 0 then 1 else 0) = 0`. The condition is false; `norm_num` can
-  see that and simplify."
+  hint "The goal is `(if n + 1 = 0 then 1 else 0) = 0`. Is the condition true?"
+  hint (hidden := true) "The condition is false; `norm_num` can see that and simplify."
   norm_num
 
 /-!

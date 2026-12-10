@@ -53,8 +53,10 @@ Watch the direction: the inequality points the other way from the injective vers
 /-- If there is a surjection $[m] \to [n]$, then $n \le m$. -/
 theorem finite_sets_surjection (m n : ℕ) (f : Fin m → Fin n) (hf : Function.Surjective f) :
     n ≤ m := by
-  hint "Same plan as last time, with `Fintype.card_le_of_surjective`."
-  hint (hidden := true) "`have h := Fintype.card_le_of_surjective f hf`, then
+  hint "This is much like the last level."
+  hint (hidden := true) "Compare sizes with `Fintype.card_le_of_surjective`, then turn them into
+    numbers with `Fintype.card_fin`."
+  hint (hidden := true) "Try `have h := Fintype.card_le_of_surjective f hf`, then
     `rw [Fintype.card_fin, Fintype.card_fin] at h` and `exact h`."
   have h := Fintype.card_le_of_surjective f hf
   rw [Fintype.card_fin, Fintype.card_fin] at h

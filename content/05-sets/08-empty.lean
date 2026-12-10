@@ -45,17 +45,18 @@ new_definitions: EmptyCollection
 The *empty set* `∅` (type `\empty`) has no elements at all: `Set.notMem_empty x` is a proof of
 `x ∉ ∅`, that is, of `x ∈ ∅ → False`.
 
-Here is a famous slightly strange fact: `∅` is a subset of *every* set. To check it, take
-`x ∈ ∅`. That can't happen, so anything follows: the goal can be discharged by `exfalso`, which
-changes it to `False`.
+Here is a famous slightly strange fact: `∅` is a subset of *every* set.
 -/
 
 /-- The empty set is a subset of every set: $\varnothing \subseteq A$. -/
 theorem sets_empty_subset {α : Type} (A : Set α) : ∅ ⊆ A := by
-  hint "Start as for any containment: `intro x hx`."
+  hint "How do you start a subset proof?"
+  hint (hidden := true) "Start as for any containment: `intro x hx`."
   intro x hx
-  hint "`hx : x ∈ ∅` is impossible. Switch the goal to `False` with `exfalso`."
+  hint "Can `hx : x ∈ ∅` really hold? What follows from an impossible hypothesis?"
+  hint (hidden := true) "`hx` is impossible, so anything follows. Switch the goal to `False` with `exfalso`."
   exfalso
+  hint "Which theorem in your inventory says that nothing is in `∅`?"
   hint (hidden := true) "`Set.notMem_empty x` proves `x ∉ ∅`, so `exact Set.notMem_empty x hx`
     proves `False`."
   exact Set.notMem_empty x hx

@@ -43,11 +43,9 @@ blocked_theorems: Finset.sum_range_id_mul_two Finset.sum_range_id
 # Intro
 
 **Double counting** means computing one quantity in two different ways and setting the answers
-equal. A famous instance: to add $0 + 1 + \cdots + n$, write the sum forwards and backwards and
-add them term by term. Each column adds up to $n$, there are $n+1$ columns, so twice the sum is
-$n(n+1)$.
+equal. Here we use it to find $0 + 1 + \cdots + n$.
 
-Lemmas for the job:
+New lemmas about sums:
 
 * `Finset.sum_range_reflect f n : ∑ j ∈ range n, f (n - 1 - j) = ∑ j ∈ range n, f j`
   (reading a sum backwards);
@@ -56,40 +54,51 @@ Lemmas for the job:
   termwise);
 * `Finset.sum_const : ∑ _x ∈ s, b = s.card • b` together with `smul_eq_mul`;
 * `Finset.mem_range : m ∈ range n ↔ m < n`.
-
-The proof is a `calc` chain. Here is its skeleton; fill in each `by`:
-
-    calc 2 * ∑ i ∈ Finset.range (n + 1), i
-        = ∑ i ∈ Finset.range (n + 1), i + ∑ i ∈ Finset.range (n + 1), (n + 1 - 1 - i) := by ...
-      _ = ∑ i ∈ Finset.range (n + 1), (i + (n + 1 - 1 - i)) := by ...
-      _ = ∑ i ∈ Finset.range (n + 1), n := by ...
-      _ = n * (n + 1) := by ...
 -/
 
 /-- $2 \sum_{i=0}^{n} i = n(n+1)$. -/
 theorem counting_double_counting (n : ℕ) : 2 * ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) := by
-  hint "Start by recording the backwards sum:
-  `have h := Finset.sum_range_reflect (fun i => i) (n + 1)`."
+  hint "Write the sum forwards and backwards, and add the two term by term. What does each column
+  add up to?"
+  hint (hidden := true) "Each column adds up to `n`, and there are `n + 1` columns. Start by
+  recording the backwards sum with `Finset.sum_range_reflect`."
+  hint (hidden := true) "Try `have h := Finset.sum_range_reflect (fun i => i) (n + 1)`."
   have h := Finset.sum_range_reflect (fun i => i) (n + 1)
-  hint "Now write the `calc` chain from the introduction. In the first step, `rw [{h}]` turns
-  the backwards sum into the forwards one, and `ring` finishes."
+  hint "Now a `calc` chain: twice the sum, then forwards plus backwards, then one sum of columns,
+  then a constant sum, then `n * (n + 1)`."
+  hint (hidden := true) "The skeleton, with each `by` still to fill in:
+```
+calc 2 * ∑ i ∈ Finset.range (n + 1), i
+    = ∑ i ∈ Finset.range (n + 1), i + ∑ i ∈ Finset.range (n + 1), (n + 1 - 1 - i) := by ...
+  _ = ∑ i ∈ Finset.range (n + 1), (i + (n + 1 - 1 - i)) := by ...
+  _ = ∑ i ∈ Finset.range (n + 1), n := by ...
+  _ = n * (n + 1) := by ...
+```"
+  hint (hidden := true) "In the first step, `rw [{h}]` turns the backwards sum into the forwards
+  one, and `ring` finishes."
   calc 2 * ∑ i ∈ Finset.range (n + 1), i
       = ∑ i ∈ Finset.range (n + 1), i + ∑ i ∈ Finset.range (n + 1), (n + 1 - 1 - i) := by
         rw [h]
         ring
     _ = ∑ i ∈ Finset.range (n + 1), (i + (n + 1 - 1 - i)) := by
-        hint "Two sums over the same range combine into one: `rw [Finset.sum_add_distrib]`."
+        hint "Two sums over the same range combine into one."
+        hint (hidden := true) "Try `rw [Finset.sum_add_distrib]`."
         rw [Finset.sum_add_distrib]
     _ = ∑ i ∈ Finset.range (n + 1), n := by
-        hint "Show the summands agree term by term: `apply Finset.sum_congr rfl`."
+        hint "Show the summands agree term by term."
+        hint (hidden := true) "Try `apply Finset.sum_congr rfl`, then introduce `i` and its
+        membership."
         apply Finset.sum_congr rfl
         intro i hi
-        hint "You know `{i} ∈ Finset.range (n + 1)`. Turn it into `{i} < n + 1` with
-        `rw [Finset.mem_range] at {hi}`, then `omega` handles the truncated subtraction."
+        hint "You know `{i} ∈ Finset.range (n + 1)`, an inequality in disguise."
+        hint (hidden := true) "Turn it into `{i} < n + 1` with `rw [Finset.mem_range] at {hi}`;
+        then `omega` handles the truncated subtraction."
         rw [Finset.mem_range] at hi
         omega
     _ = n * (n + 1) := by
-        hint "A constant sum: `rw [Finset.sum_const, Finset.card_range, smul_eq_mul]`, then `ring`."
+        hint "A constant sum: `n + 1` copies of `n`."
+        hint (hidden := true) "Try `rw [Finset.sum_const, Finset.card_range, smul_eq_mul]`, then
+        `ring`."
         rw [Finset.sum_const, Finset.card_range, smul_eq_mul]
         ring
 

@@ -58,8 +58,10 @@ def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a 
 /-- $\sum_{k<n} \bigl(f(k+1) - f(k)\bigr) = f(n) - f(0)$. -/
 theorem series_telescoping (f : ℕ → ℝ) (n : ℕ) :
     partialSum (fun k => f (k + 1) - f k) n = f n - f 0 := by
-  hint "`unfold partialSum`, then collapse the telescope."
+  hint "Make the sum visible first."
+  hint (hidden := true) "`unfold partialSum`"
   unfold partialSum
+  hint "Which of the two lemmas has the subtraction in the right order?"
   hint (hidden := true) "`rw [Finset.sum_range_sub]`"
   rw [Finset.sum_range_sub]
 

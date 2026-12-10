@@ -51,7 +51,7 @@ Also new is the number of nodes (the internal vertices, not counting leaves):
       | leaf => 0
       | node l r => nodes l + nodes r + 1
 
-Here the tree `t` is arbitrary. Unfold both sides until the goal is arithmetic.
+Here the tree `t` is arbitrary.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -74,7 +74,8 @@ open BTree
 
 /-- For every tree $t$, `(node t leaf).nodes = t.nodes + 1`. -/
 theorem inductive_sets_unfolding (t : BTree) : (node t leaf).nodes = t.nodes + 1 := by
-  hint "Unfold `nodes` on the outer node: `rw [BTree.nodes]`."
+  hint "`rfl` won't help with an unknown `t`. What do the defining equations of `nodes` say?"
+  hint (hidden := true) "Unfold `nodes` on the outer node: `rw [BTree.nodes]`."
   rw [BTree.nodes]
   hint "Now `leaf.nodes` appears. Unfold once more."
   hint (hidden := true) "Try `rw [BTree.nodes]`."

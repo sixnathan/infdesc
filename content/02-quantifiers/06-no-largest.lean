@@ -45,23 +45,24 @@ blocked_theorems: NoMaxOrder.exists_gt
 Now some numbers. The statement below says: for every natural number `n` there is a natural
 number `m` bigger than `n`. In other words, there is no largest natural number.
 
-The informal proof: let `n` be arbitrary, and take `m = n + 1`. Then `n < n + 1`.
-
-For the last step you need a fact from Lean's library. The theorem `Nat.lt_add_one` says
-`Nat.lt_add_one n : n < n + 1` for every natural number `n`. (It is now in your inventory.)
+New in your inventory is a fact from Lean's library: the theorem `Nat.lt_add_one` says
+`Nat.lt_add_one k : k < k + 1` for every natural number `k`.
 
 Lean writes the natural numbers as `Nat` here; later worlds will also write them as `ℕ`.
 -/
 
 /-- For every natural number $n$ there is a natural number $m$ with $n < m$. -/
 theorem quantifiers_no_largest : ∀ n : Nat, ∃ m : Nat, n < m := by
-  hint "Let `n` be arbitrary."
+  hint "The goal starts with `∀ n`. How do you prove a statement about every `n`?"
+  hint (hidden := true) "Let `n` be arbitrary."
   hint (hidden := true) "Try `intro n`."
   intro n
-  hint "Which number is bigger than `n`?"
+  hint "What does a goal of the form `∃ m, …` ask you to provide?"
+  hint (hidden := true) "Which number is bigger than `n`?"
   hint (hidden := true) "Try `use n + 1`."
   use n + 1
-  hint "Use the library fact `Nat.lt_add_one`."
+  hint "Is there a theorem in your inventory that says exactly this?"
+  hint (hidden := true) "Use the library fact `Nat.lt_add_one`."
   hint (hidden := true) "Try `exact Nat.lt_add_one n`."
   exact Nat.lt_add_one n
 

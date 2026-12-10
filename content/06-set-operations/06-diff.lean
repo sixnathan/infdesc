@@ -48,18 +48,25 @@ elements of `A` that are **not** in `B`:
 
     Set.mem_sdiff x : x ∈ A \ B ↔ x ∈ A ∧ x ∉ B
 
-Show that nothing in `A \ B` is in `B`.
+The statement says that nothing in `A \ B` is in `B`.
 -/
 
 /-- $(A \setminus B) \cap B = \varnothing$. -/
 theorem setops_diff_inter {α : Type} (A B : Set α) : (A \ B) ∩ B = ∅ := by
-  hint "To show a set is empty: `rw [Set.eq_empty_iff_forall_notMem]` and take an element."
+  hint "How did you show a set is empty in the last world?"
+  hint (hidden := true) "Rewrite with `Set.eq_empty_iff_forall_notMem`, then take an element."
+  hint (hidden := true) "`rw [Set.eq_empty_iff_forall_notMem]` then `intro x hx`."
   rw [Set.eq_empty_iff_forall_notMem]
   intro x hx
-  hint "Unfold `hx`: `rw [Set.mem_inter_iff, Set.mem_sdiff] at hx`."
+  hint "What does `hx` say? Unfold the memberships."
+  hint (hidden := true) "Rewrite `hx` with `Set.mem_inter_iff` and `Set.mem_sdiff`."
+  hint (hidden := true) "`rw [Set.mem_inter_iff, Set.mem_sdiff] at hx`."
   rw [Set.mem_inter_iff, Set.mem_sdiff] at hx
-  hint "Now take `hx` apart. Nested brackets work: `obtain ⟨⟨ha, hnb⟩, hb⟩ := hx`."
+  hint "Now take `hx` apart."
+  hint (hidden := true) "Nested brackets work with `obtain`."
+  hint (hidden := true) "`obtain ⟨⟨ha, hnb⟩, hb⟩ := hx`."
   obtain ⟨⟨ha, hnb⟩, hb⟩ := hx
+  hint "Two of your hypotheses contradict each other. Which?"
   hint (hidden := true) "`hnb : x ∉ B` and `hb : x ∈ B`. `exact hnb hb`."
   exact hnb hb
 

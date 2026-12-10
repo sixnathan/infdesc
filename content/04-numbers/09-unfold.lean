@@ -49,22 +49,24 @@ Lean's library has these as `Odd n` and `Even n`. (Lean's `Even n` is phrased as
 `∃ r, n = r + r`, which says the same thing.)
 
 When a goal or hypothesis mentions a definition, `unfold` replaces the name by what it means:
-`unfold Odd` turns `Odd n` into `∃ m, n = 2 * m + 1`. Use `unfold Odd at h` for a hypothesis,
+`unfold Odd` turns `Odd x` into `∃ m, x = 2 * m + 1`. Use `unfold Odd at h` for a hypothesis,
 or `unfold Odd at h ⊢` for a hypothesis and the goal together (type `⊢` as `\|-`).
 -/
 
 /-- If $n$ is odd, then $n + 2$ is odd. -/
 theorem numbers_unfold (n : ℤ) (h : Odd n) : Odd (n + 2) := by
-  hint "Reveal what `Odd` means, in `h` and in the goal."
+  hint "`Odd` hides what it means. Can you make the definition visible, in `h` and in the goal?"
   hint (hidden := true) "Try `unfold Odd at h ⊢`."
   unfold Odd at h ⊢
   hint "`h` is an existential statement: name the `k` it provides."
   hint (hidden := true) "Try `obtain ⟨k, hk⟩ := h`."
   obtain ⟨k, hk⟩ := h
-  hint "If `n = 2k + 1`, then `n + 2 = 2(k + 1) + 1`. What is the witness?"
+  hint "The goal asks for an `m` with `n + 2 = 2 * m + 1`. Write `n + 2` in terms of `k`."
+  hint (hidden := true) "`n + 2 = 2k + 3 = 2(k + 1) + 1`. What is the witness?"
   hint (hidden := true) "Try `use k + 1`."
   use k + 1
-  hint "Substitute `hk` and finish with algebra."
+  hint "The goal mentions `n`, and `hk` says what `n` is."
+  hint (hidden := true) "Substitute `hk` and finish with algebra."
   hint (hidden := true) "Try `rw [hk]`, then `ring`."
   rw [hk]
   ring

@@ -54,12 +54,18 @@ Type `⊕` as `\oplus` and `×` as `\x`. Count the elements of `(Fin 3 × Bool) 
 
 /-- $|([3] \times \{\mathrm{true}, \mathrm{false}\}) \sqcup [2]| = 8$. -/
 theorem finite_sets_sum_product : Fintype.card ((Fin 3 × Bool) ⊕ Fin 2) = 8 := by
-  hint "Peel off the outermost construction first: `rw [Fintype.card_sum]`."
+  hint "Work from the outside in. What is the outermost construction?"
+  hint (hidden := true) "The outermost is `⊕`, so `Fintype.card_sum` applies."
+  hint (hidden := true) "Try `rw [Fintype.card_sum]`."
   rw [Fintype.card_sum]
-  hint "Next the product: `rw [Fintype.card_prod]`."
+  hint "Next layer in."
+  hint (hidden := true) "Now the product: `Fintype.card_prod`."
+  hint (hidden := true) "Try `rw [Fintype.card_prod]`."
   rw [Fintype.card_prod]
-  hint (hidden := true) "Finish with `rw [Fintype.card_fin, Fintype.card_bool, Fintype.card_fin]`.
-    Lean then checks `3 * 2 + 2 = 8` by itself."
+  hint "Only sets whose sizes you know are left."
+  hint (hidden := true) "`Fintype.card_fin` and `Fintype.card_bool` give the sizes; Lean then
+    checks `3 * 2 + 2 = 8` by itself."
+  hint (hidden := true) "Try `rw [Fintype.card_fin, Fintype.card_bool, Fintype.card_fin]`."
   rw [Fintype.card_fin, Fintype.card_bool, Fintype.card_fin]
 
 /-!

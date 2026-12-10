@@ -44,14 +44,15 @@ symmetric: if `α` and `γ` are both in bijection with `β`, then `α` and `γ` 
 cardinality.
 
 On paper you would compose one bijection with the inverse of the other. In Lean you can let
-cardinals do the work: rewrite with the two equalities `#α = #β` and `#γ = #β`.
+cardinals do the work.
 -/
 
 open Cardinal
 
 /-- If $|\alpha| = |\beta|$ and $|\gamma| = |\beta|$ by bijections, then $|\alpha| = |\gamma|$. -/
 theorem cardinality_chain {α β γ : Type} (e₁ : α ≃ β) (e₂ : γ ≃ β) : #α = #γ := by
-  hint "Rewrite `#α` into `#β` with `rw [Cardinal.mk_congr e₁]`."
+  hint "Each equivalence gives an equality of cardinals, and equalities can be rewritten with."
+  hint (hidden := true) "Rewrite `#α` into `#β`: `rw [Cardinal.mk_congr e₁]`."
   rw [Cardinal.mk_congr e₁]
   hint (hidden := true) "Now `rw [Cardinal.mk_congr e₂]` rewrites `#γ` into `#β` and closes the
     goal."

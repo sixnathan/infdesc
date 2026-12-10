@@ -51,11 +51,15 @@ uniqueness part: every `y` with `P y` equals `y₀`.
 
 /-- The graph of a function relates each input to exactly one output. -/
 theorem relations_graph {X Y : Type*} (f : X → Y) (x : X) : ∃! y, f x = y := by
-  hint "The witness is `f x`, and `f x = f x` holds by `rfl`: `refine ⟨f x, rfl, ?_⟩`."
+  hint "Which `y` is `x` related to?"
+  hint (hidden := true) "The witness is `f x`, and `f x = f x` holds by `rfl`."
+  hint (hidden := true) "Try `refine ⟨f x, rfl, ?_⟩`."
   refine ⟨f x, rfl, ?_⟩
-  hint "Now show any `y` with `f x = y` is `f x`. Introduce `y` and the hypothesis."
+  hint "Now show any `y` with `f x = y` is `f x`."
+  hint (hidden := true) "Try `intro y hy`."
   intro y hy
-  hint (hidden := true) "`exact hy.symm`"
+  hint "`hy` is the equation you need, the wrong way round."
+  hint (hidden := true) "Try `exact hy.symm`."
   exact hy.symm
 
 /-!

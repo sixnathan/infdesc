@@ -42,9 +42,6 @@ blocked_theorems: Dvd.dvd.trans Int.dvd_trans
 
 Recall that `a ∣ b` means `b = a * k` for some integer `k`. It is an existential statement
 in disguise, so `obtain` and `use` work with it directly.
-
-**Informal proof.** Suppose `b = a * k` and `c = b * l`. Then `c = (a * k) * l = a * (k * l)`,
-so `a ∣ c`.
 -/
 
 /-- If $a \mid b$ and $b \mid c$, then $a \mid c$. -/
@@ -54,8 +51,10 @@ theorem numbers_dvd_trans (a b c : ℤ) (h1 : a ∣ b) (h2 : b ∣ c) : a ∣ c 
   obtain ⟨k, hk⟩ := h1
   obtain ⟨l, hl⟩ := h2
   hint "Which multiple of `a` is `c`?"
+  hint (hidden := true) "Substituting gives `c = b * l = (a * k) * l`."
   hint (hidden := true) "Try `use k * l`."
   use k * l
+  hint "The goal is an equation about `c`, and your hypotheses say what `c` and `b` are."
   hint (hidden := true) "Try `rw [hl, hk]`, then `ring`."
   rw [hl, hk]
   ring

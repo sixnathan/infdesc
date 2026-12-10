@@ -47,21 +47,27 @@ equal: nothing outside `A` can share an output with an element of `A`.
 /-- If $f$ is injective, then $f^{-1}[f[A]] = A$. -/
 theorem injections_preimage_image {X Y : Type} (f : X → Y) (hf : Function.Injective f)
     (A : Set X) : f ⁻¹' (f '' A) = A := by
-  hint "Double containment: `apply Set.Subset.antisymm`."
+  hint "Two sets are equal when each contains the other."
+  hint (hidden := true) "Try `apply Set.Subset.antisymm`."
   apply Set.Subset.antisymm
-  · hint "Take `x` in the preimage, and say what that means: `intro x hx` then
-      `change f x ∈ f '' A at hx`."
+  · hint "Take `x` in the preimage, and say what that means."
+    hint (hidden := true) "Try `intro x hx` then `change f x ∈ f '' A at hx`."
     intro x hx
     change f x ∈ f '' A at hx
-    hint "Unpack `hx`: some `a ∈ A` has `f a = f x`. `obtain ⟨a, ha, hax⟩ := hx`."
+    hint "What does `hx : f x ∈ f '' A` give you?"
+    hint (hidden := true) "Some `a ∈ A` has `f a = f x`."
+    hint (hidden := true) "Try `obtain ⟨a, ha, hax⟩ := hx`."
     obtain ⟨a, ha, hax⟩ := hx
-    hint "Injectivity turns `hax : f a = f x` into `a = x`."
-    hint (hidden := true) "`have h := hf hax`, then `rw [← h]` and `exact ha`."
+    hint "Which hypothesis haven't you used yet?"
+    hint (hidden := true) "Injectivity turns `hax : f a = f x` into `a = x`."
+    hint (hidden := true) "Try `have h := hf hax`, then `rw [← h]` and `exact ha`."
     have h := hf hax
     rw [← h]
     exact ha
   · hint "You did this one in the Functions world."
-    hint (hidden := true) "`exact Set.subset_preimage_image f A`."
+    hint (hidden := true) "`A ⊆ f ⁻¹' (f '' A)` holds for every function; the library calls it
+      `Set.subset_preimage_image`."
+    hint (hidden := true) "Try `exact Set.subset_preimage_image f A`."
     exact Set.subset_preimage_image f A
 
 /-!

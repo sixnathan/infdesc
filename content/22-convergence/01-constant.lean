@@ -42,16 +42,11 @@ new_definitions: ConvergesTo
 
 The simplest sequence is a constant one: `a n = c` for every `n`. It certainly converges to `c`.
 
-**Informal proof.** Let `ε > 0`. Take `N = 0`. For any `n ≥ 0`, $|a_n - c| = |c - c| = 0 < ε$.
-
 In Lean, the sequence is written `fun _ => c` ("the function sending anything to `c`").
-`ConvergesTo` is a definition, so first `unfold ConvergesTo` to see the quantifiers. Then the
-informal proof translates line by line:
-
-* *let ε > 0* is `intro ε hε`,
-* *take N = 0* is `use 0`,
-* *for any n ≥ N* is `intro n hn`,
-* the estimate is `norm_num`, which computes $|c - c| = 0$.
+`ConvergesTo a L` is a definition: it says that for every `ε > 0` there is `N` such that
+$|a_n - L| < ε$ for all `n ≥ N`. The tactic `unfold ConvergesTo` replaces the name in the goal by
+this definition, so that you can see its quantifiers. Each quantifier is then handled with the
+tactics from the Quantifiers world.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -59,17 +54,23 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
 
 /-- A constant sequence converges to its value. -/
 theorem convergence_constant (c : ℝ) : ConvergesTo (fun _ => c) c := by
-  hint "Start by unfolding the definition: `unfold ConvergesTo`."
+  hint "`ConvergesTo` is a definition. Make its quantifiers visible first."
+  hint (hidden := true) "Try `unfold ConvergesTo`."
   unfold ConvergesTo
-  hint "The goal begins *for all ε > 0*. Introduce `ε` and the hypothesis `0 < ε`: `intro ε hε`."
+  hint "The goal begins *for all ε > 0*."
+  hint (hidden := true) "Introduce `ε` and the hypothesis `0 < ε`: `intro ε hε`."
   intro ε hε
-  hint "Now choose `N`. Any `N` works here; take `use 0`."
+  hint "Now you must choose `N`. For a constant sequence, does the choice matter?"
+  hint (hidden := true) "Any `N` works here. Try `use 0`."
   use 0
-  hint "Let `n ≥ 0` be given: `intro n hn`."
+  hint "The goal is a *for all n ≥ 0* statement."
+  hint (hidden := true) "`intro n hn`"
   intro n hn
-  hint "The goal is `|(fun _ => c) n - c| < ε`, which simplifies to `0 < ε`. Try `norm_num`."
+  hint "The left-hand side is `|c - c|`, which is just a computation."
+  hint (hidden := true) "Try `norm_num`; it reduces the goal to `0 < ε`."
   norm_num
-  hint (hidden := true) "What is left is exactly `{hε}`."
+  hint "What is left is one of your hypotheses."
+  hint (hidden := true) "`exact {hε}`"
   exact hε
 
 /-!

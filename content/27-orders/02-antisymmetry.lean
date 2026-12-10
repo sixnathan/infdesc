@@ -55,9 +55,11 @@ If $a \le b \le c \le a$, the three elements must all be equal. Show that $a = b
 /-- In a partial order, if $a \le b \le c \le a$ then $a = b$. -/
 theorem orders_antisymmetry {α : Type} [PartialOrder α] (a b c : α) (h1 : a ≤ b) (h2 : b ≤ c)
     (h3 : c ≤ a) : a = b := by
-  hint "Use antisymmetry: `apply LE.le.antisymm` leaves two inequalities to prove."
+  hint "How do you prove two elements of a partial order equal?"
+  hint (hidden := true) "Use antisymmetry: `apply LE.le.antisymm` leaves two inequalities to prove."
   apply LE.le.antisymm
   · hint "This one is a hypothesis."
+    hint (hidden := true) "`exact {h1}`"
     exact h1
   · hint "Go the long way round, via `c`."
     hint (hidden := true) "Try `exact le_trans {h2} {h3}`."

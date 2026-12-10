@@ -47,7 +47,7 @@ The mirror image of a tree swaps left and right at every node:
       | leaf => leaf
       | node l r => node (mirror r) (mirror l)
 
-Reflecting twice should give back the original tree. Prove it by structural induction.
+Reflecting twice should give back the original tree.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -75,11 +75,14 @@ open BTree
 
 /-- Mirroring a tree twice gives the original tree. -/
 theorem inductive_sets_mirror (t : BTree) : t.mirror.mirror = t := by
-  hint "Induct on `t`."
+  hint "How do you prove something about every tree?"
+  hint (hidden := true) "Induct on `t`."
   induction t with
   | leaf => rfl
   | node l r ihl ihr =>
-    hint "Unfold `mirror` twice (the inner one first), then use the induction hypotheses."
+    hint "Unfold the definitions until the induction hypotheses apply."
+    hint (hidden := true) "Unfold `mirror` twice (the inner one first), then use the induction
+    hypotheses."
     hint (hidden := true) "Try `rw [BTree.mirror, BTree.mirror, {ihl}, {ihr}]`."
     rw [BTree.mirror, BTree.mirror, ihl, ihr]
 

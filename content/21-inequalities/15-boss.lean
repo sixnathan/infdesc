@@ -44,16 +44,16 @@ title: Boss: Cauchy–Schwarz in space
 $$(ax + by + cz)^2 \le (a^2 + b^2 + c^2)(x^2 + y^2 + z^2).$$
 
 This time `nlinarith` is available. It is `linarith` with extra power: it also multiplies pairs
-of hypotheses together. It works much better when you give it the right squares to start from.
-
-**Hint for the informal proof.** In three dimensions, the difference of the two sides is a sum of
-three squares, one for each pair of coordinates.
+of hypotheses together. It works much better when you give it the right squares to start from,
+as in `nlinarith [sq_nonneg (p - q), sq_nonneg (p + q)]`.
 -/
 
 /-- **Cauchy–Schwarz in $\mathbb{R}^3$.** -/
 theorem inequalities_boss (a b c x y z : ℝ) :
     (a * x + b * y + c * z) ^ 2 ≤ (a ^ 2 + b ^ 2 + c ^ 2) * (x ^ 2 + y ^ 2 + z ^ 2) := by
-  hint "Mimic the last level. Which three squares appear in the difference?"
+  hint "Mimic the last level. What is the difference of the two sides?"
+  hint (hidden := true) "In three dimensions, the difference is a sum of three squares, one for
+  each pair of coordinates."
   hint (hidden := true) "They are `(a * y - b * x) ^ 2`, `(a * z - c * x) ^ 2` and `(b * z - c * y) ^ 2`.
   Try `nlinarith [sq_nonneg (a * y - b * x), sq_nonneg (a * z - c * x), sq_nonneg (b * z - c * y)]`."
   nlinarith [sq_nonneg (a * y - b * x), sq_nonneg (a * z - c * x), sq_nonneg (b * z - c * y)]

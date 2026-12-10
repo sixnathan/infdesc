@@ -41,11 +41,6 @@ title: "Boss: a close call"
 
 Consider the relation "`a` is at most one more than `b`" on `ℤ`: `a ≤ b + 1`. Which
 properties does it have? Prove that it is reflexive, but neither symmetric nor transitive.
-
-Tips:
-* `constructor` splits `A ∧ B ∧ C` into `A` and `B ∧ C`; use it twice.
-* `linarith` (from the Numbers world) proves linear inequalities, and `norm_num` checks
-  numerical facts, and `norm_num at h` turns a false hypothesis into a finished proof.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -67,23 +62,35 @@ def IsIrreflexive {α : Type*} (R : α → α → Prop) : Prop := ∀ x, ¬ R x 
 theorem relations_boss :
     IsReflexive (fun a b : ℤ => a ≤ b + 1) ∧ ¬ IsSymmetric (fun a b : ℤ => a ≤ b + 1) ∧
       ¬ IsTransitive (fun a b : ℤ => a ≤ b + 1) := by
-  hint "Split off the first part with `constructor`."
+  hint "The goal is a conjunction of three parts."
+  hint (hidden := true) "`constructor` splits `A ∧ B ∧ C` into `A` and `B ∧ C`."
+  hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "Reflexive: `intro a`, then the goal is `a ≤ a + 1`."
+  · hint "Reflexive: unfold the definition."
+    hint (hidden := true) "Try `intro a`."
     intro a
-    hint (hidden := true) "`linarith`"
+    hint "The goal `a ≤ a + 1` is a linear inequality."
+    hint (hidden := true) "Try `linarith`."
     linarith
+  hint "Two parts left."
+  hint (hidden := true) "Try `constructor` again."
   constructor
-  · hint "Not symmetric: find `a ≤ b + 1` with `b > a + 1`. For instance `a = 0`, `b = 5`."
+  · hint "Not symmetric: you need a counterexample."
+    hint (hidden := true) "Try `intro h`."
     intro h
-    hint (hidden := true) "`have h1 : (5 : ℤ) ≤ 0 + 1 := h 0 5 (by norm_num)` and then
+    hint "Find `a` and `b` with `a ≤ b + 1` but not `b ≤ a + 1`."
+    hint (hidden := true) "For instance `a = 0`, `b = 5`."
+    hint (hidden := true) "Try `have h1 : (5 : ℤ) ≤ 0 + 1 := h 0 5 (by norm_num)` and then
       `norm_num at h1`."
     have h1 : (5 : ℤ) ≤ 0 + 1 := h 0 5 (by norm_num)
     norm_num at h1
-  · hint "Not transitive: step down by one twice. `2 ≤ 1 + 1` and `1 ≤ 0 + 1`, but not
-      `2 ≤ 0 + 1`."
+  · hint "Not transitive: small steps add up."
+    hint (hidden := true) "Try `intro h`."
     intro h
-    hint (hidden := true) "`have h1 : (2 : ℤ) ≤ 0 + 1 := h 2 1 0 (by norm_num) (by norm_num)`
+    hint "Find `a`, `b`, `c` with `a ≤ b + 1` and `b ≤ c + 1` but not `a ≤ c + 1`."
+    hint (hidden := true) "Step down by one twice: `2 ≤ 1 + 1` and `1 ≤ 0 + 1`, but not
+      `2 ≤ 0 + 1`."
+    hint (hidden := true) "Try `have h1 : (2 : ℤ) ≤ 0 + 1 := h 2 1 0 (by norm_num) (by norm_num)`
       and then `norm_num at h1`."
     have h1 : (2 : ℤ) ≤ 0 + 1 := h 2 1 0 (by norm_num) (by norm_num)
     norm_num at h1

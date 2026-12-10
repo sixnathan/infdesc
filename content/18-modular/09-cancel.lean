@@ -42,18 +42,16 @@ disabled_tactics: simp
 
 Cancelling is not always allowed in modular arithmetic: `2 * 1 ≡ 2 * 4 (mod 6)` but
 `1 ≢ 4`. It is allowed when the factor has an inverse.
-
-Proof: multiply both sides of `a * x ≡ a * y` by an inverse `u`:
-
-`x = 1 * x ≡ (u * a) * x = u * (a * x) ≡ u * (a * y) = (u * a) * y ≡ 1 * y = y`.
-
-That is a `calc` chain mixing `=` and `≡`. Useful: `h.mul_left c`, `h.mul_right c`, `h.symm`.
 -/
 
 /-- If $ua \equiv 1$ and $ax \equiv ay \pmod n$, then $x \equiv y \pmod n$. -/
 theorem modular_cancel (n a x y u : ℤ) (hu : u * a ≡ 1 [ZMOD n]) (h : a * x ≡ a * y [ZMOD n]) :
     x ≡ y [ZMOD n] := by
-  hint "Write the chain from the introduction as a `calc`. The first step: `x = 1 * x := by ring`."
+  hint "The inverse `u` undoes the factor `a`. Use it to get from `a * x` back to `x`."
+  hint (hidden := true) "Multiply both sides of `h` by `u`, in a `calc` chain from `x` to `y` that
+  mixes `=` and `≡`:
+  `x = 1 * x ≡ (u * a) * x = u * (a * x) ≡ u * (a * y) = (u * a) * y ≡ 1 * y = y`.
+  The `≡` steps are `hu.symm.mul_right x`, `h.mul_left u` and `hu.mul_right y`."
   hint (hidden := true) "```
 calc x = 1 * x := by ring
   _ ≡ u * a * x [ZMOD n] := hu.symm.mul_right x

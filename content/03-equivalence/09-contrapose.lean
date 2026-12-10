@@ -45,13 +45,13 @@ The *contrapositive* of `p → q` is `¬q → ¬p`. They are logically equivalen
 
 **Strategy (proof by contraposition).** To prove `p → q`, assume `¬q` and prove `¬p`.
 
-In Lean, when you have `hp : p` and the goal is `q`,
+In Lean, when you have `hs : s` and the goal is `t`,
 
 ```
-contrapose! hp
+contrapose! hs
 ```
 
-swaps them: the hypothesis becomes `hp : ¬q` and the goal becomes `¬p`. The `!` means that the
+swaps them: the hypothesis becomes `hs : ¬t` and the goal becomes `¬s`. The `!` means that the
 negations are then pushed inside, as `push Not` would.
 -/
 
@@ -59,12 +59,14 @@ variable (p q : Prop)
 
 /-- If $\neg q \Rightarrow \neg p$, then $p \Rightarrow q$. -/
 theorem equivalence_contrapose (h : ¬q → ¬p) : p → q := by
-  hint "Assume `p` first."
+  hint "The goal is an implication. What can you assume?"
   hint (hidden := true) "Try `intro hp`."
   intro hp
-  hint "Now swap the roles of `hp` and the goal."
+  hint "`h` talks about `¬q` and `¬p`, but you have `p` and want `q`. Which new tactic helps?"
+  hint (hidden := true) "Swap the roles of `hp` and the goal."
   hint (hidden := true) "Try `contrapose! hp`."
   contrapose! hp
+  hint "What does `h` give you from `hp`?"
   hint (hidden := true) "Try `exact h hp`."
   exact h hp
 

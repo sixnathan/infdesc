@@ -42,22 +42,21 @@ blocked_theorems: IsCoprime.dvd_of_dvd_mul_left IsCoprime.dvd_of_dvd_mul_right
 
 # Intro
 
-If `a` divides `b * c` and `a` shares no factor with `b`, then `a` must divide `c`. Bézout
-makes this easy: coprimality gives `u * a + v * b = 1`, so
-
-`c = c * (u * a + v * b) = a * (c * u) + v * (b * c)`,
-
-and `a` divides both terms.
-
-Write the chain of equalities with `calc`.
+If `a` divides `b * c` and `a` shares no factor with `b`, then `a` must divide `c`. By Bézout,
+"shares no factor" can be stated as `u * a + v * b = 1` for some integers `u` and `v`, which is
+the form used here.
 -/
 
 /-- If $ua + vb = 1$ and $a \mid bc$, then $a \mid c$. -/
 theorem division_coprime_cancel (a b c u v : ℤ) (h : u * a + v * b = 1) (hbc : a ∣ b * c) :
     a ∣ c := by
-  hint "Unpack `hbc` to get `k` with `b * c = a * k`."
+  hint "What does `hbc` give you?"
+  hint (hidden := true) "Try `obtain ⟨k, hk⟩ := hbc`."
   obtain ⟨k, hk⟩ := hbc
-  hint "Name the multiplier: from the informal proof, `c = a * (c * u + v * k)`."
+  hint "How can you use `h` to write `c` in terms of `a` and `b * c`?"
+  hint (hidden := true) "Multiply `c` by `1 = u * a + v * b`:
+    `c = a * (c * u) + v * (b * c) = a * (c * u) + v * (a * k)`. So
+    `c = a * (c * u + v * k)`. Write the chain with `calc`."
   hint (hidden := true) "`use c * u + v * k`, then a `calc` starting
   `c = c * (u * a + v * b) := by rw [h, mul_one]`."
   use c * u + v * k

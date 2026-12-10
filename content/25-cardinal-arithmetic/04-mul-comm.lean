@@ -51,7 +51,8 @@ open Cardinal
 
 /-- For all cardinals, $|\alpha| \cdot |\beta| = |\beta| \cdot |\alpha|$. -/
 theorem cardinal_arithmetic_mul_comm {α β : Type} : #α * #β = #β * #α := by
-  hint "Unfold with `Cardinal.mul_def` twice, then use `Equiv.prodComm`."
+  hint "This is like the proof that addition is commutative."
+  hint (hidden := true) "Unfold with `Cardinal.mul_def` twice, then use `Equiv.prodComm`."
   hint (hidden := true) "`rw [Cardinal.mul_def, Cardinal.mul_def]`, then
     `exact Cardinal.mk_congr (Equiv.prodComm α β)`."
   rw [Cardinal.mul_def, Cardinal.mul_def]

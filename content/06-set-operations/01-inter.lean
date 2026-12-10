@@ -48,15 +48,19 @@ The *intersection* `A ∩ B` (type `\cap` or `\inter`) consists of the elements 
 
     Set.mem_inter_iff x A B : x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B
 
-So to show `x ∈ A ∩ B`, the book's strategy is: show `x ∈ A` and show `x ∈ B`.
+So membership of an intersection is a conjunction of two memberships.
 -/
 
 /-- If $x \in A$ and $x \in B$, then $x \in A \cap B$. -/
 theorem setops_mem_inter {α : Type} (A B : Set α) (x : α) (ha : x ∈ A) (hb : x ∈ B) :
     x ∈ A ∩ B := by
-  hint "Translate the goal into a conjunction with `rw [Set.mem_inter_iff]`."
+  hint "What does `x ∈ A ∩ B` mean? Is there a theorem in your inventory that says?"
+  hint (hidden := true) "`Set.mem_inter_iff` turns the goal into a conjunction. Rewrite with it."
+  hint (hidden := true) "Try `rw [Set.mem_inter_iff]`."
   rw [Set.mem_inter_iff]
-  hint "Now it's a conjunction. Use `constructor`, or build it directly with `exact ⟨ha, hb⟩`."
+  hint "Now it's a conjunction. How do you prove one, and do you have the pieces?"
+  hint (hidden := true) "`ha` and `hb` are the two halves. Use `constructor`, or build the pair
+    directly."
   hint (hidden := true) "`exact ⟨ha, hb⟩`."
   exact ⟨ha, hb⟩
 

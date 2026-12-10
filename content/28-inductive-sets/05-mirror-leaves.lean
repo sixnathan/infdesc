@@ -41,8 +41,7 @@ disabled_tactics: simp decide norm_num
 # Intro
 
 Mirroring rearranges a tree but does not add or remove anything. In particular it keeps the
-number of leaves. In the inductive step you will meet `r.leaves + l.leaves` against
-`l.leaves + r.leaves`; `ring` (or `omega`) takes care of that.
+number of leaves.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -70,11 +69,15 @@ open BTree
 
 /-- A tree and its mirror image have the same number of leaves. -/
 theorem inductive_sets_mirror_leaves (t : BTree) : t.mirror.leaves = t.leaves := by
-  hint "Induct on `t`."
+  hint "How do you prove something about every tree?"
+  hint (hidden := true) "Induct on `t`."
   induction t with
   | leaf => rfl
   | node l r ihl ihr =>
-    hint "Unfold `mirror`, then `leaves` on both sides, then use the induction hypotheses."
+    hint "Unfold the definitions until the induction hypotheses apply. What is left?"
+    hint (hidden := true) "Unfold `mirror`, then `leaves` on both sides, then use the induction
+    hypotheses. You will meet `r.leaves + l.leaves` against `l.leaves + r.leaves`; `ring` (or
+    `omega`) takes care of that."
     hint (hidden := true) "Try `rw [BTree.mirror, BTree.leaves, BTree.leaves, {ihl}, {ihr}]`, then `ring`."
     rw [BTree.mirror, BTree.leaves, BTree.leaves, ihl, ihr]
     ring

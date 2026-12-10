@@ -41,24 +41,26 @@ disabled_tactics: decide tauto
 
 # Intro
 
-Is `91` prime? It looks like it might be, but `91 = 7 * 13`.
+Is `91` prime? It looks like it might be.
 
-To refute `Nat.Prime 91`, assume it and use what primality gives you:
+Here is what primality gives you:
 
 `Nat.Prime.eq_one_or_self_of_dvd : Nat.Prime p → ∀ m, m ∣ p → m = 1 ∨ m = p`.
 
-With `h : Nat.Prime 91` you can write this as `h.eq_one_or_self_of_dvd 7 h7`, where
-`h7 : 7 ∣ 91`.
+With `hp : Nat.Prime p` and `hm : m ∣ p` you can write this as `hp.eq_one_or_self_of_dvd m hm`.
 -/
 
 /-- $91$ is not prime. -/
 theorem primes_not_prime : ¬ Nat.Prime 91 := by
-  hint "Assume `91` is prime: `intro h`."
+  hint "The goal is a negation: assume `91` is prime and find a contradiction."
+  hint (hidden := true) "Try `intro h`."
   intro h
-  hint "Record that `7 ∣ 91`; `norm_num` can check it."
+  hint "Can you find a divisor of `91` other than `1` and `91`?"
+  hint (hidden := true) "`91 = 7 * 13`. Record that `7 ∣ 91`; `norm_num` can check it."
   hint (hidden := true) "`have h7 : 7 ∣ 91 := by norm_num`."
   have h7 : 7 ∣ 91 := by norm_num
-  hint "Now `h.eq_one_or_self_of_dvd 7 h7` says `7 = 1 ∨ 7 = 91`. Both are false."
+  hint "What does primality of `91` say about this divisor?"
+  hint (hidden := true) "`h.eq_one_or_self_of_dvd 7 h7` says `7 = 1 ∨ 7 = 91`. Both are false."
   hint (hidden := true) "`rcases h.eq_one_or_self_of_dvd 7 h7 with h' | h'`, then `norm_num at h'`
   in each case."
   rcases h.eq_one_or_self_of_dvd 7 h7 with h' | h'

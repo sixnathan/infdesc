@@ -45,7 +45,7 @@ A predicate can have more than one variable: `R x y` might say "`x` loves `y`", 
 
 As you saw last level, the order of `∀` and `∃` matters. One direction of swapping is always
 valid, though: if there is one `x` that is related to every `y`, then every `y` is related to
-some `x` — namely, that one.
+some `x`.
 -/
 
 variable (α β : Type) (R : α → β → Prop)
@@ -53,13 +53,19 @@ variable (α β : Type) (R : α → β → Prop)
 /-- If some $x$ satisfies $R(x, y)$ for all $y$, then for every $y$ there is an $x$ with
 $R(x, y)$. -/
 theorem quantifiers_alternation (h : ∃ x, ∀ y, R x y) : ∀ y, ∃ x, R x y := by
-  hint "Begin by naming the special `x` that `h` provides."
+  hint "`h` is an existential hypothesis. What can you get out of it?"
+  hint (hidden := true) "Name the special `x` that `h` provides."
   hint (hidden := true) "Try `obtain ⟨x, hx⟩ := h`."
   obtain ⟨x, hx⟩ := h
-  hint (hidden := true) "Now `intro y`."
+  hint "The goal starts with `∀ y`."
+  hint (hidden := true) "Try `intro y`."
   intro y
-  hint (hidden := true) "Try `use x`, then `exact hx y`."
+  hint "Which `x` is related to this `y`?"
+  hint (hidden := true) "The `x` from `h` is related to every `y`."
+  hint (hidden := true) "Try `use x`."
   use x
+  hint "What does `hx` say?"
+  hint (hidden := true) "Try `exact hx y`."
   exact hx y
 
 /-!

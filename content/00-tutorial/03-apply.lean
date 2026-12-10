@@ -45,15 +45,17 @@ If you know `h : Q → R` and you want to prove `R`, it is enough to prove `Q`. 
 `apply h` makes exactly that move: the goal `R` becomes `Q`.
 
 Reasoning backwards from the goal like this is often easier than reasoning forwards from the
-hypotheses. Chain implications together to prove this one.
+hypotheses.
 -/
 
 
 /-- Implication is transitive: from `P → Q` and `Q → R` we get `P → R`. -/
 theorem tutorial_apply (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R := by
-  hint "The goal is an implication, so begin by assuming its left side with `intro`."
+  hint "What does the shape of the goal suggest you do first?"
+  hint (hidden := true) "The goal is an implication, so assume its left side: try `intro hp`."
   intro hp
-  hint "To get `R`, it is enough to get `Q`, because of `hqr`. Try `apply hqr`."
+  hint "Which hypothesis has `R` as its conclusion?"
+  hint (hidden := true) "To get `R`, it is enough to get `Q`, because of `hqr`. Try `apply hqr`."
   apply hqr
   hint "Now `Q` is the goal. Which hypothesis ends in `Q`?"
   hint (hidden := true) "`apply hpq` turns the goal into `P`, and then `exact {hp}` finishes."

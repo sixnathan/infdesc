@@ -45,21 +45,22 @@ Suppose `f` is surjective. For each `y` there is *some* `x` with `f x = y`. To b
 inverse `g`, we must pick one such `x` for every `y` simultaneously. That we can always do so is
 the *axiom of choice*.
 
-In Lean, the tactic `choose` does it. If `h : ∀ y, ∃ x, f x = y`, then
+In Lean, the tactic `choose` does it. If `h : ∀ a, ∃ b, P a b`, then
 
-    choose g hg using h
+    choose k hk using h
 
-gives a function `g : Y → X` and `hg : ∀ y, f (g y) = y`.
+gives a function `k` and `hk : ∀ a, P a (k a)`.
 -/
 
 /-- Every surjection has a right inverse. -/
 theorem injections_choose {X Y : Type} (f : X → Y) (hf : Function.Surjective f) :
     ∃ g : Y → X, Function.RightInverse g f := by
-  hint "`hf` says `∀ y, ∃ x, f x = y`. Choose a preimage for every `y` at once:
-    `choose g hg using hf`."
+  hint "`hf` gives a preimage for each `y` separately; you need them all at once."
+  hint (hidden := true) "`hf` says `∀ y, ∃ x, f x = y`. Apply the new tactic `choose` to it."
+  hint (hidden := true) "Try `choose g hg using hf`."
   choose g hg using hf
-  hint "Now `g` is your right inverse."
-  hint (hidden := true) "`use g` then `exact hg`."
+  hint "You now have a candidate right inverse."
+  hint (hidden := true) "Try `use g` then `exact hg`."
   use g
   exact hg
 

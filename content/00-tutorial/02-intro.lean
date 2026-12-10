@@ -50,7 +50,8 @@ The tactic `intro h` does the assuming: it moves `P` above the line as a new hyp
 
 /-- If `Q` holds, then `P` implies `Q`, whatever `P` is. -/
 theorem tutorial_intro (P Q : Prop) (hq : Q) : P → Q := by
-  hint "The goal is an implication. Start with `intro hp` to assume `P`."
+  hint "The goal is an implication. How do you start proving one?"
+  hint (hidden := true) "Assume `P` with `intro hp`."
   intro hp
   hint "You now have `{hp} : P` above the line, but the goal `Q` does not need it."
   hint (hidden := true) "The hypothesis `hq` proves `Q`: finish with `exact hq`."

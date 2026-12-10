@@ -47,9 +47,6 @@ fraction. In this level, `IsIrrational x` means `∀ q : ℚ, x ≠ q`.
 Here `(q : ℝ)` is the rational number `q` regarded as a real number (a *cast*). Lean shows
 casts with an arrow `↑q`. The theorem `Rat.cast_sub` says that casting respects subtraction:
 `((r - q : ℚ) : ℝ) = (r : ℝ) - (q : ℝ)`.
-
-**Informal proof.** Suppose `x + q` equals some rational `r`. Then `x = r - q`, which is
-rational, contradicting the irrationality of `x`.
 -/
 
 /-- A real number is irrational if it is not equal to any rational number. -/
@@ -64,9 +61,11 @@ theorem numbers_irrational (x : ℝ) (q : ℚ) (hx : IsIrrational x) : IsIrratio
   hint (hidden := true) "Try `intro r hr`."
   intro r hr
   hint "Which rational number would `x` be equal to? Apply `hx` to it."
+  hint (hidden := true) "From `x + q = r` you get `x = r - q`."
   hint (hidden := true) "Try `apply hx (r - q)`."
   apply hx (r - q)
-  hint "Split the cast of the difference with `Rat.cast_sub`, then use linear arithmetic."
+  hint "The goal mentions the cast of a difference. Which theorem in your inventory deals with that?"
+  hint (hidden := true) "Split the cast with `Rat.cast_sub`; then the goal follows linearly from `hr`."
   hint (hidden := true) "Try `rw [Rat.cast_sub]`, then `linarith`."
   rw [Rat.cast_sub]
   linarith

@@ -41,25 +41,27 @@ disabled_tactics: tauto
 
 # Intro
 
-Equivalent statements are interchangeable. If `h : p ↔ q`, then
+Equivalent statements are interchangeable. If `h : s ↔ t`, then
 
 ```
 rw [h]
 ```
 
-*rewrites* the goal, replacing every `p` in it by `q`. To rewrite a hypothesis `h2` instead,
+*rewrites* the goal, replacing every `s` in it by `t`. To rewrite a hypothesis `h2` instead,
 write `rw [h] at h2`.
 
-After rewriting, `rw` tries to close the goal if it has become something like `q ↔ q`.
+After rewriting, `rw` tries to close the goal if it has become something like `t ↔ t`.
 -/
 
 variable (p q r : Prop)
 
 /-- If $p \Leftrightarrow q$ and $q \wedge r$, then $p \wedge r$. -/
 theorem equivalence_rw_iff (h : p ↔ q) (hqr : q ∧ r) : p ∧ r := by
-  hint "Replace `p` by `q` in the goal."
+  hint "The goal mentions `p`, but `hqr` is about `q`. How could `h` help?"
+  hint (hidden := true) "Replace `p` by `q` in the goal."
   hint (hidden := true) "Try `rw [h]`."
   rw [h]
+  hint "Is the goal now one of your hypotheses?"
   hint (hidden := true) "Try `exact hqr`."
   exact hqr
 

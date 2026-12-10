@@ -53,12 +53,10 @@ in the Peano world. Here it is `sumBelow f n`:
     sumBelow f (n + 1) = sumBelow f n + f n
 
 So $\sum_{i=0}^{n} i$ is `sumBelow (fun i => i) (n + 1)`, where `fun i => i` is the function
-$i \mapsto i$. The second equation, `sumBelow_succ`, is the key to every induction step: a sum
-with one more term is the old sum plus the last term.
+$i \mapsto i$. The second equation is `sumBelow_succ`: a sum with one more term is the old
+sum plus the last term.
 
-**Plan.** Base case: both sides are `0`, and `rfl` can calculate that. Step: peel the last
-term off with `rw [sumBelow_succ]`, distribute the `2 *` with `mul_add`, so that the
-induction hypothesis appears; rewrite with `ih`; finish with `ring`.
+Also new: the distributive law `mul_add a b c : a * (b + c) = a * b + a * c`.
 -/
 
 /-- `sumBelow f n` is `f 0 + f 1 + ⋯ + f (n - 1)`, defined by recursion on `n`. -/
@@ -74,20 +72,25 @@ open Nat
 
 /-- For every $n$: $2\sum_{i=0}^{n} i = n(n+1)$. -/
 theorem induction_sum_first_n (n : ℕ) : 2 * sumBelow (fun i => i) (n + 1) = n * (n + 1) := by
-  hint "Induction on `n`: `induction n with | zero => ... | succ k ih => ...`."
+  hint "The statement is about every natural number `n`."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint "Both sides are `0`. Lean can evaluate this small sum: try `rfl`."
+    hint "Both sides are small numbers."
+    hint (hidden := true) "Lean can evaluate this small sum. Try `rfl`."
     rfl
   | succ k ih =>
-    hint "Peel off the last term with `rw [sumBelow_succ]`."
+    hint "How does the sum in the goal relate to the sum in `ih`?"
+    hint (hidden := true) "It has one more term. Peel the last term off with `sumBelow_succ`."
+    hint (hidden := true) "Try `rw [sumBelow_succ]`."
     rw [sumBelow_succ]
-    hint "The goal is `2 * (sumBelow (fun i => i) (k + 1) + (k + 1)) = …`. Distribute with
-      `rw [mul_add]`, and then the left part is exactly the left side of `ih`."
-    hint (hidden := true) "`rw [mul_add, ih]`"
+    hint "Can you make the left side of `ih` appear in the goal?"
+    hint (hidden := true) "The goal is `2 * (sumBelow (fun i => i) (k + 1) + (k + 1)) = …`.
+      Distribute with `mul_add`, and then the left part is exactly the left side of `ih`."
+    hint (hidden := true) "Try `rw [mul_add, ih]`."
     rw [mul_add, ih]
     hint "Only algebra is left."
-    hint (hidden := true) "`ring`"
+    hint (hidden := true) "Try `ring`."
     ring
 
 /-!

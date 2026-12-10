@@ -43,24 +43,26 @@ disabled_tactics: simp
 # Intro
 
 Congruences can be multiplied too: if `a ≡ b` and `c ≡ d` modulo `n`, then `a * c ≡ b * d`.
-
-The trick is to add and subtract a middle term:
-
-`b * d - a * c = b * (d - c) + c * (b - a)`,
-
-and both brackets are multiples of `n`. A `calc` block keeps the steps tidy.
 -/
 
 /-- If $a \equiv b$ and $c \equiv d \pmod n$, then $ac \equiv bd \pmod n$. -/
 theorem modular_modeq_mul (n a b c d : ℤ) (h1 : a ≡ b [ZMOD n]) (h2 : c ≡ d [ZMOD n]) :
     a * c ≡ b * d [ZMOD n] := by
+  hint "Start as for addition: divisibility form, then unpack the hypotheses."
+  hint (hidden := true) "`rw [Int.modEq_iff_dvd] at *`, then `obtain ⟨k, hk⟩ := h1` and
+  `obtain ⟨l, hl⟩ := h2`."
   rw [Int.modEq_iff_dvd] at *
   obtain ⟨k, hk⟩ := h1
   obtain ⟨l, hl⟩ := h2
-  hint "Here `hk : b - a = n * k` and `hl : d - c = n * l`. The multiplier is `b * l + c * k`."
+  hint "Here `hk : b - a = n * k` and `hl : d - c = n * l`. Write `b * d - a * c` in terms of
+  `d - c` and `b - a`."
+  hint (hidden := true) "Add and subtract a middle term: `b * d - a * c = b * (d - c) + c * (b - a)`.
+  So the multiplier is `b * l + c * k`."
+  hint (hidden := true) "Try `use b * l + c * k`."
   use b * l + c * k
-  hint "Now prove `b * d - a * c = n * (b * l + c * k)` with a `calc`: first rewrite the left
-  side as `b * (d - c) + c * (b - a)`."
+  hint "Now prove `b * d - a * c = n * (b * l + c * k)` in steps, with a `calc`."
+  hint (hidden := true) "First rewrite the left side as `b * (d - c) + c * (b - a)` (by `ring`),
+  then rewrite with `hk` and `hl`, then `ring` again."
   hint (hidden := true) "`calc b * d - a * c = b * (d - c) + c * (b - a) := by ring`
   `_ = b * (n * l) + c * (n * k) := by rw [hk, hl]`
   `_ = n * (b * l + c * k) := by ring`."

@@ -47,23 +47,21 @@ system
 
 has a solution, unique modulo `m * n`.
 
-Existence comes straight from Bézout. Write `u * m + v * n = 1`. Then `v * n ≡ 1 (mod m)`
-and `v * n ≡ 0 (mod n)`, while `u * m` does the opposite. So
-
-`x = a * v * n + b * u * m`
-
-does the job.
+This level is existence. Coprimality enters through Bézout, as a combination
+`u * m + v * n = 1`, and the statement names the solution.
 -/
 
 /-- If $um + vn = 1$, then $x = avn + bum$ satisfies $x \equiv a \pmod m$ and
 $x \equiv b \pmod n$. -/
 theorem modular_crt_exists (m n a b u v : ℤ) (h : u * m + v * n = 1) :
     a * v * n + b * u * m ≡ a [ZMOD m] ∧ a * v * n + b * u * m ≡ b [ZMOD n] := by
-  hint "Two congruences: `constructor`, and in each, `rw [Int.modEq_iff_dvd]`."
+  hint "Two congruences to prove."
+  hint (hidden := true) "`constructor`, and in each, `rw [Int.modEq_iff_dvd]`."
   constructor
   · rw [Int.modEq_iff_dvd]
-    hint "You need `m ∣ a - (a * v * n + b * u * m)`. Using `v * n = 1 - u * m`, the
-    difference is `m * (a * u - b * u)`."
+    hint "You need `m ∣ a - (a * v * n + b * u * m)`. Modulo `m`, `v * n` behaves like `1`: by `h`,
+    `v * n = 1 - u * m`."
+    hint (hidden := true) "Substituting, the difference is `m * (a * u - b * u)`."
     hint (hidden := true) "`use a * u - b * u`, then
     `have e : v * n = 1 - u * m := by linarith`, and a `calc` that replaces `a * v * n` by
     `a * (v * n)` and rewrites with `e`."
@@ -73,7 +71,10 @@ theorem modular_crt_exists (m n a b u v : ℤ) (h : u * m + v * n = 1) :
       _ = a - (a * (1 - u * m) + b * u * m) := by rw [e]
       _ = m * (a * u - b * u) := by ring
   · rw [Int.modEq_iff_dvd]
-    hint "Symmetric: now `u * m = 1 - v * n`, and the multiplier is `b * v - a * v`."
+    hint "Symmetric to the first part: now `u * m = 1 - v * n`."
+    hint (hidden := true) "The multiplier is `b * v - a * v`."
+    hint (hidden := true) "`use b * v - a * v`, `have e : u * m = 1 - v * n := by linarith`, and a
+    `calc` as in the first part."
     use b * v - a * v
     have e : u * m = 1 - v * n := by linarith
     calc b - (a * v * n + b * u * m) = b - (a * v * n + b * (u * m)) := by ring

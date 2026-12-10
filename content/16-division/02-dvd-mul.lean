@@ -43,21 +43,21 @@ disabled_theorems: dvd_mul_right dvd_mul_left Dvd.dvd.mul_right Dvd.dvd.mul_left
 
 If `a` divides `b`, then `a` divides every multiple of `b`.
 
-Informally: write `b = a * k`. Then `b * c = a * (k * c)`, so `k * c` is the witness.
-
-In Lean, unpack the hypothesis with `obtain ⟨k, hk⟩ := h`. A handy trick: if you write `rfl`
+A hypothesis `h : a ∣ b` unpacks with `obtain ⟨k, hk⟩ := h`. A handy trick: if you write `rfl`
 instead of a name for the equation, as in `obtain ⟨k, rfl⟩ := h`, Lean replaces `b` by
 `a * k` everywhere, which saves a rewrite.
 -/
 
 /-- If $a \mid b$ then $a \mid bc$. -/
 theorem division_dvd_mul (a b c : ℤ) (h : a ∣ b) : a ∣ b * c := by
-  hint "Start by unpacking `h`: it gives you some `k` with `b = a * k`."
+  hint "What does `h` give you?"
+  hint (hidden := true) "Unpack `h`: it gives you some `k` with `b = a * k`."
   hint (hidden := true) "Try `obtain ⟨k, rfl⟩ := h`."
   obtain ⟨k, rfl⟩ := h
   hint "Now the goal is `a ∣ a * k * c`. Which multiplier of `a` gives `a * k * c`?"
-  hint (hidden := true) "`use k * c`, then `ring` finishes the algebra."
+  hint (hidden := true) "Try `use k * c`."
   use k * c
+  hint (hidden := true) "Only algebra is left: `ring`."
   ring
 
 /-!

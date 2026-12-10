@@ -48,11 +48,8 @@ multiplying by `n` and then adding one more `m`.
     times m 0       = 0
     times m (n + 1) = plus (times m n) m
 
-The equations are the theorems `times_zero` and `times_succ`.
-
-Show that `times` agrees with Lean's `*`. In the step you will meet `plus` again, and you
-already know how to turn `plus` into `+`. Once everything is in terms of `+` and `*`, `ring`
-can finish.
+The equations are the theorems `times_zero` and `times_succ`. The statement below says that
+`times` agrees with Lean's `*`.
 -/
 
 /-- Addition built from the successor function, by recursion on the second argument:
@@ -84,20 +81,24 @@ lemma Peano.times_succ (m n : ℕ) : Peano.times m (n + 1) = Peano.plus (Peano.t
 
 /-- The recursive `times` agrees with Lean's multiplication on `ℕ`. -/
 theorem Peano.times_eq_mul (m n : ℕ) : times m n = m * n := by
-  hint "Induction on `n`."
+  hint "This has the same shape as the last level."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint "`times_zero` turns the left side into `0`; the right side `m * 0` is `0` by
-      definition, so `rfl` finishes (or `ring`)."
-    hint (hidden := true) "`rw [times_zero]` and then `rfl`."
+    hint "Simplify the left side with one of the equations for `times`."
+    hint (hidden := true) "`times_zero` turns the left side into `0`; the right side `m * 0` is
+      `0` by definition, so `rfl` finishes (or `ring`)."
+    hint (hidden := true) "Try `rw [times_zero]` and then `rfl`."
     rw [times_zero]
     rfl
   | succ k ih =>
-    hint "Unwind with `times_succ`, then turn `plus` into `+` with `plus_eq_add`, then use `ih`."
-    hint (hidden := true) "`rw [times_succ, plus_eq_add, ih]`"
+    hint "Unwind the left side. You will meet `plus` again, and you already know how to turn
+      `plus` into `+`."
+    hint (hidden := true) "Rewrite with `times_succ`, then `plus_eq_add`, then `ih`."
+    hint (hidden := true) "Try `rw [times_succ, plus_eq_add, ih]`."
     rw [times_succ, plus_eq_add, ih]
-    hint "Now it's algebra: `m * k + m = m * (k + 1)`."
-    hint (hidden := true) "`ring`"
+    hint "Everything is now in terms of `+` and `*`: `m * k + m = m * (k + 1)`."
+    hint (hidden := true) "Try `ring`."
     ring
 
 /-!

@@ -49,17 +49,18 @@ A function `g : Y → X` is a *right inverse* of `f : X → Y` when `f (g y) = y
     Function.RightInverse g f  means  ∀ y, f (g y) = y
 
 (Careful: Lean's argument order puts `g` first in both `LeftInverse g f` and
-`RightInverse g f`.) A right inverse tells you, for each `y`, an input `g y` that `f` sends to
-`y`, so `f` is surjective.
+`RightInverse g f`.)
 -/
 
 /-- If $f$ has a right inverse, then $f$ is surjective. -/
 theorem injections_right_inverse {X Y : Type} (f : X → Y) (g : Y → X)
     (hg : Function.RightInverse g f) : Function.Surjective f := by
-  hint "Take `y`."
+  hint "Take an arbitrary `y`."
+  hint (hidden := true) "Try `intro y`."
   intro y
   hint "Which input does `g` suggest?"
-  hint (hidden := true) "`use g y`, then `exact hg y`."
+  hint (hidden := true) "`hg y : f (g y) = y`."
+  hint (hidden := true) "Try `use g y`, then `exact hg y`."
   use g y
   exact hg y
 

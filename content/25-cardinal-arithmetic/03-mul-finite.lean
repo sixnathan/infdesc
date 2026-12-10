@@ -45,14 +45,16 @@ The product of two cardinals is the size of a Cartesian product:
 
     Cardinal.mul_def α β : #α * #β = #(α × β)
 
-Compute `|[2] × [3]|` the same way as you computed the sum.
+Compute `|[2] × [3]|`.
 -/
 
 open Cardinal
 
 /-- $|[2] \times [3]| = 6$. -/
 theorem cardinal_arithmetic_mul_finite : #(Fin 2 × Fin 3) = 6 := by
-  hint "Same plan: `rw [← Cardinal.mul_def, Cardinal.mk_fin, Cardinal.mk_fin]`, then
+  hint "Have you computed something similar before?"
+  hint (hidden := true) "Same plan as for the sum, with `Cardinal.mul_def`."
+  hint (hidden := true) "`rw [← Cardinal.mul_def, Cardinal.mk_fin, Cardinal.mk_fin]`, then
     `norm_cast`."
   rw [← Cardinal.mul_def, Cardinal.mk_fin, Cardinal.mk_fin]
   norm_cast

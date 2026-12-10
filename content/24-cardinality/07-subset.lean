@@ -57,7 +57,10 @@ open Cardinal
 /-- If $s \subseteq t$ and $|t| \le |u|$, then $|s| \le |u|$. -/
 theorem cardinality_subset {α : Type} (s t u : Set α) (h₁ : s ⊆ t) (h₂ : #t ≤ #u) :
     #s ≤ #u := by
-  hint "Write the chain: `calc #s ≤ #t := Cardinal.mk_le_mk_of_subset h₁`, then on the next line
+  hint "Go from `#s` to `#u` through an intermediate cardinal."
+  hint (hidden := true) "Chain `#s ≤ #t` (from `h₁` and `Cardinal.mk_le_mk_of_subset`) and
+    `#t ≤ #u` with `calc`."
+  hint (hidden := true) "`calc #s ≤ #t := Cardinal.mk_le_mk_of_subset h₁`, then on the next line
     `_ ≤ #u := h₂`."
   calc #s ≤ #t := Cardinal.mk_le_mk_of_subset h₁
     _ ≤ #u := h₂

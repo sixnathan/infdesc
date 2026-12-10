@@ -468,9 +468,14 @@ body.dragging { user-select: none; }
 .msg:focus-visible { outline: 2px solid var(--accent); }
 .msg-error { border-left-color: var(--error); }
 .msg-warning { border-left-color: var(--warning-line); }
-.msg-loc { display: block; font: .85rem var(--sans); color: var(--muted); margin-bottom: .1rem; }
-.msg-text { margin: 0; font: var(--code-size)/1.6 var(--mono); white-space: pre-wrap; word-break: break-word; }
-.msg-error .msg-text { color: var(--error-text); }
+.msg-head { display: flex; align-items: baseline; gap: .5rem; margin-bottom: .25rem; font: .85rem var(--sans); }
+.msg-sev { font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 0 .4rem; border-radius: 3px; color: var(--info); background: color-mix(in srgb, var(--info) 15%, transparent); }
+.msg-error .msg-sev { color: var(--error); background: var(--error-soft); }
+.msg-warning .msg-sev { color: var(--warning); background: var(--warning-soft); }
+.msg-loc { color: var(--muted); }
+.msg-text { margin: 0; font: var(--code-size)/1.6 var(--mono); white-space: pre-wrap; word-break: break-word; color: var(--fg); }
+.msg-goals { display: flex; flex-direction: column; gap: .4rem; font-size: var(--code-size); padding: .1rem 0 .2rem; }
+.msg-goals .goal { background: var(--bg); }
 
 /* success */
 .success { margin: .8rem 1rem .2rem; padding: .85rem 1rem; border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent); background: var(--ok-soft); border-radius: 8px; }

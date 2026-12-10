@@ -45,36 +45,45 @@ In a distributive lattice you can cancel: if $a \sqcap b = a \sqcap c$ and $a \s
 then $b = c$. (In the non-distributive "diamond" lattice this fails, so distributivity really is
 needed.)
 
-The proof is a chain of equalities:
-$$b = b \sqcap (a \sqcup b) = b \sqcap (a \sqcup c) = (b \sqcap a) \sqcup (b \sqcap c) = (a \sqcap c) \sqcup (b \sqcap c) = (a \sqcup b) \sqcap c = (a \sqcup c) \sqcap c = c.$$
-Write it as a `calc` block. Each step is one or two rewrites with absorption (`inf_sup_self`),
-commutativity, distributivity or a hypothesis. Here is the skeleton:
+Recall that a chain of equalities is written with `calc`, each step with its own proof:
 
-    calc b = b ⊓ (a ⊔ b) := by ...
-      _ = b ⊓ (a ⊔ c) := by ...
-      _ = (b ⊓ a) ⊔ (b ⊓ c) := by ...
-      _ = (a ⊓ c) ⊔ (b ⊓ c) := by ...
-      _ = (a ⊔ b) ⊓ c := by ...
-      _ = (a ⊔ c) ⊓ c := by ...
-      _ = c := by ...
+    calc x = y := by ...
+      _ = z := by ...
 -/
 
 /-- In a distributive lattice, if $a \sqcap b = a \sqcap c$ and $a \sqcup b = a \sqcup c$ then $b = c$. -/
 theorem orders_cancellation {α : Type} [DistribLattice α] (a b c : α) (h1 : a ⊓ b = a ⊓ c)
     (h2 : a ⊔ b = a ⊔ c) : b = c := by
-  hint "Type the `calc` skeleton from the introduction and fill in the steps one at a time."
+  hint "Strategy: a `calc` chain of equalities from `b` to `c`, where each step is one or two
+  rewrites with absorption (`inf_sup_self`), commutativity, distributivity or a hypothesis. How
+  can absorption bring `a` into the picture?"
+  hint (hidden := true) "The chain: `b = b ⊓ (a ⊔ b) = b ⊓ (a ⊔ c) = (b ⊓ a) ⊔ (b ⊓ c) =
+  (a ⊓ c) ⊔ (b ⊓ c) = (a ⊔ b) ⊓ c = (a ⊔ c) ⊓ c = c`."
+  hint (hidden := true) "Type it as `calc b = b ⊓ (a ⊔ b) := by ...`, then one line
+  `_ = ... := by ...` per further step, and fill in the steps one at a time."
   calc b = b ⊓ (a ⊔ b) := by
         hint "Absorption is stated for `b ⊓ (b ⊔ a)`. Swap with `sup_comm a b` first."
         hint (hidden := true) "Try `rw [sup_comm a b, inf_sup_self]`."
         rw [sup_comm a b, inf_sup_self]
-    _ = b ⊓ (a ⊔ c) := by rw [h2]
-    _ = (b ⊓ a) ⊔ (b ⊓ c) := by rw [inf_sup_left]
+    _ = b ⊓ (a ⊔ c) := by
+        hint "Which hypothesis mentions `a ⊔ b`?"
+        hint (hidden := true) "`rw [{h2}]`"
+        rw [h2]
+    _ = (b ⊓ a) ⊔ (b ⊓ c) := by
+        hint "Distribute."
+        hint (hidden := true) "`rw [inf_sup_left]`"
+        rw [inf_sup_left]
     _ = (a ⊓ c) ⊔ (b ⊓ c) := by
         hint "Swap `b ⊓ a` into `a ⊓ b`, then use `{h1}`."
         hint (hidden := true) "Try `rw [inf_comm b a, {h1}]`."
         rw [inf_comm b a, h1]
-    _ = (a ⊔ b) ⊓ c := by rw [inf_sup_right]
-    _ = (a ⊔ c) ⊓ c := by rw [h2]
+    _ = (a ⊔ b) ⊓ c := by
+        hint "Factor `c` out, right-hand side first."
+        hint (hidden := true) "`rw [inf_sup_right]`"
+        rw [inf_sup_right]
+    _ = (a ⊔ c) ⊓ c := by
+        hint (hidden := true) "`rw [{h2}]`"
+        rw [h2]
     _ = c := by
         hint "Rearrange into the shape of `inf_sup_self`."
         hint (hidden := true) "Try `rw [inf_comm, sup_comm a c, inf_sup_self]`."

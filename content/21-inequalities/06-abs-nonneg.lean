@@ -45,17 +45,20 @@ Two more basic facts:
 * `abs_nonneg a : 0 ≤ |a|`
 * `abs_eq_zero : |a| = 0 ↔ a = 0`
 
-Here is a typical use. If a sum of non-negative quantities is zero, each of them must be zero.
+In this level, two magnitudes add up to zero, and you show that one of the numbers is zero.
 -/
 
 /-- If $|x| + |y| = 0$ then $x = 0$. -/
 theorem inequalities_abs_nonneg (x y : ℝ) (h : |x| + |y| = 0) : x = 0 := by
-  hint "First collect the facts that `|x|` and `|y|` are non-negative:
-  `have hx := abs_nonneg x` and the same for `y`."
+  hint "What do you know about the signs of `|x|` and `|y|`?"
+  hint (hidden := true) "Both are non-negative. Record that as hypotheses."
+  hint (hidden := true) "Try `have hx := abs_nonneg x`, and the same for `y`."
   have hx := abs_nonneg x
   have hy := abs_nonneg y
-  hint "Now `linarith` can show `|x| = 0`. State it with `have h0 : |x| = 0 := by linarith`."
+  hint "A sum of two non-negative numbers is zero. What must `|x|` be?"
+  hint (hidden := true) "Try `have h0 : |x| = 0 := by linarith`."
   have h0 : |x| = 0 := by linarith
+  hint "Which lemma turns `|x| = 0` into `x = 0`?"
   hint (hidden := true) "Finish with `exact abs_eq_zero.mp {h0}`."
   exact abs_eq_zero.mp h0
 

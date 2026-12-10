@@ -46,23 +46,26 @@ denominators matter.
 
 **Claim.** If `a * d = b * c` and `c * f = d * e`, and `d ≠ 0`, then `a * f = b * e`.
 
-Multiply the goal by `d`: `d * (a * f) = (a * d) * f = b * c * f = b * (d * e) = d * (b * e)`.
-Then cancel `d`:
+New in your inventory: a nonzero factor can be cancelled,
 
-    mul_left_cancel₀ : d ≠ 0 → d * x = d * y → x = y
-
-A `calc` block (from the Numbers world) is a good way to write the chain of equalities.
+    mul_left_cancel₀ : k ≠ 0 → k * x = k * y → x = y
 -/
 
 /-- Transitivity of equality of fractions: if $a/b = c/d$ and $c/d = e/f$ with $d \neq 0$,
 then $a/b = e/f$, in cross-multiplied form. -/
 theorem eqrel_fractions (a b c d e f : ℤ) (hd : d ≠ 0) (h1 : a * d = b * c)
     (h2 : c * f = d * e) : a * f = b * e := by
-  hint "Reduce to the equation multiplied by `d`: `apply mul_left_cancel₀ hd`."
+  hint "Where can the hypothesis `hd : d ≠ 0` come in?"
+  hint (hidden := true) "Multiply the goal by `d` and cancel: `apply mul_left_cancel₀ hd` turns
+    the goal `a * f = b * e` into `d * (a * f) = d * (b * e)`."
+  hint (hidden := true) "Try `apply mul_left_cancel₀ hd`."
   apply mul_left_cancel₀ hd
-  hint "Now prove `d * (a * f) = d * (b * e)` by a chain of equalities. Start with
+  hint "Prove `d * (a * f) = d * (b * e)` by a chain of equalities that uses `h1` and `h2`."
+  hint (hidden := true) "`d * (a * f) = (a * d) * f = b * (c * f) = d * (b * e)`. A `calc`
+    block (from the Numbers world) writes the chain; start with
     `calc d * (a * f) = (a * d) * f := by ring`."
-  hint (hidden := true) "
+  hint (hidden := true) "Try:
+
     calc d * (a * f) = (a * d) * f := by ring
       _ = b * (c * f) := by rw [h1]; ring
       _ = d * (b * e) := by rw [h2]; ring"

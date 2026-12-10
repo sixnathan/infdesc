@@ -51,12 +51,13 @@ By the binomial theorem, `(a + b) ^ p` is `a ^ p + b ^ p` plus the middle terms
 
 `(a + b) ^ n = a ^ n + b ^ n + ∑ k ∈ Finset.Ioo 0 n, (n.choose k : ℤ) * a ^ k * b ^ (n - k)`
 
-where `Finset.Ioo 0 n` is the set of `k` with `0 < k < n`. Every middle term is a multiple of
-`p` by the previous level, so their sum is too:
+where `Finset.Ioo 0 n` is the set of `k` with `0 < k < n`.
 
-`Finset.dvd_sum : (∀ i ∈ s, a ∣ f i) → a ∣ ∑ i ∈ s, f i`.
+New: a number that divides every term of a sum divides the sum,
 
-To use a membership `hk : k ∈ Finset.Ioo 0 p`, rewrite it with
+`Finset.dvd_sum : (∀ i ∈ s, a ∣ f i) → a ∣ ∑ i ∈ s, f i`,
+
+and membership in `Finset.Ioo` unfolds with
 `Finset.mem_Ioo : a ∈ Finset.Ioo b c ↔ b < a ∧ a < c`.
 -/
 
@@ -79,25 +80,33 @@ theorem binomial_split (a b : ℤ) (n : ℕ) (hn : 0 < n) :
 /-- If $p$ is prime, then $(a+b)^p \equiv a^p + b^p \pmod p$. -/
 theorem freshmans_dream (p : ℕ) (hp : Nat.Prime p) (a b : ℤ) :
     (a + b) ^ p ≡ a ^ p + b ^ p [ZMOD p] := by
-  hint "Expand with `rw [binomial_split a b p hp.pos]`, then turn the congruence into a
+  hint "Expand `(a + b) ^ p` with the binomial theorem provided above, and work with
   divisibility."
+  hint (hidden := true) "Rewrite with `binomial_split a b p hp.pos`, then with `Int.modEq_iff_dvd`."
   hint (hidden := true) "`rw [binomial_split a b p hp.pos, Int.modEq_iff_dvd]`."
   rw [binomial_split a b p hp.pos, Int.modEq_iff_dvd]
-  hint "The key claim: `p` divides the sum of the middle terms. State it with `have h : (p : ℤ) ∣ ∑ k ∈ Finset.Ioo 0 p, (p.choose k : ℤ) * a ^ k * b ^ (p - k) := by`."
+  hint "Which part of the difference is a multiple of `p`, and why?"
+  hint (hidden := true) "The key claim: `p` divides the sum of the middle terms, because it divides
+  every `C(p, k)` with `0 < k < p` (the previous level)."
+  hint (hidden := true) "State it with `have h : (p : ℤ) ∣ ∑ k ∈ Finset.Ioo 0 p, (p.choose k : ℤ) * a ^ k * b ^ (p - k) := by`."
   have h : (p : ℤ) ∣ ∑ k ∈ Finset.Ioo 0 p, (p.choose k : ℤ) * a ^ k * b ^ (p - k) := by
-    hint "It is enough that `p` divides every term: `apply Finset.dvd_sum`, then `intro k hk`."
+    hint "It is enough that `p` divides every term."
+    hint (hidden := true) "`apply Finset.dvd_sum`, then `intro k hk`."
     apply Finset.dvd_sum
     intro k hk
-    hint "Unpack the membership: `rw [Finset.mem_Ioo] at hk`."
+    hint "Unpack the membership `hk`."
+    hint (hidden := true) "Try `rw [Finset.mem_Ioo] at hk`."
     rw [Finset.mem_Ioo] at hk
     hint "Get `p ∣ p.choose k` from `prime_dvd_choose`."
     hint (hidden := true) "`have hc : p ∣ p.choose k := prime_dvd_choose p k hp hk.1 hk.2`."
     have hc : p ∣ p.choose k := prime_dvd_choose p k hp hk.1 hk.2
     hint "The term is `↑(p.choose k) * a ^ k * b ^ (p - k)`. A divisor of a factor divides the
-    product: `apply Dvd.dvd.mul_right` (twice)."
+    product."
+    hint (hidden := true) "`apply Dvd.dvd.mul_right`, twice."
     apply Dvd.dvd.mul_right
     apply Dvd.dvd.mul_right
-    hint "Finally move `hc` from `ℕ` to `ℤ`: `Int.natCast_dvd_natCast`."
+    hint "Finally, `hc` is about natural numbers and the goal is the same fact in `ℤ`."
+    hint (hidden := true) "`Int.natCast_dvd_natCast` moves divisibility between `ℕ` and `ℤ`."
     hint (hidden := true) "`exact Int.natCast_dvd_natCast.mpr hc`."
     exact Int.natCast_dvd_natCast.mpr hc
   hint "Unpack `h` and name the multiplier."

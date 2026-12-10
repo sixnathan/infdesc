@@ -50,8 +50,9 @@ they came from. In Lean:
 
 /-- If $m + 1 = n + 1$ then $m = n$. -/
 theorem peano_succ_inj (m n : ℕ) (h : m + 1 = n + 1) : m = n := by
-  hint "Feed `h` to the axiom `Nat.succ.inj`."
-  hint (hidden := true) "`exact Nat.succ.inj h`"
+  hint "`h` is an equation between two successors. Which axiom is about those?"
+  hint (hidden := true) "Feed `h` to the axiom `Nat.succ.inj`."
+  hint (hidden := true) "Try `exact Nat.succ.inj h`."
   exact Nat.succ.inj h
 
 /-!

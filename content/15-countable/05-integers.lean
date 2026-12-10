@@ -47,21 +47,27 @@ shows up somewhere in the new list.)
 
     Function.Surjective.countable [Countable α] (hf : Function.Surjective f) : Countable β
 
-Every integer is a difference of two naturals, so `(a, b) ↦ a - b` is a surjection
-`ℕ × ℕ → ℤ`. Since `ℕ × ℕ` is countable, so is `ℤ`.
+You know that `ℕ × ℕ` is countable, and Lean knows it too.
 
-To hit `z : ℤ`, use the pair `(z.toNat, (-z).toNat)`, where `z.toNat` is `z` if `z ≥ 0` and `0`
-otherwise. `omega` understands `toNat`.
+For an integer `z`, `z.toNat` is the natural number `z` if `z ≥ 0`, and `0` otherwise. `omega`
+understands `toNat`.
 -/
 
 /-- $\mathbb{Z}$ is countable. -/
 theorem countable_integers : Countable ℤ := by
-  hint "Name the surjection:
+  hint "Which countable type could you map onto `ℤ`?"
+  hint (hidden := true) "Every integer is a difference of two naturals, so `(a, b) ↦ a - b` is a
+    surjection `ℕ × ℕ → ℤ`. Name it with `Function.Surjective.countable (f := …)`."
+  hint (hidden := true) "Try
     `apply Function.Surjective.countable (f := fun p : ℕ × ℕ => (p.1 : ℤ) - p.2)`."
   apply Function.Surjective.countable (f := fun p : ℕ × ℕ => (p.1 : ℤ) - p.2)
-  hint "To prove surjectivity, take an arbitrary integer: `intro z`."
+  hint "Surjectivity is a `∀`: take an arbitrary integer."
+  hint (hidden := true) "Try `intro z`."
   intro z
-  hint "Which pair maps to `z`? Try `use (z.toNat, (-z).toNat)`."
+  hint "Which pair of naturals has difference `z`? Think about `z ≥ 0` and `z < 0` separately, then
+    find one formula for both."
+  hint (hidden := true) "`z.toNat` is the positive part of `z` and `(-z).toNat` the negative part."
+  hint (hidden := true) "Try `use (z.toNat, (-z).toNat)`."
   use (z.toNat, (-z).toNat)
   hint (hidden := true) "Tidy up the goal with `dsimp`, then `omega` finishes."
   dsimp

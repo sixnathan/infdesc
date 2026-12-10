@@ -50,10 +50,12 @@ Use that to show that being a subset is *transitive*.
 
 /-- If $A \subseteq B$ and $B \subseteq C$, then $A \subseteq C$. -/
 theorem sets_subset_trans {α : Type} (A B C : Set α) (hAB : A ⊆ B) (hBC : B ⊆ C) : A ⊆ C := by
-  hint "To prove a subset, take an element: `intro x hx`."
+  hint "How do you start proving a subset statement?"
+  hint (hidden := true) "Take an element: `intro x hx`."
   intro x hx
-  hint "From `hx : x ∈ A` the hypothesis `hAB` gives `x ∈ B`, and then `hBC` gives `x ∈ C`.
-    You can do this in one step by feeding the proofs into each other."
+  hint "You have `x ∈ A` and want `x ∈ C`. Which hypotheses lead from `A` to `C`?"
+  hint (hidden := true) "From `hx : x ∈ A` the hypothesis `hAB` gives `x ∈ B`, and then `hBC` gives
+    `x ∈ C`. You can do this in one step by feeding the proofs into each other."
   hint (hidden := true) "Try `exact hBC (hAB hx)`. (Or `apply hBC` followed by `apply hAB`.)"
   exact hBC (hAB hx)
 

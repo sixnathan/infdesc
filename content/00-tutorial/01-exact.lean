@@ -43,13 +43,15 @@ new_tactics: exact
 Every level gives you a goal to prove. Below the line `⊢` is what you must show; above it are
 the hypotheses you may use.
 
-Here the hypothesis `hp` says exactly what the goal asks for, so `exact hp` finishes the proof.
+The tactic `exact h` finishes the proof when some hypothesis `h` says exactly what the goal
+says.
 -/
 
 
 /-- If `P` holds, then `P` holds. -/
 theorem tutorial_exact (P : Prop) (hp : P) : P := by
-  hint "The goal is `P`, and `hp : P` is a proof of exactly that. Try `exact hp`."
+  hint "Is there a hypothesis that says exactly what the goal says?"
+  hint (hidden := true) "The goal is `P`, and `hp : P` is a proof of exactly that. Try `exact hp`."
   exact hp
 
 /-!

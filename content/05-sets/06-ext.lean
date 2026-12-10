@@ -46,21 +46,25 @@ extensionality*:
 
 > To prove `A = B`, take an arbitrary `x` and show `x ∈ A ↔ x ∈ B`.
 
-The tactic `ext x` does this: it turns a goal `A = B` into `x ∈ A ↔ x ∈ B` for a fresh `x`. Then
-prove the `↔` as usual, with `constructor`, one direction at a time.
+The tactic `ext x` does this: it turns a goal `A = B` into `x ∈ A ↔ x ∈ B` for a fresh `x`.
 -/
 
 /-- $\{x \mid P(x) \wedge Q(x)\} = \{x \mid Q(x) \wedge P(x)\}$. -/
 theorem sets_ext {α : Type} (P Q : α → Prop) : {x | P x ∧ Q x} = {x | Q x ∧ P x} := by
-  hint "To prove two sets are equal, compare their elements: `ext x`."
+  hint "How do you prove that two sets are equal?"
+  hint (hidden := true) "Compare their elements: `ext x`."
   ext x
-  hint "Unfold the memberships with `rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq]`, then prove the
-    `↔` with `constructor`."
+  hint "What do the two memberships mean?"
+  hint (hidden := true) "Unfold them with `rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq]`."
   rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq]
+  hint "How do you prove an `↔`?"
+  hint (hidden := true) "`constructor` splits it into its two directions."
   constructor
-  · hint "Assume the left side and take it apart: `intro h` and then `obtain ⟨hP, hQ⟩ := h`."
+  · hint "Assume the left-hand side. What does it give you?"
+    hint (hidden := true) "Try `intro h` and then `obtain ⟨hP, hQ⟩ := h`."
     intro h
     obtain ⟨hP, hQ⟩ := h
+    hint "Build the right-hand side from the pieces."
     hint (hidden := true) "Build the conjunction in the other order: `exact ⟨hQ, hP⟩`."
     exact ⟨hQ, hP⟩
   · intro h

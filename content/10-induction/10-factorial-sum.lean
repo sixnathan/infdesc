@@ -43,8 +43,6 @@ Here is a surprising identity: $\sum_{i=0}^{n-1} i \cdot i! = n! - 1$. Again we 
 $1$ across to stay out of trouble with subtraction:
 
 $$\sum_{i=0}^{n-1} i \cdot i! + 1 = n!.$$
-
-Combine the techniques of the previous levels.
 -/
 
 /-- `sumBelow f n` is `f 0 + f 1 + ⋯ + f (n - 1)`, defined by recursion on `n`. -/
@@ -60,16 +58,24 @@ open Nat
 
 /-- For every $n$: $\sum_{i=0}^{n-1} i \cdot i! + 1 = n!$. -/
 theorem induction_factorial_sum (n : ℕ) : sumBelow (fun i => i * i !) n + 1 = n ! := by
-  hint "Induction on `n`."
+  hint "The statement is about every natural number `n`."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint (hidden := true) "`rw [sumBelow_zero, factorial_zero]`"
+    hint "Both sides can be simplified with the defining equations."
+    hint (hidden := true) "`sumBelow_zero` for the sum, `factorial_zero` for `0 !`."
+    hint (hidden := true) "Try `rw [sumBelow_zero, factorial_zero]`."
     rw [sumBelow_zero, factorial_zero]
   | succ k ih =>
-    hint "Peel off the last term and unfold `(k + 1) !`."
+    hint "Unfold both sides of the goal one step."
+    hint (hidden := true) "Peel off the last term with `sumBelow_succ` and unfold `(k + 1) !`
+      with `factorial_succ`."
+    hint (hidden := true) "Try `rw [sumBelow_succ, factorial_succ]`."
     rw [sumBelow_succ, factorial_succ]
-    hint "The goal is linear in the unknowns `sumBelow …`, `k !` and `k * k !`, together with `ih`."
-    hint (hidden := true) "`linarith`"
+    hint "Compare the goal with `ih`."
+    hint (hidden := true) "The goal is linear in the unknowns `sumBelow …`, `k !` and
+      `k * k !`, together with `ih`."
+    hint (hidden := true) "Try `linarith`."
     linarith
 
 /-!
