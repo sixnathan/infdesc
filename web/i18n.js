@@ -89,6 +89,8 @@ const en = {
 	'level.goals': 'Goals',
 	'level.hints': 'Hints',
 	'level.unfinished': 'Unfinished (sorry)',
+	'level.goalLeft': '1 goal left',
+	'level.goalsLeft': '{n} goals left',
 	'level.messages': 'Messages',
 	'level.noHints': 'No hints for this step.',
 	'level.firstHint': 'Show a hint',

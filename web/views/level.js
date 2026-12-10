@@ -299,6 +299,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	// sorry" on its `by` (above the editor), and end-of-input errors past the last line (the
 	// document has no trailing whitespace): those go to the end of the last line with text.
 	let errorLines = new Set(); // editor lines with an error (not "unsolved goals")
+	const isTopUnsolved = (m) => m.unsolved && m.range.start.line < doc.proofLine;
 	function editorRange(m) {
 		const lines = (editor?.text ?? currentProof()).split('\n');
 		let last = lines.length - 1;
@@ -346,7 +347,9 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		page.classList.remove('stale');
 		setChecking(false);
 		if (mode === 'editor') {
-			const visible = cleanMessages(parsed.messages.filter((m) => inProof(m.range) || m.severity === 'error'));
+			// The theorem's own "unsolved goals" (Lean puts it on `by`) only says the proof isn't finished:
+			// the goal panel shows what is left and the status counts it, so it marks no line.
+			const visible = cleanMessages(parsed.messages.filter((m) => (inProof(m.range) || m.severity === 'error') && !isTopUnsolved(m)));
 			editor?.setDiagnostics(
 				visible
 					.filter((m) => !(doc.empty && (m.unsolved || m.sorry)))
@@ -381,10 +384,13 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 
 	function onVerdict() {
 		const v = verdict;
-		const errors = parsed.messages.filter((m) => m.severity === 'error' && !(m.unsolved && (mode === 'typewriter' || doc.empty))).length;
+		const errors = parsed.messages.filter((m) => m.severity === 'error' && !(m.unsolved && (mode === 'typewriter' || doc.empty)) && !isTopUnsolved(m)).length;
+		const top = parsed.messages.find(isTopUnsolved);
+		const left = top && !doc.empty ? goalsFromUnsolved(top.message).length : 0;
 		if (v === 'solved') setStatus(t('goals.solved'), 'ok');
 		else if (v === 'ruleBroken') setStatus(t('level.solved'), 'warn');
 		else if (errors) setStatus(`${errors} ${errors === 1 ? 'error' : 'errors'}`, 'error');
+		else if (left) setStatus(t(left === 1 ? 'level.goalLeft' : 'level.goalsLeft', { n: left }), '');
 		else if (!doc.empty && parsed.messages.some((m) => m.sorry && inProof(m.range))) setStatus(t('level.unfinished'), 'warn');
 		else setStatus('', '');
 		const wasRecheck = needsRecheck(level.id);
