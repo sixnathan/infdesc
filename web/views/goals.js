@@ -2,6 +2,7 @@
 // and renders them (one tab per goal when there are several).
 import { h, icon, clear } from '../dom.js';
 import { t } from '../i18n.js';
+import { renderMarkdown } from '../markdown.js';
 
 /** "case h\nx y : ℕ\nh : x = y\n⊢ y = x" -> { caseName, hyps: [{ names, type, value }], target } */
 export function parseGoal(text) {
@@ -60,6 +61,7 @@ export function renderGoals(result, opts = {}) {
 	if (!result.goals.length) {
 		const rest = opts.remaining?.length ? opts.remaining : null;
 		wrap.append(h(`div.goals-done${rest ? '.goals-case-done' : ''}`, icon('check', 18), h('span', opts.solvedText ?? t('goals.solved'))));
+		if (opts.note) wrap.append(h('p.goals-note', renderMarkdown(opts.note)));
 		if (rest) wrap.append(h('p.goals-count', t(rest.length === 1 ? 'goals.remainingOne' : 'goals.remaining', { n: rest.length })), ...rest.map((g) => goalEl(parseGoal(g))));
 		return wrap;
 	}

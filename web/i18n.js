@@ -132,6 +132,8 @@ const en = {
 	'goals.goal': 'Goal',
 	'goals.count': '{n} goals',
 	'goals.caseDone': 'Intermediate goal solved!',
+	'goals.stepDone': 'This step is done.',
+	'goals.missingArms': 'Still to write: the {cases} case.',
 	'goals.remaining': '{n} goals still open:',
 	'goals.remainingOne': '1 goal still open:',
 	'goals.loading': 'Waiting for Lean…',

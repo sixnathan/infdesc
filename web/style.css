@@ -446,6 +446,8 @@ body.dragging { user-select: none; }
 .goals-count { margin: 0 0 .4rem; font: 600 .82rem var(--sans); color: var(--muted); }
 .goals-done + .goals-count, .goals-case-done + .goal { margin-top: .6rem; }
 .goals-case-done { color: var(--fg); font-weight: 500; }
+.goals-note { margin: .4rem 0 0; color: var(--muted); font-size: .9rem; }
+.goals-note p { margin: 0; }
 .goals-case-done .ic { color: var(--ok); }
 .goal-head { margin-bottom: .3rem; }
 .goal-case { font: italic .85rem var(--mono); color: var(--muted); }

@@ -548,7 +548,8 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		clear(
 			goalsBody,
 			renderGoals(r.goals ? { goals: r.goals } : null, {
-				solvedText: solved ? t('goals.solved') : r.remaining?.length ? t('goals.caseDone') : t('goals.none'),
+				solvedText: solved ? t('goals.solved') : r.remaining?.length ? t('goals.caseDone') : r.stepDone && !(verdict === 'solved' && r.last) ? t('goals.stepDone') : t('goals.none'),
+				note: r.missing?.length ? t('goals.missingArms', { cases: r.missing.map((c) => '`' + c + '`').join(', ') }) : null,
 				remaining: done ? r.remaining : null,
 				closed: r.closed,
 				empty: t('goals.none')
@@ -599,14 +600,20 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			return { goals, remaining: null, last, closed: (before?.goals?.length ?? 0) > goals.length };
 		}
 		// No goals here: which are still open after the enclosing block (bullet, `have … := by`, …)?
-		const j = nextLine(L, contentCol(text(L)) - 1);
+		let j = nextLine(L, contentCol(text(L)) - 1);
+		// A one-line `have h : T := by tac`: its inner goal is done; the next line at the same depth
+		// shows what is left.
+		if (j < 0 && /:=\s*by\b/.test(text(L))) j = nextLine(L, lineIndent(text(L)));
 		if (j >= 0) {
 			const after = await goalsAt(toDoc(j, lineIndent(text(j))));
-			return { goals, remaining: after?.goals ?? null, last };
+			if (after?.goals?.length) return { goals, remaining: after.goals, last };
 		}
 		// Nothing follows: the theorem's own "unsolved goals" error lists what is left.
 		const top = parsed?.messages.find((m) => m.unsolved && m.range.start.line < doc.proofLine);
-		return { goals, remaining: top ? goalsFromUnsolved(top.message) : null, last };
+		if (top && last) return { goals, remaining: goalsFromUnsolved(top.message), last };
+		// A `calc` step's proof, or an arm with others still to write: this part is done.
+		const missing = [...new Set((parsed?.messages ?? []).flatMap((m) => [...m.message.matchAll(/Alternative `([^`]+)` has not been provided/g)].map((x) => x[1])))];
+		return { goals, remaining: null, last, stepDone: true, missing };
 	}
 
 	// ---- hints --------------------------------------------------------------------------------------
