@@ -60,7 +60,8 @@ export function renderGoals(result, opts = {}) {
 	}
 	if (!result.goals.length) {
 		const rest = opts.remaining?.length ? opts.remaining : null;
-		wrap.append(h(`div.goals-done${rest ? '.goals-case-done' : ''}`, rest ? null : icon('check', 18), h('span', opts.solvedText ?? t('goals.solved'))));
+		if (opts.neutral) wrap.append(h('div.goals-neutral', renderMarkdown(opts.solvedText)));
+		else wrap.append(h(`div.goals-done${rest ? '.goals-case-done' : ''}`, rest ? null : icon('check', 18), h('span', opts.solvedText ?? t('goals.solved'))));
 		if (opts.note) wrap.append(h('p.goals-note', renderMarkdown(opts.note)));
 		if (rest) wrap.append(h('p.goals-count', t(rest.length === 1 ? 'goals.remainingOne' : 'goals.remaining', { n: rest.length })), ...rest.map((g) => goalEl(parseGoal(g))));
 		return wrap;
@@ -110,10 +111,18 @@ export function goalsFromUnsolved(message) {
  */
 export function leanMessage(text) {
 	const box = h('div.msg-body');
-	let main = text;
+	let main = text.replace(/\[apply\] /g, '');
 	let context = null;
-	const k = text.indexOf('\ncontext:\n');
-	if (k >= 0) [main, context] = [text.slice(0, k), text.slice(k + 10)];
+	const k = main.indexOf('\ncontext:\n');
+	if (k >= 0) [main, context] = [main.slice(0, k), main.slice(k + 10)];
+	// A goal dumped inline (linarith's "failed" message: `case a`, hypotheses, `⊢ False`) folds too.
+	const lines = main.split('\n');
+	const g = lines.findIndex((l, i) => i > 0 && (/^case \S/.test(l) || /^[^\s:`]+(?: [^\s:`]+)* : \S/.test(l)) && lines.slice(i).some((x) => x.startsWith('⊢')));
+	if (g > 0 && !context) {
+		const end = lines.findIndex((l, i) => i >= g && l.startsWith('⊢'));
+		context = lines.slice(g, end + 1).join('\n');
+		main = [...lines.slice(0, g), ...lines.slice(end + 1)].join('\n').replace(/\n\s*failed\s*$/, '');
+	}
 	let code = null;
 	for (const line of main.split('\n')) {
 		if (/^\s{2,}\S/.test(line)) {
@@ -121,7 +130,8 @@ export function leanMessage(text) {
 			code.textContent += (code.textContent ? '\n' : '') + line.replace(/^\s{2}/, '');
 		} else if (line.trim()) {
 			code = null;
-			box.append(h('p.msg-prose', line));
+			// `name` spans in Lean's prose are code.
+			box.append(h('p.msg-prose', line.split(/(`[^`]+`)/).map((part) => (/^`[^`]+`$/.test(part) ? h('code', part.slice(1, -1)) : part))));
 		}
 	}
 	if (context) box.append(h('details.msg-context', h('summary', t('msg.context')), h('div.msg-goals', goalEl(parseGoal(context)))));

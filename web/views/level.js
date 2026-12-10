@@ -11,8 +11,8 @@ import { href, go } from '../router.js';
 import { renderMarkdown, highlightLean } from '../markdown.js';
 import { levelDocument, levelImports, plainMode } from '../leveldoc.js';
 import { parseDiagnostics, verdict as judge, hintsAt, cmp } from '../messages.js';
-import { check, edit, processed, goalsAt, hoverAt, needsRestart, packInfo, onStatus, leanText, leanVersion, onDiagnostics, prefetch } from '../lean.js';
-import { renderGoals, leanMessage, goalsFromUnsolved } from './goals.js';
+import { check, edit, processed, goalsAt, hoverAt, needsRestart, packInfo, onStatus, leanText, leanVersion, onDiagnostics, diagnosticsFor, prefetch } from '../lean.js';
+import { renderGoals, leanMessage, goalsFromUnsolved, goalEl, parseGoal } from './goals.js';
 import { createTypewriter, splitSteps, joinSteps } from './typewriter.js';
 import { createInventory } from './inventory.js';
 import { levelList, worldNames } from './map.js';
@@ -247,10 +247,12 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	const lineIndent = (s) => s.length - s.trimStart().length;
 	const contentCol = (s) => s.length - s.replace(/^[\s·]+/, '').length;
 	const fromDoc = (p) => ({ line: p.line - doc.proofLine, col: Math.max(0, p.character - doc.indent) });
-	const inProof = (range) => range.end.line >= doc.proofLine - 1;
+	const inProof = (range) => range.end.line >= (doc.theoremLine ?? doc.proofLine - 1);
 
 	const currentProof = () => (mode === 'editor' ? (editor?.text ?? '') : joinSteps(steps.map((s) => s.text)));
-	const buildDoc = (proofText) => levelDocument(level, proofText, { rules: settings.rules });
+	// A `\…` abbreviation still being typed is not Lean: blank it (same length, so columns match).
+	const forLean = (proofText) => proofText.replace(/\\[^\s]*/g, (m) => ' '.repeat(m.length));
+	const buildDoc = (proofText) => levelDocument(level, forLean(proofText), { rules: settings.rules });
 
 	/** Sends the current proof to Lean (whole document) and applies the result. */
 	async function recheck(my = seq) {
@@ -281,6 +283,8 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	// Editor typing: held by the runtime while Lean is busy, so no debounce is needed here.
 	function onEditorChange(text) {
 		if (!level) return;
+		lastTypeAt = Date.now();
+		typingLine = cursor.line;
 		saveProof(level.id, text);
 		const d = buildDoc(text);
 		doc = d;
@@ -300,6 +304,45 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	// document has no trailing whitespace): those go to the end of the last line with text.
 	let errorLines = new Set(); // editor lines with an error (not "unsolved goals")
 	const isTopUnsolved = (m) => m.unsolved && m.range.start.line < doc.proofLine;
+	// A block the player is still writing at the end of the proof (a bullet or `have … := by` reaching
+	// the last line, `induction … with` whose arms are still being added) is unfinished, not wrong:
+	// like the theorem's own "unsolved goals", it marks no line and the status counts its goals.
+	// The last editor line of the block that starts on editor line l (deeper-indented lines after it).
+	function blockEnd(l) {
+		const lines = (editor?.text ?? currentProof()).split('\n');
+		// A statement continued on deeper-indented lines (`have h : … →` / `    … := by`): the block
+		// belongs to the line the statement starts on.
+		while (l > 0 && lines[l].trim() && !/(\bby|=>)\s*$/.test(lines[l - 1]) && !/^\s*·/.test(lines[l]) && lineIndentOf(lines[l]) > lineIndentOf(lines[l - 1])) l--;
+		const ind = lineIndentOf(lines[l] ?? '');
+		let end = l;
+		for (let j = l + 1; j < lines.length; j++) {
+			if (!lines[j].trim()) continue;
+			if (lineIndentOf(lines[j]) > ind) end = j;
+			else break;
+		}
+		return end;
+	}
+	// The same, for a message's range, as a document line.
+	const blockEndDoc = (m) => (m.range.start.line >= doc.proofLine ? doc.proofLine + blockEnd(fromDoc(m.range.start).line) : m.range.end.line);
+	function isPending(m) {
+		if (mode !== 'editor') return false;
+		const lines = (editor?.text ?? '').split('\n');
+		let last = lines.length - 1;
+		while (last > 0 && !lines[last].trim()) last--;
+		if (m.unsolved && !isTopUnsolved(m)) return blockEnd(editorRange(m).line0) >= last;
+		// `| zero =>` just typed as the last line: its tactics come next.
+		if (/^unexpected end of input/.test(m.message) && /=>\s*$/.test(lines[last] ?? '') && editorRange(m).line0 >= last) return true;
+		if (/^Alternative `[^`]+` has not been provided/.test(m.message)) {
+			const r = editorRange(m);
+			const ind = lineIndentOf(lines[r.line0] ?? '');
+			for (let l = r.line0 + 1; l <= last; l++) {
+				const s = lines[l];
+				if (s.trim() && lineIndentOf(s) <= ind && !(lineIndentOf(s) === ind && s.trim().startsWith('|'))) return false;
+			}
+			return true;
+		}
+		return false;
+	}
 	function editorRange(m) {
 		const lines = (editor?.text ?? currentProof()).split('\n');
 		let last = lines.length - 1;
@@ -307,6 +350,19 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		const endOfText = { line: last, col: (lines[last] ?? '').length };
 		const a = fromDoc(m.range.start);
 		const b = fromDoc(m.range.end);
+		if (m.sorry) {
+			// "declaration uses `sorry`" is reported on the theorem's name: mark the `sorry` itself.
+			for (let l = 0; l <= last; l++) {
+				const k = (lines[l] ?? '').search(/\bsorry\b/);
+				if (k >= 0) return { line0: l, col0: k, line1: l, col1: k + 5 };
+			}
+		}
+		if (a.line >= 0 && a.line < b.line && a.col >= (lines[a.line] ?? '').trimEnd().length) {
+			// A parse error from the end of one line into the next (an unclosed bracket): the spot is the
+			// end of the first line, not the (correct) next one.
+			const len = (lines[a.line] ?? '').trimEnd().length;
+			return { line0: a.line, col0: Math.max(0, len - 1), line1: a.line, col1: len };
+		}
 		if (m.range.start.line < doc.proofLine || a.line > last) {
 			const col0 = m.range.start.line < doc.proofLine ? lineIndentOf(lines[last] ?? '') : Math.max(0, endOfText.col - 1);
 			return { line0: last, col0, line1: last, col1: endOfText.col };
@@ -319,13 +375,60 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	// Drops follow-on noise: "no goals to be solved" after an earlier error, and other errors on the
 	// range of a rule message ("`simp` is not available" is the one that explains it).
 	function cleanMessages(list) {
-		const firstError = list.find((m) => m.severity === 'error' && !m.unsolved);
+		// `ring` that fails says "Try this: ring_nf" (an info) and Lean reports the goal as unsolved at
+		// the enclosing block: make it an error on the `ring` line and drop the block's message.
+		const rings = list.filter((m) => /^Try this:\s*(\[apply\]\s*)?ring_nf/.test(m.message));
+		if (rings.length) {
+			list = list
+				.filter((m) => !(m.unsolved && rings.some((r) => cmp(m.range.start, r.range.start) <= 0 && r.range.start.line <= blockEndDoc(m))))
+				.map((m) => (rings.includes(m) ? { ...m, severity: 'error', message: t('msg.ringFailed') } : m));
+		}
+		// A parse error inside a block makes Lean report the block unfinished / its arms missing: noise.
+		const parse = list.filter((m) => m.severity === 'error' && /^unexpected |expected /.test(m.message));
+		list = list.filter((m) => !((m.unsolved || /^Alternative `/.test(m.message)) && parse.some((e) => cmp(m.range.start, e.range.start) <= 0 && cmp(e.range.start, m.range.end) <= 0)));
+		// An unknown name makes the tactic around it fail too ("`x✝ : ?m.2` is not an inductive datatype"):
+		// keep only the unknown name.
+		const unknownLines = new Set(list.filter((m) => /^Unknown (identifier|constant)/i.test(m.message)).map((m) => m.range.start.line));
+		list = list.filter((m) => !(unknownLines.has(m.range.start.line) && !/^Unknown (identifier|constant)/i.test(m.message) && /\?m\.\d|\?\w+\.\d/.test(m.message)));
+		const firstError = list.find((m) => m.severity === 'error' && !m.unsolved && !/^Alternative `/.test(m.message));
 		const ruleRanges = new Set(list.filter((m) => m.rule).map((m) => JSON.stringify(m.range)));
+		const parseError = list.some((m) => m.severity === 'error' && /^unexpected |expected /.test(m.message));
+		const seen = new Set();
 		return list.filter((m) => {
+			const key = `${m.severity}|${JSON.stringify(m.range)}|${m.message}`;
+			if (seen.has(key)) return false;
+			seen.add(key);
+			if (parseError && /^typeclass instance problem is stuck/.test(m.message)) return false;
 			if (/^no goals to be solved/i.test(m.message) && firstError && firstError !== m) return false;
 			if (!m.rule && ruleRanges.has(JSON.stringify(m.range)) && m.severity === 'error') return false;
 			return true;
 		});
+	}
+
+	// Squiggles and message list for the editor. While the player is typing on a line, its own errors
+	// (a half-typed word is always one) wait until they pause, as in lean.nvim's insert mode.
+	let editorMessages = [];
+	let lastTypeAt = 0;
+	let typingLine = -1;
+	let holdTimer = 0;
+	const HOLD_MS = 700;
+	function renderDecorations() {
+		if (mode !== 'editor') return;
+		const wait = HOLD_MS - (Date.now() - lastTypeAt);
+		const held = wait > 0 ? (m) => {
+			const r = editorRange(m);
+			return r.line0 <= typingLine && typingLine <= r.line1;
+		} : () => false;
+		const shown = editorMessages.filter((m) => !held(m));
+		editor?.setDiagnostics(
+			shown.map((m) => {
+				const r = editorRange(m);
+				return { line0: r.line0, col0: r.col0, line1: r.line1, col1: r.col1, severity: m.severity, message: m.message };
+			})
+		);
+		renderMessages(shown);
+		clearTimeout(holdTimer);
+		if (wait > 0 && shown.length !== editorMessages.length) holdTimer = setTimeout(renderDecorations, wait + 20);
 	}
 
 	// Lean can report "file done" a moment before the version's diagnostics arrive: re-apply them
@@ -349,44 +452,42 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		if (mode === 'editor') {
 			// The theorem's own "unsolved goals" (Lean puts it on `by`) only says the proof isn't finished:
 			// the goal panel shows what is left and the status counts it, so it marks no line.
-			const visible = cleanMessages(parsed.messages.filter((m) => (inProof(m.range) || m.severity === 'error') && !isTopUnsolved(m)));
-			editor?.setDiagnostics(
-				visible
-					.filter((m) => !(doc.empty && (m.unsolved || m.sorry)))
-					.map((m) => {
-						const r = editorRange(m);
-						return { line0: r.line0, col0: r.col0, line1: r.line1, col1: r.col1, severity: m.severity, message: m.message };
-					})
-			);
-			errorLines = new Set(visible.filter((m) => m.severity === 'error' && !m.unsolved).flatMap((m) => {
+			const visible = cleanMessages(parsed.messages.filter((m) => (inProof(m.range) || m.severity === 'error') && !isTopUnsolved(m) && !isPending(m))).filter((m) => !(doc.empty && (m.unsolved || m.sorry)));
+			editorMessages = visible;
+			errorLines = new Set(visible.filter((m) => m.severity === 'error' && !/^Alternative `/.test(m.message) && (!m.unsolved || editorRange(m).line0 === editorRange(m).line1)).flatMap((m) => {
 				const r = editorRange(m);
 				return Array.from({ length: r.line1 - r.line0 + 1 }, (_, i) => r.line0 + i);
 			}));
-			renderMessages(visible);
+			renderDecorations();
 			updateCursor();
 		} else {
 			// Step statuses from the messages inside each step.
 			const ranges = stepRanges();
 			steps = steps.map((s, i) => {
 				const ms = parsed.messages.filter((m) => (!m.unsolved || m.range.start.line >= ranges[i].start.line) && overlaps(m.range, ranges[i]));
-				return { ...s, status: ms.some((m) => m.severity === 'error') ? 'error' : ms.some((m) => m.severity === 'warning') ? 'warning' : 'ok', messages: ms };
+				// "declaration uses `sorry`" is reported on the theorem's name, outside every step.
+				const sorry = /\bsorry\b/.test(s.text);
+				return { ...s, status: ms.some((m) => m.severity === 'error') ? 'error' : sorry || ms.some((m) => m.severity === 'warning') ? 'warning' : 'ok', messages: ms };
 			});
 			tw.setSteps(steps, tw.selected > steps.length || tw.selected === steps.length - 1 ? steps.length : tw.selected);
 			await loadStepGoals(my);
 			if (my !== seq) return;
 			showStepGoals();
 			renderHints();
-			const outside = parsed.messages.filter((m) => m.severity === 'error' && !m.unsolved && !ranges.some((r) => overlaps(m.range, r)));
-			renderMessages(outside);
+			// Errors anywhere (inside steps too: a proof from the editor or saved progress can have them),
+			// except the theorem's own "unsolved goals" (the proof just isn't finished).
+			renderMessages(cleanMessages(parsed.messages.filter((m) => m.severity === 'error' && !isTopUnsolved(m))));
 		}
 		onVerdict();
 	}
 
 	function onVerdict() {
 		const v = verdict;
-		const errors = parsed.messages.filter((m) => m.severity === 'error' && !(m.unsolved && (mode === 'typewriter' || doc.empty)) && !isTopUnsolved(m)).length;
+		const counted = mode === 'editor' ? editorMessages : cleanMessages(parsed.messages);
+		const errors = counted.filter((m) => m.severity === 'error' && !(m.unsolved && doc.empty) && !isTopUnsolved(m)).length;
 		const top = parsed.messages.find(isTopUnsolved);
-		const left = top && !doc.empty ? goalsFromUnsolved(top.message).length : 0;
+		const pendingGoals = parsed.messages.filter((m) => m.unsolved && isPending(m)).reduce((n, m) => n + goalsFromUnsolved(m.message).length, 0);
+		const left = doc.empty ? 0 : (top ? goalsFromUnsolved(top.message).length : 0) + pendingGoals + (mode === 'editor' ? missingArms().length : 0);
 		if (v === 'solved') setStatus(t('goals.solved'), 'ok');
 		else if (v === 'ruleBroken') setStatus(t('level.solved'), 'warn');
 		else if (errors) setStatus(`${errors} ${errors === 1 ? 'error' : 'errors'}`, 'error');
@@ -489,6 +590,13 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		clear(goalsBody, renderGoals(g ?? null, { empty: t('goals.loading'), closed, solvedText: verdict === 'solved' ? t('goals.solved') : t('goals.none') }));
 	}
 
+	function finishReject(messages, prevDoc) {
+		doc = prevDoc;
+		setChecking(false);
+		setStatus(lastStatus[0], lastStatus[1]);
+		return { ok: false, messages };
+	}
+
 	async function submitStep(text) {
 		if (!level) return { ok: false };
 		const my = seq;
@@ -503,7 +611,14 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			return { ok: false, messages: [{ severity: 'error', message: e.message }] };
 		}
 		if (my !== seq) return { ok: false };
-		const p = parseDiagnostics(r.diagnostics);
+		// GameKit reports hints at every step: none yet means Lean said "done" before its diagnostics
+		// arrived. Wait for them rather than judge the step on an empty list.
+		let p = parseDiagnostics(r.diagnostics);
+		for (let i = 0; i < 30 && !plainMode && !p.hints.length && p.solvedFlag !== true; i++) {
+			await new Promise((res) => setTimeout(res, 100));
+			if (my !== seq) return { ok: false };
+			p = parseDiagnostics(diagnosticsFor(r.version));
+		}
 		const prevDoc = doc;
 		doc = d;
 		const range = stepRanges(cand).at(-1);
@@ -511,12 +626,11 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		// `have … := by` left unfinished), not the theorem's own (the proof just isn't done yet).
 		const errs = p.messages.filter((m) => m.severity === 'error' && cmp(m.range.end, range.start) >= 0 && (!m.unsolved || m.range.start.line >= range.start.line));
 		if (errs.length) {
-			// A block left unfinished: say what to do rather than show Lean's goal dump.
-			for (const m of errs) if (m.unsolved) m.message = t('tw.unfinished');
-			doc = prevDoc;
-			setChecking(false);
-			setStatus(lastStatus[0], lastStatus[1]);
-			return { ok: false, messages: errs };
+			// Lean's own errors if there are any; a block that is only unfinished gets a note on what to
+			// do rather than Lean's goal dump.
+			const lean = cleanMessages(errs.filter((m) => !m.unsolved));
+			if (!lean.length) return finishReject([{ severity: 'info', guidance: true, message: t('tw.unfinished') }], prevDoc);
+			return finishReject(lean, prevDoc);
 		}
 		steps = cand;
 		saveProof(level.id, joinSteps(steps.map((s) => s.text)));
@@ -547,80 +661,145 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			return;
 		}
 		goalsBody.classList.remove('dim');
+		const slow = setTimeout(() => my === cursorSeq && goalsBody.classList.add('dim'), 150);
 		const r = await cursorGoals(cursor.line, cursor.col);
+		clearTimeout(slow);
 		if (my !== cursorSeq) return;
+		goalsBody.classList.remove('dim');
 		const done = r.goals && !r.goals.length;
+		// A line after the proof was already finished ("no goals to be solved" on it).
+		const extraLine = editorMessages.some((m) => /^no goals to be solved/i.test(m.message) && editorRange(m).line0 === cursor.line);
+		const extraAt = editorMessages.find((m) => /^no goals to be solved/i.test(m.message))?.range;
+		const finishesHere = done && !extraLine && extraAt && !r.remaining?.length && r.stoppedAt === undefined && editorRange({ range: extraAt, message: '' }).line0 > cursor.line && !editorMessages.some((m) => m.severity === 'error' && !/^no goals to be solved/i.test(m.message));
 		const solved = done && verdict === 'solved' && !r.remaining?.length && r.last;
 		clear(
 			goalsBody,
 			renderGoals(r.goals ? { goals: r.goals } : null, {
-				solvedText: solved ? t('goals.solved') : r.remaining?.length ? t('goals.caseDone') : r.stepDone && !(verdict === 'solved' && r.last) ? t('goals.stepDone') : t('goals.none'),
+				solvedText: solved
+					? t('goals.solved')
+					: finishesHere
+						? t('goals.doneHere')
+					: r.stoppedAt !== undefined
+						? t('goals.stopped', { n: r.stoppedAt + 1 })
+						: r.remaining?.length
+						? t('goals.caseDone')
+						: extraLine
+							? t('goals.alreadyDone')
+							: r.last && parsed?.messages.some((m) => m.sorry) && !parsed.messages.some((m) => m.severity === 'error')
+							? t('goals.sorryDone')
+							: r.last && editorMessages.some((m) => m.severity === 'error')
+							? t('goals.fixErrors')
+							: r.stepDone && !(verdict === 'solved' && r.last)
+								? t('goals.stepDone')
+								: t('goals.none'),
 				note: r.missing?.length ? t('goals.missingArms', { cases: r.missing.map((c) => '`' + c + '`').join(', ') }) : null,
 				remaining: done ? r.remaining : null,
+				neutral: done && !solved && !r.remaining?.length && (r.stoppedAt !== undefined || extraLine || (r.last && editorMessages.some((m) => m.severity === 'error'))),
 				closed: r.closed,
 				empty: t('goals.none')
 			})
 		);
 	}
 
-	// The goals to show for the editor cursor. Lean answers for the exact position; where its answer
-	// is empty or no help to a player, look nearby: a blank line shows the state after the line above
-	// it, an empty bullet `·` shows the goal it is about to prove, and where a case has just been
-	// closed (Lean answers "no goals") the goals still open around it are listed.
-	// Returns { goals: string[] | null, remaining: string[] | null, last: no proof line follows }.
+	// Where to read the proof state for the editor cursor. Lean answers for an exact position; where
+	// that answer is no help to a player, read it nearby instead (both goals and hints use this):
+	//   blank line            the state after the line above (where the next tactic goes)
+	//   failing / half-typed  the state after the line above (Lean's answer on the line is error recovery)
+	//   empty bullet `·`      just before the bullet (its first goal is the one the bullet takes)
+	//   in the indentation    the start of the line's tactic
+	// Returns { L, C, kind } in editor coordinates.
+	function cursorState(line, col) {
+		const lines = (editor?.text ?? '').split('\n');
+		const text = (l) => lines[l] ?? '';
+		const L0 = Math.min(line, lines.length - 1);
+		const prev = (l) => {
+			let k = l - 1;
+			while (k >= 0 && !text(k).trim()) k--;
+			return k;
+		};
+		const above = (l, kind) => {
+			const k = prev(l);
+			return k >= 0 ? { L: k, C: text(k).length, kind } : { L: 0, C: 0, kind: 'start' };
+		};
+		if (!text(L0).trim()) return above(L0, 'blank');
+		if (/^\s*·\s*$/.test(text(L0)) && col > text(L0).indexOf('·')) return { L: L0, C: text(L0).indexOf('·'), kind: 'bullet' };
+		if (errorLines.has(L0)) return above(L0, 'error');
+		return { L: L0, C: Math.max(col, contentCol(text(L0))), kind: 'normal' };
+	}
+
+	// The goals to show for the editor cursor (see cursorState), and where Lean answers "no goals",
+	// what is still open around it. Returns { goals: string[] | null, remaining, closed, stepDone,
+	// missing, last: no proof line follows }.
 	async function cursorGoals(line, col) {
 		const lines = (editor?.text ?? '').split('\n');
 		const text = (l) => lines[l] ?? '';
-		let L = Math.min(line, lines.length - 1);
-		let C = col;
-		if (!text(L).trim()) {
-			let k = L - 1;
-			while (k >= 0 && !text(k).trim()) k--;
-			if (k >= 0) [L, C] = [k, text(k).length];
-			else C = 0;
-		}
 		const nextLine = (from, maxIndent) => {
 			for (let j = from + 1; j < lines.length; j++) if (text(j).trim() && lineIndent(text(j)) <= maxIndent) return j;
 			return -1;
 		};
+		const st = cursorState(line, col);
+		const { L, C } = st;
 		const last = nextLine(L, Infinity) < 0;
-		if (errorLines.has(L) && text(L).trim()) {
-			// The line's tactic failed (or is half typed): Lean's answer after it is error recovery
-			// ("no goals", or the wrong case). Show the goals it was meant to work on.
-			const before = await goalsAt(toDoc(L, contentCol(text(L))));
-			return { goals: Array.isArray(before?.goals) ? before.goals : null, remaining: null, last, failed: true };
-		}
-		const g = await goalsAt(toDoc(L, C));
+		const g = await goalsAt(st.kind === 'start' ? { line: doc.proofLine, character: doc.indent } : toDoc(L, C));
 		const goals = Array.isArray(g?.goals) ? g.goals : null;
-		const atBullet = /^\s*·\s*$/.test(text(L)) && C >= text(L).indexOf('·') + 1;
-		if (atBullet) {
-			// Lean's answer inside an empty bullet is from after the failed bullet (the next case, or none).
-			const before = await goalsAt(toDoc(L, text(L).indexOf('·')));
-			if (before?.goals?.length) return { goals: [before.goals[0]], remaining: null, last };
+		if (st.kind === 'bullet') return { goals: goals?.length ? [goals[0]] : goals, last };
+		const L0 = Math.min(line, lines.length - 1);
+		if (st.kind === 'error' && goals && !goals.length) {
+			// After the line above, nothing is left, yet this line fails: e.g. a `calc` step (a term,
+			// not a tactic). The goal the failing tactic was given is at the error itself.
+			const e = editorMessages.find((m) => m.severity === 'error' && !m.unsolved && editorRange(m).line0 === L0);
+			const at = e ? await goalsAt(toDoc(L0, editorRange(e).col0)) : null;
+			if (at?.goals?.length) return { goals: at.goals, last, failed: true };
 		}
-		if (!goals || !text(L).trim()) return { goals, remaining: null, last };
+		if (!goals || st.kind === 'start') return { goals, last };
+		if (/\bby\s*$/.test(text(L)) && C >= text(L).trimEnd().length) {
+			// The end of `have h : T := by` whose block is still empty: its goal, not the one after it.
+			const u = (parsed?.messages ?? []).find((m) => m.unsolved && !isTopUnsolved(m) && editorRange(m).line0 === L);
+			if (u) return { goals: goalsFromUnsolved(u.message), last };
+		}
 		if (goals.length) {
 			// The line's tactic closed a goal and others are left (e.g. `exact hp` after `constructor`).
 			const start = contentCol(text(L));
 			const before = C > start ? await goalsAt(toDoc(L, start)) : null;
-			return { goals, remaining: null, last, closed: (before?.goals?.length ?? 0) > goals.length };
+			return { goals, last, closed: (before?.goals?.length ?? 0) > goals.length };
 		}
-		// No goals here: which are still open after the enclosing block (bullet, `have … := by`, …)?
+		// No goals because Lean stopped at an earlier error in this block: these lines never ran.
+		const stop = editorMessages
+			.filter((m) => m.severity === 'error' && !m.unsolved && !/^Alternative `/.test(m.message))
+			.map((m) => editorRange(m).line0)
+			.filter((E) => E < L && Array.from({ length: L - E }, (_, i) => text(E + 1 + i)).every((s) => !s.trim() || lineIndent(s) >= lineIndent(text(E))))
+			.at(-1);
+		if (stop !== undefined) return { goals, last, stoppedAt: stop };
+		// No goals here. What is still open? First the innermost block around this line that Lean says
+		// is unfinished (a bullet or `have … := by` whose other goals remain).
+		const inner = (parsed?.messages ?? [])
+			.filter((m) => m.unsolved && !isTopUnsolved(m))
+			.map((m) => ({ m, r: editorRange(m) }))
+			.filter(({ r }) => r.line0 < L && L <= blockEnd(r.line0))
+			.sort((a, b) => b.r.line0 - a.r.line0)[0];
+		if (inner) return { goals, remaining: goalsFromUnsolved(inner.m.message), last };
+		// Then the goals after the enclosing block: at the next line outside it.
 		let j = nextLine(L, contentCol(text(L)) - 1);
-		// A one-line `have h : T := by tac`: its inner goal is done; the next line at the same depth
-		// shows what is left.
+		// A one-line `have h : T := by tac`: the next line at the same depth.
 		if (j < 0 && /:=\s*by\b/.test(text(L))) j = nextLine(L, lineIndent(text(L)));
 		if (j >= 0) {
 			const after = await goalsAt(toDoc(j, lineIndent(text(j))));
 			if (after?.goals?.length) return { goals, remaining: after.goals, last };
 		}
 		// Nothing follows: the theorem's own "unsolved goals" error lists what is left.
-		const top = parsed?.messages.find((m) => m.unsolved && m.range.start.line < doc.proofLine);
-		if (top && last) return { goals, remaining: goalsFromUnsolved(top.message), last };
+		const top = parsed?.messages.find(isTopUnsolved);
+		if (top && nextLine(L, Infinity) < 0) return { goals, remaining: goalsFromUnsolved(top.message), last };
 		// A `calc` step's proof, or an arm with others still to write: this part is done.
-		const missing = [...new Set((parsed?.messages ?? []).flatMap((m) => [...m.message.matchAll(/Alternative `([^`]+)` has not been provided/g)].map((x) => x[1])))];
-		return { goals, remaining: null, last, stepDone: true, missing };
+		return { goals, last, stepDone: true, missing: missingArms(L) };
 	}
+	// Arms not written yet, of the `induction`/`cases … with` around editor line L (all, without L).
+	const missingArms = (L = null) =>
+		[...new Set((parsed?.messages ?? []).filter((m) => {
+			if (!/^Alternative `/.test(m.message)) return false;
+			if (L === null || mode !== 'editor') return true;
+			const r = editorRange(m);
+			return r.line0 <= L && L <= blockEnd(r.line0);
+		}).flatMap((m) => [...m.message.matchAll(/Alternative `([^`]+)` has not been provided/g)].map((x) => x[1])))];
 
 	// ---- hints --------------------------------------------------------------------------------------
 	function currentHints() {
@@ -637,11 +816,15 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			return hintsAt(parsed.hints, pos);
 		}
 		const lines = (editor?.text ?? '').split('\n');
-		let line = cursor.line;
-		let col = errorLines.has(line) ? contentCol(lines[line] ?? '') : cursor.col;
+		let { L, C, kind } = cursorState(cursor.line, cursor.col);
 		// An arm header (`| succ k ih =>`) has no step of its own: use its first tactic's hints.
-		if (/^\s*\|.*=>\s*$/.test(lines[line] ?? '') && (lines[line + 1] ?? '').trim()) [line, col] = [line + 1, contentCol(lines[line + 1])];
-		return hintsAt(parsed.hints, toDoc(line, col)) ?? hintsAt(parsed.hints, { line: doc.proofLine - 1, character: 1e6 });
+		if (kind === 'normal' && /^\s*\|.*=>\s*$/.test(lines[L] ?? '') && (lines[L + 1] ?? '').trim()) [L, C] = [L + 1, contentCol(lines[L + 1])];
+		const pos = kind === 'start' ? { line: doc.proofLine - 1, character: 1e6 } : toDoc(L, C);
+		// The report there can be an empty one (a step's "after" state with no matching hint): then
+		// the closest earlier report that has hints.
+		let best = null;
+		for (const e of parsed.hints) if (cmp(e.range.end, pos) <= 0 && e.hints.length) best = e;
+		return best ?? hintsAt(parsed.hints, { line: doc.proofLine - 1, character: 1e6 });
 	}
 
 	const hintsBox = h('section.hints', { 'aria-label': t('level.hints'), 'aria-live': 'polite' });
@@ -651,7 +834,8 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		// GameKit reports every reference hint whose goal matches, earliest first; the step the player
 		// is on is the last group (a visible hint and the hidden ones after it).
 		const all = entry?.hints ?? [];
-		const start = all.findLastIndex((x) => !x.hidden);
+		// A group starts at a visible hint, or where the ids jump (a step whose hints are all hidden).
+		const start = all.findLastIndex((x, i) => !x.hidden || (i > 0 && x.id !== all[i - 1].id + 1));
 		const list = start > 0 ? all.slice(start) : all;
 		// Nothing is shown until asked for: each click reveals the next hint at this step, in
 		// source order (the nudge first, the explicit tactic last).
@@ -666,7 +850,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			!parsed
 				? h('p.muted.small', t('level.waiting'))
 				: !list.length
-					? h('p.muted.small', t('level.noHints'))
+					? verdict === 'solved' ? null : h('p.muted.small', t('level.noHints'))
 					: left
 						? h(
 								'button.btn.btn-sm.more-help',
@@ -756,15 +940,24 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	function renderMessages(list = shownMessages) {
 		shownMessages = list;
 		const all = list.filter((m) => !m.sorry || mode === 'editor').filter((m) => !((m.unsolved || m.sorry) && doc.empty));
-		const lineOf = (m) => (mode === 'editor' ? editorRange(m).line0 : m.range.start.line >= doc.proofLine ? fromDoc(m.range.start).line : null);
+		const twStep = (m) => {
+			const i = stepRanges().findIndex((r) => overlaps(m.range, r));
+			return i >= 0 ? i : null;
+		};
+		const lineOf = (m) => (mode === 'editor' ? editorRange(m).line0 : twStep(m));
+		const where = (m) => (lineOf(m) === null ? '' : mode === 'editor' ? t('msg.line', { n: lineOf(m) + 1 }) : t('msg.step', { n: lineOf(m) + 1 }));
 		const here = (m) => {
-			if (mode !== 'editor') return !m.unsolved;
-			if (m.unsolved) return false;
+			if (mode !== 'editor') return true;
 			const r = editorRange(m);
-			return r.line0 <= cursor.line && cursor.line <= r.line1;
+			// A block's "unsolved goals" spans the block: show it in full on its first line only.
+			return m.unsolved ? cursor.line === r.line0 : r.line0 <= cursor.line && cursor.line <= r.line1;
 		};
 		const full = all.filter(here);
-		const elsewhere = all.filter((m) => !here(m));
+		const chipKeys = new Set();
+		const elsewhere = all.filter((m) => !here(m)).filter((m) => {
+			const k = `${m.severity}|${m.unsolved}|${lineOf(m)}`;
+			return !chipKeys.has(k) && chipKeys.add(k);
+		});
 		if (!full.length && !elsewhere.length) {
 			clear(messages);
 			return;
@@ -781,8 +974,8 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 						full.map((m) =>
 							h(
 								`li.msg.msg-${m.severity}`,
-								h('div.msg-head', h('span.msg-dot'), h('span.msg-sev', t(`msg.${m.severity}`)), lineOf(m) !== null ? h('span.msg-loc', t('msg.line', { n: lineOf(m) + 1 })) : null),
-								leanMessage(m.message)
+								h('div.msg-head', h('span.msg-dot'), h('span.msg-sev', t(`msg.${m.severity}`)), lineOf(m) !== null ? h('span.msg-loc', where(m)) : null),
+								m.unsolved ? h('div.msg-body', h('p.msg-prose', t('msg.blockUnfinished')), h('div.msg-goals', goalsFromUnsolved(m.message).map((g) => goalEl(parseGoal(g))))) : leanMessage(m.message)
 							)
 						)
 					)
@@ -797,7 +990,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 								{ type: 'button', title: m.message.split('\n')[0], on: { click: () => jump(m) } },
 								h('span.msg-dot'),
 								m.unsolved ? t('msg.unsolved') : t(`msg.${m.severity}`),
-								lineOf(m) !== null ? ` · ${t('msg.line', { n: lineOf(m) + 1 })}` : ''
+								lineOf(m) !== null ? ` · ${where(m)}` : ''
 							)
 						)
 					)
@@ -904,9 +1097,12 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		statusEl.textContent = text;
 		statusEl.dataset.kind = kind;
 	}
+	let checkingTimer = 0;
 	function setChecking(b) {
 		checking = b;
-		if (b) setStatus(t('lean.checking'), 'busy');
+		// "Checking…" only for checks that take a moment: most finish in ~50 ms and would just flicker.
+		clearTimeout(checkingTimer);
+		if (b) checkingTimer = setTimeout(() => checking && setStatus(t('lean.checking'), 'busy'), 350);
 	}
 
 	let overlayNote = '';

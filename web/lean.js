@@ -151,6 +151,9 @@ export function prefetch(imports) {
 
 export const leanText = () => server?.text;
 
+/** The diagnostics Lean has sent so far for document version v. */
+export const diagnosticsFor = (v) => getLean()?.result(v)?.diagnostics ?? [];
+
 /** Calls fn(diagnostics, version) for every diagnostics report; returns whether it is hooked. */
 export function onDiagnostics(fn) {
 	const s = getLean();

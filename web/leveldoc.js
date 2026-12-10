@@ -41,7 +41,7 @@ export function levelDocument(level, proof, { rules = 'regular' } = {}) {
 			g = { ...g, levels: g.levels.map((x) => (x.id === level.id ? patched : x)) };
 		}
 		const d = buildLevelDocument(g, level.id, proof, { mode: rules === 'relaxed' ? 'relaxed' : 'strict' });
-		return { text: d.text, proofLine: d.proofLine, indent: d.proofColumn, empty: d.emptyProof };
+		return { text: d.text, proofLine: d.proofLine, theoremLine: d.theoremLine, indent: d.proofColumn, empty: d.emptyProof };
 	}
 	return fallbackDocument(level, proof, { rules });
 }

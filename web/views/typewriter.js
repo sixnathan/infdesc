@@ -3,7 +3,8 @@
 // The level view does the Lean work through the callbacks.
 import { h, icon, clear } from '../dom.js';
 import { t } from '../i18n.js';
-import { highlightLean } from '../markdown.js';
+import { highlightLean, renderMarkdown } from '../markdown.js';
+import { leanMessage } from './goals.js';
 import { attachAbbrev, finishAbbrev } from '../abbrev-input.js';
 
 /** Proof text -> steps: a step starts at each unindented non-blank line; indented lines continue it. */
@@ -118,11 +119,13 @@ export function createTypewriter(root, cb) {
 	}
 
 	function showError(messages) {
+		const guidance = messages.every((m) => m.guidance);
 		clear(
 			error,
-			h('p.tw-error-title', icon('alert', 14), t('tw.failed')),
-			messages.map((m) => h(`pre.tw-msg.tw-msg-${m.severity}`, m.message))
+			guidance ? null : h('p.tw-error-title', icon('alert', 14), t('tw.failed')),
+			messages.map((m) => (m.guidance ? h('div.tw-guidance', renderMarkdown(m.message)) : h('div.tw-msg', leanMessage(m.message))))
 		);
+		error.classList.toggle('is-guidance', guidance);
 		error.hidden = false;
 	}
 	function hideError() {
