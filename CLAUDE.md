@@ -55,3 +55,10 @@
   (this repo uses the same licence).
 - Known open issues: Safari/WebKit aborts on proofs using `have` (upstream wasm issue);
   `push_neg` is deprecated in this Mathlib, the game teaches `push Not`.
+
+## Cloud backup (Dec 2026)
+- worker/index.js is the site's Worker: /api/progress/<code> on D1 `infdesc-progress` (binding DB,
+  schema in worker/schema.sql), rows keyed by SHA-256 of the player's random code, compare-and-set
+  on `rev`. Everything else goes to the static assets (run_worker_first only for /api/*).
+- web/sync.js merges with the cloud copy (store.mergeProgress) on start/focus, pushes after changes.
+- Each level keeps solvedProof + up to 12 earlier versions (store.js); toolbar "Earlier versions".
