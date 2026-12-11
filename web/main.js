@@ -10,6 +10,7 @@ import './style.css';
 import { h, $, clear, icon } from './dom.js';
 import { t } from './i18n.js';
 import { applyAppearance, on as onStore } from './store.js';
+import { startSync } from './sync.js';
 import { loadGame, game, continueLevel, worldImports } from './game.js';
 import { onRoute, href, go } from './router.js';
 import { bootLean, onStatus, retryLean } from './lean.js';
@@ -156,6 +157,10 @@ async function start() {
 		if (name === 'rules') current?.view?.refresh?.();
 	});
 	if (!location.hash) history.replaceState(null, '', href.home());
+	// Ask the browser to keep this site's storage (proofs) when it is short of space, and start the
+	// cloud backup if it is on.
+	navigator.storage?.persist?.().catch(() => {});
+	startSync();
 	// Load the level view in idle time, so the first level opens without a network round trip.
 	(globalThis.requestIdleCallback ?? setTimeout)(() => loadLevelModule());
 }

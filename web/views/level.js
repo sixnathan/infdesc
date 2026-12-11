@@ -5,7 +5,7 @@
 // the imports are the same).
 import { h, icon, clear, debounce } from '../dom.js';
 import { t } from '../i18n.js';
-import { settings, setSetting, progress, levelProgress, saveProof, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
+import { settings, setSetting, progress, levelProgress, saveProof, restoreProof, replacedByMerge, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
 import { game, isSolved, needsRecheck, prevLevel, nextLevel, worldRecommended, missingPrereqs, childWorlds, worldImports } from '../game.js';
 import { href, go } from '../router.js';
 import { renderMarkdown, highlightLean } from '../markdown.js';
@@ -16,7 +16,7 @@ import { renderGoals, leanMessage, goalsFromUnsolved, goalEl, parseGoal } from '
 import { createTypewriter, splitSteps, joinSteps } from './typewriter.js';
 import { createInventory } from './inventory.js';
 import { levelList, worldNames } from './map.js';
-import { confirm } from './modal.js';
+import { confirm, modal, toast } from './modal.js';
 
 let editorModule = null;
 const loadEditor = () => (editorModule ??= import('./editor.js'));
@@ -40,7 +40,8 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	const modeSeg = h('div.seg.seg-sm.mode-seg', { role: 'radiogroup', 'aria-label': t('level.mode.label') });
 	const statusEl = h('span.check-status', { 'aria-live': 'polite' });
 	const resetBtn = h('button.icon', { type: 'button', title: t('level.reset'), 'aria-label': t('level.reset') }, icon('refresh', 16));
-	const toolbar = h('div.proof-toolbar', h('h2.sr-only', t('level.proof')), modeSeg, statusEl, resetBtn);
+	const historyBtn = h('button.icon', { type: 'button', title: t('level.history'), 'aria-label': t('level.history') }, icon('history', 16));
+	const toolbar = h('div.proof-toolbar', h('h2.sr-only', t('level.proof')), modeSeg, statusEl, historyBtn, resetBtn);
 	const editorHost = h('div.editor-host');
 	const twHost = h('div.tw-host');
 	const messages = h('div.messages', { 'aria-label': t('level.messages') });
@@ -180,6 +181,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		drawer.hidden = true;
 
 		const proofText = levelProgress(level.id)?.proof ?? '';
+		loadedProof = proofText;
 		if (mode === 'editor') {
 			twHost.hidden = true;
 			editorHost.hidden = false;
@@ -1076,6 +1078,71 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		drawer.hidden = true;
 	}
 
+	// Shows another proof text in the editor (or as typewriter steps) and checks it.
+	let loadedProof = '';
+	function showProof(text) {
+		loadedProof = text;
+		currentEdited = true;
+		if (mode === 'editor') {
+			editor.setDoc(text);
+			caretToEnd(text);
+		} else {
+			steps = splitSteps(text).map((x) => ({ text: x, status: 'ok' }));
+			tw.setSteps(steps);
+			tw.hideError();
+		}
+		recheck();
+	}
+
+	historyBtn.addEventListener('click', () => {
+		if (!level) return;
+		const e = levelProgress(level.id);
+		const current = currentProof();
+		const items = [];
+		if (e?.solvedProof && e.solvedProof !== current) items.push({ proof: e.solvedProof, at: e.solvedAt, solved: true });
+		for (const x of e?.history ?? []) if (x.proof !== current && x.proof !== e.solvedProof) items.push(x);
+		const when = (at) => (at ? new Date(at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '');
+		modal({
+			title: t('level.history'),
+			className: 'history',
+			build: (close) =>
+				h(
+					'div.dialog-body',
+					!items.length
+						? h('p.muted', t('level.historyEmpty'))
+						: h(
+								'ul.history-list',
+								items.map((x) =>
+									h(
+										'li.history-item',
+										h(
+											'div.history-head',
+											x.solved ? h('span.solved', icon('check', 14), ' ', t('level.historySolved')) : null,
+											h('span', when(x.at)),
+											h(
+												'button.btn.btn-sm',
+												{
+													type: 'button',
+													on: {
+														click: () => {
+															restoreProof(level.id, x.proof);
+															showProof(x.proof);
+															close();
+															toast(t('level.restored'));
+														}
+													}
+												},
+												t('level.restore')
+											)
+										),
+										h('pre', x.proof)
+									)
+								)
+							)
+				)
+		});
+	});
+
 	resetBtn.addEventListener('click', async () => {
 		if (!level || !currentProof().trim()) return;
 		if (!(await confirm({ title: t('level.reset'), body: t('level.resetConfirm'), ok: t('level.reset'), danger: true }))) return;
@@ -1186,7 +1253,15 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 
 	return {
 		load,
-		refresh: () => level && (renderNotices(), inventory.refresh()),
+		refresh: () => {
+			if (!level) return;
+			renderNotices();
+			inventory.refresh();
+			// The cloud backup brought a newer proof for this level, and the player hasn't typed here yet.
+			const stored = levelProgress(level.id)?.proof ?? '';
+			const shown = currentProof();
+			if (stored !== shown && (shown === loadedProof || shown === replacedByMerge(level.id))) showProof(stored);
+		},
 		destroy() {
 			seq++;
 			removeEventListener('keydown', onKey);

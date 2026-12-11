@@ -4,6 +4,7 @@ import { t } from '../i18n.js';
 import { settings, setSetting, exportProgress, parseImport, mergeProgress, eraseProgress } from '../store.js';
 import { game } from '../game.js';
 import { modal, confirm, toast } from './modal.js';
+import { syncState, onSync, syncNow, enableSync, disableSync, newCode, validCode } from '../sync.js';
 
 function seg(name, options) {
 	return h(
@@ -63,6 +64,7 @@ export function openSettings() {
 					toggle('showLocked', t('settings.showLocked'))
 				),
 				h('fieldset', h('legend', t('settings.accessibility')), toggle('reduceMotion', t('settings.motion'))),
+				cloudSection(),
 				h(
 					'fieldset',
 					h('legend', t('settings.progress')),
@@ -76,6 +78,82 @@ export function openSettings() {
 				)
 			)
 	});
+}
+
+// ---- cloud backup ----------------------------------------------------------------------------
+const ago = (ms) => {
+	const s = Math.round((Date.now() - ms) / 1000);
+	if (s < 45) return t('cloud.justNow');
+	if (s < 3600) return t('cloud.minutesAgo', { n: Math.max(1, Math.round(s / 60)) });
+	if (s < 86400) return t('cloud.hoursAgo', { n: Math.round(s / 3600) });
+	return new Date(ms).toLocaleDateString();
+};
+const groups = (code) => code.match(/.{1,6}/g).join(' ');
+
+function cloudSection() {
+	const box = h('fieldset.cloud', h('legend', t('cloud.title')));
+	const body = h('div');
+	box.append(body);
+	const render = (st = syncState()) => {
+		body.replaceChildren();
+		if (!st.code) {
+			body.append(
+				h('p.help', t('cloud.offHelp')),
+				h(
+					'div.button-row',
+					h('button.btn.primary', { type: 'button', on: { click: turnOn } }, icon('upload', 16), t('cloud.turnOn')),
+					h('button.btn', { type: 'button', on: { click: useCode } }, t('cloud.useCode'))
+				)
+			);
+			return;
+		}
+		const line = st.busy ? t('cloud.syncing') : st.error ? t('cloud.failed', { error: st.error }) : st.syncedAt ? t('cloud.savedAt', { when: ago(st.syncedAt) }) : t('cloud.notYet');
+		body.append(
+			h('p.help', t('cloud.onHelp')),
+			h(
+				'div.cloud-code',
+				h('code', groups(st.code)),
+				h(
+					'button.btn.btn-sm',
+					{ type: 'button', on: { click: () => navigator.clipboard?.writeText(st.code).then(() => toast(t('cloud.copied'))) } },
+					t('cloud.copy')
+				)
+			),
+			h(`p.cloud-status${st.error ? '.is-error' : ''}`, line),
+			h(
+				'div.button-row',
+				h('button.btn', { type: 'button', disabled: st.busy, on: { click: () => syncNow() } }, icon('refresh', 16), t('cloud.syncNow')),
+				h('button.btn', { type: 'button', on: { click: turnOff } }, t('cloud.turnOff'))
+			)
+		);
+	};
+	async function turnOn() {
+		const st = await enableSync(newCode());
+		toast(st.error ? t('cloud.failed', { error: st.error }) : t('cloud.on'), st.error ? 'error' : undefined);
+	}
+	async function useCode() {
+		const input = h('input.cloud-input', { type: 'text', placeholder: t('cloud.codePlaceholder'), autocomplete: 'off', spellcheck: false });
+		const ok = await confirm({ title: t('cloud.useCodeTitle'), body: h('div', h('p', t('cloud.useCodeBody')), input), ok: t('cloud.useCodeOk') });
+		if (!ok) return;
+		const code = input.value.replace(/\s+/g, '');
+		if (!validCode(code)) return toast(t('cloud.badCode'), 'error');
+		const st = await enableSync(code);
+		toast(st.error ? t('cloud.failed', { error: st.error }) : t('cloud.joined'), st.error ? 'error' : undefined);
+	}
+	async function turnOff() {
+		if (!(await confirm({ title: t('cloud.turnOffTitle'), body: t('cloud.turnOffBody'), ok: t('cloud.turnOff') }))) return;
+		disableSync();
+	}
+	render();
+	const off = onSync(render);
+	// Stop listening once the dialog is gone.
+	const watch = setInterval(() => {
+		if (!box.isConnected) {
+			off();
+			clearInterval(watch);
+		} else if (!syncState().busy) render();
+	}, 30_000);
+	return box;
 }
 
 export function downloadProgress() {
@@ -111,7 +189,11 @@ export function importProgress() {
 }
 
 export async function eraseAll() {
-	if (!(await confirm({ title: t('progress.eraseTitle'), body: t('progress.eraseBody'), ok: t('progress.eraseConfirm'), danger: true }))) return;
+	const code = syncState().code;
+	const body = code ? h('span', t('progress.eraseBody'), ' ', t('progress.eraseCloud'), h('code.cloud-inline', groups(code))) : t('progress.eraseBody');
+	if (!(await confirm({ title: t('progress.eraseTitle'), body, ok: t('progress.eraseConfirm'), danger: true }))) return;
+	// With cloud backup on, the next sync would bring everything back: erasing stops it here.
+	disableSync();
 	eraseProgress();
 	toast(t('progress.erased'));
 }

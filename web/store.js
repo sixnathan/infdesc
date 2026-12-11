@@ -1,7 +1,8 @@
 // Settings and progress, kept in localStorage.
 //
 // Progress is keyed by stable level ids, so content updates never lose it:
-//   { schema: 2, levels: { [levelId]: { proof, solved, hash, solvedAt, updatedAt, help, reveal } },
+//   { schema: 2, levels: { [levelId]: { proof, solved, hash, solvedAt, updatedAt, help, reveal,
+//                                       solvedProof, history: [{ proof, at }] } },
 //     worlds: { [worldId]: { readIntro } }, last: levelId }
 // `hash` is the level's content hash the proof was solved against. When the game's hash for that
 // level differs, the level "needs re-check": it still counts as solved for unlocking, and the
@@ -113,7 +114,9 @@ export function migrate(raw) {
 			solvedAt: v.solvedAt ?? null,
 			updatedAt: v.updatedAt ?? null,
 			help: Number.isInteger(v.help) ? v.help : 0,
-			reveal: cleanReveal(v.reveal)
+			reveal: cleanReveal(v.reveal),
+			solvedProof: typeof v.solvedProof === 'string' ? v.solvedProof : v.solved && typeof v.proof === 'string' && v.proof ? v.proof : null,
+			history: cleanHistory(v.history)
 		};
 	}
 	for (const [id, v] of Object.entries(p.worlds ?? {})) if (v && typeof v === 'object') out.worlds[id] = { readIntro: !!v.readIntro, goAhead: !!v.goAhead };
@@ -129,21 +132,58 @@ function save(now = false) {
 	clearTimeout(saveTimer);
 	if (now) write(PROGRESS_KEY, progress);
 	else saveTimer = setTimeout(() => write(PROGRESS_KEY, progress), 300);
+	emit('saved');
 }
 globalThis.addEventListener?.('pagehide', () => save(true));
 
 export const levelProgress = (id) => progress.levels[id];
 
 function entry(id) {
-	return (progress.levels[id] ??= { proof: '', solved: false, hash: null, solvedAt: null, updatedAt: null, help: 0, reveal: {} });
+	return (progress.levels[id] ??= { proof: '', solved: false, hash: null, solvedAt: null, updatedAt: null, help: 0, reveal: {}, solvedProof: null, history: [] });
+}
+
+// Earlier versions of a level's proof, newest first: one is kept each time the proof changes after a
+// pause of SNAPSHOT_MS, and before it is emptied (Reset) or replaced (Restore).
+const HISTORY_MAX = 12;
+const merged = new Map(); // level -> the proof text mergeProgress replaced (until the next save)
+/** The proof text a merge (cloud or file) replaced for this level, if it hasn't been edited since. */
+export const replacedByMerge = (id) => merged.get(id);
+const SNAPSHOT_MS = 3 * 60 * 1000;
+
+function cleanHistory(list) {
+	if (!Array.isArray(list)) return [];
+	return list.filter((x) => x && typeof x.proof === 'string' && x.proof.trim() && Number.isFinite(x.at)).slice(0, HISTORY_MAX).map((x) => ({ proof: x.proof, at: x.at }));
+}
+
+function remember(e, proof, at) {
+	if (!proof.trim()) return;
+	e.history ??= [];
+	if (e.history.some((x) => x.proof === proof)) return;
+	e.history.unshift({ proof, at: at ?? Date.now() });
+	e.history.length = Math.min(e.history.length, HISTORY_MAX);
 }
 
 export function saveProof(id, proof) {
 	const e = entry(id);
 	if (e.proof === proof) return;
+	const now = Date.now();
+	// The text as it was before this burst of editing (or before it is cleared) goes into the history.
+	// So does a text that came from another device (an open editor would otherwise overwrite it).
+	const fromMerge = merged.delete(id);
+	if (e.proof && (!proof.trim() || now - (e.updatedAt ?? 0) > SNAPSHOT_MS || fromMerge)) remember(e, e.proof, e.updatedAt);
+	e.proof = proof;
+	e.updatedAt = now;
+	save();
+}
+
+/** Replaces the level's proof with an earlier version, keeping the current one in the history. */
+export function restoreProof(id, proof) {
+	const e = entry(id);
+	if (e.proof === proof) return;
+	remember(e, e.proof, e.updatedAt);
 	e.proof = proof;
 	e.updatedAt = Date.now();
-	save();
+	save(true);
 }
 
 export function markSolved(id, hash) {
@@ -152,7 +192,12 @@ export function markSolved(id, hash) {
 	e.solved = true;
 	e.hash = hash ?? null;
 	e.solvedAt ??= Date.now();
+	if (e.proof.trim() && e.solvedProof !== e.proof) {
+		if (e.solvedProof) remember(e, e.solvedProof, e.solvedAt);
+		e.solvedProof = e.proof;
+	}
 	save(true);
+	emit('solved', { id });
 	if (!was) emit('progress', { id, solved: true });
 }
 
@@ -233,31 +278,51 @@ export function parseImport(text) {
 	return migrate(raw);
 }
 
-/** Merges imported progress: solved stays solved; a newer proof text wins. */
-export function mergeProgress(incoming) {
+/**
+ * Merges progress from a file or the cloud into this browser's: solved stays solved, the newer proof
+ * text wins (the other goes into the history), histories are combined. Returns the number of levels
+ * in `incoming`. With { quiet }, no 'progress' event unless something visible changed.
+ */
+export function mergeProgress(incoming, { quiet = false } = {}) {
 	let n = 0;
+	let changed = false;
+	const before = JSON.stringify(progress);
 	for (const [id, v] of Object.entries(incoming.levels)) {
 		const e = entry(id);
 		n++;
-		if (v.solved && (!e.solved || !e.hash)) {
+		if (v.solved && !e.solved) {
 			e.solved = true;
 			e.hash = v.hash;
 			e.solvedAt = v.solvedAt ?? e.solvedAt;
-			if (v.proof) e.proof = v.proof;
-		} else if (v.proof && (!e.proof || (v.updatedAt ?? 0) > (e.updatedAt ?? 0)) && !e.solved) {
-			e.proof = v.proof;
-			e.updatedAt = v.updatedAt;
+			changed = true;
+		} else if (v.solved && e.solved && !e.hash && v.hash) e.hash = v.hash;
+		if (v.solvedProof && !e.solvedProof) e.solvedProof = v.solvedProof;
+		else if (v.solvedProof && v.solvedProof !== e.solvedProof && (v.solvedAt ?? 0) > (e.solvedAt ?? 0)) {
+			remember(e, e.solvedProof, e.solvedAt);
+			e.solvedProof = v.solvedProof;
+		} else if (v.solvedProof && v.solvedProof !== e.solvedProof) remember(e, v.solvedProof, v.solvedAt);
+		if (v.proof && v.proof !== e.proof) {
+			if (!e.proof || (v.updatedAt ?? 0) > (e.updatedAt ?? 0)) {
+				remember(e, e.proof, e.updatedAt);
+				if (!merged.has(id)) merged.set(id, e.proof);
+				e.proof = v.proof;
+				e.updatedAt = v.updatedAt;
+				changed = true;
+			} else remember(e, v.proof, v.updatedAt);
 		}
+		for (const x of [...(v.history ?? [])].reverse()) if (x.proof !== e.proof && !e.history.some((y) => y.proof === x.proof)) e.history.push(x);
+		e.history.sort((a, b) => b.at - a.at);
+		e.history.length = Math.min(e.history.length, HISTORY_MAX);
 		e.help = Math.max(e.help ?? 0, v.help ?? 0);
 		e.reveal ??= {};
 		for (const [k, n] of Object.entries(v.reveal ?? {})) e.reveal[k] = Math.max(e.reveal[k] ?? 0, n);
 	}
 	for (const [id, v] of Object.entries(incoming.worlds)) {
-		if (v.readIntro) (progress.worlds[id] ??= {}).readIntro = true;
-		if (v.goAhead) (progress.worlds[id] ??= {}).goAhead = true;
+		if (v.readIntro && !progress.worlds[id]?.readIntro) ((progress.worlds[id] ??= {}).readIntro = true), (changed = true);
+		if (v.goAhead && !progress.worlds[id]?.goAhead) ((progress.worlds[id] ??= {}).goAhead = true), (changed = true);
 	}
-	for (const k of incoming.unlocked ?? []) if (!progress.unlocked.includes(k)) progress.unlocked.push(k);
-	save(true);
-	emit('progress', { imported: n });
+	for (const k of incoming.unlocked ?? []) if (!progress.unlocked.includes(k)) progress.unlocked.push(k), (changed = true);
+	if (JSON.stringify(progress) !== before) save(true);
+	if (!quiet || changed) emit('progress', { imported: n });
 	return n;
 }
