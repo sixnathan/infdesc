@@ -43,23 +43,25 @@ disabled_tactics: simp
 
 Magnitude turns products into products:
 
-`abs_mul a b : |a * b| = |a| * |b|`
+```
+abs_mul a b : |a * b| = |a| * |b|
+```
 
-`norm_num` knows how to evaluate the magnitude of an explicit number such as `|-7|`.
+`norm_num` evaluates the magnitude of an explicit number such as `|-7|`.
 -/
 
 /-- For every real $x$, $|-3x| = 3|x|$. -/
 theorem inequalities_abs_mul (x : ℝ) : |-3 * x| = 3 * |x| := by
-  hint "The left-hand side is the magnitude of a product."
-  hint (hidden := true) "Split it with `rw [abs_mul]`."
+  hint "The left side is the magnitude of a product."
+  hint (hidden := true) "Try `rw [abs_mul]`."
   rw [abs_mul]
   hint "One of the magnitudes is of an explicit number."
-  hint (hidden := true) "The goal is `|-3| * |x| = 3 * |x|`; `norm_num` evaluates `|-3|`."
+  hint (hidden := true) "`norm_num` evaluates `|-3|`. Try `norm_num`."
   norm_num
 
 /-!
 # Conclusion
 
-There is no such rule for sums: `|a + b|` can be strictly smaller than `|a| + |b|`. The best you
-can say is the triangle inequality, which you will prove shortly.
+Sums have no such rule: `|a + b|` can be smaller than `|a| + |b|`. The triangle inequality is
+the best you can say.
 -/

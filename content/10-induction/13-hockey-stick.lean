@@ -41,17 +41,16 @@ disabled_tactics: simp decide
 
 # Intro
 
-In Pascal's triangle, add the entries down a diagonal, starting at the edge. The total is the
-entry just below and to the side of the last one, tracing a hockey-stick shape:
+In Pascal's triangle, the entries down a diagonal from the edge add up to the entry just below
+the last one, on the other side: a hockey stick.
 
-$$\sum_{i=0}^{n} \binom{i+k}{k} = \binom{n+k+1}{k+1}.$$
+New: `choose_self n : n.choose n = 1` and `zero_add a : 0 + a = a`. To steer a rewrite, prove
+the shape you need first, or give the lemma its arguments:
 
-Two new facts: `Nat.choose_self n : n.choose n = 1` and `zero_add a : 0 + a = a`.
-
-Two rewriting techniques help when an expression isn't quite in the shape you want. You can
-prove the shape you want first, as in `have h : a + 1 + b = a + b + 1 := by ring`, and then
-`rw [h]`. And you can tell a rewrite exactly where to act by giving the lemma its arguments,
-as in `rw [mul_comm a b]`.
+```
+have h : a + 1 + b = a + b + 1 := by ring
+rw [mul_comm a b]
+```
 -/
 
 /-- `sumBelow f n` is `f 0 + f 1 + ⋯ + f (n - 1)`, defined by recursion on `n`. -/
@@ -74,8 +73,7 @@ theorem induction_hockey_stick (n k : ℕ) :
   induction n with
   | zero =>
     hint "The sum has a single term."
-    hint (hidden := true) "Unfold it with `sumBelow_succ` and `sumBelow_zero`, clean up with
-      `zero_add`, and use `choose_self` on both sides."
+    hint (hidden := true) "Unfold the sum, then `zero_add` and `choose_self`, twice each."
     hint (hidden := true) "Try `rw [sumBelow_succ, sumBelow_zero, zero_add, zero_add, choose_self, choose_self]`."
     rw [sumBelow_succ, sumBelow_zero, zero_add, zero_add, choose_self, choose_self]
   | succ m ih =>
@@ -83,27 +81,17 @@ theorem induction_hockey_stick (n k : ℕ) :
     hint (hidden := true) "Peel off the last term with `sumBelow_succ`, then use `ih`."
     hint (hidden := true) "Try `rw [sumBelow_succ, ih]`."
     rw [sumBelow_succ, ih]
-    hint "Goal: `(m + k + 1).choose (k + 1) + (m + 1 + k).choose k = (m + 1 + k + 1).choose (k + 1)`.
-      Look closely at the numbers `m + 1 + k` and `m + k + 1`."
-    hint (hidden := true) "Make the numbers match: prove `m + 1 + k = m + k + 1` with `have`
-      and `ring`."
+    hint "Look closely at `m + 1 + k` and `m + k + 1`."
+    hint (hidden := true) "Make them match: `have`, proved by `ring`."
     hint (hidden := true) "Try `have h : m + 1 + k = m + k + 1 := by ring`."
     have h : m + 1 + k = m + k + 1 := by ring
     hint "Use `h`."
     hint (hidden := true) "Try `rw [h]`."
     rw [h]
-    hint "Which side of the goal should Pascal's rule be applied to?"
-    hint (hidden := true) "The right-hand side only. Give `choose_succ_succ` its arguments so it
-      acts there."
+    hint "Which side of the goal needs Pascal's rule?"
+    hint (hidden := true) "Only the right. Give `choose_succ_succ` its arguments."
     hint (hidden := true) "Try `rw [choose_succ_succ (m + k + 1) k]`."
     rw [choose_succ_succ (m + k + 1) k]
     hint "The two sides are the same sum in a different order."
     hint (hidden := true) "Try `ring`."
     ring
-
-/-!
-# Conclusion
-
-You have mastered weak induction. Next comes **strong induction**, where the induction
-hypothesis covers *every* smaller number, not just the one before.
--/

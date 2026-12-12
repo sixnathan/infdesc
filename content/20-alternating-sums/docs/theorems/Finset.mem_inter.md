@@ -1,4 +1,7 @@
-`a ∈ s ∩ t ↔ a ∈ s ∧ a ∈ t`.
+Membership in an intersection is a conjunction.
 
-Use with `simp only [Finset.mem_inter]` or `rw [Finset.mem_inter]` to turn membership in an
-intersection into a conjunction.
+## Usage
+```
+a ∈ s ∩ t ↔ a ∈ s ∧ a ∈ t
+simp only [Finset.mem_inter]
+```

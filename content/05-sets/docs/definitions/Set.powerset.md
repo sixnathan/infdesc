@@ -1,4 +1,11 @@
-`𝒫 A`, the power set of `A`: the set of all subsets of `A`.
+The *power set* `𝒫 A`: the set of all subsets of `A`.
 
-Type `𝒫` as `\powerset`. If `A : Set α` then `𝒫 A : Set (Set α)`, and `X ∈ 𝒫 A ↔ X ⊆ A` (see
-`Set.mem_powerset_iff`). For example `∅ ∈ 𝒫 A` and `A ∈ 𝒫 A`.
+## Usage
+```
+𝒫 A               -- : Set (Set α), for A : Set α
+X ∈ 𝒫 A ↔ X ⊆ A   -- Set.mem_powerset_iff
+```
+Type `\powerset` for 𝒫.
+
+## Notes
+- For example `∅ ∈ 𝒫 A` and `A ∈ 𝒫 A`.

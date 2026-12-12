@@ -1,3 +1,7 @@
 `⋂ i, A i`, the intersection of an indexed family of sets.
 
-Type `⋂` as `\I` or `\bigcap`. `x ∈ ⋂ i, A i` means `∀ i, x ∈ A i` (see `Set.mem_iInter`).
+## Usage
+```
+x ∈ ⋂ i, A i ↔ ∀ i, x ∈ A i   -- Set.mem_iInter
+```
+Type `\I` or `\bigcap` for ⋂.

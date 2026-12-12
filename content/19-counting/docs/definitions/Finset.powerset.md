@@ -1,3 +1,7 @@
-`s.powerset` is the finset of all subsets of the finset `s`.
+`s.powerset` is the finset of all subsets of `s`.
 
-`t ∈ s.powerset ↔ t ⊆ s`. It has `2 ^ s.card` elements (`Finset.card_powerset`).
+## Usage
+```
+t ∈ s.powerset ↔ t ⊆ s
+Finset.card_powerset : s.powerset.card = 2 ^ s.card
+```

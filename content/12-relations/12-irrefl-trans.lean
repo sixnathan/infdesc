@@ -39,8 +39,8 @@ title: Strict orders are antisymmetric
 
 # Intro
 
-A relation that is irreflexive and transitive is called a **strict order** (like `<`). It is
-automatically antisymmetric, though for a rather cheeky reason.
+An irreflexive transitive relation is a *strict order*, like `<`. It is automatically
+antisymmetric, for a rather cheeky reason.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -65,7 +65,7 @@ theorem relations_irrefl_trans {X : Type*} (R : X → X → Prop) (hi : IsIrrefl
   hint (hidden := true) "Try `intro x y hxy hyx`."
   intro x y hxy hyx
   hint "Can `R x y` and `R y x` both hold?"
-  hint (hidden := true) "They can't, so the situation is impossible: switch to proving `False`."
+  hint (hidden := true) "They can't, so switch to proving `False`."
   hint (hidden := true) "Try `exfalso`."
   exfalso
   hint "Chain `hxy` and `hyx` together."
@@ -76,6 +76,5 @@ theorem relations_irrefl_trans {X : Type*} (R : X → X → Prop) (hi : IsIrrefl
 /-!
 # Conclusion
 
-Mathematicians call a relation where `R x y` and `R y x` never both hold **asymmetric**, and
-asymmetric relations are always antisymmetric.
+If `R x y` and `R y x` never both hold, `R` is *asymmetric*. Asymmetric relations are antisymmetric vacuously.
 -/

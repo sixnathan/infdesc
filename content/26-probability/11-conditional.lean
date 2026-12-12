@@ -42,16 +42,15 @@ disabled_tactics: field_simp
 
 # Intro
 
-Once we learn that $B$ happened, only the outcomes in $B$ remain possible. The probability of
-$A$ **given** $B$ is
+**Definition.** The probability of $A$ *given* $B$ counts only the outcomes in $B$:
 $$\mathbb{P}[A \mid B] = \frac{\mathbb{P}[A \cap B]}{\mathbb{P}[B]},$$
-defined here as `condProb A B`. (When $\mathbb{P}[B] = 0$ the formula gives $0$, a harmless
-convention.)
+written `condProb A B`. If $\mathbb{P}[B] = 0$ it is $0$, by Lean's convention $x / 0 = 0$.
 
-Multiplying out gives the **multiplication rule**
-$\mathbb{P}[A \mid B]\,\mathbb{P}[B] = \mathbb{P}[A \cap B]$, valid when $\mathbb{P}[B] \ne 0$.
+Multiplying out gives the *multiplication rule*. The cancelling lemma is
 
-    div_mul_cancel₀ (a) : b ≠ 0 → a / b * b = a
+```
+div_mul_cancel₀ (a) : b ≠ 0 → a / b * b = a
+```
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -152,16 +151,16 @@ lemma prob_union_le {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) 
 theorem probability_conditional {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (h : prob B ≠ 0) :
     condProb A B * prob B = prob (A ∩ B) := by
   hint "Look inside `condProb`."
-  hint (hidden := true) "`unfold condProb`"
+  hint (hidden := true) "Try `unfold condProb`."
   unfold condProb
-  hint "Now the goal is `a / b * b = a`. When can you cancel?"
-  hint (hidden := true) "Cancel with `div_mul_cancel₀`, giving it the hypothesis `{h}`."
+  hint "The goal is `a / b * b = a`. When can you cancel?"
+  hint (hidden := true) "Use `div_mul_cancel₀` with `{h}`."
   hint (hidden := true) "Try `rw [div_mul_cancel₀ _ {h}]`."
   rw [div_mul_cancel₀ _ h]
 
 /-!
 # Conclusion
 
-The multiplication rule is how one computes probabilities of sequences of events: the chance
-of drawing two aces is $\frac{4}{52} \cdot \frac{3}{51}$.
+Applied step by step, the rule handles sequences of events: two aces in a row has probability
+$\frac{4}{52} \cdot \frac{3}{51}$.
 -/

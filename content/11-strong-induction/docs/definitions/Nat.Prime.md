@@ -1,1 +1,6 @@
-`Nat.Prime p`: `p` is a prime number, i.e. `p ≥ 2` and its only divisors are `1` and `p`.
+`p` is prime: `p ≥ 2`, and its only divisors are `1` and `p`.
+
+## Usage
+```
+Nat.Prime p
+```

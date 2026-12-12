@@ -1,4 +1,7 @@
-The alternating sum of a row of Pascal's triangle:
-`∑ m ∈ range (n + 1), (-1) ^ m * ↑(n.choose m) = if n = 0 then 1 else 0`.
+The alternating sum of a row of Pascal's triangle: for `n ≥ 1`, even and odd subsets balance.
 
-For `n ≥ 1` the subsets of even size and of odd size are equally many, so the sum is `0`.
+## Usage
+```
+∑ m ∈ range (n + 1), (-1) ^ m * ↑(n.choose m) = if n = 0 then 1 else 0
+rw [Int.alternating_sum_range_choose]
+```

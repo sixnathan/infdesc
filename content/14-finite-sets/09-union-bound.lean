@@ -40,10 +40,11 @@ new_theorems: Finset.card_union_le
 
 # Intro
 
-The union of two finite sets is finite, and at most as big as the two sizes added together
-(elements in both sets are counted twice on the right):
+A union is at most as big as the two sizes added. Elements in both sets count twice on the right.
 
-    Finset.card_union_le (s t : Finset α) : (s ∪ t).card ≤ s.card + t.card
+```
+Finset.card_union_le (s t : Finset α) : (s ∪ t).card ≤ s.card + t.card
+```
 -/
 
 /-- If $|s| = 3$ and $|t| = 4$, then $|s \cup t| \le 7$. -/
@@ -53,14 +54,12 @@ theorem finite_sets_union_bound (s t : Finset ℕ) (hs : s.card = 3) (ht : t.car
   hint (hidden := true) "Try `have h := Finset.card_union_le s t`."
   have h := Finset.card_union_le s t
   hint "Substitute the sizes you know."
-  hint (hidden := true) "Try `rw [hs, ht] at h`, then `exact h` (or let `omega` do both
-    steps)."
+  hint (hidden := true) "Try `rw [hs, ht] at h`, then `exact h`."
   rw [hs, ht] at h
   exact h
 
 /-!
 # Conclusion
 
-Equality can fail: `{1, 2} ∪ {2, 3}` has `3` elements, not `4`. The next level says exactly when
-equality holds.
+Equality can fail: `{1, 2} ∪ {2, 3}` has `3` elements, not `4`.
 -/

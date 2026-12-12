@@ -1,4 +1,7 @@
-`Set.Subset.antisymm : A ⊆ B → B ⊆ A → A = B`, double containment.
+Double containment: sets that contain each other are equal.
 
-The standard way to prove two sets equal: show each is a subset of the other.
-`apply Set.Subset.antisymm` leaves the two goals `A ⊆ B` and `B ⊆ A`.
+## Usage
+```
+Set.Subset.antisymm : A ⊆ B → B ⊆ A → A = B
+apply Set.Subset.antisymm   -- leaves A ⊆ B and B ⊆ A
+```

@@ -1,4 +1,12 @@
-`Nat.pair a b` is a single natural number encoding the pair `(a, b)`.
+Encodes the pair `(a, b)` as a single natural number.
 
-It numbers the points of the grid `ℕ × ℕ` one after another, so different pairs get different
-numbers (`Nat.pair_eq_pair`). Mathlib also has `Nat.unpair`, which decodes the number again.
+## Usage
+
+```
+Nat.pair a b : ℕ
+Nat.pair_eq_pair : Nat.pair a b = Nat.pair c d ↔ a = c ∧ b = d
+```
+
+## Notes
+
+- `Nat.unpair` decodes the number again.

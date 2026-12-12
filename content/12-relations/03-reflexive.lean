@@ -42,14 +42,14 @@ blocked_theorems: refl refl_of
 
 # Intro
 
-A relation `R` is **reflexive** if every element is related to itself:
+**Definition.** A relation `R` is *reflexive* if every element is related to itself:
 
-    IsReflexive R  :=  ∀ x, R x x
+```
+IsReflexive R := ∀ x, R x x
+```
 
-Equality and `≤` are reflexive; `<` and `≠` are not.
-
-To prove `IsReflexive R` you can `intro` an element straight away: Lean unfolds the
-definition for you.
+`=` and `≤` are reflexive; `<` and `≠` are not. To prove `IsReflexive R`, `intro` an element
+straight away.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -65,13 +65,11 @@ theorem relations_reflexive : IsReflexive (fun a b : ℤ => a ∣ b) := by
   hint (hidden := true) "Try `use 1`."
   use 1
   hint "The goal is pure algebra."
-  hint (hidden := true) "`ring` (from the Numbers world) proves equations that follow from the
-    rules of algebra. Try `ring`."
+  hint (hidden := true) "`ring` proves algebraic identities. Try `ring`."
   ring
 
 /-!
 # Conclusion
 
-Notice that after `intro a` the goal was `a ∣ a`, not `(fun a b => a ∣ b) a a`: Lean
-simplified the function application for you.
+After `intro a` the goal was `a ∣ a`, not `(fun a b => a ∣ b) a a`: Lean applied the function for you.
 -/

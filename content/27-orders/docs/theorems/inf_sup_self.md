@@ -1,1 +1,6 @@
-Absorption: `a ⊓ (a ⊔ b) = a`.
+Absorption.
+
+## Usage
+```
+inf_sup_self : a ⊓ (a ⊔ b) = a
+```

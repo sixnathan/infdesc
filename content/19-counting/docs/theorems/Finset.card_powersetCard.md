@@ -1,3 +1,7 @@
-Binomial coefficients count subsets: `(Finset.powersetCard k s).card = s.card.choose k`.
+Binomial coefficients count subsets.
 
-`Finset.powersetCard k s` is the finset of `k`-element subsets of `s`.
+## Usage
+```
+(Finset.powersetCard k s).card = s.card.choose k
+rw [Finset.card_powersetCard]
+```

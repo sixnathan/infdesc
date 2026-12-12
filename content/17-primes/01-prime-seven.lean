@@ -42,42 +42,37 @@ blocked_theorems: Nat.prime_seven
 
 # Intro
 
-`Nat.Prime p` says that `p` is prime: `p ≥ 2`, and the only divisors of `p` are `1` and `p`.
-Lean's definition is phrased abstractly, so we work with it through characterisations such as
+**Definition.** `Nat.Prime p` says `p ≥ 2` and the only divisors of `p` are `1` and `p`.
+Lean's definition is abstract, so work through a characterisation:
 
-`Nat.prime_def_lt : Nat.Prime p ↔ 2 ≤ p ∧ ∀ m < p, m ∣ p → m = 1`.
+```
+Nat.prime_def_lt : Nat.Prime p ↔ 2 ≤ p ∧ ∀ m < p, m ∣ p → m = 1
+```
 
-Two tools for checking finitely many cases: if the hypotheses bound `m`, say `hm : m < 3`,
-then `interval_cases m` splits the goal into one case for each possible value (`m = 0, 1, 2`).
-And `norm_num` can decide whether one specific number divides another.
+With a bound such as `hm : m < 3`, `interval_cases m` makes one goal per value of `m`.
+`norm_num` settles divisibility between specific numbers.
 -/
 
 /-- $7$ is prime. -/
 theorem primes_prime_seven : Nat.Prime 7 := by
-  hint "`Nat.Prime` is abstract. Replace it with a characterisation you can check."
+  hint "Replace the abstract `Nat.Prime` by something you can check."
   hint (hidden := true) "Try `rw [Nat.prime_def_lt]`."
   rw [Nat.prime_def_lt]
   hint "The goal is a conjunction."
-  hint (hidden := true) "Split it with `constructor`. The first half, `2 ≤ 7`, is a numerical
-    fact for `norm_num`."
+  hint (hidden := true) "Try `constructor`. Then `norm_num` proves `2 ≤ 7`."
   constructor
   · norm_num
-  · hint "Introduce `m` and the bound `m < 7`, but leave `m ∣ 7 → m = 1` as the goal."
-    hint (hidden := true) "`intro m hm`."
+  · hint "Introduce `m` and `m < 7`, leaving the implication as the goal."
+    hint (hidden := true) "Try `intro m hm`."
     intro m hm
     hint "Only finitely many values of `m` are possible. Check them all."
-    hint (hidden := true) "`interval_cases m` gives seven cases, such as `2 ∣ 7 → 2 = 1`, each a
-      statement about specific numbers that `norm_num` can settle. `t₁ <;> t₂` runs `t₂` on
-      every goal `t₁` produces."
+    hint (hidden := true) "`t₁ <;> t₂` runs `t₂` on every goal `t₁` makes."
     hint (hidden := true) "Try `interval_cases m <;> norm_num`."
     interval_cases m <;> norm_num
 
 /-!
 # Conclusion
 
-`t₁ <;> t₂` runs `t₂` on every goal produced by `t₁`. Here: for `m = 1` the goal `1 = 1` is
-trivial, and in every other case the hypothesis (`0 ∣ 7`, `2 ∣ 7`, …) is false, so the
-implication holds.
-
-Another characterisation is `Nat.prime_def : Nat.Prime p ↔ 2 ≤ p ∧ ∀ m, m ∣ p → m = 1 ∨ m = p`.
+For `m = 1` the goal `1 = 1` is trivial. For every other `m` the hypothesis, such as
+`2 ∣ 7`, is false, so the implication holds.
 -/

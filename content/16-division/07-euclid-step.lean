@@ -42,47 +42,40 @@ blocked_theorems: Nat.gcd_mul_left_add_left Nat.gcd_mul_right_add_left Nat.gcd_a
 
 # Intro
 
-The **Euclidean algorithm** rests on one observation: if `a' = b * q + a`, then `a'` and `b`
-have exactly the same common divisors as `a` and `b`. Hence `gcd(b * q + a, b) = gcd(a, b)`,
-and we can keep replacing the bigger number by its remainder until a zero appears.
+The *Euclidean algorithm* rests on one fact. The pair `b * q + a`, `b` has the same common
+divisors as `a`, `b`, so the gcds agree. Keep replacing the larger number by its remainder until a
+zero appears. A new tool:
 
-You'll need:
+```
+Nat.dvd_add_right (h : k ∣ m) : k ∣ m + n ↔ k ∣ n
+```
 
-- `Nat.dvd_add_right (h : k ∣ m) : k ∣ m + n ↔ k ∣ n`: once `k` divides `m`, it divides
-  `m + n` exactly when it divides `n`.
-
-Use `(Nat.dvd_add_right h).mp` and `.mpr` to go each way.
+Use `.mp` and `.mpr` to go each way.
 -/
 
 /-- $\gcd(bq + a, b) = \gcd(a, b)$. -/
 theorem division_euclid_step (a b q : ℕ) : Nat.gcd (b * q + a) b = Nat.gcd a b := by
-  hint "This is an equation between two gcds. You have seen how to prove those."
-  hint (hidden := true) "Show each side divides the other, and that a number divides a gcd by
-    showing it divides both arguments."
+  hint "An equation between two gcds. You have proved one before."
+  hint (hidden := true) "Antisymmetry, then `Nat.dvd_gcd` in each part."
   hint (hidden := true) "Try `apply dvd_antisymm`, then `apply Nat.dvd_gcd` in each part."
   apply dvd_antisymm
   · apply Nat.dvd_gcd
-    · hint "Let `d = Nat.gcd (b * q + a) b`. What do you know `d` divides?"
-      hint (hidden := true) "You know `d ∣ b * q + a` and `d ∣ b`; the second gives `d ∣ b * q`,
-        and then `Nat.dvd_add_right` strips off `b * q`."
-      hint (hidden := true) "`have h : Nat.gcd (b * q + a) b ∣ b * q := (Nat.gcd_dvd_right _ _).mul_right q`,
-      then `exact (Nat.dvd_add_right h).mp (Nat.gcd_dvd_left _ _)`."
+    · hint "Call this gcd `d`. What do you know `d` divides?"
+      hint (hidden := true) "`d ∣ b` gives `d ∣ b * q`. Then strip off `b * q`."
+      hint (hidden := true) "Try `have h : Nat.gcd (b * q + a) b ∣ b * q := (Nat.gcd_dvd_right _ _).mul_right q`, then `exact (Nat.dvd_add_right h).mp (Nat.gcd_dvd_left _ _)`."
       have h : Nat.gcd (b * q + a) b ∣ b * q := (Nat.gcd_dvd_right _ _).mul_right q
       exact (Nat.dvd_add_right h).mp (Nat.gcd_dvd_left _ _)
     · exact Nat.gcd_dvd_right _ _
   · apply Nat.dvd_gcd
-    · hint "Now go the other way. What do you know `Nat.gcd a b` divides?"
-      hint (hidden := true) "`Nat.gcd a b` divides `b * q` and `a`, so it divides the sum."
-      hint (hidden := true) "`exact dvd_add ((Nat.gcd_dvd_right a b).mul_right q) (Nat.gcd_dvd_left a b)`."
+    · hint "Now the other way. What does `Nat.gcd a b` divide?"
+      hint (hidden := true) "It divides `b * q` and `a`, so their sum."
+      hint (hidden := true) "Try `exact dvd_add ((Nat.gcd_dvd_right a b).mul_right q) (Nat.gcd_dvd_left a b)`."
       exact dvd_add ((Nat.gcd_dvd_right a b).mul_right q) (Nat.gcd_dvd_left a b)
     · exact Nat.gcd_dvd_right a b
 
 /-!
 # Conclusion
 
-With `q` the quotient, this says `gcd(a, b) = gcd(r, b)` where `r` is the remainder of `a`
-on division by `b`. Lean's own definition of `Nat.gcd` is exactly this recursion:
-`Nat.gcd_rec m n : Nat.gcd m n = Nat.gcd (n % m) m`.
-
-For example `gcd(252, 198) = gcd(54, 198) = gcd(36, 54) = gcd(18, 36) = gcd(0, 18) = 18`.
+Lean defines `Nat.gcd` by exactly this step (`Nat.gcd_rec`). For example
+`gcd(252, 198) = gcd(54, 198) = gcd(36, 54) = gcd(18, 36) = gcd(0, 18) = 18`.
 -/

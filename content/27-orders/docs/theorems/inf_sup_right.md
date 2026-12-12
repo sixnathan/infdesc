@@ -1,1 +1,6 @@
-Distributivity: `(a ⊔ b) ⊓ c = a ⊓ c ⊔ b ⊓ c` (in a distributive lattice).
+Distributivity, in a distributive lattice.
+
+## Usage
+```
+inf_sup_right : (a ⊔ b) ⊓ c = a ⊓ c ⊔ b ⊓ c
+```

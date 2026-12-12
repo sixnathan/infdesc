@@ -39,11 +39,8 @@ title: Too many pigeons
 
 # Intro
 
-The **pigeonhole principle**: if you put more than `n` pigeons into `n` holes, some hole gets two
-pigeons. In the language of functions: there is no injection from a bigger finite set into a
-smaller one.
-
-Here you have five pigeons, `Fin 5`, and four holes, `Fin 4`. Show that `f` is not injective.
+The *pigeonhole principle*: put more than `n` pigeons into `n` holes, and some hole gets two. In
+terms of functions, no injection goes from a bigger finite set into a smaller one.
 -/
 
 /-- No function $[5] \to [4]$ is injective. -/
@@ -57,14 +54,13 @@ theorem finite_sets_pigeonhole (f : Fin 5 → Fin 4) : ¬ Function.Injective f :
   hint (hidden := true) "Try `have h := Fintype.card_le_of_injective f hf`."
   have h := Fintype.card_le_of_injective f hf
   hint "Turn the sizes in `h` into numbers."
-  hint (hidden := true) "Rewrite with `Fintype.card_fin` twice; then `h` says `5 ≤ 4`."
-  hint (hidden := true) "Try `rw [Fintype.card_fin, Fintype.card_fin] at h`, then `omega` (or
-    `norm_num at h`)."
+  hint (hidden := true) "Rewrite twice with `Fintype.card_fin`, so `h : 5 ≤ 4`."
+  hint (hidden := true) "Try `rw [Fintype.card_fin, Fintype.card_fin] at h`, then `omega`."
   rw [Fintype.card_fin, Fintype.card_fin] at h
   omega
 
 /-!
 # Conclusion
 
-You did not need to know anything about `f` itself: counting alone rules out injectivity.
+The proof never looked at `f`. Counting alone rules out injectivity.
 -/

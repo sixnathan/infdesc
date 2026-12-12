@@ -41,8 +41,8 @@ blocked_theorems: not_forall_of_exists_not Classical.not_forall
 
 # Intro
 
-**Strategy (proof by counterexample).** To show that `∀ x, P x` is false, it is enough to
-find one `x` for which `P x` fails.
+**Strategy (proof by counterexample).** To show that $\forall x, P(x)$ is false, it is enough
+to find one $x$ for which $P(x)$ fails.
 -/
 
 variable (α : Type) (P : α → Prop)
@@ -54,16 +54,16 @@ theorem quantifiers_not_forall (h : ∃ x, ¬ P x) : ¬ ∀ x, P x := by
   hint (hidden := true) "Try `intro hall`."
   intro hall
   hint "What does `h` give you?"
-  hint (hidden := true) "Name the counterexample: try `obtain ⟨x, hx⟩ := h`."
+  hint (hidden := true) "Name the counterexample. Try `obtain ⟨x, hx⟩ := h`."
   obtain ⟨x, hx⟩ := h
   hint "Which of your facts contradict each other?"
-  hint (hidden := true) "`hall x : P x` and `hx : ¬ P x`."
+  hint (hidden := true) "`hall x` and `hx` contradict each other."
   hint (hidden := true) "Try `exact hx (hall x)`."
   exact hx (hall x)
 
 /-!
 # Conclusion
 
-The converse, from `¬ ∀ x, P x` to `∃ x, ¬ P x`, is also true but needs proof by
-contradiction. That is the boss of this world.
+The converse, from `¬ ∀ x, P x` to `∃ x, ¬ P x`, is true too, but needs proof by
+contradiction. It is this world's boss.
 -/

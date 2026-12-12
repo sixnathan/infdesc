@@ -40,11 +40,10 @@ disabled_tactics: decide omega
 
 # Intro
 
-Induction can prove divisibility facts too. **Claim.** $3 \mid n^3 + 2n$ for every $n$.
+`a ∣ b` means `b = a * c` for some `c`. Take a hypothesis `a ∣ b` apart with `obtain`, and
+prove a goal `a ∣ b` with `use`.
 
-Recall that `a ∣ b` (type `∣` as `\mid`) means there is a `c` with `b = a * c`. So a
-hypothesis `h : a ∣ b` can be taken apart with `obtain`, and a goal `a ∣ b` proved with
-`use`.
+Type `\mid` for ∣.
 -/
 
 open Nat
@@ -56,16 +55,16 @@ theorem induction_divisibility (n : ℕ) : 3 ∣ n ^ 3 + 2 * n := by
   induction n with
   | zero =>
     hint "`0 ^ 3 + 2 * 0` is `0`."
-    hint (hidden := true) "`3 ∣ 0`, and `norm_num` can check this."
+    hint (hidden := true) "`3 ∣ 0`, and `norm_num` can check it."
     hint (hidden := true) "Try `norm_num`."
     norm_num
   | succ k ih =>
     hint "What does `ih` give you?"
-    hint (hidden := true) "`ih : 3 ∣ k ^ 3 + 2 * k` gives a `c` with `k ^ 3 + 2 * k = 3 * c`."
+    hint (hidden := true) "A `c` with `k ^ 3 + 2 * k = 3 * c`."
     hint (hidden := true) "Try `obtain ⟨c, hc⟩ := ih`."
     obtain ⟨c, hc⟩ := ih
-    hint "Which multiple of `3` is `(k + 1) ^ 3 + 2 * (k + 1)`? Expand it and compare with `hc`."
-    hint (hidden := true) "`(k + 1) ^ 3 + 2 * (k + 1) = (k ^ 3 + 2 * k) + 3 * (k ^ 2 + k + 1)`."
+    hint "Which multiple of `3` is the new expression? Compare with `hc`."
+    hint (hidden := true) "It is `(k ^ 3 + 2 * k) + 3 * (k ^ 2 + k + 1)`."
     hint (hidden := true) "Try `use c + k ^ 2 + k + 1`."
     use c + k ^ 2 + k + 1
     hint "How does the goal follow from `hc`?"
@@ -76,6 +75,5 @@ theorem induction_divisibility (n : ℕ) : 3 ∣ n ^ 3 + 2 * n := by
 /-!
 # Conclusion
 
-`linarith` can use hypotheses containing powers and products: it treats each different
-monomial, like `k ^ 3` or `k * c`, as a separate unknown.
+`linarith` treats each monomial, like `k ^ 3` or `k * c`, as a separate unknown, so it can use hypotheses with powers and products.
 -/

@@ -1,3 +1,8 @@
-`ZMod.unitOfCoprime a h : (ZMod n)ˣ`: the class of a natural number `a` coprime to `n` (`h : Nat.Coprime a n`), as a unit of `ZMod n`.
+The class of a natural number `a` coprime to `n`, as a unit of `ZMod n`.
 
-Its value is `a`: `ZMod.coe_unitOfCoprime a h : (ZMod.unitOfCoprime a h : ZMod n) = a`.
+## Usage
+
+```
+ZMod.unitOfCoprime a h : (ZMod n)ˣ       -- h : Nat.Coprime a n
+ZMod.coe_unitOfCoprime a h : (ZMod.unitOfCoprime a h : ZMod n) = a
+```

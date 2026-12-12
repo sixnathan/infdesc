@@ -39,8 +39,8 @@ title: Symmetric and antisymmetric
 
 # Intro
 
-Symmetric and antisymmetric sound like opposites, but a relation can be both. Equality is.
-In fact such a relation can only relate an element to itself.
+Symmetric and antisymmetric sound like opposites, but equality is both. Such a relation only
+relates an element to itself.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -62,13 +62,12 @@ def IsIrreflexive {α : Type*} (R : α → α → Prop) : Prop := ∀ x, ¬ R x 
 theorem relations_symm_antisymm {X : Type*} (R : X → X → Prop) (hs : IsSymmetric R)
     (ha : IsAntisymmetric R) (x y : X) (h : R x y) : x = y := by
   hint "Which hypothesis can conclude `x = y`?"
-  hint (hidden := true) "Antisymmetry needs `R x y` and `R y x`. You have the first; symmetry
-    gives the second."
+  hint (hidden := true) "Antisymmetry also needs `R y x`. Symmetry gives it."
   hint (hidden := true) "Try `exact ha x y h (hs x y h)`."
   exact ha x y h (hs x y h)
 
 /-!
 # Conclusion
 
-So the symmetric antisymmetric relations are exactly those contained in equality.
+So the relations that are both are exactly those contained in equality.
 -/

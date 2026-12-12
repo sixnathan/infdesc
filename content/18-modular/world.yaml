@@ -6,12 +6,7 @@ recommends: [equivalence-relations]
 useful: [{id: finite-sets, reason: "not in the book's Preface table, but Definition 7.3.26 (the totient) and the proof of Euler's theorem (Theorem 7.3.32) count and multiply the elements of finite sets, from Section 6.1"}]
 imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Nat.Choose.Dvd, Mathlib.Data.Nat.Totient, Mathlib.Algebra.Field.ZMod]
 intro: |
-  Clock arithmetic: two integers are **congruent modulo `n`**, written `a ≡ b [ZMOD n]`, when
-  `n` divides their difference. Congruence is an equivalence relation that respects `+`, `×`
-  and powers, so you can compute with remainders instead of huge numbers.
-
-  In this world you will find last digits of enormous powers, justify the divisibility test
-  for `9`, build inverses modulo `n` from Bézout, meet `ZMod n` (the integers modulo `n` as a
-  number system of their own), prove **Fermat's little theorem** from the binomial theorem,
-  generalise it to **Euler's theorem** with the totient function, prove **Wilson's theorem**
-  in both directions, and finish with the **Chinese remainder theorem**.
+  Two integers are *congruent modulo `n`*, written `a ≡ b [ZMOD n]`, when `n` divides their
+  difference. Congruence respects `+`, `×` and powers, so remainders can stand in for huge
+  numbers. Fermat's, Euler's and Wilson's theorems follow, and the boss is the Chinese
+  remainder theorem.

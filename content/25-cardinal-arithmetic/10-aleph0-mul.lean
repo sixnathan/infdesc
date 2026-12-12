@@ -42,21 +42,23 @@ blocked_theorems: Cardinal.mk_eq_aleph0 Cardinal.mk_denumerable
 
 # Intro
 
-You showed in the countable world that `ℕ × ℕ` is countable. In cardinal language:
+The countable world showed that `ℕ × ℕ` is countable. In cardinal language:
 
-    Cardinal.aleph0_mul_aleph0 : ℵ₀ * ℵ₀ = ℵ₀
+```
+Cardinal.aleph0_mul_aleph0 : ℵ₀ * ℵ₀ = ℵ₀
+```
 -/
 
 open Cardinal
 
 /-- $|\mathbb{N} \times \mathbb{N}| = |\mathbb{N}|$. -/
 theorem cardinal_arithmetic_aleph0_mul : #(ℕ × ℕ) = #ℕ := by
-  hint "Rewrite the product as a multiplication of cardinals, then replace `#ℕ` by `ℵ₀`."
-  hint (hidden := true) "`rw [← Cardinal.mul_def, Cardinal.mk_nat, Cardinal.aleph0_mul_aleph0]`."
+  hint "Rewrite the product as a multiplication, then `#ℕ` as `ℵ₀`."
+  hint (hidden := true) "Try `rw [← Cardinal.mul_def, Cardinal.mk_nat, Cardinal.aleph0_mul_aleph0]`."
   rw [← Cardinal.mul_def, Cardinal.mk_nat, Cardinal.aleph0_mul_aleph0]
 
 /-!
 # Conclusion
 
-`rw [Cardinal.mk_nat]` rewrote *every* `#ℕ`, including the one on the right-hand side.
+`rw [Cardinal.mk_nat]` rewrote every `#ℕ`, the one on the right included.
 -/

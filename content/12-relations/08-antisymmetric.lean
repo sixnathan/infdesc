@@ -42,15 +42,16 @@ disabled_tactics: decide omega simp
 
 # Intro
 
-A relation is **antisymmetric** if two different elements are never related both ways:
+**Definition.** `R` is *antisymmetric* if different elements are never related both ways:
 
-    IsAntisymmetric R  :=  ∀ x y, R x y → R y x → x = y
+```
+IsAntisymmetric R := ∀ x y, R x y → R y x → x = y
+```
 
-`≤` and `⊆` are antisymmetric. Divisibility on `ℕ` is too:
+`≤` and `⊆` are antisymmetric, and so is `∣` on `ℕ`:
+`Nat.dvd_antisymm : m ∣ n → n ∣ m → m = n`.
 
-    Nat.dvd_antisymm : m ∣ n → n ∣ m → m = n
-
-(On `ℤ` it fails: `2 ∣ -2` and `-2 ∣ 2`.)
+> On `ℤ` it fails: `2 ∣ -2` and `-2 ∣ 2`.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -70,7 +71,7 @@ theorem relations_antisymmetric : IsAntisymmetric (fun a b : ℕ => a ∣ b) := 
   hint "Unfold what antisymmetry asks for."
   hint (hidden := true) "Try `intro a b hab hba`."
   intro a b hab hba
-  hint "There's a new theorem in your inventory for exactly this."
+  hint "A new theorem in your inventory does exactly this."
   hint (hidden := true) "`Nat.dvd_antisymm` turns `m ∣ n` and `n ∣ m` into `m = n`."
   hint (hidden := true) "Try `exact Nat.dvd_antisymm hab hba`."
   exact Nat.dvd_antisymm hab hba
@@ -78,6 +79,5 @@ theorem relations_antisymmetric : IsAntisymmetric (fun a b : ℕ => a ∣ b) := 
 /-!
 # Conclusion
 
-Reflexive, antisymmetric and transitive together make a **partial order**. Divisibility on
-`ℕ` is one, and the Orders world studies them in general.
+Reflexive, antisymmetric and transitive together make a *partial order*, like `∣` on `ℕ`. The Orders world studies them.
 -/

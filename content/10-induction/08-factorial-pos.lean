@@ -42,18 +42,11 @@ disabled_tactics: positivity decide
 
 # Intro
 
-The **factorial** is defined by recursion:
+**Definition.** The *factorial*: $0! = 1$ and $(n+1)! = (n+1) \cdot n!$. In Lean `n !`, with a
+space before `!`, is `Nat.factorial n`. The equations are `factorial_zero` and `factorial_succ`.
 
-$$0! = 1, \qquad (n+1)! = (n+1) \cdot n!.$$
-
-In Lean, `n !` (with a space before `!`) is `Nat.factorial n`, and the two equations are
-`Nat.factorial_zero` and `Nat.factorial_succ`.
-
-The statement says every factorial is positive. Also new:
-
-    Nat.mul_pos : 0 < m → 0 < n → 0 < m * n
-
-On a goal `0 < a * b`, `apply Nat.mul_pos` leaves two goals, one for each factor.
+`Nat.mul_pos` says a product of two positive numbers is positive: `apply` it to split
+`0 < a * b` into `0 < a` and `0 < b`.
 -/
 
 open Nat
@@ -65,7 +58,7 @@ theorem induction_factorial_pos (n : ℕ) : 0 < n ! := by
   induction n with
   | zero =>
     hint "What is `0 !`?"
-    hint (hidden := true) "Rewrite with `factorial_zero`, then it's `0 < 1`."
+    hint (hidden := true) "After `factorial_zero`, the goal is `0 < 1`."
     hint (hidden := true) "Try `rw [factorial_zero]` and then `norm_num`."
     rw [factorial_zero]
     norm_num
@@ -74,11 +67,11 @@ theorem induction_factorial_pos (n : ℕ) : 0 < n ! := by
     hint (hidden := true) "Try `rw [factorial_succ]`."
     rw [factorial_succ]
     hint "The goal is about a product. When is a product positive?"
-    hint (hidden := true) "A product of positive numbers is positive: `Nat.mul_pos`."
+    hint (hidden := true) "When both factors are: `Nat.mul_pos`."
     hint (hidden := true) "Try `apply Nat.mul_pos`."
     apply Nat.mul_pos
     · hint "`0 < k + 1` holds for every natural `k`."
-      hint (hidden := true) "Try `omega` or `linarith`."
+      hint (hidden := true) "Try `omega`."
       omega
     · hint "You have this already."
       hint (hidden := true) "Try `exact ih`."
@@ -87,6 +80,5 @@ theorem induction_factorial_pos (n : ℕ) : 0 < n ! := by
 /-!
 # Conclusion
 
-`positivity` would have proved this in one step: it knows that factorials are positive.
-Behind the scenes it relies on a proof like yours.
+`positivity` proves this in one step. It knows factorials are positive because of a proof like yours.
 -/

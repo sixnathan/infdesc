@@ -41,10 +41,10 @@ disabled_tactics: field_simp
 
 # Intro
 
-**Bayes's theorem** turns a conditional probability around:
+*Bayes's theorem* turns a conditional probability around:
 $$\mathbb{P}[A \mid B] = \frac{\mathbb{P}[B \mid A]\,\mathbb{P}[A]}{\mathbb{P}[B]}.$$
-It is how evidence updates beliefs: from "how likely is a positive test if you are ill" to "how
-likely are you ill given a positive test".
+It is how evidence updates belief: from “how likely is a positive test if you are ill” to “how
+likely are you ill after a positive test”.
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -147,20 +147,19 @@ lemma condProb_mul {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (
   unfold condProb
   rw [div_mul_cancel₀ _ h]
 
-/-- Bayes's theorem. -/
+/-- Bayes's theorem: if $\mathbb{P}[A] \ne 0$ then $\mathbb{P}[A \mid B] = \mathbb{P}[B \mid A]\,\mathbb{P}[A] / \mathbb{P}[B]$. -/
 theorem probability_bayes {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (hA : prob A ≠ 0) :
     condProb A B = condProb B A * prob A / prob B := by
   hint "Look inside `condProb`."
-  hint (hidden := true) "`unfold condProb`"
+  hint (hidden := true) "Try `unfold condProb`."
   unfold condProb
-  hint "What does the numerator on the right simplify to? Compare it with the left."
-  hint (hidden := true) "Cancel `prob A` with `div_mul_cancel₀`, then swap the intersection with
-  `Finset.inter_comm`."
+  hint "Simplify the numerator on the right. Compare it with the left."
+  hint (hidden := true) "Cancel `prob A`, then flip the intersection."
   hint (hidden := true) "Try `rw [div_mul_cancel₀ _ {hA}, Finset.inter_comm]`."
   rw [div_mul_cancel₀ _ hA, Finset.inter_comm]
 
 /-!
 # Conclusion
 
-Notice that we never needed $\mathbb{P}[B] \ne 0$: when it is $0$ both sides are $0$.
+No hypothesis $\mathbb{P}[B] \ne 0$ was needed: if it is $0$, both sides are $0$.
 -/

@@ -1,1 +1,6 @@
-`List.prod_nil : [].prod = 1`: the empty product is `1`.
+The empty product is `1`.
+
+## Usage
+```
+List.prod_nil : [].prod = 1
+```

@@ -42,17 +42,16 @@ blocked_theorems: Quotient.eq Quotient.eq'' Quotient.eq_iff_equiv
 
 # Intro
 
-The **quotient** of `X` by an equivalence relation is the set of its equivalence classes.
-Lean has it built in. Its equivalence relations come packaged as a `Setoid X` (a relation
-written `a ≈ b`, together with a proof that it is an equivalence), and the quotient is
-`Quotient s`. The class of `a` is written `⟦a⟧` (type `\[[` and `\]]`).
+**Definition.** Lean packages an equivalence relation as a `Setoid X`, written `a ≈ b`. The
+*quotient* `Quotient s` is the set of classes, and `⟦a⟧` is the class of `a`. The two levels
+about `cls` become
 
-The key facts say that the classes of `a` and `b` are equal exactly when `a ≈ b`:
+```
+Quotient.sound : a ≈ b → ⟦a⟧ = ⟦b⟧
+Quotient.exact : ⟦a⟧ = ⟦b⟧ → a ≈ b
+```
 
-    Quotient.sound : a ≈ b → ⟦a⟧ = ⟦b⟧
-    Quotient.exact : ⟦a⟧ = ⟦b⟧ → a ≈ b
-
-These are the quotient versions of the two levels about `cls`.
+Type `\[[` `\]]` for ⟦ ⟧.
 -/
 
 /-- In the quotient, $[a] = [b]$ if and only if $a \approx b$. -/
@@ -73,6 +72,5 @@ theorem eqrel_quotient_eq {X : Type*} (s : Setoid X) (a b : X) :
 /-!
 # Conclusion
 
-In the quotient, equivalent elements have literally become equal. That is how `ZMod n` makes
-`7 = 1` true in `ZMod 3`.
+In the quotient, equivalent elements have become equal. That is how `7 = 1` holds in `ZMod 3`.
 -/

@@ -39,8 +39,8 @@ title: Non-negative terms
 
 # Intro
 
-If every term is non-negative, then adding a term can only make the partial sum bigger:
-$s_n \le s_{n+1}$. The partial sums form an **increasing** sequence.
+With non-negative terms, each new term can only raise the partial sum: $s_n \le s_{n+1}$. The
+partial sums are *increasing*.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -52,19 +52,18 @@ def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a 
 theorem series_increasing (a : ℕ → ℝ) (h : ∀ k, 0 ≤ a k) (n : ℕ) :
     partialSum a n ≤ partialSum a (n + 1) := by
   hint "How does `partialSum a (n + 1)` relate to `partialSum a n`?"
-  hint (hidden := true) "It is `a n + partialSum a n`, as in the level *One more term*."
-  hint (hidden := true) "`unfold partialSum` and `rw [Finset.sum_range_succ_comm]`."
+  hint (hidden := true) "It is `a n + partialSum a n`, as in *One more term*."
+  hint (hidden := true) "Try `unfold partialSum` and `rw [Finset.sum_range_succ_comm]`."
   unfold partialSum
   rw [Finset.sum_range_succ_comm]
   hint "Which fact about `a n` makes the goal true?"
-  hint (hidden := true) "You need `0 ≤ a n`: `have := {h} n`."
+  hint (hidden := true) "Try `have := {h} n`."
   have := h n
-  hint (hidden := true) "`linarith`"
+  hint (hidden := true) "Try `linarith`."
   linarith
 
 /-!
 # Conclusion
 
-Increasing sequences are special: as you will see at the end of this world, such a sequence
-converges as soon as it is bounded above.
+Increasing sequences are special: one that is bounded above always converges.
 -/

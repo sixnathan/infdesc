@@ -42,15 +42,14 @@ disabled_tactics: decide omega simp
 
 # Intro
 
-A relation is **symmetric** if it works both ways:
+**Definition.** `R` is *symmetric* if it works both ways:
 
-    IsSymmetric R  :=  ∀ x y, R x y → R y x
+```
+IsSymmetric R := ∀ x y, R x y → R y x
+```
 
-Equality and "is a sibling of" are symmetric; `≤` and `∣` are not.
-
-Consider the relation "`a + b` is even" on `ℤ`, written `2 ∣ a + b`.
-
-New in your inventory: `add_comm x y : x + y = y + x`.
+`=` and “is a sibling of” are symmetric; `≤` and `∣` are not. Here the relation is “`a + b` is
+even”, written `2 ∣ a + b`. New: `add_comm x y : x + y = y + x`.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -64,8 +63,8 @@ theorem relations_symmetric : IsSymmetric (fun a b : ℤ => 2 ∣ a + b) := by
   hint "Unfold what symmetry asks for."
   hint (hidden := true) "Try `intro a b h`."
   intro a b h
-  hint "The goal is `2 ∣ b + a` and `h : 2 ∣ a + b`. How do they differ?"
-  hint (hidden := true) "Swap the sum in the goal using `add_comm`."
+  hint "How do the goal and `h` differ?"
+  hint (hidden := true) "Swap the sum in the goal with `add_comm`."
   hint (hidden := true) "Try `rw [add_comm]`."
   rw [add_comm]
   hint "The goal now matches a hypothesis."
@@ -75,6 +74,5 @@ theorem relations_symmetric : IsSymmetric (fun a b : ℤ => 2 ∣ a + b) := by
 /-!
 # Conclusion
 
-Symmetry means you can swap the roles of `x` and `y`. Its graph, drawn as a set of points
-`(x, y)`, is symmetric about the diagonal line `y = x`.
+Drawn as points `(x, y)`, a symmetric relation is a mirror image of itself in the line `y = x`.
 -/

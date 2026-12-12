@@ -1,5 +1,11 @@
-Antisymmetry: `a ≤ b → b ≤ a → a = b`.
+Antisymmetry: to prove `a = b`, prove `a ≤ b` and `b ≤ a`.
 
-To prove `a = b` in a partial order, `apply LE.le.antisymm` and prove both inequalities. With
-dot notation, `h1.antisymm h2 : a = b` when `h1 : a ≤ b` and `h2 : b ≤ a`. (Mathlib has the same
-fact as `le_antisymm`.)
+## Usage
+```
+LE.le.antisymm : a ≤ b → b ≤ a → a = b
+apply LE.le.antisymm   -- two inequalities to prove
+h1.antisymm h2         -- dot notation
+```
+
+## Notes
+- Mathlib also calls it `le_antisymm`.

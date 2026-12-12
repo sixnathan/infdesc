@@ -41,13 +41,13 @@ disabled_tactics: simp norm_num field_simp
 
 # Intro
 
-The **impossible event** $\varnothing$ contains no outcomes. Its probability is $0/|\Omega| = 0$.
+The *impossible event* $\varnothing$ has no outcomes, so $\mathbb{P}[\varnothing] = 0 / |\Omega| = 0$.
 
-Tools:
+```
+push_cast
+```
 
-* `Finset.card_empty : (∅ : Finset α).card = 0`;
-* `push_cast` turns the cast `((0 : ℕ) : ℚ)` into the rational number `0`;
-* `zero_div : 0 / a = 0`.
+turns a cast such as `((0 : ℕ) : ℚ)` into the rational number `0`.
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -64,19 +64,19 @@ lemma prob_univ {Ω : Type} [Fintype Ω] [Nonempty Ω] : prob (Finset.univ : Fin
 /-- The impossible event has probability $0$. -/
 theorem probability_impossible_event {Ω : Type} [Fintype Ω] : prob (∅ : Finset Ω) = 0 := by
   hint "Look inside `prob`, then count."
-  hint (hidden := true) "Unfold `prob`, then count the empty set with `Finset.card_empty`."
-  hint (hidden := true) "Try `unfold prob` and then `rw [Finset.card_empty]`."
+  hint (hidden := true) "Unfold `prob`, then use `Finset.card_empty`."
+  hint (hidden := true) "Try `unfold prob`, then `rw [Finset.card_empty]`."
   unfold prob
   rw [Finset.card_empty]
-  hint "The numerator is `↑0`, a natural number zero viewed in `ℚ`. Simplify the cast."
-  hint (hidden := true) "`push_cast`"
+  hint "The numerator `↑0` is a natural number cast to `ℚ`."
+  hint (hidden := true) "Try `push_cast`."
   push_cast
   hint "What is `0` divided by anything?"
-  hint (hidden := true) "Finish with `rw [zero_div]`."
+  hint (hidden := true) "Try `rw [zero_div]`."
   rw [zero_div]
 
 /-!
 # Conclusion
 
-Note that this did not need $\Omega$ to be nonempty: $0 / 0 = 0$ in Lean, by convention.
+This needs no `[Nonempty Ω]`: in Lean, $0 / 0 = 0$.
 -/

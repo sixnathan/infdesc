@@ -40,14 +40,12 @@ new_theorems: pow_succ
 
 # Intro
 
-$1 + 2 + 4 + \dots + 2^{n-1} = 2^n - 1$. Subtraction in `ℕ` is truncated (`2 - 5 = 0`), so
-we avoid it and prove
+Subtraction in `ℕ` is truncated (`2 - 5 = 0`), so $1 + 2 + \dots + 2^{n-1} = 2^n - 1$ is stated
+with the $1$ moved across. New theorem:
 
-$$\sum_{i=0}^{n-1} 2^i + 1 = 2^n.$$
-
-New theorem:
-
-    pow_succ a n : a ^ (n + 1) = a ^ n * a
+```
+pow_succ a n : a ^ (n + 1) = a ^ n * a
+```
 -/
 
 /-- `sumBelow f n` is `f 0 + f 1 + ⋯ + f (n - 1)`, defined by recursion on `n`. -/
@@ -73,20 +71,16 @@ theorem induction_geometric (n : ℕ) : sumBelow (fun i => 2 ^ i) n + 1 = 2 ^ n 
     ring
   | succ k ih =>
     hint "Unfold both sides of the goal one step."
-    hint (hidden := true) "Peel off the last term with `sumBelow_succ`, and rewrite
-      `2 ^ (k + 1)` with `pow_succ`."
+    hint (hidden := true) "`sumBelow_succ` on the left, `pow_succ` on the right."
     hint (hidden := true) "Try `rw [sumBelow_succ, pow_succ]`."
     rw [sumBelow_succ, pow_succ]
-    hint "`ih : sumBelow (fun i => 2 ^ i) k + 1 = 2 ^ k` isn't literally inside the goal, so
-      `rw [ih]` won't work. Can the goal still follow from it?"
-    hint (hidden := true) "The goal follows from `ih` by linear arithmetic, treating
-      `sumBelow …` and `2 ^ k` as unknowns."
+    hint "`rw [ih]` finds no match. Can the goal still follow from `ih`?"
+    hint (hidden := true) "Linearly, treating `sumBelow …` and `2 ^ k` as unknowns."
     hint (hidden := true) "Try `linarith`."
     linarith
 
 /-!
 # Conclusion
 
-A doubling argument in one line: the sum so far is one less than $2^k$, and adding $2^k$
-gives one less than $2^{k+1}$.
+A doubling argument: the sum so far is one less than $2^k$, and adding $2^k$ gives one less than $2^{k+1}$.
 -/

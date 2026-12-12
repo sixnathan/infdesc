@@ -40,11 +40,14 @@ disabled_tactics: omega decide norm_num linarith nlinarith positivity simp unfol
 
 # Intro
 
-The definition of `plus` tells us at once that `plus m 0 = m`: adding zero **on the right**
-does nothing. But what about adding zero on the left, `plus 0 n`? The definition recurses on
-the *second* argument, so neither equation applies to `plus 0 n` directly.
+`plus` recurses on its *second* argument, so adding zero on the right is free. Adding zero on
+the left is not.
 
-You can put several rewrites in one `rw [a, b, c]`; they are done from left to right.
+```
+rw [h₁, h₂]
+```
+
+does several rewrites in one step, from left to right.
 -/
 
 /-- Addition built from the successor function, by recursion on the second argument:
@@ -61,16 +64,16 @@ open Peano
 
 /-- For every natural number $n$, $0 + n = n$ (for the recursively defined addition). -/
 theorem Peano.zero_plus (n : ℕ) : plus 0 n = n := by
-  hint "Neither equation applies to `plus 0 n` directly. What can you do with `n`?"
+  hint "Neither equation applies to `plus 0 n`. What can you do with `n`?"
   hint (hidden := true) "Use induction on `n`."
   hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint "`plus 0 0 = 0` is an instance of one of the two equations."
+    hint "`plus 0 0 = 0` is an instance of one of the equations."
     hint (hidden := true) "Try `rw [plus_zero]`."
     rw [plus_zero]
   | succ k ih =>
-    hint "The goal is `plus 0 (k + 1) = k + 1`. Which equation applies to the left side?"
+    hint "Which equation applies to the left side?"
     hint (hidden := true) "Unwind the left side with `plus_succ`, then use `ih`."
     hint (hidden := true) "Try `rw [plus_succ, ih]`."
     rw [plus_succ, ih]
@@ -78,9 +81,5 @@ theorem Peano.zero_plus (n : ℕ) : plus 0 n = n := by
 /-!
 # Conclusion
 
-This is your first theorem about `plus` that needed induction. It is now in your inventory as
-`zero_plus`.
-
-The base case was free, and the step was "unwind once, then use the induction hypothesis".
-That pattern will come back again and again.
+The base case was free, and the step was "unwind once, then use the induction hypothesis". Most proofs about `plus` look like this.
 -/

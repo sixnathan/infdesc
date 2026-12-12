@@ -40,7 +40,7 @@ blocked_theorems: Nat.exists_infinite_primes Nat.infinite_setOf_prime Nat.not_bd
 
 # Intro
 
-**Euclid's theorem.** There are infinitely many primes: above every `n` there is a prime.
+**Euclid's theorem.** There are infinitely many primes: above every `n` there is one.
 -/
 
 open scoped Nat
@@ -48,20 +48,17 @@ open scoped Nat
 /-- For every $n$ there is a prime $p > n$. -/
 theorem primes_boss_infinitely_many (n : ℕ) : ∃ p, n < p ∧ Nat.Prime p := by
   hint "Which number has only prime factors bigger than `n`?"
-  hint (hidden := true) "Find a prime factor of `n ! + 1` with `Nat.exists_prime_and_dvd`. For
-    that you need `n ! + 1 ≠ 1`, which follows from `Nat.factorial_pos`."
-  hint (hidden := true) "`have hf := Nat.factorial_pos n`, then
-  `obtain ⟨p, hp, hd⟩ := Nat.exists_prime_and_dvd (show n ! + 1 ≠ 1 by omega)`."
+  hint (hidden := true) "A prime factor of `n ! + 1`. `Nat.factorial_pos` shows `n ! + 1 ≠ 1`."
+  hint (hidden := true) "Try `have hf := Nat.factorial_pos n`, then `obtain ⟨p, hp, hd⟩ := Nat.exists_prime_and_dvd (show n ! + 1 ≠ 1 by omega)`."
   have hf := Nat.factorial_pos n
   obtain ⟨p, hp, hd⟩ := Nat.exists_prime_and_dvd (show n ! + 1 ≠ 1 by omega)
   hint "You have found a prime. Is it the one you want?"
-  hint (hidden := true) "This `p` is the prime you want: `use p`."
+  hint (hidden := true) "It is. Try `use p`."
   use p
   refine ⟨?_, hp⟩
   hint "Why is `p` bigger than `n`? You have seen this argument."
-  hint (hidden := true) "Show `n < p` by contradiction, as in the previous level."
-  hint (hidden := true) "`by_contra hc`, `have hc' : p ≤ n := by omega`, then
-  `have h1 : p ∣ n ! := Nat.dvd_factorial hp.pos hc'`."
+  hint (hidden := true) "By contradiction, as in the last level."
+  hint (hidden := true) "Try `by_contra hc`, `have hc' : p ≤ n := by omega`, then `have h1 : p ∣ n ! := Nat.dvd_factorial hp.pos hc'`."
   by_contra hc
   have hc' : p ≤ n := by omega
   have h1 : p ∣ n ! := Nat.dvd_factorial hp.pos hc'
@@ -73,9 +70,6 @@ theorem primes_boss_infinitely_many (n : ℕ) : ∃ p, n < p ∧ Nat.Prime p := 
 /-!
 # Conclusion
 
-You have formalised one of the oldest proofs in mathematics, more than two thousand years
-old.
-
-The primes keep going forever, but they thin out: the Prime Number Theorem says that about
-`n / ln n` of the numbers up to `n` are prime. Next up: arithmetic modulo `n`.
+The primes never run out, but they thin out. The Prime Number Theorem says that about
+`n / ln n` of the numbers up to `n` are prime.
 -/

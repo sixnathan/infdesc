@@ -42,23 +42,22 @@ disabled_tactics: simp
 
 # Intro
 
-Composition is associative: `(h ∘ g) ∘ f` and `h ∘ (g ∘ f)` are the same function.
+Composition is *associative*: it doesn't matter where the brackets go.
 -/
 
 /-- $(h \circ g) \circ f = h \circ (g \circ f)$. -/
 theorem functions_comp_assoc {W X Y Z : Type} (f : W → X) (g : X → Y) (h : Y → Z) :
     (h ∘ g) ∘ f = h ∘ (g ∘ f) := by
   hint "Two functions are equal. How do you start?"
-  hint (hidden := true) "`funext x`."
+  hint (hidden := true) "Try `funext x`."
   funext x
-  hint "What does each side send `x` to? (`dsimp` will show you.)"
+  hint "What does each side send `x` to? `dsimp` will show you."
   hint (hidden := true) "Both sides are `h (g (f x))` by definition."
-  hint (hidden := true) "`rfl`."
+  hint (hidden := true) "Try `rfl`."
   rfl
 
 /-!
 # Conclusion
 
-So brackets don't matter in long compositions, and Lean writes `h ∘ g ∘ f`, meaning
-`h ∘ (g ∘ f)`. The library calls this `Function.comp_assoc`.
+So Lean writes `h ∘ g ∘ f` without brackets, meaning `h ∘ (g ∘ f)`.
 -/

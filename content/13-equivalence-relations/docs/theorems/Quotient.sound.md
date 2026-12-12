@@ -1,1 +1,7 @@
-`Quotient.sound : a ≈ b → ⟦a⟧ = ⟦b⟧`: equivalent elements have the same class.
+Equivalent elements have the same class.
+
+## Usage
+
+```
+Quotient.sound : a ≈ b → ⟦a⟧ = ⟦b⟧
+```

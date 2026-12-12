@@ -42,22 +42,16 @@ disabled_tactics: rfl decide norm_num omega linarith nlinarith unfold simp
 
 # Intro
 
-The axioms say nothing about addition. We have to *define* it, and the tool for that is
-**recursion**: say what adding `0` does, and say how adding `n + 1` relates to adding `n`.
+**Definition.** The axioms say nothing about addition, so you define it by *recursion* on the
+second argument:
 
-    plus m 0       = m
-    plus m (n + 1) = plus m n + 1
+```
+plus m 0       = m
+plus m (n + 1) = plus m n + 1
+```
 
-Every `plus m n` can be worked out with these two equations, by unwinding `n` back to `0`.
-They are available as theorems:
-
-    plus_zero m   : plus m 0 = m
-    plus_succ m n : plus m (n + 1) = plus m n + 1
-
-(Their full names are `Peano.plus_zero` and `Peano.plus_succ`; the short names work here.)
-
-Let's check that two plus two is four. Lean understands a numeral like `3` as `2 + 1` when a
-rewrite needs it, so `rw [plus_succ]` can rewrite `plus m 3` as `plus m 2 + 1`.
+These equations are the theorems `plus_zero` and `plus_succ`. When a rewrite needs it, Lean
+reads a numeral like `3` as `2 + 1`.
 -/
 
 /-- Addition built from the successor function, by recursion on the second argument:
@@ -79,19 +73,14 @@ theorem peano_plus_compute : plus 2 2 = 4 := by
   hint (hidden := true) "Try `rw [plus_succ]`."
   rw [plus_succ]
   hint "Keep unwinding the second argument."
-  hint (hidden := true) "Try `rw [plus_succ]` again."
+  hint (hidden := true) "Try `rw [plus_succ]`."
   rw [plus_succ]
-  hint "Now the second argument is `0`. Which equation handles that?"
+  hint "The second argument is `0`. Which equation handles that?"
   hint (hidden := true) "Try `rw [plus_zero]`."
   rw [plus_zero]
 
 /-!
 # Conclusion
 
-You may notice that `rw` closed the goal on its own at the end: after the last rewrite the goal
-was `2 + 1 + 1 = 4`, and `rw` always tries `rfl` when it finishes.
-
-Here `+ 1` on the right is "take the successor", so this definition only uses the successor
-function. It is our own addition, built from the axioms; for now we keep it apart from Lean's
-`+`.
+The `+ 1` in the definition is only "take the successor", so `plus` is built from the axioms alone. `rw` closed the goal itself: it tries `rfl` when it finishes.
 -/

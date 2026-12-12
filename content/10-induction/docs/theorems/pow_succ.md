@@ -1,3 +1,7 @@
-`pow_succ a n : a ^ (n + 1) = a ^ n * a`.
+Splits one factor off a power.
 
-Rewrite with it to expose the induction hypothesis about `a ^ n`.
+## Usage
+```
+pow_succ a n : a ^ (n + 1) = a ^ n * a
+```
+Rewrite with it to expose `a ^ n` for the induction hypothesis.

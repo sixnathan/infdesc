@@ -42,24 +42,20 @@ blocked_theorems: Nat.prod_primeFactorsList Nat.prime_of_mem_primeFactorsList
 
 # Intro
 
-**Existence of prime factorisations**: every `n ≥ 1` is a product of primes. (For `n = 1` it is
-the empty product.)
+**Theorem.** Every `n ≥ 1` is a product of primes. For `n = 1` it is the empty product.
 
-We record a factorisation as a *list* of primes `[p₁, p₂, …, pₖ]`, whose product
-`List.prod` is `p₁ * p₂ * ⋯ * pₖ`. The list `p :: l` has first entry `p` followed by `l`.
+A factorisation is a list `[p₁, …, pₖ]` with product `List.prod`, and `p :: l` puts `p` in
+front of `l`. Every number other than `1` has a prime factor:
 
-- `List.prod_nil : [].prod = 1` and `List.prod_cons : (a :: l).prod = a * l.prod`;
-- `List.mem_cons : a ∈ b :: l ↔ a = b ∨ a ∈ l`, and `List.not_mem_nil : a ∉ []`.
-
-- `Nat.exists_prime_and_dvd : n ≠ 1 → ∃ p, Nat.Prime p ∧ p ∣ n`: every number other than `1`
-  has a prime factor. (You proved the case `n ≥ 2` by strong induction in the Strong
-  induction world.)
+```
+Nat.exists_prime_and_dvd : n ≠ 1 → ∃ p, Nat.Prime p ∧ p ∣ n
+```
 -/
 
 /-- Every $n \ge 1$ is a product of a list of primes. -/
 theorem primes_factorisation (n : ℕ) (hn : 1 ≤ n) :
     ∃ l : List ℕ, (∀ p ∈ l, Nat.Prime p) ∧ l.prod = n := by
-  hint "Split off one prime factor of `n`, and factorise what is left, which is smaller."
+  hint "Split off one prime factor of `n` and factorise the smaller rest."
   hint (hidden := true) "That is strong induction on `n`."
   hint (hidden := true) "Try `induction n using Nat.strong_induction_on with | _ n ih => …`."
   induction n using Nat.strong_induction_on with
@@ -69,24 +65,20 @@ theorem primes_factorisation (n : ℕ) (hn : 1 ≤ n) :
     hint (hidden := true) "Try `by_cases h1 : n = 1`."
     by_cases h1 : n = 1
     · hint "Which list of primes has product `1`?"
-      hint (hidden := true) "Use the empty list `[]`."
-      hint (hidden := true) "`use []`, then `constructor`; for the first part `intro p hp` and
-      `exact absurd hp List.not_mem_nil`; for the second `rw [List.prod_nil, h1]`."
+      hint (hidden := true) "The empty list `[]`."
+      hint (hidden := true) "Try `use []` and `constructor`. Then `intro p hp`, `exact absurd hp List.not_mem_nil`, and `rw [List.prod_nil, h1]`."
       use []
       constructor
       · intro p hp
         exact absurd hp List.not_mem_nil
       · rw [List.prod_nil, h1]
     · hint "`n ≠ 1`. What does that give you?"
-      hint (hidden := true) "Pick a prime factor `p` of `n` with `Nat.exists_prime_and_dvd`, and
-        write `n = p * k`."
-      hint (hidden := true) "`obtain ⟨p, hp, k, rfl⟩ := Nat.exists_prime_and_dvd h1`."
+      hint (hidden := true) "A prime factor `p` of `n`, with `n = p * k`."
+      hint (hidden := true) "Try `obtain ⟨p, hp, k, rfl⟩ := Nat.exists_prime_and_dvd h1`."
       obtain ⟨p, hp, k, rfl⟩ := Nat.exists_prime_and_dvd h1
-      hint "You want to factorise `k`. What does the induction hypothesis need?"
-      hint (hidden := true) "To use the induction hypothesis on `k` you need `k < p * k` and
-        `1 ≤ k`."
-      hint (hidden := true) "`have hk : 1 ≤ k := by rcases Nat.eq_zero_or_pos k with rfl | hk; · linarith; · exact hk`,
-      then `have hp2 := hp.two_le` and `have hlt : k < p * k := by nlinarith`."
+      hint "Factorise `k`. What does the induction hypothesis need?"
+      hint (hidden := true) "It needs `k < p * k` and `1 ≤ k`."
+      hint (hidden := true) "Try `have hk : 1 ≤ k := by rcases Nat.eq_zero_or_pos k with rfl | hk; · linarith; · exact hk`, then `have hp2 := hp.two_le` and `have hlt : k < p * k := by nlinarith`."
       have hk : 1 ≤ k := by
         rcases Nat.eq_zero_or_pos k with rfl | hk
         · linarith
@@ -94,22 +86,22 @@ theorem primes_factorisation (n : ℕ) (hn : 1 ≤ n) :
       have hp2 := hp.two_le
       have hlt : k < p * k := by nlinarith
       obtain ⟨l, hl, hprod⟩ := ih k hlt hk
-      hint "You have a factorisation `l` of `k`. How do you get one of `p * k`?"
-      hint (hidden := true) "Put `p` in front of `l`: `use p :: l`."
+      hint "`l` factorises `k`. How do you factorise `p * k`?"
+      hint (hidden := true) "Put `p` in front. Try `use p :: l`."
       use p :: l
       constructor
       · hint "A member of `p :: l` is `p` or a member of `l`."
-        hint (hidden := true) "`intro q hq`, then `rcases List.mem_cons.mp hq with rfl | hq`."
+        hint (hidden := true) "Try `intro q hq`, then `rcases List.mem_cons.mp hq with rfl | hq`."
         intro q hq
         rcases List.mem_cons.mp hq with rfl | hq
         · exact hp
         · exact hl q hq
-      · hint (hidden := true) "`rw [List.prod_cons, hprod]`."
+      · hint (hidden := true) "Try `rw [List.prod_cons, hprod]`."
         rw [List.prod_cons, hprod]
 
 /-!
 # Conclusion
 
-The factorisation is also **unique** up to the order of the factors: the Fundamental
-Theorem of Arithmetic. The key step of the uniqueness proof is the next level.
+Up to order, the factorisation is also unique. This is the *Fundamental Theorem of
+Arithmetic*, and the next level proves its key step.
 -/

@@ -39,11 +39,7 @@ title: Sums of squares
 
 # Intro
 
-Sums of squares need more algebra:
-
-$$6\sum_{i=0}^{n} i^2 = n(n+1)(2n+1).$$
-
-You have all the tools you need.
+Sums of squares need more algebra, but no new tools.
 -/
 
 /-- `sumBelow f n` is `f 0 + f 1 + ⋯ + f (n - 1)`, defined by recursion on `n`. -/
@@ -60,8 +56,7 @@ open Nat
 /-- For every $n$: $6\sum_{i=0}^{n} i^2 = n(n+1)(2n+1)$. -/
 theorem induction_sum_squares (n : ℕ) : 6 * sumBelow (fun i => i ^ 2) (n + 1) = n * (n + 1) * (2 * n + 1) := by
   hint "This has the same shape as the first level of this world."
-  hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`. The base
-    case can be calculated with `rfl`."
+  hint (hidden := true) "Try `induction n with | zero => rfl | succ k ih => ...`."
   induction n with
   | zero => rfl
   | succ k ih =>
@@ -74,6 +69,5 @@ theorem induction_sum_squares (n : ℕ) : 6 * sumBelow (fun i => i ^ 2) (n + 1) 
 /-!
 # Conclusion
 
-Notice how little thought the induction step needs once the pattern is clear. The hard part
-of such formulas is *finding* them; induction is only how you check them.
+The hard part of such formulas is *finding* them. Induction only checks them.
 -/

@@ -1,5 +1,15 @@
-`Nat.Coprime a b`: `a` and `b` are coprime, i.e. `Nat.gcd a b = 1`.
+`a` and `b` are coprime when their gcd is `1`.
 
-It is defined as that equation, so `unfold Nat.Coprime` turns the goal or a hypothesis into `Nat.gcd a b = 1`.
+## Usage
+```
+Nat.Coprime a b    -- means Nat.gcd a b = 1
+unfold Nat.Coprime
+```
 
-Example: `Nat.Coprime n (n + 1)` for every `n`. Useful lemma: `Nat.Coprime.dvd_of_dvd_mul_left : Nat.Coprime k m → k ∣ m * n → k ∣ n`.
+## Example
+```
+Nat.Coprime n (n + 1)
+```
+
+## Notes
+- To cancel a coprime factor, use `Nat.Coprime.dvd_of_dvd_mul_left`.

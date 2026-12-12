@@ -42,30 +42,29 @@ disabled_tactics: simp
 
 # Intro
 
-For sets, $\cap$ distributes over $\cup$ and vice versa. Not every lattice behaves like this.
-Those that do are **distributive lattices**, `[DistribLattice α]` in Lean. The laws are
+**Definition.** A *distributive lattice*, `[DistribLattice α]`, is one where $\sqcap$ and $\sqcup$
+distribute over each other, as $\cap$ and $\cup$ do for sets. Not every lattice is one.
 
-* `inf_sup_left : a ⊓ (b ⊔ c) = a ⊓ b ⊔ a ⊓ c`;
-* `inf_sup_right : (a ⊔ b) ⊓ c = a ⊓ c ⊔ b ⊓ c`;
-* `sup_inf_left : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c)`.
+```
+inf_sup_left : a ⊓ (b ⊔ c) = a ⊓ b ⊔ a ⊓ c
+inf_sup_right : (a ⊔ b) ⊓ c = a ⊓ c ⊔ b ⊓ c
+sup_inf_left : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c)
+```
 
-(Lean reads `⊓` as binding tighter than `⊔`, like `*` and `+`.)
-
-Show that $a$ can be factored out of three terms.
+> `⊓` binds tighter than `⊔`, like `*` and `+`.
 -/
 
 /-- In a distributive lattice, $(a \sqcap b) \sqcup (a \sqcap c) \sqcup (a \sqcap d) = a \sqcap (b \sqcup c \sqcup d)$. -/
 theorem orders_distributive {α : Type} [DistribLattice α] (a b c d : α) :
     (a ⊓ b) ⊔ (a ⊓ c) ⊔ (a ⊓ d) = a ⊓ (b ⊔ c ⊔ d) := by
-  hint "Which side is easier to change: expand the right, or factor the left?"
-  hint (hidden := true) "Expand the right-hand side: rewriting with `inf_sup_left` splits
-  `a ⊓ (_ ⊔ d)`. Do it twice."
+  hint "Expand the right, or factor the left: which is easier?"
+  hint (hidden := true) "`inf_sup_left` splits `a ⊓ (_ ⊔ d)`. Use it twice."
   hint (hidden := true) "Try `rw [inf_sup_left, inf_sup_left]`."
   rw [inf_sup_left, inf_sup_left]
 
 /-!
 # Conclusion
 
-`rw` rewrote the first match it found, which was the outermost `a ⊓ ((b ⊔ c) ⊔ d)`. The second
-rewrite then handled `a ⊓ (b ⊔ c)`.
+`rw` rewrote the first match, the outer `a ⊓ ((b ⊔ c) ⊔ d)`. The second rewrite then split
+`a ⊓ (b ⊔ c)`.
 -/

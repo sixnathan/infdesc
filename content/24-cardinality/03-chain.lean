@@ -39,28 +39,16 @@ title: Chaining bijections
 
 # Intro
 
-"Having the same cardinality" is an equivalence relation. In particular it is transitive and
-symmetric: if `α` and `γ` are both in bijection with `β`, then `α` and `γ` have the same
-cardinality.
-
-On paper you would compose one bijection with the inverse of the other. In Lean you can let
-cardinals do the work.
+Having the same cardinality is an equivalence relation. On paper you would compose one bijection
+with the inverse of the other. With cardinals, `rw` does that bookkeeping.
 -/
 
 open Cardinal
 
 /-- If $|\alpha| = |\beta|$ and $|\gamma| = |\beta|$ by bijections, then $|\alpha| = |\gamma|$. -/
 theorem cardinality_chain {α β γ : Type} (e₁ : α ≃ β) (e₂ : γ ≃ β) : #α = #γ := by
-  hint "Each equivalence gives an equality of cardinals, and equalities can be rewritten with."
-  hint (hidden := true) "Rewrite `#α` into `#β`: `rw [Cardinal.mk_congr e₁]`."
+  hint "Each equivalence gives an equation of cardinals. Rewrite with them."
+  hint (hidden := true) "Try `rw [Cardinal.mk_congr e₁]`."
   rw [Cardinal.mk_congr e₁]
-  hint (hidden := true) "Now `rw [Cardinal.mk_congr e₂]` rewrites `#γ` into `#β` and closes the
-    goal."
+  hint (hidden := true) "Try `rw [Cardinal.mk_congr e₂]`."
   rw [Cardinal.mk_congr e₂]
-
-/-!
-# Conclusion
-
-Working with `#α` instead of bijections hides the bookkeeping of composing and inverting
-functions.
--/

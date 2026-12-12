@@ -1,9 +1,12 @@
 `#α` (`Cardinal.mk α`) is the cardinality of the type `α`, a cardinal number.
 
-Available as `#α` after `open Cardinal`. For a set `s : Set α`, `#s` is the cardinality of `s`.
+## Usage
+```
+#α      -- after open Cardinal
+#s      -- for a set s : Set α
+```
 
-- `#α = #β` exactly when there is a bijection `α → β` (`Cardinal.mk_congr`, `Cardinal.eq`).
+## Notes
+- `#α = #β` exactly when there is a bijection `α → β` (`Cardinal.mk_congr`).
 - `#α ≤ #β` exactly when there is an injection `α → β` (`Cardinal.mk_le_of_injective`).
 - `#α < #β` means `#α ≤ #β` and `#α ≠ #β`.
-
-Cardinals can be added, multiplied and exponentiated: see the Cardinal Arithmetic world.

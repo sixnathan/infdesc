@@ -41,12 +41,9 @@ new_definitions: Eq
 
 # Intro
 
-Some equations are true simply because both sides compute to the same value. Lean can check
-such an equation by evaluating both sides.
-
-The tactic `rfl` ("reflexivity") proves a goal `a = b` when `a` and `b` are equal *by
-definition*, for example because they reduce to the same number. It also proves `x = x` for
-any `x`.
+Some equations hold because both sides compute to the same value. `rfl` (reflexivity) proves
+`a = b` when `a` and `b` are *definitionally equal*, for example because they reduce to the same
+number. It also proves `x = x` for any `x`.
 -/
 
 /-- $2 + 3 = 5$ in the natural numbers. -/
@@ -58,9 +55,6 @@ theorem numbers_rfl : (2 : ℕ) + 3 = 5 := by
 /-!
 # Conclusion
 
-The `(2 : ℕ)` tells Lean which number system you mean: numerals like `2` could be natural
-numbers, integers, rationals or reals.
-
-`rfl` only checks definitional equality. It cannot prove `x + y = y + x` for variables `x`
-and `y`, which needs an argument. You will meet a tactic for that shortly.
+`(2 : ℕ)` picks the number system: a bare `2` could be natural, integer, rational or real.
+`rfl` cannot prove `x + y = y + x`. That needs an argument.
 -/

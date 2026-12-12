@@ -1,3 +1,9 @@
-`cls R a`: the equivalence class of `a`, the set `{x | R x a}` of everything related to `a`.
+The equivalence class of `a`: everything related to `a`.
+
+## Usage
+
+```
+cls R a = {x | R x a}
+```
 
 `x ∈ cls R a` means exactly `R x a`, and Lean accepts one for the other.

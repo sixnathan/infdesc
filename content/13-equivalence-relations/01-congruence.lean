@@ -42,34 +42,22 @@ disabled_tactics: decide omega rfl simp
 
 # Intro
 
-Two integers are **congruent modulo `n`** if they leave the same remainder on division by
-`n`; equivalently, if `n` divides their difference. For example `7` and `1` are congruent
-modulo `3`.
+**Definition.** Integers `a` and `b` are *congruent modulo `n`* if `n` divides `b - a`. Lean
+writes `a ≡ b [ZMOD n]` and defines it by remainders. Rewriting with `Int.modEq_iff_dvd` turns
+it into `n ∣ b - a`: `rw` rewrites with an `↔` as it does with an `=`.
 
-Lean writes `a ≡ b [ZMOD n]` (type `≡` as `\equiv`). It is defined with remainders, and the
-theorem
-
-    Int.modEq_iff_dvd : a ≡ b [ZMOD n] ↔ n ∣ b - a
-
-turns it into a divisibility statement. `rw` can rewrite with an `↔` just like with an `=`.
+Type `\equiv` for ≡.
 -/
 
 /-- $7 \equiv 1 \pmod 3$. -/
 theorem eqrel_congruence : (7 : ℤ) ≡ 1 [ZMOD 3] := by
-  hint "Translate the congruence into something you know how to prove."
+  hint "Turn the congruence into a divisibility statement."
   hint (hidden := true) "Rewrite with `Int.modEq_iff_dvd`."
   hint (hidden := true) "Try `rw [Int.modEq_iff_dvd]`."
   rw [Int.modEq_iff_dvd]
-  hint "The goal is `3 ∣ 1 - 7`. Which `k` has `1 - 7 = 3 * k`?"
+  hint "Which `k` gives `1 - 7 = 3 * k`?"
   hint (hidden := true) "Try `use -2`."
   use -2
   hint "Check the arithmetic."
-  hint (hidden := true) "`norm_num` (from the Numbers world) checks it. Try `norm_num`."
+  hint (hidden := true) "`norm_num`, from the Numbers world, does arithmetic. Try `norm_num`."
   norm_num
-
-/-!
-# Conclusion
-
-Congruence mod `n` is our first big example of an equivalence relation. The Modular
-Arithmetic world builds a whole theory on it.
--/

@@ -41,37 +41,36 @@ disabled_tactics: simp norm_num decide
 
 # Intro
 
-A common use of the sum principle: sort the elements of $s$ into those with some property $p$
-and those without it. Every element lands in exactly one pile, so the two counts add up to $|s|$.
+**Splitting by a property.** Sort the elements of $s$ into those with property $p$ and those
+without. Each lands in exactly one pile, so the two counts add up to $|s|$.
 
-In Lean, `{x ∈ s | p x}` is the finset of elements of `s` satisfying `p`. The lemma
+```
+Finset.card_filter_add_card_filter_not (p) :
+  {x ∈ s | p x}.card + {x ∈ s | ¬ p x}.card = s.card
+```
 
-    Finset.card_filter_add_card_filter_not (p) :
-      {x ∈ s | p x}.card + {x ∈ s | ¬ p x}.card = s.card
+Its `s` is implicit. To state the fact with `have`, name it:
 
-says exactly this. Its `s` is implicit, so Lean works it out from the goal. If you want to state
-the fact as a `have`, name `s` explicitly, for example
-
-    have ht := Finset.card_filter_add_card_filter_not (s := t) (fun y => y < 5)
+```
+have ht := Finset.card_filter_add_card_filter_not (s := t) (fun y => y < 5)
+```
 -/
 
-/-- If a set of 10 natural numbers contains exactly 4 even numbers, it contains exactly 6 odd
-ones. -/
+/-- A 10-element set with exactly 4 even numbers has exactly 6 odd ones. -/
 theorem counting_split (s : Finset ℕ) (hs : s.card = 10) (he : {x ∈ s | x % 2 = 0}.card = 4) :
     {x ∈ s | ¬ x % 2 = 0}.card = 6 := by
-  hint "Every element of `s` is either even or odd, and not both."
-  hint (hidden := true) "Record the sum principle for the even/odd split of `s` as a hypothesis,
-  with `Finset.card_filter_add_card_filter_not`."
+  hint "Every element of `s` is even or odd, never both."
+  hint (hidden := true) "Record the even/odd split with `Finset.card_filter_add_card_filter_not`."
   hint (hidden := true) "Try
   `have h := Finset.card_filter_add_card_filter_not (s := s) (fun x => x % 2 = 0)`."
   have h := Finset.card_filter_add_card_filter_not (s := s) (fun x => x % 2 = 0)
-  hint "Now `{h}`, `{hs}` and `{he}` together pin down the number you want."
-  hint (hidden := true) "The rest is arithmetic: `omega`."
+  hint "`{h}`, `{hs}` and `{he}` pin down the number you want."
+  hint (hidden := true) "Only arithmetic is left. Try `omega`."
   omega
 
 /-!
 # Conclusion
 
-This is how counting proofs usually go: one lemma gives an equation between sizes, and
-arithmetic does the rest.
+Counting proofs often go like this: one lemma gives an equation between sizes, and arithmetic
+does the rest.
 -/

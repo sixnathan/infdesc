@@ -1,1 +1,6 @@
-The complement rule: `prob Aᶜ = 1 - prob A` (when `Ω` is nonempty).
+The complement rule (for nonempty `Ω`).
+
+## Usage
+```
+prob_compl A : prob Aᶜ = 1 - prob A
+```

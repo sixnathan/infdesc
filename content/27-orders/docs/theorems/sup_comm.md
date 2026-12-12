@@ -1,3 +1,7 @@
-`a ⊔ b = b ⊔ a`.
+The supremum is commutative.
 
-Give arguments to choose the occurrence: `rw [sup_comm a b]`.
+## Usage
+```
+sup_comm : a ⊔ b = b ⊔ a
+rw [sup_comm a b]   -- arguments choose the occurrence
+```

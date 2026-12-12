@@ -40,25 +40,22 @@ disabled_tactics: tauto
 
 # Intro
 
-**Strategy (assuming an existential statement).** If you know `∃ x, P x`, you may introduce a
-name, say `x`, for an object with `P x`. You know nothing else about it.
-
-In Lean, `obtain` does this too: if `h : ∃ x, P x`, then
+**Strategy (assuming an existential statement).** From $\exists x, P(x)$ you may name an
+object $x$ with $P(x)$. You know nothing else about it.
 
 ```
 obtain ⟨x, hx⟩ := h
 ```
 
-gives you an object `x` and a hypothesis `hx : P x`. As before, patterns nest:
-`obtain ⟨y, hA, hB⟩ := h` for `h : ∃ y, A y ∧ B y`.
+gives `x` and `hx : P x`. Patterns nest: `obtain ⟨y, hA, hB⟩ := h` for `h : ∃ y, A y ∧ B y`.
 -/
 
 variable (α : Type) (P Q R : α → Prop)
 
 /-- If some $x$ satisfies $P(x) \wedge Q(x)$, then some $x$ satisfies $Q(x) \vee R(x)$. -/
 theorem quantifiers_exists_elim (h : ∃ x, P x ∧ Q x) : ∃ x, Q x ∨ R x := by
-  hint "To prove an `∃`, you need an object. Where could one come from?"
-  hint (hidden := true) "Get your hands on the object that `h` promises, and split its two properties."
+  hint "An `∃` needs an object. Where could one come from?"
+  hint (hidden := true) "Take the object `h` promises, and split its properties."
   hint (hidden := true) "Try `obtain ⟨x, hp, hq⟩ := h`."
   obtain ⟨x, hp, hq⟩ := h
   hint "Which object can you offer as the witness?"
@@ -72,6 +69,6 @@ theorem quantifiers_exists_elim (h : ∃ x, P x ∧ Q x) : ∃ x, Q x ∨ R x :=
 /-!
 # Conclusion
 
-The object from `obtain` is a *new* name. You must not assume it equals any object you
-already had: all you know about it is what `h` said.
+The object from `obtain` is new. It need not equal any object you already had. All you know
+about it is what `h` said.
 -/

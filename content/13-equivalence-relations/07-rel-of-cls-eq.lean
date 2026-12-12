@@ -39,7 +39,7 @@ title: Same class, related elements
 
 # Intro
 
-The converse: if `cls R a = cls R b`, then `R a b`.
+The converse of the previous level.
 -/
 
 /-- The equivalence class of `a`: all elements related to `a`. -/
@@ -53,8 +53,7 @@ theorem rel_of_cls_eq {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a
   hint (hidden := true) "Try `have ha : a ∈ cls R a := hR.refl a`."
   have ha : a ∈ cls R a := hR.refl a
   hint "Use `h` to move `ha` into the other class."
-  hint (hidden := true) "Rewrite with `h` inside `ha`: then `ha : a ∈ cls R b`, which means
-    `R a b`."
+  hint (hidden := true) "After the rewrite, `ha : a ∈ cls R b`, which means `R a b`."
   hint (hidden := true) "Try `rw [h] at ha` and then `exact ha`."
   rw [h] at ha
   exact ha
@@ -62,6 +61,5 @@ theorem rel_of_cls_eq {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a
 /-!
 # Conclusion
 
-Together with the previous level: `cls R a = cls R b ↔ R a b`. Two elements are equivalent
-exactly when their classes are equal. This is what lets us treat a class as a single object.
+So `cls R a = cls R b ↔ R a b`. That is what lets a class stand in for each of its elements.
 -/

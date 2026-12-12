@@ -40,38 +40,35 @@ blocked_theorems: Nat.find_spec Nat.find_min' Nat.sInf_mem Nat.sInf_le WellFound
 
 # Intro
 
-**Well-ordering principle.** Every inhabited set of natural numbers has a least element.
+**Well-ordering principle.** Every inhabited set of natural numbers has a least element. It
+fails for `ℤ`, `ℚ` and the positive reals, so it needs a proof, and the proof is strong
+induction.
 
-It sounds obvious, but it is false for `ℤ`, `ℚ`, or the positive reals, so it needs a proof,
-and that proof is strong induction.
-
-`∃ m ∈ S, …` means "there is an `m` with `m ∈ S` and …".
+`∃ m ∈ S, …` means: there is an `m` with `m ∈ S` and ….
 -/
 
 /-- Every inhabited set $S \subseteq \mathbb{N}$ has a least element. -/
 theorem strong_well_ordering (S : Set ℕ) (h : ∃ n, n ∈ S) : ∃ m ∈ S, ∀ k ∈ S, m ≤ k := by
-  hint "It is hard to find the least element directly. Try another way of proving things."
-  hint (hidden := true) "Argue by contradiction: suppose `S` has no least element."
+  hint "Finding the least element directly is hard. Try another approach."
+  hint (hidden := true) "Suppose `S` has no least element."
   hint (hidden := true) "Try `by_contra hne`."
   by_contra hne
-  hint "If `S` has no least element, what can you show about every `n`?"
-  hint (hidden := true) "Show that nothing is in `S`, as a separate claim proved by strong
-    induction."
+  hint "With no least element, what can you show about every `n`?"
+  hint (hidden := true) "Prove `∀ n, n ∉ S` as a separate claim."
   hint (hidden := true) "Try `have key : ∀ n, n ∉ S := by` followed by an indented proof."
   have key : ∀ n, n ∉ S := by
     hint "Take an arbitrary `n`."
     hint (hidden := true) "Try `intro n`."
     intro n
     hint "Which kind of induction gives you every smaller number?"
-    hint (hidden := true) "Try `induction n using Nat.strong_induction_on with`, then
-      `| _ n ih =>`."
+    hint (hidden := true) "Try `induction n using Nat.strong_induction_on with`, then `| _ n ih =>`."
     induction n using Nat.strong_induction_on with
     | _ n ih =>
       hint "`n ∉ S` means `n ∈ S → False`."
       hint (hidden := true) "Try `intro hn`."
       intro hn
       hint "Which hypothesis can produce `False`?"
-      hint (hidden := true) "Show that `n` is the least element of `S`, contradicting `hne`."
+      hint (hidden := true) "`n` would be a least element, contradicting `hne`."
       hint (hidden := true) "Try `apply hne`."
       apply hne
       hint "Which element is least?"
@@ -80,8 +77,8 @@ theorem strong_well_ordering (S : Set ℕ) (h : ∃ n, n ∈ S) : ∃ m ∈ S, �
       constructor
       · exact hn
       · hint "Take `k ∈ S`. Why can't `k` be smaller than `n`?"
-        hint (hidden := true) "If `k < n`, then `ih` says `k ∉ S`. Argue by contradiction."
-        hint (hidden := true) "Try `intro k hk` and then `by_contra hlt`."
+        hint (hidden := true) "If `k < n`, then `ih` says `k ∉ S`."
+        hint (hidden := true) "Try `intro k hk`, then `by_contra hlt`."
         intro k hk
         by_contra hlt
         hint "`hlt : ¬ n ≤ k`, so `k < n`."
@@ -89,14 +86,12 @@ theorem strong_well_ordering (S : Set ℕ) (h : ∃ n, n ∈ S) : ∃ m ∈ S, �
         exact ih k (by omega) hk
   hint "`key` says nothing is in `S`. What does `h` say?"
   hint (hidden := true) "Take the element that `h` provides."
-  hint (hidden := true) "Try `obtain ⟨n, hn⟩ := h` and then `exact key n hn`."
+  hint (hidden := true) "Try `obtain ⟨n, hn⟩ := h`, then `exact key n hn`."
   obtain ⟨n, hn⟩ := h
   exact key n hn
 
 /-!
 # Conclusion
 
-Well-ordering and strong induction are two views of the same fact. Proofs using
-well-ordering often go: "take the *smallest* counterexample, and find an even smaller one".
-That is the idea behind the rest of this world.
+Well-ordering and strong induction are two views of one fact. A well-ordering proof takes the *smallest* counterexample and finds a smaller one.
 -/

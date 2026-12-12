@@ -40,15 +40,9 @@ disabled_tactics: simp
 
 # Intro
 
-**Chinese remainder theorem.** If `m` and `n` are coprime, then for any `a` and `b` the
-system
-
-`x ≡ a (mod m)`, `x ≡ b (mod n)`
-
-has a solution, unique modulo `m * n`.
-
-This level is existence. Coprimality enters through Bézout, as a combination
-`u * m + v * n = 1`, and the statement names the solution.
+**Chinese remainder theorem.** If `m` and `n` are coprime, the system `x ≡ a (mod m)`,
+`x ≡ b (mod n)` has a solution, unique modulo `m * n`. This level is existence. Coprimality
+enters as a Bézout combination `u * m + v * n = 1`, and the statement names the solution.
 -/
 
 /-- If $um + vn = 1$, then $x = avn + bum$ satisfies $x \equiv a \pmod m$ and
@@ -56,15 +50,12 @@ $x \equiv b \pmod n$. -/
 theorem modular_crt_exists (m n a b u v : ℤ) (h : u * m + v * n = 1) :
     a * v * n + b * u * m ≡ a [ZMOD m] ∧ a * v * n + b * u * m ≡ b [ZMOD n] := by
   hint "Two congruences to prove."
-  hint (hidden := true) "`constructor`, and in each, `rw [Int.modEq_iff_dvd]`."
+  hint (hidden := true) "Try `constructor`, and in each part `rw [Int.modEq_iff_dvd]`."
   constructor
   · rw [Int.modEq_iff_dvd]
-    hint "You need `m ∣ a - (a * v * n + b * u * m)`. Modulo `m`, `v * n` behaves like `1`: by `h`,
-    `v * n = 1 - u * m`."
+    hint "Modulo `m`, `v * n` behaves like `1`: `v * n = 1 - u * m`."
     hint (hidden := true) "Substituting, the difference is `m * (a * u - b * u)`."
-    hint (hidden := true) "`use a * u - b * u`, then
-    `have e : v * n = 1 - u * m := by linarith`, and a `calc` that replaces `a * v * n` by
-    `a * (v * n)` and rewrites with `e`."
+    hint (hidden := true) "Try `use a * u - b * u`, `have e : v * n = 1 - u * m := by linarith`, then a `calc` rewriting with `e`."
     use a * u - b * u
     have e : v * n = 1 - u * m := by linarith
     calc a - (a * v * n + b * u * m) = a - (a * (v * n) + b * u * m) := by ring
@@ -73,8 +64,7 @@ theorem modular_crt_exists (m n a b u v : ℤ) (h : u * m + v * n = 1) :
   · rw [Int.modEq_iff_dvd]
     hint "Symmetric to the first part: now `u * m = 1 - v * n`."
     hint (hidden := true) "The multiplier is `b * v - a * v`."
-    hint (hidden := true) "`use b * v - a * v`, `have e : u * m = 1 - v * n := by linarith`, and a
-    `calc` as in the first part."
+    hint (hidden := true) "Try `use b * v - a * v`, `have e : u * m = 1 - v * n := by linarith`, then a `calc` as before."
     use b * v - a * v
     have e : u * m = 1 - v * n := by linarith
     calc b - (a * v * n + b * u * m) = b - (a * v * n + b * (u * m)) := by ring
@@ -84,6 +74,6 @@ theorem modular_crt_exists (m n a b u v : ℤ) (h : u * m + v * n = 1) :
 /-!
 # Conclusion
 
-For example, with `m = 3`, `n = 5`: `2 * 3 + (-1) * 5 = 1`, so the solution of `x ≡ 2 (mod 3)`,
-`x ≡ 3 (mod 5)` is `x = 2 * (-1) * 5 + 3 * 2 * 3 = 8`. Check: `8 = 2 * 3 + 2 = 5 + 3`.
+With `m = 3`, `n = 5`, `u = 2`, `v = -1`: the solution of `x ≡ 2 (mod 3)`, `x ≡ 3 (mod 5)` is
+`2 * (-1) * 5 + 3 * 2 * 3 = 8`.
 -/

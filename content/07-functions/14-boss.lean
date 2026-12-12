@@ -43,36 +43,28 @@ blocked_theorems: Set.image_image
 
 # Intro
 
-Pushing `A` forward along `g ∘ f` is the same as pushing it along `f` and then along `g`.
+Pushing `A` along `g ∘ f` is the same as pushing it along `f`, then along `g`.
 -/
 
 /-- $(g \circ f)[A] = g[f[A]]$. -/
 theorem functions_boss {X Y Z : Type} (f : X → Y) (g : Y → Z) (A : Set X) :
     (g ∘ f) '' A = g '' (f '' A) := by
   hint "How do you prove two sets are equal?"
-  hint (hidden := true) "`ext z` and `constructor`."
+  hint (hidden := true) "Try `ext z`, then `constructor`."
   ext z
   constructor
   · hint "What do you know about an element of an image?"
     hint (hidden := true) "Unpack it with `rintro`, using `rfl` for the equation."
-    hint (hidden := true) "`rintro ⟨x, hx, rfl⟩`."
+    hint (hidden := true) "Try `rintro ⟨x, hx, rfl⟩`."
     rintro ⟨x, hx, rfl⟩
-    hint "The goal is `(g ∘ f) x ∈ g '' (f '' A)`. What witness does it need?"
-    hint (hidden := true) "Which element of `f '' A` does `g` send to `g (f x)`? And why is it
-      in `f '' A`?"
-    hint (hidden := true) "`exact ⟨f x, ⟨x, hx, rfl⟩, rfl⟩`."
+    hint "Which element of `f '' A` does `g` send to `g (f x)`?"
+    hint (hidden := true) "`f x`, and `⟨x, hx, rfl⟩` puts it in `f '' A`."
+    hint (hidden := true) "Try `exact ⟨f x, ⟨x, hx, rfl⟩, rfl⟩`."
     exact ⟨f x, ⟨x, hx, rfl⟩, rfl⟩
-  · hint "This time the element is in an image of an image. How much is there to unpack?"
+  · hint "An element of an image of an image. How much to unpack?"
     hint (hidden := true) "Unpack twice, with nested brackets."
-    hint (hidden := true) "`rintro ⟨y, ⟨x, hx, rfl⟩, rfl⟩`."
+    hint (hidden := true) "Try `rintro ⟨y, ⟨x, hx, rfl⟩, rfl⟩`."
     rintro ⟨y, ⟨x, hx, rfl⟩, rfl⟩
-    hint "What witness, and what does `(g ∘ f) x` mean by definition?"
-    hint (hidden := true) "`exact ⟨x, hx, rfl⟩`: `(g ∘ f) x` is `g (f x)` by definition."
+    hint "Which witness? What is `(g ∘ f) x` by definition?"
+    hint (hidden := true) "Try `exact ⟨x, hx, rfl⟩`."
     exact ⟨x, hx, rfl⟩
-
-/-!
-# Conclusion
-
-Well done! Next world: functions that never send two inputs to the same output, functions that
-hit everything, and how to undo a function.
--/

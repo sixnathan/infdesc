@@ -40,17 +40,16 @@ new_theorems: Nat.le_induction
 
 # Intro
 
-Some statements only become true from some point on. For example $2n + 1 < 2^n$ fails for
-$n = 0, 1, 2$, but holds for every $n \ge 3$.
+$2n + 1 < 2^n$ fails for $n = 0, 1, 2$ but holds from $3$ on. Induction can start at any base:
 
-Induction can start at any base $b$: prove the statement for $b$, and prove the step from $k$
-to $k + 1$ for every $k \ge b$. In Lean, if `ha : 5 ≤ a`, write
+```
+induction a, ha using Nat.le_induction with
+| base => ...
+| succ k hk ih => ...
+```
 
-    induction a, ha using Nat.le_induction with
-    | base => ...            -- the statement for 5
-    | succ k hk ih => ...    -- hk : 5 ≤ k, ih : the statement for k
-
-`using Nat.le_induction` tells `induction` to use this variant of the induction principle.
+For `ha : 5 ≤ a`, the `base` case is the statement for `5`, and the step gets
+`hk : 5 ≤ k` and `ih`.
 -/
 
 open Nat
@@ -58,17 +57,16 @@ open Nat
 /-- For every natural number $n \geq 3$, $2n + 1 < 2^n$. -/
 theorem induction_later_base (n : ℕ) (hn : 3 ≤ n) : 2 * n + 1 < 2 ^ n := by
   hint "The statement only holds from `3` on. Where should the induction start?"
-  hint (hidden := true) "Start the induction at `3`, using `Nat.le_induction` with `hn`."
-  hint (hidden := true) "Try `induction n, hn using Nat.le_induction with`, then
-    `| base => ...` and `| succ k hk ih => ...`."
+  hint (hidden := true) "Start at `3`, using `Nat.le_induction` with `hn`."
+  hint (hidden := true) "Try `induction n, hn using Nat.le_induction with | base => ... | succ k hk ih => ...`."
   induction n, hn using Nat.le_induction with
   | base =>
     hint "Base case: `7 < 8`."
     hint (hidden := true) "Try `norm_num`."
     norm_num
   | succ k hk ih =>
-    hint "Write `2 ^ (k + 1)` in terms of `2 ^ k`, then combine your hypotheses."
-    hint (hidden := true) "After `pow_succ`, the goal follows linearly from `ih` and `hk`."
+    hint "Write `2 ^ (k + 1)` in terms of `2 ^ k`, then combine hypotheses."
+    hint (hidden := true) "After `pow_succ`, it follows linearly from `ih` and `hk`."
     hint (hidden := true) "Try `rw [pow_succ]` and then `linarith`."
     rw [pow_succ]
     linarith
@@ -76,6 +74,5 @@ theorem induction_later_base (n : ℕ) (hn : 3 ≤ n) : 2 * n + 1 < 2 ^ n := by
 /-!
 # Conclusion
 
-With base $3$: the step from $k$ to $k+1$ needs $2(k+1) + 1 \le 2(2k + 1)$, which is where
-$k \ge 1$ is used. A base case of $0$ would fail, since the statement is false there.
+The step needs $2(k+1) + 1 \le 2(2k + 1)$, which uses $k \ge 1$. From base $0$ there is nothing to start from: the statement is false there.
 -/

@@ -1,1 +1,6 @@
-`Nat.gcd_dvd_left a b : Nat.gcd a b ∣ a`: the gcd divides the first number.
+The gcd divides the first number.
+
+## Usage
+```
+Nat.gcd_dvd_left a b : Nat.gcd a b ∣ a
+```

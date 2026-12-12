@@ -1,3 +1,7 @@
-If `h : Indep A B` then `Indep A Bᶜ` (when `Ω` is nonempty).
+If `A` and `B` are independent, so are `A` and `Bᶜ` (for nonempty `Ω`).
 
-Usage: `Indep.compl_right h`, or `h.compl_right`.
+## Usage
+```
+Indep.compl_right h : Indep A Bᶜ   -- h : Indep A B
+h.compl_right
+```

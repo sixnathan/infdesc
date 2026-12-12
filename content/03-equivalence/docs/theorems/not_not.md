@@ -1,17 +1,10 @@
-Double negation: `not_not : ¬¬p ↔ p`.
+Double negation: `¬¬p` is equivalent to `p`.
 
-## Statement
-
+## Usage
 ```
 theorem not_not : ¬¬p ↔ p
+rw [not_not] at h
 ```
 
-## Example
-
-```
-example (p : Prop) (h : ¬¬p) : p := by
-  rw [not_not] at h
-  exact h
-```
-
-This relies on the law of excluded middle.
+## Notes
+- It relies on the law of excluded middle.

@@ -43,30 +43,32 @@ blocked_theorems: Set.Subset.rfl subset_refl subset_rfl le_refl Preorder.le_refl
 
 # Intro
 
-A set `A` is a *subset* of `B`, written `A ⊆ B` (type `\sub`), when every element of `A` is also
-an element of `B`. In symbols: `∀ x, x ∈ A → x ∈ B`.
+**Definition.** `A` is a *subset* of `B`, written `A ⊆ B`, when every element of `A` is an
+element of `B`: `∀ x, x ∈ A → x ∈ B`.
 
-That is a universally quantified implication, so the book's strategy is the one from Chapter 1:
+**Strategy (proving a subset containment).** Take an arbitrary `x ∈ A` and prove `x ∈ B`.
 
-> To prove `A ⊆ B`, take an arbitrary `x`, assume `x ∈ A`, and show `x ∈ B`.
+```
+intro y hy
+```
 
-In Lean the matching move is `intro x hx`: Lean unfolds `⊆` for you.
+takes an arbitrary `y` and `hy : y ∈ A`, and leaves the goal `y ∈ B`.
+
+Type `\sub` for ⊆.
 -/
 
 /-- Every set is a subset of itself: $A \subseteq A$. -/
 theorem sets_subset_refl {α : Type} (A : Set α) : A ⊆ A := by
-  hint "`A ⊆ A` is a \"for all ... implies ...\" statement. How does the book start proving one?"
-  hint (hidden := true) "Let `x` be an element of `A`."
+  hint "How does the book start a subset proof?"
+  hint (hidden := true) "Take an element `x` of `A`."
   hint (hidden := true) "Try `intro x hx`."
   intro x hx
   hint "Compare the goal with your hypotheses."
-  hint (hidden := true) "You need `x ∈ A` and you have `hx : x ∈ A`. Use `exact hx`."
+  hint (hidden := true) "Try `exact hx`."
   exact hx
 
 /-!
 # Conclusion
 
-`A ⊆ B` is just a "for all ... implies ..." statement wearing a costume, so `intro` opens it up.
-
-This fact is in the library as `Set.Subset.refl`, and from now on you may use it.
+The library calls this `Set.Subset.refl`. It is yours to use from now on.
 -/

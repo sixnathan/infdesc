@@ -41,13 +41,14 @@ blocked_theorems: Finset.union_inter_distrib_right Finset.inter_union_distrib_ri
 
 # Intro
 
-To handle three sets we need a set identity: intersecting with $C$ distributes over a union,
+**Distributivity.** Three sets need one more identity:
 $$(A \cup B) \cap C = (A \cap C) \cup (B \cap C).$$
+Two lemmas turn membership into logic:
 
-Two lemmas translate membership into logic:
-
-    Finset.mem_union : a ∈ s ∪ t ↔ a ∈ s ∨ a ∈ t
-    Finset.mem_inter : a ∈ s ∩ t ↔ a ∈ s ∧ a ∈ t
+```
+Finset.mem_union : a ∈ s ∪ t ↔ a ∈ s ∨ a ∈ t
+Finset.mem_inter : a ∈ s ∩ t ↔ a ∈ s ∧ a ∈ t
+```
 -/
 
 /-- $(A \cup B) \cap C = (A \cap C) \cup (B \cap C)$. -/
@@ -56,8 +57,7 @@ theorem alternating_sums_distributive (A B C : Finset ℕ) : (A ∪ B) ∩ C = (
   hint (hidden := true) "Try `ext x`."
   ext x
   hint "Translate membership into logic."
-  hint (hidden := true) "`Finset.mem_union` and `Finset.mem_inter` do the translation, with
-  `simp only`."
+  hint (hidden := true) "`Finset.mem_union` and `Finset.mem_inter` translate, with `simp only`."
   hint (hidden := true) "Try `simp only [Finset.mem_union, Finset.mem_inter]`."
   simp only [Finset.mem_union, Finset.mem_inter]
   hint "Now it's a propositional tautology."
@@ -67,6 +67,6 @@ theorem alternating_sums_distributive (A B C : Finset ℕ) : (A ∪ B) ∩ C = (
 /-!
 # Conclusion
 
-Mathlib calls this `Finset.union_inter_distrib_right`, but the elementwise proof shows where it
-comes from: $\wedge$ distributes over $\vee$.
+Mathlib calls this `Finset.union_inter_distrib_right`. The elementwise proof shows where it comes
+from: $\wedge$ distributes over $\vee$.
 -/

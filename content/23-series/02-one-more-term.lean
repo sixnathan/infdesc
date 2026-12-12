@@ -40,13 +40,9 @@ new_theorems: Finset.sum_range_succ_comm
 
 # Intro
 
-Going from `n` terms to `n + 1` terms adds exactly the term `a n`:
+Going from `n` to `n + 1` terms adds exactly `a n`: $s_{n+1} = a_n + s_n$.
 
-$$s_{n+1} = a_n + s_n.$$
-
-* `Finset.sum_range_succ_comm f n : ∑ k ∈ Finset.range (n + 1), f k = f n + ∑ k ∈ Finset.range n, f k`
-
-Together with the empty sum, this is the recursive description of partial sums.
+`Finset.sum_range_succ_comm` splits the last term off `∑ k ∈ Finset.range (n + 1), f k` and writes it first.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -57,14 +53,14 @@ def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a 
 /-- $s_{n+1} = a_n + s_n$. -/
 theorem series_one_more_term (a : ℕ → ℝ) (n : ℕ) : partialSum a (n + 1) = a n + partialSum a n := by
   hint "First make the sums visible."
-  hint (hidden := true) "`unfold partialSum`"
+  hint (hidden := true) "Try `unfold partialSum`."
   unfold partialSum
-  hint "The left-hand side has one more term than the sum on the right. Peel it off."
-  hint (hidden := true) "`rw [Finset.sum_range_succ_comm]`"
+  hint "The left side has one more term. Peel it off."
+  hint (hidden := true) "Try `rw [Finset.sum_range_succ_comm]`."
   rw [Finset.sum_range_succ_comm]
 
 /-!
 # Conclusion
 
-This is the rewrite you will use most in this world.
+With the empty sum, this describes partial sums recursively, the way induction likes them.
 -/

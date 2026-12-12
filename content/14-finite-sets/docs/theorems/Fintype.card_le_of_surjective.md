@@ -1,4 +1,12 @@
-`Fintype.card_le_of_surjective f (hf : Function.Surjective f) : Fintype.card β ≤ Fintype.card α` for `f : α → β`.
+A surjection never goes from a smaller finite type onto a bigger one.
 
-A surjection cannot go from a smaller finite set onto a bigger one. Note that the inequality points
-from the codomain to the domain.
+## Usage
+
+```
+Fintype.card_le_of_surjective f (hf : Function.Surjective f) :
+  Fintype.card β ≤ Fintype.card α   -- f : α → β
+```
+
+## Notes
+
+- The inequality points from the codomain to the domain.

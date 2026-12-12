@@ -40,29 +40,24 @@ disabled_tactics: decide norm_num omega simp
 
 # Intro
 
-For integers `a` and `b`, we say **`a` divides `b`**, written `a ∣ b`, when `b` is a whole
-multiple of `a`: there is an integer `k` with `b = a * k`.
+**Definition.** `a` *divides* `b`, written `a ∣ b`, when `b = a * k` for some integer `k`.
+So `a ∣ b` is an existence statement in disguise.
 
-So a statement `a ∣ b` is really an existence statement in disguise.
-
-The bar `∣` is not the keyboard's `|`. Type it as `\mid` or `\|`.
+Type `\mid` for ∣. It is not the keyboard's `|`.
 -/
 
 /-- $6$ divides $42$. -/
 theorem division_dvd_intro : (6 : ℤ) ∣ 42 := by
-  hint "`6 ∣ 42` is an existence statement. How do you prove one of those?"
-  hint (hidden := true) "Name a witness `k` with `42 = 6 * k` using `use`. Which `k` works?"
-  hint (hidden := true) "Type `use 7`."
+  hint "`6 ∣ 42` is an existence statement. How do you prove one?"
+  hint (hidden := true) "Name a witness `k` with `42 = 6 * k`."
+  hint (hidden := true) "Try `use 7`."
   use 7
-  hint "What is left is an arithmetic fact. Both sides compute to the same number."
+  hint "Both sides now compute to the same number."
   hint (hidden := true) "Try `rfl`."
   rfl
 
 /-!
 # Conclusion
 
-`use` filled in the witness, and `rfl` checked the arithmetic by computing both sides.
-
-Remember the shape: `a ∣ b` unfolds to `∃ k, b = a * k`. Proving it means `use`; using it
-means `obtain ⟨k, hk⟩ := h`.
+Proving `a ∣ b` means `use`. Using `h : a ∣ b` means `obtain ⟨k, hk⟩ := h`.
 -/

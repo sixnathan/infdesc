@@ -40,10 +40,9 @@ disabled_tactics: simp
 
 # Intro
 
-A number is divisible by `9` exactly when the sum of its digits is. Why? Because `10 ≡ 1`
-modulo `9`, so every power of `10` is too, and a number is congruent to its digit sum.
-
-Here is the three-digit case, with digits `a`, `b`, `c`.
+A number is divisible by `9` exactly when its digit sum is. The reason: `10 ≡ 1 (mod 9)`, so
+every power of `10` is too, and a number is congruent to its digit sum. Here is the
+three-digit case.
 -/
 
 /-- A three-digit number is congruent to its digit sum modulo $9$. -/
@@ -51,10 +50,9 @@ theorem modular_nine_test (a b c : ℤ) : 100 * a + 10 * b + c ≡ a + b + c [ZM
   hint "Turn the congruence into a divisibility."
   hint (hidden := true) "Try `rw [Int.modEq_iff_dvd]`."
   rw [Int.modEq_iff_dvd]
-  hint "The goal is `9 ∣ (a + b + c) - (100 * a + 10 * b + c)`. Simplify the difference, and
-  watch the sign."
-  hint (hidden := true) "The difference is `-99 * a - 9 * b = 9 * (-(11 * a + b))`."
-  hint (hidden := true) "`use -(11 * a + b)`, then `ring`."
+  hint "Simplify the difference, and watch the sign."
+  hint (hidden := true) "It is `-99 * a - 9 * b = 9 * (-(11 * a + b))`."
+  hint (hidden := true) "Try `use -(11 * a + b)`, then `ring`."
   use -(11 * a + b)
   ring
 

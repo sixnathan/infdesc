@@ -1,7 +1,11 @@
-`Function.Injective f`: `f` is injective (one-to-one), i.e. equal outputs come from equal inputs.
+`Function.Injective f`: `f` is injective (one-to-one). Equal outputs come from equal inputs.
 
-By definition `Function.Injective f` means `∀ a b, f a = f b → a = b`.
+## Usage
+```
+intro a b h      -- to prove it: h : f a = f b, then show a = b
+hf h             -- with h : f a = f b, a proof of a = b
+apply hf         -- turns a goal a = b into f a = f b
+```
 
-- To prove it: `intro a b h` and show `a = b`.
-- To use `hf : Function.Injective f`: from `h : f a = f b`, `hf h : a = b`; or `apply hf` to turn
-  a goal `a = b` into `f a = f b`.
+## Notes
+- By definition it means `∀ a b, f a = f b → a = b`.

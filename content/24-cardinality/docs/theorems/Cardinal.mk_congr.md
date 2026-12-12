@@ -1,1 +1,6 @@
-`Cardinal.mk_congr (e : α ≃ β) : #α = #β`. A bijection gives equal cardinalities.
+A bijection gives equal cardinalities.
+
+## Usage
+```
+Cardinal.mk_congr (e : α ≃ β) : #α = #β
+```

@@ -40,26 +40,24 @@ disabled_tactics: nlinarith
 
 # Intro
 
-Sometimes `gcongr` cannot close everything by itself and leaves goals for you. To multiply two
-inequalities `a ≤ b` and `c ≤ d` you need non-negativity conditions, and `gcongr` will ask for any
-it cannot find. Look at the goals it leaves and deal with them one at a time.
+**Side goals.** `gcongr` leaves you what it cannot close. Multiplying `a ≤ b` by `c ≤ d` needs
+non-negativity conditions, and `gcongr` asks for any it cannot find. Deal with the leftover
+goals one at a time.
 -/
 
 /-- If $0 \le a \le b$ and $0 \le c \le d$, then $ac \le bd$. -/
 theorem inequalities_gcongr_side (a b c d : ℝ) (ha : 0 ≤ a) (hc : 0 ≤ c) (hab : a ≤ b)
     (hcd : c ≤ d) : a * c ≤ b * d := by
   hint "Both sides are products of corresponding factors."
-  hint (hidden := true) "Use `gcongr`, then look at what remains."
+  hint (hidden := true) "Try `gcongr`, then look at what remains."
   gcongr
-  hint "Which side condition is `gcongr` asking for? Can you derive it from your hypotheses?"
-  hint (hidden := true) "`gcongr` needs `0 ≤ b`, which it could not see directly. It follows
-  from `{ha}` and `{hab}`."
-  hint (hidden := true) "`linarith`"
+  hint "Which side condition is `gcongr` asking for? Can you derive it?"
+  hint (hidden := true) "It needs `0 ≤ b`, which follows from `{ha}` and `{hab}`."
+  hint (hidden := true) "Try `linarith`."
   linarith
 
 /-!
 # Conclusion
 
-Behind the scenes `gcongr` used the fact that $ac \le bc \le bd$ — and the first step needs
-$c \ge 0$, the second $b \ge 0$.
+Behind the scenes, $ac \le bc \le bd$. The first step needs $c \ge 0$, the second $b \ge 0$.
 -/

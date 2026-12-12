@@ -42,24 +42,19 @@ blocked_theorems: mul_comm mul_comm' CommSemigroup.mul_comm CommMagma.mul_comm C
 
 # Intro
 
-`α × β` and `β × α` are in bijection via `(a, b) ↦ (b, a)`:
+`(a, b) ↦ (b, a)` is a bijection:
 
-    Equiv.prodComm α β : α × β ≃ β × α
+```
+Equiv.prodComm α β : α × β ≃ β × α
+```
 -/
 
 open Cardinal
 
 /-- For all cardinals, $|\alpha| \cdot |\beta| = |\beta| \cdot |\alpha|$. -/
 theorem cardinal_arithmetic_mul_comm {α β : Type} : #α * #β = #β * #α := by
-  hint "This is like the proof that addition is commutative."
+  hint "Compare the proof that addition is commutative."
   hint (hidden := true) "Unfold with `Cardinal.mul_def` twice, then use `Equiv.prodComm`."
-  hint (hidden := true) "`rw [Cardinal.mul_def, Cardinal.mul_def]`, then
-    `exact Cardinal.mk_congr (Equiv.prodComm α β)`."
+  hint (hidden := true) "Try `rw [Cardinal.mul_def, Cardinal.mul_def]`, then `exact Cardinal.mk_congr (Equiv.prodComm α β)`."
   rw [Cardinal.mul_def, Cardinal.mul_def]
   exact Cardinal.mk_congr (Equiv.prodComm α β)
-
-/-!
-# Conclusion
-
-Same idea, different bijection.
--/

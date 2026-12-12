@@ -4,10 +4,6 @@ chapter: "7.2"
 depends_on: [division]
 imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Nat.Choose.Dvd, Mathlib.Data.Nat.Totient, Mathlib.Algebra.Field.ZMod]
 intro: |
-  A natural number `p ≥ 2` is **prime** when its only divisors are `1` and `p`. Primes are
-  the atoms of arithmetic: every number is a product of them, in essentially one way.
-
-  In this world you will check primality by hand, prove **Euclid's lemma** (a prime dividing
-  a product divides a factor), see why "only trivial divisors" and "Euclid's property" are the
-  same thing for numbers `≥ 2`, build prime factorisations by strong induction, and finally
-  prove, as Euclid did, that there are **infinitely many primes**.
+  A *prime* is a number `p ≥ 2` whose only divisors are `1` and `p`. You check primes by hand,
+  prove Euclid's lemma and build factorisations by strong induction. The boss is Euclid's theorem:
+  there are infinitely many primes.

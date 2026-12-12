@@ -40,26 +40,28 @@ new_tactics: intro
 
 # Intro
 
-The arrow `P → Q` reads "if `P` then `Q`". To prove such a statement, you assume `P` and then
-show `Q`.
+`P → Q` reads "if `P` then `Q`". To prove it, assume `P` and show `Q`.
 
-The tactic `intro h` does the assuming: it moves `P` above the line as a new hypothesis called
-`h`, and leaves `Q` as the goal. You choose the name.
+```
+intro h
+```
+
+moves `P` above the line as `h : P` and leaves `Q` as the goal. The name is yours to choose.
 -/
 
 
 /-- If `Q` holds, then `P` implies `Q`, whatever `P` is. -/
 theorem tutorial_intro (P Q : Prop) (hq : Q) : P → Q := by
   hint "The goal is an implication. How do you start proving one?"
-  hint (hidden := true) "Assume `P` with `intro hp`."
+  hint (hidden := true) "Assume `P`. Try `intro hp`."
   intro hp
-  hint "You now have `{hp} : P` above the line, but the goal `Q` does not need it."
-  hint (hidden := true) "The hypothesis `hq` proves `Q`: finish with `exact hq`."
+  hint "The goal `Q` does not need `{hp}`. Which hypothesis proves it?"
+  hint (hidden := true) "Try `exact hq`."
   exact hq
 
 /-!
 # Conclusion
 
-`intro` is how every "suppose that..." in a written proof starts. Notice that the assumption
-went unused: a hypothesis you may use is not one you must use.
+`intro` is the "suppose that…" of a written proof. Here the assumption went unused. A hypothesis
+you may use is not one you must use.
 -/

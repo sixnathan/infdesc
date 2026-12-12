@@ -41,15 +41,14 @@ disabled_theorems: dvd_add dvd_sub
 
 # Intro
 
-A common divisor of `b` and `c` divides every combination `b * x + c * y`. This little fact
-drives everything in this world: the Euclidean algorithm, Bézout's lemma and the theory of
-linear equations.
+A common divisor of `b` and `c` divides every combination `b * x + c * y`. This one fact
+drives the Euclidean algorithm, Bézout's lemma and the linear equations at the end of the world.
 -/
 
 /-- If $a \mid b$ and $a \mid c$, then $a \mid bx + cy$ for all integers $x, y$. -/
 theorem division_dvd_combination (a b c x y : ℤ) (hb : a ∣ b) (hc : a ∣ c) :
     a ∣ b * x + c * y := by
-  hint "The same pattern as in the last level works."
+  hint "The pattern from the last level works again."
   hint (hidden := true) "Unpack both hypotheses, then name the multiplier."
   hint (hidden := true) "Try `obtain ⟨k, rfl⟩ := hb` and `obtain ⟨l, rfl⟩ := hc`."
   obtain ⟨k, rfl⟩ := hb
@@ -62,7 +61,9 @@ theorem division_dvd_combination (a b c x y : ℤ) (hb : a ∣ b) (hc : a ∣ c)
 /-!
 # Conclusion
 
-The library has the two building blocks: `dvd_add : a ∣ b → a ∣ c → a ∣ b + c` and
-`dvd_sub : a ∣ b → a ∣ c → a ∣ b - c`. Combined with `Dvd.dvd.mul_right` they prove this
-level in one line: `exact dvd_add (hb.mul_right x) (hc.mul_right y)`.
+With the library's `dvd_add` and `Dvd.dvd.mul_right` this level takes one line:
+
+```
+exact dvd_add (hb.mul_right x) (hc.mul_right y)
+```
 -/

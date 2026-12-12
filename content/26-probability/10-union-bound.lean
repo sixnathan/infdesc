@@ -41,10 +41,10 @@ disabled_tactics: field_simp
 
 # Intro
 
-Dropping the (nonnegative) overlap term gives the **union bound**
+Dropping the overlap term, which is nonnegative, gives the *union bound*
 $$\mathbb{P}[A \cup B] \le \mathbb{P}[A] + \mathbb{P}[B].$$
-It is crude but very useful: the chance that *something* goes wrong is at most the sum of the
-chances of each thing going wrong.
+It is crude but useful: the chance that something goes wrong is at most the sum of the chances
+of each failure.
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -135,14 +135,14 @@ lemma prob_union {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) :
 theorem probability_union_bound {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) :
     prob (A ∪ B) ≤ prob A + prob B := by
   hint "Which formula for `prob (A ∪ B)` do you know?"
-  hint (hidden := true) "Rewrite with `prob_union`; then you need `0 ≤ prob (A ∩ B)`."
+  hint (hidden := true) "Try `rw [prob_union]`."
   rw [prob_union]
-  hint (hidden := true) "Try `have h := prob_nonneg (A ∩ B)` and then `linarith`."
+  hint (hidden := true) "Try `have h := prob_nonneg (A ∩ B)`, then `linarith`."
   have h := prob_nonneg (A ∩ B)
   linarith
 
 /-!
 # Conclusion
 
-A short proof, because the work was done in earlier lemmas. That is how a theory grows.
+Two lines, because earlier lemmas did the work. That is how a theory grows.
 -/

@@ -41,11 +41,10 @@ blocked_theorems: add_sq add_pow_two add_sq'
 
 # Intro
 
-Expanding brackets and collecting terms uses only the laws of arithmetic: commutativity,
-associativity, distributivity. The tactic `ring` proves any equation that follows from these
-laws alone, in `ℕ`, `ℤ`, `ℚ`, `ℝ` and similar number systems.
+`ring` proves any equation that follows from the laws of algebra alone (commutativity,
+associativity, distributivity) in `ℕ`, `ℤ`, `ℚ`, `ℝ` and similar number systems.
 
-Type powers with `^`, so `a ^ 2` is $a^2$.
+Write powers with `^`: `a ^ 2` is $a^2$.
 -/
 
 /-- For all integers $a, b$: $(a + b)^2 = a^2 + 2ab + b^2$. -/
@@ -57,6 +56,5 @@ theorem numbers_ring (a b : ℤ) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by
 /-!
 # Conclusion
 
-`ring` does not look at hypotheses. If an equation needs a hypothesis, first `rw` with it, then
-call `ring`.
+`ring` ignores hypotheses. If an equation needs one, `rw` with it first, then call `ring`.
 -/

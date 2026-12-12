@@ -41,10 +41,7 @@ disabled_tactics: omega decide norm_num linarith nlinarith positivity simp unfol
 
 # Intro
 
-The equation `plus_succ` lets us move a successor out of the **second** argument. To move
-one out of the first argument, we need induction again:
-
-    plus (m + 1) n = plus m n + 1
+`plus_succ` moves a successor out of the second argument. Moving one out of the first argument takes induction.
 -/
 
 /-- Addition built from the successor function, by recursion on the second argument:
@@ -66,7 +63,7 @@ lemma Peano.zero_plus (n : ℕ) : plus 0 n = n := by
 
 /-- For all natural numbers $m, n$: $(m + 1) + n = (m + n) + 1$. -/
 theorem Peano.succ_plus (m n : ℕ) : plus (m + 1) n = plus m n + 1 := by
-  hint "Which argument does the definition of `plus` recurse on?"
+  hint "Which argument does `plus` recurse on?"
   hint (hidden := true) "Use induction on `n`."
   hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
@@ -75,17 +72,13 @@ theorem Peano.succ_plus (m n : ℕ) : plus (m + 1) n = plus m n + 1 := by
     hint (hidden := true) "Try `rw [plus_zero, plus_zero]`."
     rw [plus_zero, plus_zero]
   | succ k ih =>
-    hint "Goal: `plus (m + 1) (k + 1) = plus m (k + 1) + 1`. Both sides have a successor in the
-      second argument."
-    hint (hidden := true) "Rewrite the left side with `plus_succ`, then `ih`, then deal with the
-      right side."
+    hint "Both sides have a successor in the second argument."
+    hint (hidden := true) "`plus_succ` on the left, then `ih`, then the right side."
     hint (hidden := true) "Try `rw [plus_succ, ih, plus_succ]`."
     rw [plus_succ, ih, plus_succ]
 
 /-!
 # Conclusion
 
-From the next level on, `succ_plus` is in your inventory too. With `zero_plus` and `succ_plus` you know how `plus`
-behaves in its *first* argument, which is exactly what is needed to swap the arguments
-around.
+With `zero_plus` and `succ_plus` you know how `plus` treats its *first* argument, which is what swapping the arguments needs.
 -/

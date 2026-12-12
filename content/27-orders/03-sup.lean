@@ -42,28 +42,28 @@ disabled_tactics: simp
 
 # Intro
 
-An **upper bound** of $a$ and $b$ is an element above both. The **supremum** $a \sqcup b$ is the
-*least* upper bound. A **lattice** is a partial order in which every pair has a supremum and an
-infimum. In Lean this is `[Lattice α]`, and the supremum is characterised by three lemmas:
+**Definition.** The *supremum* $a \sqcup b$ is the least upper bound of $a$ and $b$. In a
+*lattice*, `[Lattice α]`, every pair has a supremum and an infimum.
 
-* `le_sup_left : a ≤ a ⊔ b`;
-* `le_sup_right : b ≤ a ⊔ b`;
-* `sup_le : a ≤ c → b ≤ c → a ⊔ b ≤ c` (it is below every upper bound).
+```
+le_sup_left : a ≤ a ⊔ b
+le_sup_right : b ≤ a ⊔ b
+sup_le : a ≤ c → b ≤ c → a ⊔ b ≤ c
+```
 
-Show $a \sqcup b \le b \sqcup a$.
+Type `\sup` for ⊔.
 -/
 
 /-- In a lattice, $a \sqcup b \le b \sqcup a$. -/
 theorem orders_sup {α : Type} [Lattice α] (a b : α) : a ⊔ b ≤ b ⊔ a := by
-  hint "The left side is a *least* upper bound. What do you need to show about `b ⊔ a`?"
-  hint (hidden := true) "It is enough to show `b ⊔ a` is an upper bound of `a` and `b`:
-  `apply sup_le`."
+  hint "The left side is the least upper bound. What must `b ⊔ a` be?"
+  hint (hidden := true) "Show `b ⊔ a` bounds `a` and `b`. Try `apply sup_le`."
   apply sup_le
-  · hint "Is `a` below `b ⊔ a`? Which of the two `le_sup` lemmas says so?"
-    hint (hidden := true) "`exact le_sup_right`"
+  · hint "Is `a` below `b ⊔ a`? Which `le_sup` lemma says so?"
+    hint (hidden := true) "Try `exact le_sup_right`."
     exact le_sup_right
-  · hint "Is `b` below `b ⊔ a`? Which of the two `le_sup` lemmas says so?"
-    hint (hidden := true) "`exact le_sup_left`"
+  · hint "Is `b` below `b ⊔ a`? Which `le_sup` lemma says so?"
+    hint (hidden := true) "Try `exact le_sup_left`."
     exact le_sup_left
 
 /-!

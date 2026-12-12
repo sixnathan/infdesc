@@ -1,3 +1,7 @@
-Pull a constant factor out of (or into) a sum: `a * ∑ i ∈ s, f i = ∑ i ∈ s, a * f i`.
+Moves a constant factor into or out of a sum.
 
-To pull the factor out, rewrite right to left: `rw [← Finset.mul_sum]`.
+## Usage
+```
+a * ∑ i ∈ s, f i = ∑ i ∈ s, a * f i
+rw [← Finset.mul_sum]    -- pull the factor out
+```

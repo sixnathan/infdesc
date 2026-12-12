@@ -40,22 +40,15 @@ disabled_tactics: simp decide norm_num
 
 # Intro
 
-How do we prove something about *every* tree? By **structural induction**, the principle that
-comes with every inductive definition:
+To prove something about every tree, use *structural induction*: prove it for `leaf`, and prove it for `node l r` assuming it for `l` and for `r`.
 
-* prove it for `leaf`;
-* prove it for `node l r`, assuming it holds for `l` and for `r`.
+```
+induction s with
+| leaf => ...
+| node a b iha ihb => ...
+```
 
-Since every tree is built by these rules, that covers all trees. The `induction` tactic works for
-any inductive type:
-
-    induction t with
-    | leaf => ...
-    | node l r ihl ihr => ...
-
-In the second case you get two induction hypotheses, one per subtree.
-
-Prove that a tree always has one more leaf than it has nodes.
+gives one case per constructor, with an induction hypothesis per subtree.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -80,17 +73,15 @@ open BTree
 theorem inductive_sets_structural_induction (t : BTree) : t.leaves = t.nodes + 1 := by
   hint "You need a statement about *every* tree."
   hint (hidden := true) "Use structural induction on `t`."
-  hint (hidden := true) "Type `induction t with`, then `| leaf => ...` and `| node l r ihl ihr => ...`."
+  hint (hidden := true) "Try `induction t with`, cases `leaf` and `node l r ihl ihr`."
   induction t with
   | leaf =>
     hint "For a leaf both sides are concrete numbers."
-    hint (hidden := true) "Both sides compute: `rfl`."
+    hint (hidden := true) "Both sides compute. Try `rfl`."
     rfl
   | node l r ihl ihr =>
-    hint "Express `(node l r).leaves` and `(node l r).nodes` through `l` and `r`. Where do `{ihl}`
-    and `{ihr}` come in?"
-    hint (hidden := true) "Unfold `leaves` and `nodes` on the node, then use both induction
-    hypotheses."
+    hint "Unfold both sides on the node. Where do `{ihl}` and `{ihr}` fit?"
+    hint (hidden := true) "Unfold `leaves` and `nodes`, then rewrite with both hypotheses."
     hint (hidden := true) "Try `rw [BTree.leaves, BTree.nodes, {ihl}, {ihr}]`, then `ring`."
     rw [BTree.leaves, BTree.nodes, ihl, ihr]
     ring
@@ -98,7 +89,5 @@ theorem inductive_sets_structural_induction (t : BTree) : t.leaves = t.nodes + 1
 /-!
 # Conclusion
 
-On paper: a leaf has $1 = 0 + 1$. A node over $l$ and $r$ has
-$(\mathrm{nodes}(l) + 1) + (\mathrm{nodes}(r) + 1) = (\mathrm{nodes}(l) + \mathrm{nodes}(r) + 1) + 1$
-leaves. The Lean proof follows that exactly.
+On paper: a leaf has $1 = 0 + 1$, and a node has $(\mathrm{nodes}(l) + 1) + (\mathrm{nodes}(r) + 1)$ leaves, one more than its nodes. The Lean proof is the same.
 -/

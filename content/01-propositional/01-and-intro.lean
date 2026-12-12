@@ -41,21 +41,23 @@ new_definitions: And
 
 # Intro
 
-A *conjunction* `p ∧ q` (read "p and q") is true exactly when both `p` and `q` are true.
+A *conjunction* $p \wedge q$ ("p and q") is true when both $p$ and $q$ are true.
 
-**Strategy (proving a conjunction).** To prove `p ∧ q`, prove `p` and then prove `q`.
+**Strategy (proving a conjunction).** To prove $p \wedge q$, prove $p$ and then prove $q$.
 
-In Lean, the tactic `constructor` carries out this strategy: it replaces the goal `p ∧ q` with
-two separate goals, `p` and `q`. You then prove them one after the other. Lean shows you
-the first goal; once it is closed, the second one appears.
+```
+constructor
+```
 
-To type `∧`, write `\and` (or `\an`) and press space.
+splits the goal `p ∧ q` into two goals, `p` and `q`, shown one at a time.
+
+Type `\and` for ∧.
 -/
 
 /-- If $p$ is true and $q$ is true, then $p \wedge q$ is true. -/
 theorem propositional_and_intro (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
-  hint "The goal is a conjunction. What do you need in order to prove one?"
-  hint (hidden := true) "Split it into its two halves with `constructor`."
+  hint "The goal is a conjunction. What does proving one take?"
+  hint (hidden := true) "Split it in two. Try `constructor`."
   constructor
   · hint "Now the goal is just `p`. Which hypothesis proves it?"
     hint (hidden := true) "Try `exact hp`."
@@ -67,15 +69,6 @@ theorem propositional_and_intro (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
 /-!
 # Conclusion
 
-`constructor` split one goal into two. You can write the two parts as a list with `·`
-(type `\.`) to make the structure visible, as in the sample solution:
-
-```
-constructor
-· exact hp
-· exact hq
-```
-
-There is also a one-line shortcut: `exact ⟨hp, hq⟩` builds the proof of `p ∧ q` directly
-from its two parts. (Type `⟨` and `⟩` as `\<` and `\>`.)
+The shortcut `exact ⟨hp, hq⟩` builds the pair in one step. The `·` in the sample solution
+(type `\.`) marks each goal of the split.
 -/

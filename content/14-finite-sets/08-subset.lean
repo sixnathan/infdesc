@@ -40,27 +40,25 @@ new_theorems: Finset.card_le_card
 
 # Intro
 
-A subset of a finite set is finite, and no bigger: if `s ⊆ t` then `|s| ≤ |t|`. (The inclusion
-map `s → t` is an injection.) For `Finset`s, Mathlib calls this
+A subset is no bigger than the set containing it, since inclusion is an injection.
 
-    Finset.card_le_card : s ⊆ t → s.card ≤ t.card
-
-Below, `t` has at most `5` elements and `s ⊆ t`.
+```
+Finset.card_le_card : s ⊆ t → s.card ≤ t.card
+```
 -/
 
 /-- If $s \subseteq t$ and $|t| \le 5$, then $|s| \le 5$. -/
 theorem finite_sets_subset (s t : Finset ℕ) (h : s ⊆ t) (ht : t.card ≤ 5) : s.card ≤ 5 := by
   hint "How does `s.card` compare with `t.card`?"
-  hint (hidden := true) "`Finset.card_le_card h : s.card ≤ t.card`. Record it with `have`."
+  hint (hidden := true) "Record `Finset.card_le_card h` with `have`."
   hint (hidden := true) "Try `have h2 := Finset.card_le_card h`."
   have h2 := Finset.card_le_card h
   hint "Chain the two inequalities."
-  hint (hidden := true) "`h2 : s.card ≤ t.card` and `ht : t.card ≤ 5`. Try `omega` (or
-    `linarith`)."
+  hint (hidden := true) "`omega` chains inequalities between naturals. Try `omega`."
   omega
 
 /-!
 # Conclusion
 
-`omega` treats `s.card` and `t.card` as unknown natural numbers and does the arithmetic for you.
+`omega` treats `s.card` and `t.card` as unknown natural numbers and does the arithmetic.
 -/

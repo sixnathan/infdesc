@@ -1,1 +1,6 @@
-`add_comm a b : a + b = b + a`: addition is commutative.
+Addition is commutative.
+
+## Usage
+```
+add_comm a b : a + b = b + a
+```

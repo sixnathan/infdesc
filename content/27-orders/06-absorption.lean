@@ -41,28 +41,29 @@ disabled_tactics: simp
 
 # Intro
 
-The **absorption laws** link the two operations:
+The *absorption laws* link the two operations:
 $$a \sqcup (a \sqcap b) = a, \qquad a \sqcap (a \sqcup b) = a.$$
-Prove the first. Besides the lemmas you know, you will need reflexivity:
+You also need reflexivity:
 
-    le_rfl : a ≤ a
+```
+le_rfl : a ≤ a
+```
 -/
 
 /-- In a lattice, $a \sqcup (a \sqcap b) = a$. -/
 theorem orders_absorption {α : Type} [Lattice α] (a b : α) : a ⊔ (a ⊓ b) = a := by
   hint "An equation in a partial order: how do you prove it?"
-  hint (hidden := true) "Antisymmetry again: `apply LE.le.antisymm`."
+  hint (hidden := true) "Try `apply LE.le.antisymm`."
   apply LE.le.antisymm
-  · hint "A supremum is below `a` if both its parts are. One part is `a` itself."
+  · hint "A supremum is below `a` if both parts are. One part is `a`."
     hint (hidden := true) "Try `exact sup_le le_rfl inf_le_left`."
     exact sup_le le_rfl inf_le_left
   · hint "`a` is one part of the supremum."
-    hint (hidden := true) "`exact le_sup_left`"
+    hint (hidden := true) "Try `exact le_sup_left`."
     exact le_sup_left
 
 /-!
 # Conclusion
 
-Mathlib calls the two absorption laws `sup_inf_self` and `inf_sup_self`. They join your
-inventory now.
+Mathlib calls the absorption laws `sup_inf_self` and `inf_sup_self`. They join your inventory now.
 -/

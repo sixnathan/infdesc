@@ -1,3 +1,7 @@
-Additivity: `Disjoint A B → prob (A ∪ B) = prob A + prob B`.
+Additivity: disjoint probabilities add.
 
-The events are explicit arguments: `prob_union_of_disjoint A B h`, or `prob_union_of_disjoint _ _ h`.
+## Usage
+```
+prob_union_of_disjoint A B h : prob (A ∪ B) = prob A + prob B   -- h : Disjoint A B
+prob_union_of_disjoint _ _ h   -- Lean infers A and B from h
+```

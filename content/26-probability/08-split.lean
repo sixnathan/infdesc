@@ -41,14 +41,16 @@ disabled_tactics: field_simp
 
 # Intro
 
-Any event $B$ splits $A$ into two disjoint pieces: the part inside $B$ and the part outside.
+$B$ cuts $A$ into two disjoint pieces, inside $B$ and outside:
 $$\mathbb{P}[A] = \mathbb{P}[A \cap B] + \mathbb{P}[A \cap B^c].$$
-This is the simplest case of the **law of total probability**.
+This is the simplest case of the *law of total probability*. `simp` unfolds membership in `∩`,
+`∪` and `ᶜ`, in the goal or in a hypothesis:
 
-Useful tools:
+```
+simp at hx
+```
 
-* `Finset.disjoint_left : Disjoint s t ↔ ∀ x, x ∈ s → x ∉ t`;
-* `simp` unfolds membership in `∩`, `∪` and `ᶜ`, at the goal or at hypotheses (`simp at hx`).
+Type `\l` for ←.
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -109,24 +111,23 @@ lemma prob_mono {Ω : Type} [Fintype Ω] {A B : Finset Ω} (h : A ⊆ B) : prob 
 /-- $\mathbb{P}[A] = \mathbb{P}[A \cap B] + \mathbb{P}[A \cap B^c]$. -/
 theorem probability_split {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) :
     prob A = prob (A ∩ B) + prob (A ∩ Bᶜ) := by
-  hint "Plan: write `A` as a union of two disjoint pieces, then use additivity
-  (`prob_union_of_disjoint`)."
-  hint (hidden := true) "First prove the set equation `A = (A ∩ B) ∪ (A ∩ Bᶜ)`."
-  hint (hidden := true) "Try `have e : A = (A ∩ B) ∪ (A ∩ Bᶜ) := by` followed by `ext x`, `simp`,
+  hint "Write `A` as a union of two disjoint pieces, then use additivity."
+  hint (hidden := true) "First prove `A = (A ∩ B) ∪ (A ∩ Bᶜ)`."
+  hint (hidden := true) "Try `have e : A = (A ∩ B) ∪ (A ∩ Bᶜ) := by`, then `ext x`, `simp`,
   `tauto`."
   have e : A = (A ∩ B) ∪ (A ∩ Bᶜ) := by
     ext x
     simp
     tauto
-  hint "Next, show that the two pieces are disjoint."
-  hint (hidden := true) "Try `have d : Disjoint (A ∩ B) (A ∩ Bᶜ) := by` followed by
+  hint "Show that the two pieces are disjoint."
+  hint (hidden := true) "Try `have d : Disjoint (A ∩ B) (A ∩ Bᶜ) := by`, then
   `rw [Finset.disjoint_left]`, `intro x hx hx'`, `simp at hx hx'`, `exact hx'.2 hx.2`."
   have d : Disjoint (A ∩ B) (A ∩ Bᶜ) := by
     rw [Finset.disjoint_left]
     intro x hx hx'
     simp at hx hx'
     exact hx'.2 hx.2
-  hint "Now combine `{d}` and `{e}` with additivity."
+  hint "Combine `{d}` and `{e}` with additivity."
   hint (hidden := true) "Fold the right-hand side into one probability, then use `{e}`."
   hint (hidden := true) "Try `rw [← prob_union_of_disjoint _ _ {d}, ← {e}]`."
   rw [← prob_union_of_disjoint _ _ d, ← e]
@@ -134,6 +135,6 @@ theorem probability_split {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finse
 /-!
 # Conclusion
 
-The underscores in `prob_union_of_disjoint _ _ d` let Lean work out the two events from the
-type of `d`.
+In `prob_union_of_disjoint _ _ d` the underscores stand for the two events. Lean reads them off
+the type of `d`.
 -/

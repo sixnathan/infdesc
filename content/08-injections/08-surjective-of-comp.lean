@@ -41,8 +41,9 @@ disabled_theorems: Function.Surjective.of_comp
 
 # Intro
 
-If `g ∘ f` is surjective, then `g` must be surjective: every output of `g ∘ f` is an output of
-`g`. (But `f` needn't be surjective!)
+Every output of `g ∘ f` is an output of `g`.
+
+> `f` need not be surjective.
 -/
 
 /-- If $g \circ f$ is surjective, then $g$ is surjective. -/
@@ -55,13 +56,7 @@ theorem injections_surjective_of_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
   hint (hidden := true) "Try `obtain ⟨x, hx⟩ := h z`."
   obtain ⟨x, hx⟩ := h z
   hint "Which input of `g` gives `z`?"
-  hint (hidden := true) "Look at `hx : (g ∘ f) x = z`, that is `g (f x) = z`."
+  hint (hidden := true) "`hx : (g ∘ f) x = z` means `g (f x) = z`."
   hint (hidden := true) "Try `use f x`, then `exact hx`."
   use f x
   exact hx
-
-/-!
-# Conclusion
-
-The library has this as `Function.Surjective.of_comp`.
--/

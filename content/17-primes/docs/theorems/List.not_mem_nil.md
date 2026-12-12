@@ -1,3 +1,7 @@
-`List.not_mem_nil : a ∉ []`: the empty list has no members.
+The empty list has no members.
 
-Typical use: `exact absurd hp List.not_mem_nil` when `hp : p ∈ []`.
+## Usage
+```
+List.not_mem_nil : a ∉ []
+exact absurd hp List.not_mem_nil   -- for hp : p ∈ []
+```

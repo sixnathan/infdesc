@@ -41,18 +41,14 @@ disabled_tactics: tauto
 
 # Intro
 
-The anonymous constructor `⟨a, b, c⟩` builds proofs of `∃` and `∧` statements from their
-parts: for `∃ x, P x ∧ Q x` the parts are a witness, a proof of `P` and a proof of `Q`.
-
-`exact` needs all the parts at once. With `refine`, you can leave holes, written `?_`, and
-Lean turns each hole into a new goal:
+The *anonymous constructor* `⟨a, b, c⟩` builds a proof of an `∃` or `∧` from its parts.
+`exact` needs every part at once. `refine` accepts holes `?_`, and each hole becomes a new goal.
 
 ```
 refine ⟨b, ?_, hq⟩
 ```
 
-provides the witness `b` and the proof `hq` of the second part, and leaves the first part to
-prove.
+gives the witness `b` and the second part `hq`, and leaves the first part to prove.
 -/
 
 variable (α : Type) (P Q : α → Prop)
@@ -60,8 +56,8 @@ variable (α : Type) (P Q : α → Prop)
 /-- If $P(a)$ holds and $P(x) \Rightarrow Q(x)$ for every $x$, then some $x$ satisfies
 $P(x) \wedge Q(x)$. -/
 theorem quantifiers_refine (a : α) (ha : P a) (h : ∀ x, P x → Q x) : ∃ x, P x ∧ Q x := by
-  hint "The goal needs a witness, a proof of `P`, and a proof of `Q`. Which of these do you already have?"
-  hint (hidden := true) "Give the witness `a` and the first part `ha` now, and leave a hole for the second."
+  hint "Which parts of the goal do you already have?"
+  hint (hidden := true) "Give `a` and `ha` now, and leave a hole."
   hint (hidden := true) "Try `refine ⟨a, ha, ?_⟩`."
   refine ⟨a, ha, ?_⟩
   hint "What does `h` say about `a`?"
@@ -71,6 +67,6 @@ theorem quantifiers_refine (a : α) (ha : P a) (h : ∀ x, P x → Q x) : ∃ x,
 /-!
 # Conclusion
 
-`refine` is a general tool: `constructor` is like `refine ⟨?_, ?_⟩`, and `use a` is like
-`refine ⟨a, ?_⟩` followed by an attempt to close the goal.
+`constructor` is like `refine ⟨?_, ?_⟩`, and `use a` is like `refine ⟨a, ?_⟩` followed by an
+attempt to close the goal.
 -/

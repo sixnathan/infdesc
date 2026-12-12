@@ -1,3 +1,7 @@
-`A \ B`, the relative complement: the elements of `A` that are not in `B`.
+The *relative complement* `A \ B`: the elements of `A` not in `B`.
 
-Type `\` as `\\` or `\setminus`. `x ∈ A \ B` means `x ∈ A ∧ x ∉ B` (see `Set.mem_sdiff`).
+## Usage
+```
+x ∈ A \ B ↔ x ∈ A ∧ x ∉ B   -- Set.mem_sdiff
+```
+Type `\\` or `\setminus` for `\`.

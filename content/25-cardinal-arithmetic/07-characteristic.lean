@@ -42,12 +42,11 @@ new_theorems: Cardinal.mk_bool
 # Intro
 
 A subset `S ⊆ α` is the same information as its *characteristic function* `α → Bool`, which
-answers "is `a ∈ S`?" with `true` or `false`. So `Set α` and `α → Bool` should have the same
-cardinality.
+answers “is `a ∈ S`?” with `true` or `false`. `Bool` has two elements:
 
-The type `Bool` has two elements:
-
-    Cardinal.mk_bool : #Bool = 2
+```
+Cardinal.mk_bool : #Bool = 2
+```
 -/
 
 open Cardinal
@@ -56,14 +55,14 @@ open Cardinal
 theorem cardinal_arithmetic_characteristic {α : Type} : #(Set α) = #(α → Bool) := by
   hint "Express both sides as powers of cardinals."
   hint (hidden := true) "On the left, `Cardinal.mk_set` gives `2 ^ #α`."
-  hint (hidden := true) "`rw [Cardinal.mk_set]`"
+  hint (hidden := true) "Try `rw [Cardinal.mk_set]`."
   rw [Cardinal.mk_set]
-  hint "The right-hand side involves `Bool`, the left-hand side `2`. Make them match."
-  hint (hidden := true) "Turn the `2` into `#Bool`: that is `Cardinal.mk_bool` used backwards."
-  hint (hidden := true) "`rw [← Cardinal.mk_bool]`"
+  hint "The right side involves `Bool`, the left side `2`. Match them."
+  hint (hidden := true) "Use `Cardinal.mk_bool` backwards."
+  hint (hidden := true) "Try `rw [← Cardinal.mk_bool]`."
   rw [← Cardinal.mk_bool]
   hint "A power of cardinals counts functions."
-  hint (hidden := true) "Finally `rw [Cardinal.power_def]`."
+  hint (hidden := true) "Try `rw [Cardinal.power_def]`."
   rw [Cardinal.power_def]
 
 /-!

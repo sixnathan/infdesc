@@ -40,30 +40,27 @@ disabled_tactics: decide simp
 
 # Intro
 
-Here is the pigeonhole principle in the language of functions: if $f : A \to B$ is injective,
-then $|A| \le |B|$. So there is no injection from a 5-element set into a 4-element set.
+**Pigeonholes for functions.** If $f : A \to B$ is injective, then $|A| \le |B|$.
 
-`Fin n` is the type $\{0, 1, \ldots, n-1\}$ and `Fintype.card α` is the number of elements of a
-finite type `α`. You will need
+`Fin n` is the type $\{0, 1, \ldots, n-1\}$, and `Fintype.card α` counts a finite type `α`:
 
-    Fintype.card_le_of_injective (f) : Function.Injective f → Fintype.card α ≤ Fintype.card β
-    Fintype.card_fin : Fintype.card (Fin n) = n
+```
+Fintype.card_le_of_injective (f) : Function.Injective f → Fintype.card α ≤ Fintype.card β
+Fintype.card_fin : Fintype.card (Fin n) = n
+```
 -/
 
 /-- No function $\{0,\ldots,4\} \to \{0,\ldots,3\}$ is injective. -/
 theorem counting_no_injection (f : Fin 5 → Fin 4) : ¬ Function.Injective f := by
-  hint "To prove a negation, assume the statement and derive a contradiction."
+  hint "To prove a negation, assume the statement and reach a contradiction."
   hint (hidden := true) "Try `intro hf`."
   intro hf
-  hint "An injection can't squeeze a bigger type into a smaller one. What does `{hf}` say about
-  the sizes?"
-  hint (hidden := true) "`Fintype.card_le_of_injective f {hf}` compares the sizes of the two
-  types."
+  hint "What does `{hf}` say about the sizes of the two types?"
+  hint (hidden := true) "`Fintype.card_le_of_injective f {hf}` compares the sizes."
   hint (hidden := true) "Try `have h := Fintype.card_le_of_injective f {hf}`."
   have h := Fintype.card_le_of_injective f hf
   hint "Compute both sizes in `{h}`."
-  hint (hidden := true) "`Fintype.card_fin` computes them; afterwards `{h}` is the absurd `5 ≤ 4`,
-  and `omega` finishes."
+  hint (hidden := true) "`Fintype.card_fin` turns `{h}` into `5 ≤ 4`."
   hint (hidden := true) "Try `rw [Fintype.card_fin, Fintype.card_fin] at {h}`, then `omega`."
   rw [Fintype.card_fin, Fintype.card_fin] at h
   omega
@@ -71,6 +68,6 @@ theorem counting_no_injection (f : Fin 5 → Fin 4) : ¬ Function.Injective f :=
 /-!
 # Conclusion
 
-The contrapositive is the form you used in the previous level: when $|A| > |B|$, every function
-$A \to B$ has a collision.
+The contrapositive is the previous level: when $|A| > |B|$, every function $A \to B$ has a
+collision.
 -/

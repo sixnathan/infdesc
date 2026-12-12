@@ -40,22 +40,20 @@ new_tactics: by_cases
 
 # Intro
 
-**Law of excluded middle.** For any proposition `p`, either `p` or `¬p` is true.
-
-So we can always split a proof into two cases: the case where `p` holds and the case where it
-does not. In Lean,
+**Law of excluded middle.** For any proposition $p$, either $p$ or $\neg p$ is true. So any
+proof may split on $p$.
 
 ```
-by_cases hp : p
+by_cases ha : a
 ```
 
-produces two goals: one with `hp : p`, and one with `hp : ¬p`.
+gives two goals, one with `ha : a` and one with `ha : ¬a`.
 -/
 
 /-- If $q$ follows from $p$ and also from $\neg p$, then $q$ is true. -/
 theorem propositional_by_cases (p q : Prop) (h1 : p → q) (h2 : ¬p → q) : q := by
-  hint "Each hypothesis needs something about `p` before it gives `q`. What do you know about `p`?"
-  hint (hidden := true) "Split into two cases: `p` is true, or `p` is false."
+  hint "Both hypotheses need something about `p`. What do you know about it?"
+  hint (hidden := true) "Split into cases: `p` true or `p` false."
   hint (hidden := true) "Try `by_cases hp : p`."
   by_cases hp : p
   · hint "Which hypothesis applies in this case?"
@@ -68,6 +66,6 @@ theorem propositional_by_cases (p q : Prop) (h1 : p → q) (h2 : ¬p → q) : q 
 /-!
 # Conclusion
 
-`rcases` splits a hypothesis `p ∨ q` you already have; `by_cases` lets you split on *any*
-proposition you like, with no hypothesis needed.
+`rcases` splits an `∨` you already have. `by_cases` splits on any proposition, with no
+hypothesis needed.
 -/

@@ -41,37 +41,34 @@ blocked_theorems: Function.cantor_injective
 
 # Intro
 
-Consequence: there is no injection from `Set α` into `α`.
+So there is no injection from `Set α` into `α`. A new lemma:
 
-A new lemma:
-
-    not_le_of_gt : a < b → ¬ b ≤ a
+```
+not_le_of_gt : a < b → ¬ b ≤ a
+```
 -/
 
 open Cardinal
 
 /-- There is no injection $\mathcal{P}(\alpha) \to \alpha$. -/
 theorem cardinality_no_injection {α : Type} (f : Set α → α) : ¬ Function.Injective f := by
-  hint "The goal is a negation. Assume `f` is injective and look for a contradiction."
-  hint (hidden := true) "`intro hf`"
+  hint "Assume `f` is injective and look for a contradiction."
+  hint (hidden := true) "Try `intro hf`."
   intro hf
   hint "What does an injection `Set α → α` say about cardinalities?"
-  hint (hidden := true) "Turn the injection into an inequality with `Cardinal.mk_le_of_injective`."
-  hint (hidden := true) "`have h₁ := Cardinal.mk_le_of_injective hf`"
+  hint (hidden := true) "Use `Cardinal.mk_le_of_injective`."
+  hint (hidden := true) "Try `have h₁ := Cardinal.mk_le_of_injective hf`."
   have h₁ := Cardinal.mk_le_of_injective hf
   hint "Which inequality from the last level contradicts `{h₁}`?"
-  hint (hidden := true) "Record Cantor's inequality: `have h₂ : #α < #(Set α) := by` followed, on
-    indented lines, by the proof from the last level."
+  hint (hidden := true) "Try `have h₂ : #α < #(Set α) := by`, then the last level's proof."
   have h₂ : #α < #(Set α) := by
     rw [Cardinal.mk_set]
     exact Cardinal.cantor #α
-  hint (hidden := true) "`not_le_of_gt h₂` says `¬ #(Set α) ≤ #α`; apply it to `h₁`:
-    `exact not_le_of_gt h₂ h₁`."
+  hint (hidden := true) "Try `exact not_le_of_gt h₂ h₁`."
   exact not_le_of_gt h₂ h₁
 
 /-!
 # Conclusion
 
-A negation `¬ P` is a function from proofs of `P` to `False`, so `not_le_of_gt h₂ h₁` is the
-contradiction.
+`¬ P` is a function from proofs of `P` to `False`, so `not_le_of_gt h₂ h₁` is the contradiction.
 -/

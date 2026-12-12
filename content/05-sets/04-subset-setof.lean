@@ -40,31 +40,28 @@ blocked_theorems: Set.sep_subset
 
 # Intro
 
-Sets defined by properties are compared by comparing the properties. If every element of the
-first set satisfies `P x ∧ Q x`, it certainly satisfies `P x`.
+Sets given by properties compare through their properties: anything with `P x ∧ Q x` has
+`P x`. One `rw` can work on a hypothesis and the goal together:
 
-You can rewrite in a hypothesis `h` and the goal at the same time:
-`rw [Set.mem_ofPred_eq] at h ⊢` (type `⊢` as `\|-`).
+```
+rw [lemma] at hy ⊢   -- rewrite in hy and in the goal
+```
+
+Type `\|-` for ⊢.
 -/
 
 /-- $\{x \mid P(x) \wedge Q(x)\} \subseteq \{x \mid P(x)\}$. -/
 theorem sets_subset_setOf {α : Type} (P Q : α → Prop) : {x | P x ∧ Q x} ⊆ {x | P x} := by
   hint "How do you start a subset proof?"
-  hint (hidden := true) "As always for a subset, start with `intro x hx`."
+  hint (hidden := true) "Try `intro x hx`."
   intro x hx
-  hint "What do the set-builder memberships in `hx` and in the goal mean?"
-  hint (hidden := true) "Unfold both with `Set.mem_ofPred_eq`, in one `rw`."
-  hint (hidden := true) "Type `rw [Set.mem_ofPred_eq] at hx ⊢`."
+  hint "What do the memberships in `hx` and the goal mean?"
+  hint (hidden := true) "Unfold both with one `rw`."
+  hint (hidden := true) "Try `rw [Set.mem_ofPred_eq] at hx ⊢`."
   rw [Set.mem_ofPred_eq] at hx ⊢
-  hint "`hx` is a conjunction. Which part of it do you need?"
-  hint (hidden := true) "Take it apart with `obtain ⟨hP, hQ⟩ := hx`."
+  hint "`hx` is a conjunction. Which part do you need?"
+  hint (hidden := true) "Try `obtain ⟨hP, hQ⟩ := hx`."
   obtain ⟨hP, hQ⟩ := hx
-  hint "The goal is now one of your hypotheses."
-  hint (hidden := true) "`exact hP`."
+  hint "The goal is one of your hypotheses."
+  hint (hidden := true) "Try `exact hP`."
   exact hP
-
-/-!
-# Conclusion
-
-Subset proofs about set-builder sets reduce to plain logic about the defining properties.
--/

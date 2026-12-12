@@ -1,1 +1,6 @@
-`factorial_succ n : (n + 1) ! = (n + 1) * n !`: the recursive step of the factorial.
+The recursive step of the factorial.
+
+## Usage
+```
+factorial_succ n : (n + 1) ! = (n + 1) * n !
+```

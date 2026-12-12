@@ -41,45 +41,39 @@ blocked_theorems: Cardinal.mk_eq_aleph0 Cardinal.mk_denumerable
 
 # Intro
 
-A hotel has a room for every natural number, all occupied. A new guest arrives. No problem:
-everyone moves from room `n` to room `n + 1`, and room `0` is free.
+A hotel has a room for every natural number, all taken. A new guest arrives. Everyone moves from
+room `n` to `n + 1`, freeing room `0`.
 
-So `ℕ` has the same cardinality as the positive naturals `{n : ℕ // 0 < n}`. (This *subtype*
-notation means: the type of natural numbers `n` together with a proof of `0 < n`. An element is
-written `⟨n, h⟩`.) Two elements of a subtype are equal when their underlying numbers are; the
-tactic `ext` reduces such an equality to one between the numbers.
+**Definition.** The *subtype* `{n : ℕ // 0 < n}` has elements `⟨n, h⟩` with `h : 0 < n`. `ext`
+reduces an equation between two of them to one between numbers.
 -/
 
 open Cardinal
 
 /-- $\mathbb{N}$ and $\mathbb{N}_{>0}$ have the same cardinality. -/
 theorem cardinality_hotel : #ℕ = #{n : ℕ // 0 < n} := by
-  hint "Equal cardinalities come from a bijection. Reduce the goal to building one."
-  hint (hidden := true) "`apply Cardinal.mk_congr`"
+  hint "Equal cardinalities come from a bijection."
+  hint (hidden := true) "Try `apply Cardinal.mk_congr`."
   apply Cardinal.mk_congr
-  hint "Which function does the hotel manager use? Build the equivalence from it."
-  hint (hidden := true) "The shift `n ↦ n + 1`, made into an `Equiv` with `Equiv.ofBijective`.
-    An element of the subtype is written `⟨n + 1, proof of 0 < n + 1⟩`."
-  hint (hidden := true) "`apply Equiv.ofBijective (fun n => ⟨n + 1, by omega⟩)`.
-    The `by omega` proves `0 < n + 1`."
+  hint "Which function does the hotel manager use?"
+  hint (hidden := true) "The shift `n ↦ n + 1`, made an `Equiv` by `Equiv.ofBijective`."
+  hint (hidden := true) "Try `apply Equiv.ofBijective (fun n => ⟨n + 1, by omega⟩)`."
   apply Equiv.ofBijective (fun n => ⟨n + 1, by omega⟩)
   hint "Bijective means two things."
-  hint (hidden := true) "Split bijective into injective and surjective with `constructor`."
+  hint (hidden := true) "Try `constructor`."
   constructor
   · hint "Injective: take two inputs with the same image."
-    hint (hidden := true) "`intro a b h`, then `simp at h` turns `⟨a + 1, _⟩ = ⟨b + 1, _⟩` into
-      `a = b`."
+    hint (hidden := true) "Try `intro a b h`, then `simp at h`."
     intro a b h
     simp at h
     exact h
-  · hint "Surjective: take an element of the subtype, split into its number and proof."
-    hint (hidden := true) "`rintro ⟨m, hm⟩`"
+  · hint "Surjective: split an element of the subtype into number and proof."
+    hint (hidden := true) "Try `rintro ⟨m, hm⟩`."
     rintro ⟨m, hm⟩
     hint "Which guest ends up in room `m`?"
-    hint (hidden := true) "`use m - 1`"
+    hint (hidden := true) "Try `use m - 1`."
     use m - 1
-    hint (hidden := true) "Two elements of a subtype are equal when their numbers are:
-      `ext` reduces the goal to `m - 1 + 1 = m`. Then `dsimp` and `omega` (which knows `0 < m`)."
+    hint (hidden := true) "Compare the numbers. Try `ext`, then `dsimp` and `omega`."
     ext
     dsimp
     omega
@@ -87,6 +81,6 @@ theorem cardinality_hotel : #ℕ = #{n : ℕ // 0 < n} := by
 /-!
 # Conclusion
 
-An infinite set can have the same cardinality as a proper subset of itself. That is impossible
-for finite sets, and it is one way to characterise infinity.
+An infinite set can be the same size as a proper subset of itself. No finite set can, which is one
+way to characterise infinity.
 -/

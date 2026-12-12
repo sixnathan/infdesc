@@ -41,17 +41,17 @@ blocked_theorems: Equivalence.of_isEquiv InvImage.equivalence equivalence_iff_is
 
 # Intro
 
-In Lean, `Equivalence R` bundles the three properties:
+**Definition.** `Equivalence R` bundles three properties:
 
-* `refl : ∀ x, R x x`
-* `symm : ∀ {x y}, R x y → R y x`
-* `trans : ∀ {x y z}, R x y → R y z → R x z`
+```
+refl  : ∀ x, R x x
+symm  : ∀ {x y}, R x y → R y x
+trans : ∀ {x y z}, R x y → R y z → R x z
+```
 
-The curly braces mean `x`, `y`, `z` are *implicit*: when you **use** `symm` you don't write
-them, Lean works them out. When you **prove** `symm`, `intro x y h` still introduces them.
-`constructor` splits `Equivalence R` into the three goals.
-
-The most general example: any function `f` gives the equivalence relation "`f x = f y`".
+The braces mark *implicit* arguments. Lean fills them in when you use `symm`, and `intro x y h`
+still introduces them when you prove it. `constructor` splits `Equivalence R` into the three
+goals.
 -/
 
 /-- For any function $f$, the relation $f(x) = f(y)$ is an equivalence relation. -/
@@ -72,14 +72,13 @@ theorem eqrel_kernel {X Y : Type*} (f : X → Y) : Equivalence (fun x y => f x =
   · hint "Transitivity: introduce everything."
     hint (hidden := true) "Try `intro x y z h1 h2`."
     intro x y z h1 h2
-    hint "The goal is `f x = f z`. Use what you know about `f x` and `f y`."
+    hint "Rewrite `f x` step by step until it reads `f z`."
     hint (hidden := true) "Try `rw [h1, h2]`."
     rw [h1, h2]
 
 /-!
 # Conclusion
 
-This is called the **kernel** of `f`. In fact every equivalence relation is the kernel of
-some function: the quotient map, which sends each element to its class. You'll meet it at
-the end of this world.
+This relation is the *kernel* of `f`. Every equivalence relation is one: the kernel of the map
+sending each element to its class.
 -/

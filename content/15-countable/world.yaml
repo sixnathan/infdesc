@@ -4,11 +4,6 @@ chapter: "6.2"
 depends_on: [{id: finite-sets, reason: "the book lists 6.1 (finite sets) as essential for 6.2: countable means finite or listable, and the size comparisons by injections and surjections carry over"}]
 imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Nat.Choose.Dvd, Mathlib.Data.Nat.Totient, Mathlib.Algebra.Field.ZMod]
 intro: |
-  Some infinite sets can still be *listed*: written as a sequence `a₀, a₁, a₂, …` in which
-  every element eventually appears. Such sets are called **countable**. Equivalently, a set is
-  countable when it injects into `ℕ`: give each element its own natural-number label.
-
-  Surprisingly many sets are countable: `ℕ × ℕ`, `ℤ` and even `ℚ`. Countable sets are closed
-  under subsets, images and unions. But not everything is countable: Cantor's diagonal argument
-  shows that the set of all subsets of `ℕ` cannot be listed. The boss of this world is Cantor's
-  theorem itself.
+  A set is *countable* if it can be listed, `a₀, a₁, a₂, …`, or equivalently if it injects into `ℕ`.
+  `ℕ × ℕ`, `ℤ` and `ℚ` all are, and countability survives subsets, images and unions. The power set
+  of `ℕ` is not. The boss is Cantor's theorem.

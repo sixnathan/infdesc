@@ -40,51 +40,45 @@ disabled_tactics: simp
 
 # Intro
 
-Two sets with the same power set must be equal. You have everything you need from this world.
-
-Think first on paper. Why is `A ⊆ B` if `𝒫 A = 𝒫 B`?
+Two sets with the same power set are equal. Before typing, work out on paper why `𝒫 A = 𝒫 B`
+forces `A ⊆ B`.
 -/
 
 /-- $\mathcal{P}(A) = \mathcal{P}(B)$ if and only if $A = B$. -/
 theorem sets_boss {α : Type} (A B : Set α) : 𝒫 A = 𝒫 B ↔ A = B := by
   hint "The goal is an `↔`. How do you start?"
-  hint (hidden := true) "Prove both directions with `constructor`."
+  hint (hidden := true) "Try `constructor`."
   constructor
   · hint "Assume `𝒫 A = 𝒫 B`."
     hint (hidden := true) "Try `intro h`."
     intro h
-    hint "How can you prove an equality of sets by splitting it into two containments?"
-    hint (hidden := true) "Use double containment: `apply Set.Subset.antisymm`."
+    hint "How do you split a set equality into two containments?"
+    hint (hidden := true) "Try `apply Set.Subset.antisymm`."
     apply Set.Subset.antisymm
-    · hint "Which set is certainly in `𝒫 A`? What does `h` then tell you about it?"
-      hint (hidden := true) "`A ⊆ A`, so `A ∈ 𝒫 A`. Since `𝒫 A = 𝒫 B`, also `A ∈ 𝒫 B`, which says
-        `A ⊆ B`."
-      hint (hidden := true) "Start with `have hA : A ⊆ A := Set.Subset.refl A`."
+    · hint "Which set is surely in `𝒫 A`? What does `h` say then?"
+      hint (hidden := true) "`A ∈ 𝒫 A`, so `A ∈ 𝒫 B`, so `A ⊆ B`."
+      hint (hidden := true) "Try `have hA : A ⊆ A := Set.Subset.refl A`."
       have hA : A ⊆ A := Set.Subset.refl A
       hint "Turn `hA` into a statement about `𝒫 A`, then use `h`."
-      hint (hidden := true) "Rewriting *backwards* with `← Set.mem_powerset_iff` turns `hA` into `A ∈ 𝒫 A`. Then
-        rewrite with `h`, and translate back with `Set.mem_powerset_iff`."
-      hint (hidden := true) "`rw [← Set.mem_powerset_iff, h, Set.mem_powerset_iff] at hA`, then
-        `exact hA`."
+      hint (hidden := true) "Rewrite backwards with `← Set.mem_powerset_iff`, then with `h`."
+      hint (hidden := true) "Try `rw [← Set.mem_powerset_iff, h, Set.mem_powerset_iff] at hA`, then `exact hA`."
       rw [← Set.mem_powerset_iff, h, Set.mem_powerset_iff] at hA
       exact hA
     · hint "Same idea, the other way round."
-      hint (hidden := true) "Start from `have hB : B ⊆ B := Set.Subset.refl B`."
+      hint (hidden := true) "Try `have hB : B ⊆ B := Set.Subset.refl B`."
       have hB : B ⊆ B := Set.Subset.refl B
       hint "Turn `hB` into a statement about `𝒫 B`, then use `h` backwards."
-      hint (hidden := true) "`rw [← Set.mem_powerset_iff, ← h, Set.mem_powerset_iff] at hB`, then
-        `exact hB`."
+      hint (hidden := true) "Try `rw [← Set.mem_powerset_iff, ← h, Set.mem_powerset_iff] at hB`, then `exact hB`."
       rw [← Set.mem_powerset_iff, ← h, Set.mem_powerset_iff] at hB
       exact hB
   · hint "Assume `A = B`. How can you use an equation?"
-    hint (hidden := true) "Try `intro h`; then rewrite with it."
+    hint (hidden := true) "Try `intro h`."
     intro h
-    hint (hidden := true) "`rw [h]`."
+    hint (hidden := true) "Try `rw [h]`."
     rw [h]
 
 /-!
 # Conclusion
 
-Well done: you've proved the power set operation is *injective*, a word you will meet in
-Chapter 3. Next up: building new sets from old with intersections, unions and complements.
+The power set operation is *injective*: different sets have different power sets.
 -/

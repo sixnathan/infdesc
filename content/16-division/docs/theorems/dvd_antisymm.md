@@ -1,3 +1,11 @@
-`dvd_antisymm : a ∣ b → b ∣ a → a = b`: two numbers dividing each other are equal, in number systems like ℕ whose only invertible element is `1`.
+Two natural numbers that divide each other are equal.
 
-The standard tool for gcd identities: `apply dvd_antisymm` and prove two divisibilities. (It does not apply to ℤ, where `a ∣ b` and `b ∣ a` only give `a = ±b`.)
+## Usage
+```
+dvd_antisymm : a ∣ b → b ∣ a → a = b
+apply dvd_antisymm   -- two divisibility goals
+```
+
+## Notes
+- The standard tool for gcd identities.
+- Not on ℤ, where `a ∣ b` and `b ∣ a` only give `a = ±b`.

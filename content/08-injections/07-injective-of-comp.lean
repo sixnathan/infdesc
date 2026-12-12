@@ -41,8 +41,9 @@ disabled_theorems: Function.Injective.of_comp
 
 # Intro
 
-If `g ∘ f` is injective, then `f` must be injective: if `f` merged two inputs, `g ∘ f` would too.
-(But `g` needn't be injective!)
+If `f` merged two inputs, `g ∘ f` would merge them too.
+
+> `g` need not be injective.
 -/
 
 /-- If $g \circ f$ is injective, then $f$ is injective. -/
@@ -52,18 +53,11 @@ theorem injections_injective_of_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
   hint (hidden := true) "Try `intro a b hab`."
   intro a b hab
   hint "Which hypothesis can conclude `a = b`?"
-  hint (hidden := true) "Injectivity of `g ∘ f`: to show `a = b`, it's enough to show
-    `(g ∘ f) a = (g ∘ f) b`."
+  hint (hidden := true) "Injectivity of `g ∘ f`. Compare `(g ∘ f) a` and `(g ∘ f) b`."
   hint (hidden := true) "Try `apply h`."
   apply h
-  hint "The goal is `(g ∘ f) a = (g ∘ f) b`, and you know `hab : f a = f b`."
-  hint (hidden := true) "Unfold `∘` with `dsimp` and rewrite with `hab`."
-  hint (hidden := true) "Try `dsimp` then `rw [hab]`."
+  hint "How does `hab` help with the composite?"
+  hint (hidden := true) "Unfold `∘` with `dsimp`, then rewrite with `hab`."
+  hint (hidden := true) "Try `dsimp`, then `rw [hab]`."
   dsimp
   rw [hab]
-
-/-!
-# Conclusion
-
-The library has this as `Function.Injective.of_comp`.
--/

@@ -41,13 +41,15 @@ disabled_tactics: linarith nlinarith positivity
 
 # Intro
 
-Suppose you know `x ≤ y` and want `x ^ 2 + 1 ≤ y ^ 2 + 1`. The two sides have the same *shape*;
-they differ only where `x` is replaced by `y`. The tactic `gcongr` ("generalised congruence")
-exploits this: it strips away the common shape and leaves you to compare the parts that differ.
-It also uses hypotheses that close those comparisons outright, and it tries to discharge
-side conditions (such as `0 ≤ x`, needed for squaring to preserve order) by itself.
+`x ^ 2 + 1 ≤ y ^ 2 + 1` follows from `x ≤ y` because both sides have the same *shape*.
+`gcongr` (*generalised congruence*) strips the common shape and leaves the parts that differ. It
+closes those with hypotheses when it can, and tries side conditions such as `0 ≤ x` itself:
 
-`linarith`, `nlinarith` and `positivity` are switched off for this level.
+```
+gcongr
+```
+
+> `linarith`, `nlinarith` and `positivity` are switched off for this level.
 -/
 
 /-- If $0 \le x \le y$ then $x^2 + 1 \le y^2 + 1$. -/
@@ -59,6 +61,6 @@ theorem inequalities_gcongr (x y : ℝ) (hx : 0 ≤ x) (h : x ≤ y) : x ^ 2 + 1
 /-!
 # Conclusion
 
-`gcongr` reduced the goal to `x ≤ y`, found it among the hypotheses, and checked the side
-condition `0 ≤ x` (squaring only preserves order for non-negative numbers) the same way.
+`gcongr` reduced the goal to `x ≤ y` and found it among the hypotheses. It checked `0 ≤ x` the
+same way: squaring preserves order only for non-negative numbers.
 -/

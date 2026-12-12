@@ -1,5 +1,11 @@
-`[BooleanAlgebra α]`: a distributive lattice with a least element `⊥`, a greatest element `⊤` and a
-complement `aᶜ` (typed `\compl`) satisfying `a ⊓ aᶜ = ⊥` and `a ⊔ aᶜ = ⊤`.
+`[BooleanAlgebra α]`: a distributive lattice with `⊥`, `⊤` and a complement `aᶜ` of each `a`.
 
-Examples: `Set α` (with `∅`, `Set.univ` and set complement) and `Prop` (with `False`, `True`
-and `¬`).
+## Usage
+```
+inf_compl_eq_bot : a ⊓ aᶜ = ⊥
+sup_compl_eq_top : a ⊔ aᶜ = ⊤
+```
+Type `\compl` for ᶜ.
+
+## Notes
+- Examples: `Set α` (with `∅`, `Set.univ` and set complement) and `Prop` (with `False`, `True` and `¬`).

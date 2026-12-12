@@ -40,8 +40,8 @@ blocked_theorems: Function.Injective.preimage_image Set.preimage_image_eq
 
 # Intro
 
-In the Functions world you proved `A ⊆ f ⁻¹' (f '' A)`. When `f` is injective the two sides are
-equal: nothing outside `A` can share an output with an element of `A`.
+You proved `A ⊆ f ⁻¹' (f '' A)` in the Functions world. Injectivity gives equality: nothing
+outside `A` shares an output with an element of `A`.
 -/
 
 /-- If $f$ is injective, then $f^{-1}[f[A]] = A$. -/
@@ -51,7 +51,7 @@ theorem injections_preimage_image {X Y : Type} (f : X → Y) (hf : Function.Inje
   hint (hidden := true) "Try `apply Set.Subset.antisymm`."
   apply Set.Subset.antisymm
   · hint "Take `x` in the preimage, and say what that means."
-    hint (hidden := true) "Try `intro x hx` then `change f x ∈ f '' A at hx`."
+    hint (hidden := true) "Try `intro x hx`, then `change f x ∈ f '' A at hx`."
     intro x hx
     change f x ∈ f '' A at hx
     hint "What does `hx : f x ∈ f '' A` give you?"
@@ -60,13 +60,12 @@ theorem injections_preimage_image {X Y : Type} (f : X → Y) (hf : Function.Inje
     obtain ⟨a, ha, hax⟩ := hx
     hint "Which hypothesis haven't you used yet?"
     hint (hidden := true) "Injectivity turns `hax : f a = f x` into `a = x`."
-    hint (hidden := true) "Try `have h := hf hax`, then `rw [← h]` and `exact ha`."
+    hint (hidden := true) "Try `have h := hf hax`, `rw [← h]`, then `exact ha`."
     have h := hf hax
     rw [← h]
     exact ha
-  · hint "You did this one in the Functions world."
-    hint (hidden := true) "`A ⊆ f ⁻¹' (f '' A)` holds for every function; the library calls it
-      `Set.subset_preimage_image`."
+  · hint "You proved this one in the Functions world."
+    hint (hidden := true) "It holds for every `f`: `Set.subset_preimage_image`."
     hint (hidden := true) "Try `exact Set.subset_preimage_image f A`."
     exact Set.subset_preimage_image f A
 

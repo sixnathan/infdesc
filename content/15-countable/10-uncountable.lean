@@ -40,36 +40,33 @@ new_theorems: exists_surjective_nat Function.cantor_surjective
 
 # Intro
 
-A non-empty countable set can be listed: there is a surjection `ℕ → α`.
+A non-empty countable set can be listed:
 
-    exists_surjective_nat α [Nonempty α] [Countable α] : ∃ f : ℕ → α, Function.Surjective f
+```
+exists_surjective_nat α [Nonempty α] [Countable α] : ∃ f : ℕ → α, Function.Surjective f
+```
 
-**Cantor's theorem** says that no function from a set to its power set is surjective:
-
-    Function.cantor_surjective (f : α → Set α) : ¬ Function.Surjective f
-
-Show that `Set ℕ`, the power set of `ℕ`, is **uncountable**. (You will prove Cantor's theorem
-yourself in the boss level; for now, use it.)
+*Cantor's theorem* says no set maps onto its power set:
+`Function.cantor_surjective (f : α → Set α) : ¬ Function.Surjective f`. Use it here. You prove it
+yourself in the boss.
 -/
 
 /-- The power set of $\mathbb{N}$ is uncountable. -/
 theorem countable_uncountable : ¬ Countable (Set ℕ) := by
   hint "The goal is a negation. How do you prove `¬ P`?"
-  hint (hidden := true) "Assume `Set ℕ` is countable: `intro h`."
+  hint (hidden := true) "Assume `Set ℕ` is countable. Try `intro h`."
   intro h
   hint "A countable set can be listed. Which theorem gives you a listing?"
-  hint (hidden := true) "`exists_surjective_nat (Set ℕ)` gives a surjection `ℕ → Set ℕ`. Take it
-    apart with `obtain`."
+  hint (hidden := true) "Take `exists_surjective_nat (Set ℕ)` apart with `obtain`."
   hint (hidden := true) "Try `obtain ⟨f, hf⟩ := exists_surjective_nat (Set ℕ)`."
   obtain ⟨f, hf⟩ := exists_surjective_nat (Set ℕ)
-  hint "You have a surjection from `ℕ` onto its own power set. Who objects?"
-  hint (hidden := true) "`Function.cantor_surjective f` says `f` is not surjective, but `hf`
-    says it is."
+  hint "A surjection from `ℕ` onto its own power set. Who objects?"
+  hint (hidden := true) "`Function.cantor_surjective f` contradicts `hf`."
   hint (hidden := true) "Try `exact Function.cantor_surjective f hf`."
   exact Function.cantor_surjective f hf
 
 /-!
 # Conclusion
 
-There are different sizes of infinity: `ℕ` is countable, but `Set ℕ` is strictly bigger.
+Infinity comes in sizes: `ℕ` is countable, but `Set ℕ` is strictly bigger.
 -/

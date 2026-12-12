@@ -49,16 +49,16 @@ variable (α : Type) (P Q : α → Prop)
 /-- If $P(x) \Rightarrow Q(x)$ for all $x$ and $Q(a)$ is false, then not every $x$ satisfies
 $P(x)$. -/
 theorem equivalence_push_goal (h : ∀ x, P x → Q x) (a : α) (hqa : ¬ Q a) : ¬ ∀ x, P x := by
-  hint "The goal is a negated `∀`. Can you turn it into something you know how to prove?"
+  hint "The goal is a negated `∀`. What could it become?"
   hint (hidden := true) "Push the negation in the goal inside."
   hint (hidden := true) "Try `push Not`."
   push Not
   hint "Which object is the counterexample?"
-  hint (hidden := true) "Which object do your hypotheses say something specific about?"
+  hint (hidden := true) "Which object do your hypotheses single out?"
   hint (hidden := true) "Try `use a`."
   use a
-  hint "The goal is a negation. What can you assume?"
-  hint (hidden := true) "Assume `P a`; then `h a` gives `Q a`, which clashes with `hqa`."
+  hint "The goal is a negation. What may you assume?"
+  hint (hidden := true) "Assume `P a`. Then `h a` clashes with `hqa`."
   hint (hidden := true) "Try `intro hpa`, then `exact hqa (h a hpa)`."
   intro hpa
   exact hqa (h a hpa)
@@ -66,6 +66,6 @@ theorem equivalence_push_goal (h : ∀ x, P x → Q x) (a : α) (hqa : ¬ Q a) :
 /-!
 # Conclusion
 
-Disproving a universal statement takes just one example. Proving it takes an argument that
-works for every case.
+One example disproves a universal statement. Proving one takes an argument that covers every
+case.
 -/

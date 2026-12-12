@@ -42,16 +42,15 @@ blocked_theorems: Classical.not_forall not_exists
 
 # Intro
 
-The book gives rules for negating any statement by moving `¬` inwards, step by step:
+The book negates a statement by moving `¬` inwards, step by step: `¬ ∀ x, P x` becomes
+`∃ x, ¬ P x`, `¬(p → q)` becomes `p ∧ ¬q`, and so on.
 
-- `¬(p ∧ q)` becomes `p → ¬q` (equivalently `¬p ∨ ¬q`), and `¬(p ∨ q)` becomes `¬p ∧ ¬q`;
-- `¬(p → q)` becomes `p ∧ ¬q`, and `¬¬p` becomes `p`;
-- `¬ ∀ x, P x` becomes `∃ x, ¬ P x`, and `¬ ∃ x, P x` becomes `∀ x, ¬ P x`.
+```
+push Not at h'
+```
 
-The tactic `push Not` applies these rules for you until the negations sit right next to the
-basic statements. Use `push Not` on the goal, or `push Not at h` on a hypothesis.
-
-(`push` is a general tactic that pushes an operation inwards; `push Not` pushes negation.)
+applies these rules to `h'` until each `¬` sits next to a basic statement. Plain `push Not`
+works on the goal.
 -/
 
 variable (α β : Type) (R : α → β → Prop)
@@ -60,7 +59,7 @@ variable (α β : Type) (R : α → β → Prop)
 $\neg R(x, y)$ for all $y$. -/
 theorem equivalence_push_hyp (h : ¬ ∀ x, ∃ y, R x y) : ∃ x, ∀ y, ¬ R x y := by
   hint "Can you make `h` look more like the goal?"
-  hint (hidden := true) "Push the negation in `h` all the way inside."
+  hint (hidden := true) "Push the negation in `h` all the way in."
   hint (hidden := true) "Try `push Not at h`."
   push Not at h
   hint "Compare `h` with the goal."
@@ -70,6 +69,6 @@ theorem equivalence_push_hyp (h : ¬ ∀ x, ∃ y, R x y) : ∃ x, ∀ y, ¬ R x
 /-!
 # Conclusion
 
-Each `¬` that passed a quantifier flipped it: `∀` became `∃` and `∃` became `∀`. You proved
-both rules by hand in the previous world.
+Each `¬` that passed a quantifier flipped it, `∀` to `∃` and `∃` to `∀`. You proved both rules
+by hand in the previous world.
 -/

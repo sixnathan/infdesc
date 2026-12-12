@@ -1,13 +1,8 @@
-Assumes the hypothesis of an implication (or names a variable of a "for all").
+Assumes the hypothesis of an implication, or names the variable of a "for all".
 
-When the goal is `P → Q`, `intro h` adds `h : P` to the hypotheses and leaves `Q` as the goal.
-When the goal is `∀ x, P x`, `intro x` introduces an arbitrary `x` and leaves `P x`.
-
-```lean
--- ⊢ P → Q
-intro hp
--- hp : P
--- ⊢ Q
+## Usage
 ```
-
-`intro a b c` introduces several at once.
+intro hp       -- ⊢ P → Q  becomes  hp : P ⊢ Q
+intro x        -- ⊢ ∀ x, P x  becomes  ⊢ P x, for an arbitrary x
+intro a b c    -- several at once
+```

@@ -1,3 +1,7 @@
-`Set.inter_comm A B : A ∩ B = B ∩ A`, intersection is commutative.
+Intersection is commutative.
 
-Use it with `rw [Set.inter_comm]` to swap the two sets.
+## Usage
+```
+Set.inter_comm A B : A ∩ B = B ∩ A
+rw [Set.inter_comm]   -- swap the two sets
+```

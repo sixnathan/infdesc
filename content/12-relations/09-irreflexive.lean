@@ -42,13 +42,13 @@ disabled_tactics: decide omega simp linarith nlinarith
 
 # Intro
 
-A relation is **irreflexive** if nothing is related to itself:
+**Definition.** `R` is *irreflexive* if nothing is related to itself:
 
-    IsIrreflexive R  :=  ∀ x, ¬ R x x
+```
+IsIrreflexive R := ∀ x, ¬ R x x
+```
 
-Note this is stronger than "not reflexive". `<` is irreflexive:
-
-    lt_irrefl a : ¬ a < a
+This is stronger than “not reflexive”. `<` is irreflexive: `lt_irrefl a : ¬ a < a`.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -68,8 +68,8 @@ def IsIrreflexive {α : Type*} (R : α → α → Prop) : Prop := ∀ x, ¬ R x 
 
 /-- The relation $<$ on $\mathbb{Z}$ is irreflexive. -/
 theorem relations_irreflexive : IsIrreflexive (fun a b : ℤ => a < b) := by
-  hint "Unfold what irreflexivity asks for. Remember that `¬ P` means `P → False`."
-  hint (hidden := true) "Introduce `a` and the hypothesis `h : a < a`."
+  hint "Unfold what irreflexivity asks for. `¬ P` means `P → False`."
+  hint (hidden := true) "Introduce `a` and `h : a < a`."
   hint (hidden := true) "Try `intro a h`."
   intro a h
   hint "Which theorem in your inventory refutes `a < a`?"
@@ -79,6 +79,5 @@ theorem relations_irreflexive : IsIrreflexive (fun a b : ℤ => a < b) := by
 /-!
 # Conclusion
 
-A relation on a nonempty set can't be both reflexive and irreflexive, but it can be neither:
-"`x * y = 1`" on `ℤ` relates `1` to itself but not `2`.
+A relation on a nonempty set can be neither: `x * y = 1` on `ℤ` relates `1` to itself but not `2`.
 -/

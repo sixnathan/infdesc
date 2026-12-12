@@ -39,9 +39,8 @@ title: Subsets from implications
 
 # Intro
 
-If every object with property `P` also has property `Q`, then the set of `P`-things sits inside
-the set of `Q`-things. This is the bridge between the logic of Chapter 1 and the sets of
-Chapter 2: implication between properties is containment between sets.
+Implication between properties is containment between sets. This is the bridge from the logic
+of Chapter 1 to the sets of Chapter 2.
 -/
 
 /-- If $P(x) \Rightarrow Q(x)$ for all $x$, then $\{x \mid P(x)\} \subseteq \{x \mid Q(x)\}$. -/
@@ -50,15 +49,15 @@ theorem sets_subset_of_imp {α : Type} (P Q : α → Prop) (h : ∀ x, P x → Q
   hint "Take an element of the left-hand set."
   hint (hidden := true) "Try `intro x hx`."
   intro x hx
-  hint "What do the memberships in `hx` and in the goal mean?"
-  hint (hidden := true) "Unfold both memberships with `rw [Set.mem_ofPred_eq] at hx ⊢`."
+  hint "What do the memberships in `hx` and the goal mean?"
+  hint (hidden := true) "Try `rw [Set.mem_ofPred_eq] at hx ⊢`."
   rw [Set.mem_ofPred_eq] at hx ⊢
   hint "Which hypothesis turns `P x` into `Q x`?"
-  hint (hidden := true) "`h x` is a proof of `P x → Q x`. Try `exact h x hx`."
+  hint (hidden := true) "Try `exact h x hx`."
   exact h x hx
 
 /-!
 # Conclusion
 
-The converse holds too: a containment between set-builder sets gives back the implication.
+The converse holds too: containment gives back the implication.
 -/

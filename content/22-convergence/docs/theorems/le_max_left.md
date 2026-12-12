@@ -1,3 +1,11 @@
-`le_max_left a b : a ≤ max a b`.
+The maximum is at least its left argument.
 
-Typical use: if `h1 : ∀ n ≥ N₁, P n` then `h1 (max N₁ N₂) (le_max_left N₁ N₂) : P (max N₁ N₂)`.
+## Usage
+```
+le_max_left a b : a ≤ max a b
+```
+
+## Example
+```
+h1 (max N₁ N₂) (le_max_left N₁ N₂)    -- h1 : ∀ n ≥ N₁, P n
+```

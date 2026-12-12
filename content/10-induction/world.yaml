@@ -4,15 +4,7 @@ chapter: "4.2"
 depends_on: [peano]
 imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Nat.Choose.Dvd, Mathlib.Data.Nat.Totient, Mathlib.Algebra.Field.ZMod]
 intro: |
-  Induction is the workhorse for statements of the form "for every natural number `n`, ...".
-  In this world you'll use it to prove formulas for sums, divisibility facts, inequalities, and
-  identities about factorials and binomial coefficients.
-
-  Every proof has the same skeleton:
-
-      induction n with
-      | zero => ...         -- base case
-      | succ k ih => ...    -- induction step, with ih the statement for k
-
-  The art is in the induction step: rearrange the goal for `k + 1` until the statement for
-  `k` appears inside it, use `ih`, and tidy up with algebra (`ring`, `linarith`).
+  Induction proves formulas for sums, divisibility facts, inequalities, and identities about
+  factorials and binomial coefficients. The art is the step: rewrite the goal for `k + 1` until
+  the statement for `k` appears, use `ih`, and finish with `ring` or `linarith`.
+  The boss is the hockey stick.

@@ -1,1 +1,6 @@
-`dvd_refl a : a ∣ a`: every number divides itself.
+Every number divides itself.
+
+## Usage
+```
+dvd_refl a : a ∣ a
+```

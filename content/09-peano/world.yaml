@@ -6,20 +6,7 @@ recommends: [{id: functions, reason: "the book recommends 3.1 for 4.1: Peano's a
 useful: [{id: injections, reason: "the book lists 3.2 as useful for 4.1: the second axiom says the successor function is injective"}]
 imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Nat.Choose.Dvd, Mathlib.Data.Nat.Totient, Mathlib.Algebra.Field.ZMod]
 intro: |
-  What *is* a natural number? Peano's answer is that we don't need to say what the numbers
-  are, only how they behave. Everything follows from a short list of rules:
-
-  1. `0` is a natural number.
-  2. Every natural number `n` has a **successor**, written `n + 1` here.
-  3. `0` is not the successor of anything.
-  4. Different numbers have different successors: if `m + 1 = n + 1` then `m = n`.
-  5. **Induction:** if a property holds for `0`, and passes from each `n` to `n + 1`, then it
-     holds for every natural number.
-
-  Lean's `ℕ` is built exactly this way, so all five rules are available to us. In this world
-  you will use them directly, meet the tactics `cases` and `induction`, and then build
-  addition from scratch by *recursion*, checking at the end that it agrees with the `+` you
-  already know.
-
-  Power tools like `omega` and `linarith` would make short work of most of these goals, so
-  they are switched off here: the point is to see the axioms do the work.
+  Peano describes ℕ by five rules: `0` is a number, every `n` has a *successor* `n + 1`, `0` is
+  no successor, different numbers have different successors, and *induction*. From them you build
+  addition and multiplication yourself, with `omega` and `linarith` switched off.
+  The boss is cancellation.

@@ -39,10 +39,7 @@ title: A telescoping sum
 
 # Intro
 
-Here is a surprising identity: $\sum_{i=0}^{n-1} i \cdot i! = n! - 1$. Again we move the
-$1$ across to stay out of trouble with subtraction:
-
-$$\sum_{i=0}^{n-1} i \cdot i! + 1 = n!.$$
+A surprising identity, $\sum_{i=0}^{n-1} i \cdot i! = n! - 1$, stated with the $1$ moved across to avoid subtraction.
 -/
 
 /-- `sumBelow f n` is `f 0 + f 1 + ⋯ + f (n - 1)`, defined by recursion on `n`. -/
@@ -62,25 +59,22 @@ theorem induction_factorial_sum (n : ℕ) : sumBelow (fun i => i * i !) n + 1 = 
   hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint "Both sides can be simplified with the defining equations."
+    hint "Simplify both sides with the defining equations."
     hint (hidden := true) "`sumBelow_zero` for the sum, `factorial_zero` for `0 !`."
     hint (hidden := true) "Try `rw [sumBelow_zero, factorial_zero]`."
     rw [sumBelow_zero, factorial_zero]
   | succ k ih =>
     hint "Unfold both sides of the goal one step."
-    hint (hidden := true) "Peel off the last term with `sumBelow_succ` and unfold `(k + 1) !`
-      with `factorial_succ`."
+    hint (hidden := true) "`sumBelow_succ` on the left, `factorial_succ` on the right."
     hint (hidden := true) "Try `rw [sumBelow_succ, factorial_succ]`."
     rw [sumBelow_succ, factorial_succ]
     hint "Compare the goal with `ih`."
-    hint (hidden := true) "The goal is linear in the unknowns `sumBelow …`, `k !` and
-      `k * k !`, together with `ih`."
+    hint (hidden := true) "Linear in `sumBelow …`, `k !` and `k * k !`."
     hint (hidden := true) "Try `linarith`."
     linarith
 
 /-!
 # Conclusion
 
-Why "telescoping"? Since $i \cdot i! = (i+1)! - i!$, the sum is
-$(1! - 0!) + (2! - 1!) + \dots + (n! - (n-1)!)$, and everything cancels except $n! - 0!$.
+Why *telescoping*? Since $i \cdot i! = (i+1)! - i!$, the sum $(1! - 0!) + (2! - 1!) + \dots + (n! - (n-1)!)$ collapses to $n! - 0!$.
 -/

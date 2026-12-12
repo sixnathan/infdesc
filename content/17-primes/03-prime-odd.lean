@@ -40,34 +40,29 @@ new_theorems: Nat.mod_two_eq_zero_or_one Nat.dvd_of_mod_eq_zero
 
 # Intro
 
-`2` is the only even prime. Equivalently: every prime other than `2` leaves remainder `1`
-when divided by `2`.
+`2` is the only even prime. Every other prime leaves remainder `1` on division by `2`. Two
+new facts about remainders:
 
-Two new facts about remainders: `Nat.mod_two_eq_zero_or_one n : n % 2 = 0 ∨ n % 2 = 1` and
-`Nat.dvd_of_mod_eq_zero : n % m = 0 → m ∣ n`.
+```
+Nat.mod_two_eq_zero_or_one n : n % 2 = 0 ∨ n % 2 = 1
+Nat.dvd_of_mod_eq_zero : n % m = 0 → m ∣ n
+```
 -/
 
 /-- Every prime $p \ne 2$ is odd. -/
 theorem primes_prime_odd (p : ℕ) (hp : Nat.Prime p) (h2 : p ≠ 2) : p % 2 = 1 := by
   hint "What can `p % 2` be?"
-  hint (hidden := true) "Split on the two possible remainders, with `Nat.mod_two_eq_zero_or_one`."
-  hint (hidden := true) "`rcases Nat.mod_two_eq_zero_or_one p with h | h`."
+  hint (hidden := true) "Split on the two possible remainders."
+  hint (hidden := true) "Try `rcases Nat.mod_two_eq_zero_or_one p with h | h`."
   rcases Nat.mod_two_eq_zero_or_one p with h | h
-  · hint "Remainder `0` should be impossible. What does it tell you about `2` and `p`?"
-    hint (hidden := true) "Derive `2 ∣ p` with `Nat.dvd_of_mod_eq_zero` and apply primality."
-    hint (hidden := true) "`rcases hp.eq_one_or_self_of_dvd 2 (Nat.dvd_of_mod_eq_zero h) with h' | h'`."
+  · hint "Remainder `0` should be impossible. What would it say about `p`?"
+    hint (hidden := true) "Get `2 ∣ p`, then apply primality."
+    hint (hidden := true) "Try `rcases hp.eq_one_or_self_of_dvd 2 (Nat.dvd_of_mod_eq_zero h) with h' | h'`."
     rcases hp.eq_one_or_self_of_dvd 2 (Nat.dvd_of_mod_eq_zero h) with h' | h'
-    · hint (hidden := true) "`h' : 2 = 1` is false: `norm_num at h'`."
+    · hint (hidden := true) "`h' : 2 = 1` is false. Try `norm_num at h'`."
       norm_num at h'
     · hint "Here `h' : 2 = p`. Which hypothesis does that contradict?"
       hint (hidden := true) "Try `exact absurd h'.symm h2`."
       exact absurd h'.symm h2
-  · hint (hidden := true) "This is `h`."
+  · hint (hidden := true) "This is `h`. Try `exact h`."
     exact h
-
-/-!
-# Conclusion
-
-So every prime is `2` or odd. The same style of argument shows that a prime other than `3`
-is not a multiple of `3`, and so on.
--/

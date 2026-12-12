@@ -1,1 +1,6 @@
-`prob A ≤ 1` for every event `A`.
+Every probability is at most one.
+
+## Usage
+```
+prob_le_one A : prob A ≤ 1
+```

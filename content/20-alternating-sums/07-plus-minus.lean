@@ -39,32 +39,27 @@ title: Plus, minus, plus, minus
 
 # Intro
 
-The simplest alternating sum is $1 - 1 + 1 - 1 + \cdots$. With an even number of terms it is
-$0$, because the terms cancel in pairs.
-
-We write the sign of the $i$-th term as $(-1)^i$.
+The simplest alternating sum, $1 - 1 + 1 - 1 + \cdots$, is $0$ when the number of terms is even:
+the terms cancel in pairs. The sign of term $i$ is $(-1)^i$.
 -/
 
 /-- $\sum_{i=0}^{2n-1} (-1)^i = 0$. -/
 theorem alternating_sums_plus_minus (n : ℕ) : ∑ i ∈ Finset.range (2 * n), (-1 : ℤ) ^ i = 0 := by
-  hint "Each step from `n` to `n + 1` adds two terms, and they cancel."
-  hint (hidden := true) "Induct on `n`: `induction n with`, then cases `| zero => ...` and
-  `| succ n ih => ...`."
+  hint "Going from `n` to `n + 1` adds two terms, and they cancel."
+  hint (hidden := true) "Try `induction n with`, then `| zero => ...` and `| succ n ih => ...`."
   induction n with
   | zero =>
     hint "With `n = 0` the sum is empty."
-    hint (hidden := true) "Lean can see this by computation: `rfl`."
+    hint (hidden := true) "Lean can compute it. Try `rfl`."
     rfl
   | succ n ih =>
-    hint "To use `{ih}`, write the sum as the sum over `range (2 * n)` plus the two new terms."
-    hint (hidden := true) "Rewrite `2 * (n + 1)` as `2 * n + 1 + 1` with a `show … by ring` fact,
-    then peel off two terms with `Finset.sum_range_succ` (twice) and use `{ih}`."
+    hint "To use `{ih}`, split off the two new terms."
+    hint (hidden := true) "Rewrite `2 * (n + 1)`, peel twice with `Finset.sum_range_succ`, use `{ih}`."
     hint (hidden := true) "Try `rw [show 2 * (n + 1) = 2 * n + 1 + 1 by ring, Finset.sum_range_succ,
     Finset.sum_range_succ, {ih}]`."
     rw [show 2 * (n + 1) = 2 * n + 1 + 1 by ring, Finset.sum_range_succ, Finset.sum_range_succ, ih]
-    hint "The two new terms are $(-1)^{2n}$ and $(-1)^{2n+1}$. Relate the second to the first."
-    hint (hidden := true) "`pow_succ : a ^ (n + 1) = a ^ n * a`. Rewrite with it; then `ring` sees
-    the cancellation."
+    hint "The new terms are $(-1)^{2n}$ and $(-1)^{2n+1}$. Relate the second to the first."
+    hint (hidden := true) "`pow_succ : a ^ (n + 1) = a ^ n * a`. Then `ring` sees it."
     hint (hidden := true) "Try `rw [pow_succ]`, then `ring`."
     rw [pow_succ]
     ring
@@ -72,6 +67,6 @@ theorem alternating_sums_plus_minus (n : ℕ) : ∑ i ∈ Finset.range (2 * n), 
 /-!
 # Conclusion
 
-The last two terms of each block, $(-1)^{2n}$ and $(-1)^{2n}\cdot(-1)$, are a $\pm$ pair. This is
-a baby version of the involution principle: the involution swaps $2k$ and $2k+1$.
+Each new pair, $(-1)^{2n}$ and $(-1)^{2n} \cdot (-1)$, cancels: a small involution principle,
+with the involution swapping $2k$ and $2k+1$.
 -/

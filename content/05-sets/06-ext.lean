@@ -41,31 +41,32 @@ new_theorems: Set.ext
 
 # Intro
 
-Two sets are equal when they have exactly the same elements. This is the *axiom of
-extensionality*:
+Two sets are equal when they have the same elements: the *axiom of extensionality*.
 
-> To prove `A = B`, take an arbitrary `x` and show `x ∈ A ↔ x ∈ B`.
+```
+ext y
+```
 
-The tactic `ext x` does this: it turns a goal `A = B` into `x ∈ A ↔ x ∈ B` for a fresh `x`.
+turns a goal `A = B` into `y ∈ A ↔ y ∈ B` for a fresh `y`.
 -/
 
 /-- $\{x \mid P(x) \wedge Q(x)\} = \{x \mid Q(x) \wedge P(x)\}$. -/
 theorem sets_ext {α : Type} (P Q : α → Prop) : {x | P x ∧ Q x} = {x | Q x ∧ P x} := by
-  hint "How do you prove that two sets are equal?"
-  hint (hidden := true) "Compare their elements: `ext x`."
+  hint "How do you prove two sets are equal?"
+  hint (hidden := true) "Try `ext x`."
   ext x
   hint "What do the two memberships mean?"
-  hint (hidden := true) "Unfold them with `rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq]`."
+  hint (hidden := true) "Try `rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq]`."
   rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq]
   hint "How do you prove an `↔`?"
-  hint (hidden := true) "`constructor` splits it into its two directions."
+  hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "Assume the left-hand side. What does it give you?"
-    hint (hidden := true) "Try `intro h` and then `obtain ⟨hP, hQ⟩ := h`."
+  · hint "Assume the left side. What does it give you?"
+    hint (hidden := true) "Try `intro h`, then `obtain ⟨hP, hQ⟩ := h`."
     intro h
     obtain ⟨hP, hQ⟩ := h
-    hint "Build the right-hand side from the pieces."
-    hint (hidden := true) "Build the conjunction in the other order: `exact ⟨hQ, hP⟩`."
+    hint "Build the right side from the pieces."
+    hint (hidden := true) "Try `exact ⟨hQ, hP⟩`."
     exact ⟨hQ, hP⟩
   · intro h
     obtain ⟨hQ, hP⟩ := h
@@ -74,6 +75,5 @@ theorem sets_ext {α : Type} (P Q : α → Prop) : {x | P x ∧ Q x} = {x | Q x 
 /-!
 # Conclusion
 
-`ext x` is the Lean form of "two sets are equal when they have the same elements". The
-underlying theorem is `Set.ext`.
+The theorem behind `ext` is `Set.ext`.
 -/

@@ -41,8 +41,7 @@ disabled_tactics: simp decide norm_num
 
 # Intro
 
-The final fact of this world: reversing a list twice gives back the list. It sounds obvious, but
-the proof needs everything built so far.
+Reversing a list twice gives back the list. It sounds obvious, but the proof uses everything built so far.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -123,27 +122,21 @@ lemma MyList.reverse_append {α : Type} (xs ys : MyList α) :
 
 /-- Reversing a list twice gives the original list. -/
 theorem inductive_sets_reverse_reverse {α : Type} (xs : MyList α) : xs.reverse.reverse = xs := by
-  hint "Which list should you induct on? Look at which argument the functions recurse on."
-  hint (hidden := true) "Induct on `xs`."
+  hint "Which list should you induct on? Where do the functions recurse?"
+  hint (hidden := true) "Try `induction xs with`."
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-    hint "Unfolding the inner `reverse` gives the reverse of an `append`. Which inventory item
-    handles that?"
-    hint (hidden := true) "Unfold the inner `reverse`, split with `MyList.reverse_append`, and use
-    the induction hypothesis for `rev(rev(xs))`."
+    hint "The inner `reverse` unfolds to an `append`. Which inventory item handles that?"
+    hint (hidden := true) "Unfold, split with `MyList.reverse_append`, then use the hypothesis."
     hint (hidden := true) "Try `rw [MyList.reverse, MyList.reverse_append, {ih}]`."
     rw [MyList.reverse, MyList.reverse_append, ih]
-    hint "The goal is `(cons x nil).reverse.append xs = cons x xs`. Nothing about `xs` needs to be
-    known to compute the left side."
-    hint (hidden := true) "Lean can compute the left side: `rfl`."
+    hint "The left side computes without knowing anything about `xs`."
+    hint (hidden := true) "Lean computes it. Try `rfl`."
     rfl
 
 /-!
 # Conclusion
 
-World complete! You have defined inductive sets, written functions by structural recursion and
-proved facts by structural induction, which is how all of $\mathbb{N}$'s arithmetic was built in
-the Peano world. Programming languages and proof assistants, Lean included, rest on exactly these
-ideas.
+Lean's own `ℕ` and `List`, and the structures of Mathlib, are inductive types like these. Their facts are proved by the same structural induction.
 -/

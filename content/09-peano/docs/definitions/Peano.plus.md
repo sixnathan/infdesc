@@ -1,7 +1,11 @@
-`plus m n`: addition on `ℕ`, defined by recursion on `n`.
+Addition on `ℕ`, defined by recursion on the second argument.
 
-    plus m 0       = m
-    plus m (n + 1) = plus m n + 1
+## Usage
+```
+plus m 0       = m              -- plus_zero
+plus m (n + 1) = plus m n + 1   -- plus_succ
+```
+Compute with `rw [plus_zero]` and `rw [plus_succ]`.
 
-To compute with it, rewrite with `plus_zero` and `plus_succ`. It turns out to be the same as
-Lean's `+` (theorem `plus_eq_add`).
+## Notes
+- It is Lean's `+`: see `plus_eq_add`.

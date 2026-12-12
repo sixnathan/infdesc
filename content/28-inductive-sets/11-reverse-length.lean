@@ -42,14 +42,15 @@ disabled_tactics: simp decide norm_num
 
 # Intro
 
-Reversing a list, recursively: to reverse `cons x xs`, reverse `xs` and put `x` at the end.
+To reverse `cons x xs`, reverse `xs` and put `x` at the end.
 
-    def reverse : MyList α → MyList α
-      | nil => nil
-      | cons x xs => append (reverse xs) (cons x nil)
+```
+def reverse : MyList α → MyList α
+  | nil => nil
+  | cons x xs => append (reverse xs) (cons x nil)
+```
 
-Reversal keeps the length. Results from earlier levels, such as `MyList.length_append`, are in
-your inventory.
+Earlier results, such as `MyList.length_append`, are in your inventory.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -123,14 +124,13 @@ lemma MyList.append_assoc {α : Type} (xs ys zs : MyList α) :
 
 /-- A list and its reverse have the same length. -/
 theorem inductive_sets_reverse_length {α : Type} (xs : MyList α) : xs.reverse.length = xs.length := by
-  hint "Which list should you induct on? Look at which argument the functions recurse on."
-  hint (hidden := true) "Induct on `xs`."
+  hint "Which list should you induct on? Where do the functions recurse?"
+  hint (hidden := true) "Try `induction xs with`."
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-    hint "After unfolding `reverse` you get the length of an `append`. Which inventory item helps?"
-    hint (hidden := true) "Unfold `reverse`, then split the length of the append with
-    `MyList.length_append`, then use `{ih}`. At the end both sides compute to the same thing."
+    hint "Unfolding `reverse` gives the length of an `append`. Which inventory item helps?"
+    hint (hidden := true) "Unfold `reverse`, split with `MyList.length_append`, use `{ih}`, then compute."
     hint (hidden := true) "Try `rw [MyList.reverse, MyList.length_append, {ih}]` and then `rfl`."
     rw [MyList.reverse, MyList.length_append, ih]
     rfl
@@ -138,6 +138,5 @@ theorem inductive_sets_reverse_length {α : Type} (xs : MyList α) : xs.reverse.
 /-!
 # Conclusion
 
-Reusing `MyList.length_append` saved a nested induction. Choosing good lemmas is most of the work
-in structural induction.
+Reusing `MyList.length_append` saved a nested induction. Choosing good lemmas is most of the work in structural induction.
 -/

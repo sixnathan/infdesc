@@ -1,4 +1,7 @@
-`A ∩ B`, the intersection: the elements in both `A` and `B`.
+The *intersection* `A ∩ B`: the elements in both `A` and `B`.
 
-Type `∩` as `\cap` or `\inter`. By definition `x ∈ A ∩ B` means `x ∈ A ∧ x ∈ B`
-(see `Set.mem_inter_iff`).
+## Usage
+```
+x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B   -- Set.mem_inter_iff
+```
+Type `\cap` or `\inter` for ∩.

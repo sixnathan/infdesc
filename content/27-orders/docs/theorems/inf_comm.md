@@ -1,3 +1,7 @@
-`a ⊓ b = b ⊓ a`.
+The infimum is commutative.
 
-Give arguments to choose the occurrence: `rw [inf_comm a b]`.
+## Usage
+```
+inf_comm : a ⊓ b = b ⊓ a
+rw [inf_comm a b]   -- arguments choose the occurrence
+```

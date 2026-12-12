@@ -40,22 +40,22 @@ new_theorems: Fintype.card_le_of_surjective
 
 # Intro
 
-If `f : X → Y` is surjective, every element of `Y` is hit by at least one element of `X`.
-Picking one such element for each `y` gives at least `|Y|` different elements of `X`, so
-`|Y| ≤ |X|`:
+A surjection hits every element of `Y`. Picking one preimage of each gives `|Y|` different elements
+of `X`:
 
-    Fintype.card_le_of_surjective (f : α → β) (hf : Function.Surjective f) :
-      Fintype.card β ≤ Fintype.card α
+```
+Fintype.card_le_of_surjective (f : α → β) (hf : Function.Surjective f) :
+  Fintype.card β ≤ Fintype.card α
+```
 
-Watch the direction: the inequality points the other way from the injective version.
+**Careful.** The inequality points the other way from the injective version.
 -/
 
 /-- If there is a surjection $[m] \to [n]$, then $n \le m$. -/
 theorem finite_sets_surjection (m n : ℕ) (f : Fin m → Fin n) (hf : Function.Surjective f) :
     n ≤ m := by
   hint "This is much like the last level."
-  hint (hidden := true) "Compare sizes with `Fintype.card_le_of_surjective`, then turn them into
-    numbers with `Fintype.card_fin`."
+  hint (hidden := true) "Compare sizes, then rewrite with `Fintype.card_fin`."
   hint (hidden := true) "Try `have h := Fintype.card_le_of_surjective f hf`, then
     `rw [Fintype.card_fin, Fintype.card_fin] at h` and `exact h`."
   have h := Fintype.card_le_of_surjective f hf
@@ -65,6 +65,5 @@ theorem finite_sets_surjection (m n : ℕ) (f : Fin m → Fin n) (hf : Function.
 /-!
 # Conclusion
 
-Together: an injection `X → Y` gives `|X| ≤ |Y|`, a surjection gives `|X| ≥ |Y|`, and so a
-bijection gives `|X| = |Y|`.
+Injection: `|X| ≤ |Y|`. Surjection: `|X| ≥ |Y|`. So a bijection gives `|X| = |Y|`.
 -/

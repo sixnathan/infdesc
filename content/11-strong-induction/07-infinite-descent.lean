@@ -40,24 +40,22 @@ provides: true
 
 # Intro
 
-**Proof by infinite descent.** Suppose that whenever some `n` has property `P`, a *smaller*
-number also has property `P`. Then nothing has property `P`: otherwise you could descend
-forever, `n > m > ℓ > ⋯`, through the natural numbers, which is impossible.
+**Proof by infinite descent.** If every `n` with property `P` has a *smaller* `m` with property
+`P`, then nothing has property `P`. Otherwise you could descend forever, `n > m > ℓ > ⋯`, which
+is impossible in `ℕ`.
 
-Once proved, it is available as `infinite_descent`, and it will knock out the boss.
+Once proved, it is in your inventory as `infinite_descent`.
 -/
 
-/-- If every $n$ with property $P$ has some $m < n$ with property $P$, then no natural number
-has property $P$. -/
+/-- If every $n$ with property $P$ has some $m < n$ with property $P$, then no natural number has property $P$. -/
 theorem infinite_descent (P : ℕ → Prop) (h : ∀ n, P n → ∃ m < n, P m) : ∀ n, ¬ P n := by
   hint "Take an arbitrary `n`. Which kind of induction fits?"
   hint (hidden := true) "Introduce `n` and start strong induction."
-  hint (hidden := true) "Try `intro n`, then `induction n using Nat.strong_induction_on with`
-    and `| _ n ih =>`."
+  hint (hidden := true) "Try `intro n`, then `induction n using Nat.strong_induction_on with` and `| _ n ih =>`."
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
-    hint "The goal is `¬ P n`."
+    hint "How do you prove a negation?"
     hint (hidden := true) "Assume `hn : P n` and derive `False`."
     hint (hidden := true) "Try `intro hn`."
     intro hn
@@ -71,7 +69,5 @@ theorem infinite_descent (P : ℕ → Prop) (h : ∀ n, P n → ∃ m < n, P m) 
 /-!
 # Conclusion
 
-Fermat used this method to show, among other things, that $x^4 + y^4 = z^2$ has no solution
-in positive integers. To use it, define `P` as "is part of a solution" and show that every
-solution produces a smaller one.
+Fermat used descent to show that $x^4 + y^4 = z^2$ has no positive solutions: every solution gives a smaller one.
 -/

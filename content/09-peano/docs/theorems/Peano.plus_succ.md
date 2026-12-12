@@ -1,3 +1,7 @@
-`plus_succ m n : plus m (n + 1) = plus m n + 1`: the second defining equation of `plus`.
+The second defining equation of `plus`: it moves a successor out of the second argument.
 
-Use `rw [plus_succ]` to move a successor out of the second argument.
+## Usage
+```
+plus_succ m n : plus m (n + 1) = plus m n + 1
+rw [plus_succ]
+```

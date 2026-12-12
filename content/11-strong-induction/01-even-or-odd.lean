@@ -41,53 +41,44 @@ blocked_theorems: Nat.even_or_odd'
 
 # Intro
 
-**Strong induction.** To prove `P n` for every `n`, it is enough to prove `P n` *assuming
-`P m` for every `m < n`*. No separate base case is needed: for `n = 0` the assumption is empty,
-so you just have to prove `P 0` without help, and that case shows up naturally when you split
-into cases.
+**Strong induction.** To prove `P n` for all `n`, prove `P n` assuming `P m` for every `m < n`.
+For `n = 0` the assumption is empty, so no separate base case is needed.
 
-In Lean, for a natural number `a`:
+```
+induction x using Nat.strong_induction_on with
+| _ x hx => ...
+```
 
-    induction a using Nat.strong_induction_on with
-    | _ a ih => ...
-
-and then `ih : ∀ m < a, P m`. To use it at a smaller number `m`, write `ih m hm` where
-`hm : m < a` (often `(by omega)` will provide `hm`).
-
-The statement below says that every number is even or odd.
+gives `hx : ∀ y < x, P y`. Use it as `hx y hy` with `hy : y < x`, often `(by omega)`.
 -/
 
 /-- Every natural number $n$ can be written as $2k$ or $2k+1$. -/
 theorem strong_even_or_odd (n : ℕ) : ∃ k, n = 2 * k ∨ n = 2 * k + 1 := by
   hint "Use the new kind of induction."
-  hint (hidden := true) "Try `induction n using Nat.strong_induction_on with`, then on the next
-    line `| _ n ih =>`."
+  hint (hidden := true) "Try `induction n using Nat.strong_induction_on with`, then `| _ n ih =>` on the next line."
   induction n using Nat.strong_induction_on with
   | _ n ih =>
-    hint "`ih` covers every `m < n`. Which smaller number would tell you the parity of `n`? For
-      which `n` does it exist?"
-    hint (hidden := true) "`n - 2` would do, but only when `n ≥ 2`. Split into the small cases
-      and the rest."
+    hint "Which smaller number tells you the parity of `n`? When does it exist?"
+    hint (hidden := true) "`n - 2` works, but only when `n ≥ 2`."
     hint (hidden := true) "Try `by_cases h : n < 2`."
     by_cases h : n < 2
     · hint "Which `k` works when `n` is `0` or `1`?"
       hint (hidden := true) "`k = 0` works."
-      hint (hidden := true) "Try `use 0` and then `omega`."
+      hint (hidden := true) "Try `use 0`, then `omega`."
       use 0
       omega
-    · hint "Which smaller number tells you about the parity of `n`?"
+    · hint "Now `n ≥ 2`. Which smaller case settles the parity of `n`?"
       hint (hidden := true) "`n - 2 < n`, so apply `ih` to `n - 2`."
       hint (hidden := true) "Try `obtain ⟨k, hk⟩ := ih (n - 2) (by omega)`."
       obtain ⟨k, hk⟩ := ih (n - 2) (by omega)
-      hint "Now `n - 2` is `2 * k` or `2 * k + 1`. Which `k` works for `n`?"
+      hint "`n - 2` is `2 * k` or `2 * k + 1`. Which `k` works for `n`?"
       hint (hidden := true) "If `n - 2 = 2 * k`, then `n = 2 * (k + 1)`."
-      hint (hidden := true) "Try `use k + 1` and then `omega`."
+      hint (hidden := true) "Try `use k + 1`, then `omega`."
       use k + 1
       omega
 
 /-!
 # Conclusion
 
-Weak induction would have struggled here: knowing the claim for `n - 1` tells you about the
-*other* parity. Strong induction let us jump back two steps.
+The claim for `n - 1` tells you only the *other* parity. Strong induction let you jump back two steps instead.
 -/

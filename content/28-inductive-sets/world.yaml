@@ -6,15 +6,6 @@ recommends: [{id: countable, reason: "Inductive sets built from countable data, 
 useful: [{id: orders, reason: "Trees and lists carry natural partial orders (subtree, prefix)."}]
 imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Nat.Choose.Dvd, Mathlib.Data.Nat.Totient, Mathlib.Algebra.Field.ZMod]
 intro: |
-  The natural numbers are the prototype of an **inductively defined set**: start with $0$, close
-  under $n \mapsto n+1$, and include nothing else. The same recipe defines binary trees, lists,
-  formulas, programs, and Lean's own data types.
-
-  Following §12.2 of the book, this world defines two inductive types from scratch, binary trees
-  `BTree` and lists `MyList`. You'll define functions on them by **structural recursion** and
-  prove facts about them by **structural induction**: one case per constructor, with an
-  induction hypothesis for every smaller piece.
-
-  The `induction` tactic you used on `ℕ` works for any inductive type. Proofs here unfold
-  definitions with `rw` instead of `simp`, so you see every step. The boss: reversing a list twice
-  gives back the list.
+  Binary trees and lists, built from scratch the way $\mathbb{N}$ is built from $0$ and $n + 1$:
+  *inductively defined sets*. Define functions on them by *structural recursion* and prove facts
+  by *structural induction*. The boss: reversing a list twice gives back the list.

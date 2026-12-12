@@ -40,44 +40,39 @@ disabled_theorems: Function.cantor_surjective
 
 # Intro
 
-Time to prove the theorem you have been borrowing. For any set `α`, no function
-`f : α → Set α` is surjective. `Function.cantor_surjective` is locked in this level.
+Now prove the theorem you have been borrowing. `Function.cantor_surjective` is locked here.
 -/
 
 /-- **Cantor's theorem.** No function $f : \alpha \to \mathcal{P}(\alpha)$ is surjective. -/
 theorem countable_boss {α : Type} (f : α → Set α) : ¬ Function.Surjective f := by
-  hint "Mimic the diagonal argument: assume `f` is surjective and find a subset of `α` that `f`
-    misses."
-  hint (hidden := true) "Flip the diagonal: the set `{x | x ∉ f x}` of elements that do not belong
-    to their own image. Some `a` is sent to it."
-  hint (hidden := true) "`intro hf`, then `obtain ⟨a, ha⟩ := hf {x | x ∉ f x}`."
+  hint "Mimic the diagonal argument: find a subset that `f` misses."
+  hint (hidden := true) "Flip the diagonal: `{x | x ∉ f x}`."
+  hint (hidden := true) "Try `intro hf`, then `obtain ⟨a, ha⟩ := hf {x | x ∉ f x}`."
   intro hf
   obtain ⟨a, ha⟩ := hf {x | x ∉ f x}
   hint "Ask the diagonal question about `a`."
   hint (hidden := true) "Is `a ∈ f a`? Split into cases."
   hint (hidden := true) "Try `by_cases h : a ∈ f a`."
   by_cases h : a ∈ f a
-  · hint "If `a ∈ f a`, then `a` lies in the set `f a` is equal to. What does that say?"
+  · hint "`f a` is the diagonal set. What does `h` say then?"
     hint (hidden := true) "Keep a copy of `h` and rewrite it with `ha`."
     hint (hidden := true) "Try `have h' := h`, then `rw [ha] at h'`."
     have h' := h
     rw [ha] at h'
     hint "`h' : a ∈ {x | x ∉ f x}` means `a ∉ f a`."
-    hint (hidden := true) "That contradicts `h`: `exact h' h`."
+    hint (hidden := true) "That contradicts `h`. Try `exact h' h`."
     exact h' h
   · hint "Contradict `h` by showing `a ∈ f a` after all."
     hint (hidden := true) "Try `apply h`."
     apply h
     hint "`f a` is a set you know another name for."
-    hint (hidden := true) "`rw [ha]` turns the goal into `a ∈ {x | x ∉ f x}`, which is
-      exactly `h`: then `exact h`."
+    hint (hidden := true) "Try `rw [ha]`, then `exact h`."
     rw [ha]
     exact h
 
 /-!
 # Conclusion
 
-Every set is strictly smaller than its power set. Applied to `ℕ`, this gives an uncountable set;
-applied again to `Set ℕ`, an even bigger one, and so on forever: an infinite ascent of
-infinities. The cardinality worlds make "bigger" precise.
+Every set is strictly smaller than its power set. Applied again and again, this gives an endless
+ascent of ever bigger infinities.
 -/

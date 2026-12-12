@@ -1,3 +1,7 @@
-`IsReflexive R`: every element is related to itself, `∀ x, R x x`.
+Every element is related to itself.
 
-To prove it, start with `intro x`. To use `h : IsReflexive R`, apply it: `h x : R x x`.
+## Usage
+```
+IsReflexive R := ∀ x, R x x
+```
+To prove it, `intro x`. From `h : IsReflexive R`, `h x : R x x`.

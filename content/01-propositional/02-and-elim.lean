@@ -40,17 +40,15 @@ new_tactics: obtain
 
 # Intro
 
-**Strategy (assuming a conjunction).** If you know `p ∧ q`, then you know `p`, and you also
-know `q`. You may use either one.
-
-In Lean, if `h : p ∧ q` is a hypothesis, then
+**Strategy (assuming a conjunction).** From $p \wedge q$ you may use $p$, and you may use $q$.
 
 ```
-obtain ⟨hp, hq⟩ := h
+obtain ⟨ha, hb⟩ := hab
 ```
 
-takes `h` apart into two new hypotheses, `hp : p` and `hq : q`. You choose the names inside
-the angle brackets `⟨ ⟩` (type `\<` and `\>`).
+splits `hab : a ∧ b` into `ha : a` and `hb : b`. The names are yours to choose.
+
+Type `\<` `\>` for ⟨ ⟩.
 -/
 
 /-- Conjunction is symmetric: if $p \wedge q$ then $q \wedge p$. -/
@@ -60,7 +58,7 @@ theorem propositional_and_elim (p q : Prop) (h : p ∧ q) : q ∧ p := by
   hint (hidden := true) "Try `obtain ⟨hp, hq⟩ := h`."
   obtain ⟨hp, hq⟩ := h
   hint "Now you have both halves. What is the shape of the goal?"
-  hint (hidden := true) "The goal is a conjunction: split it with `constructor`."
+  hint (hidden := true) "The goal is a conjunction. Try `constructor`."
   constructor
   · hint "Which hypothesis proves `q`?"
     hint (hidden := true) "Try `exact hq`."
@@ -71,6 +69,6 @@ theorem propositional_and_elim (p q : Prop) (h : p ∧ q) : q ∧ p := by
 /-!
 # Conclusion
 
-Proving a conjunction (`constructor`) and using one (`obtain`) are mirror images: one builds
-a pair, the other takes a pair apart.
+Proving a conjunction and using one are mirror images. `constructor` builds a pair, and
+`obtain` takes one apart.
 -/

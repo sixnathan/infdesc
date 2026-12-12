@@ -42,28 +42,28 @@ new_theorems: abs_nonneg abs_eq_zero
 
 Two more basic facts:
 
-* `abs_nonneg a : 0 ≤ |a|`
-* `abs_eq_zero : |a| = 0 ↔ a = 0`
-
-In this level, two magnitudes add up to zero, and you show that one of the numbers is zero.
+```
+abs_nonneg a : 0 ≤ |a|
+abs_eq_zero : |a| = 0 ↔ a = 0
+```
 -/
 
 /-- If $|x| + |y| = 0$ then $x = 0$. -/
 theorem inequalities_abs_nonneg (x y : ℝ) (h : |x| + |y| = 0) : x = 0 := by
   hint "What do you know about the signs of `|x|` and `|y|`?"
   hint (hidden := true) "Both are non-negative. Record that as hypotheses."
-  hint (hidden := true) "Try `have hx := abs_nonneg x`, and the same for `y`."
+  hint (hidden := true) "Try `have hx := abs_nonneg x` and `have hy := abs_nonneg y`."
   have hx := abs_nonneg x
   have hy := abs_nonneg y
-  hint "A sum of two non-negative numbers is zero. What must `|x|` be?"
+  hint "Two non-negative numbers add up to zero. What must `|x|` be?"
   hint (hidden := true) "Try `have h0 : |x| = 0 := by linarith`."
   have h0 : |x| = 0 := by linarith
   hint "Which lemma turns `|x| = 0` into `x = 0`?"
-  hint (hidden := true) "Finish with `exact abs_eq_zero.mp {h0}`."
+  hint (hidden := true) "Try `exact abs_eq_zero.mp {h0}`."
   exact abs_eq_zero.mp h0
 
 /-!
 # Conclusion
 
-`abs_nonneg` is also known to `positivity`, which proves goals such as `0 < |c| + 1` outright.
+`positivity` knows `abs_nonneg` too, so it proves goals such as `0 < |c| + 1` outright.
 -/

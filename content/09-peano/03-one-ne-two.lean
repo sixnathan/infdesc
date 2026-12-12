@@ -40,12 +40,8 @@ disabled_tactics: omega decide norm_num linarith nlinarith positivity contradict
 
 # Intro
 
-Here is something you have believed your whole life: `1 ≠ 2`. Let's prove it from the
-axioms alone.
-
-To Lean, `1` is the successor of `0` and `2` is the successor of `1`. Lean can see that a
-numeral like `5` is the successor of `4` without being told, so `Nat.succ.inj` works on an
-equation between numerals directly.
+To Lean, `1` is the successor of `0` and `2` is the successor of `1`. It sees a numeral as a
+successor without being told, so `Nat.succ.inj` works on an equation between numerals directly.
 -/
 
 /-- $1 \neq 2$, using only the Peano axioms. -/
@@ -53,20 +49,17 @@ theorem peano_one_ne_two : (1 : ℕ) ≠ 2 := by
   hint "A `≠` goal is an implication in disguise."
   hint (hidden := true) "Try `intro h`."
   intro h
-  hint "`h : 1 = 2` is an equation between two successors. Which axiom applies?"
-  hint (hidden := true) "Injectivity strips a successor from both sides of `h` and gives
-    `0 = 1`."
+  hint "`h` equates two successors. Which axiom applies?"
+  hint (hidden := true) "Injectivity strips a successor from both sides: `0 = 1`."
   hint (hidden := true) "Try `have h' : 0 = 1 := Nat.succ.inj h`."
   have h' : 0 = 1 := Nat.succ.inj h
-  hint "`h'` says `0` is the successor of `0`. Which axiom does that break?"
-  hint (hidden := true) "`Nat.succ_ne_zero 0 : 0 + 1 ≠ 0`, and `h'.symm` turns `h'` around."
+  hint "`h'` makes `0` a successor. Which axiom does that break?"
+  hint (hidden := true) "Use `Nat.succ_ne_zero 0` with `h'.symm`."
   hint (hidden := true) "Try `exact Nat.succ_ne_zero 0 h'.symm`."
   exact Nat.succ_ne_zero 0 h'.symm
 
 /-!
 # Conclusion
 
-The same argument shows that any two different numerals are different: peel off successors
-until one side reaches `0`. Tactics like `decide` and `norm_num` do this kind of thing
-automatically, and from now on you can let them.
+Any two different numerals differ the same way: peel off successors until one side is `0`. `decide` and `norm_num` do it for you, and later levels allow them.
 -/

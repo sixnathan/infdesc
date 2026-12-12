@@ -40,20 +40,24 @@ disabled_tactics: tauto
 
 # Intro
 
-`rw` also works with equations. If `h : s = t`, then `rw [h]` replaces every `s` in the goal by
-`t`. It always rewrites from left to right.
+`rw` works with equations too. With `h : s = t`, `rw [h]` replaces every `s` by `t`, always
+left to right. To go right to left:
 
-To rewrite from right to left (replace `t` by `s`), write `rw [← h]`. Type `←` as `\l`.
+```
+rw [← h]
+```
 
-You can do several rewrites in a row: `rw [h1, h2]` is `rw [h1]` followed by `rw [h2]`.
+`rw [h1, h2]` is `rw [h1]` followed by `rw [h2]`.
+
+Type `\l` for ←.
 -/
 
 variable (α : Type) (P : α → Prop)
 
 /-- If $a = b$, $c = b$ and $P(a)$, then $P(c)$. -/
 theorem equivalence_rw_eq (a b c : α) (hab : a = b) (hcb : c = b) (ha : P a) : P c := by
-  hint "You know `P a` and want `P c`. Which equations connect `c` to `a`?"
-  hint (hidden := true) "Rewrite `c` into `b`, and then `b` back into `a`. The second rewrite goes from right to left."
+  hint "Which equations lead from `c` to `a`?"
+  hint (hidden := true) "Rewrite `c` to `b`, then `b` to `a` with `←`."
   hint (hidden := true) "Try `rw [hcb, ← hab]`."
   rw [hcb, ← hab]
   hint "Is the goal now one of your hypotheses?"
@@ -63,6 +67,5 @@ theorem equivalence_rw_eq (a b c : α) (hab : a = b) (hcb : c = b) (ha : P a) : 
 /-!
 # Conclusion
 
-You could also have rewritten the hypothesis instead: `rw [hab, ← hcb] at ha` turns `ha`
-into `P c`.
+Rewriting the hypothesis works too: `rw [hab, ← hcb] at ha` turns `ha` into `P c`.
 -/

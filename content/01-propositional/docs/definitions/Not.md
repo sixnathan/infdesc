@@ -1,12 +1,13 @@
 `¬p` ("not p"): by definition, `p → False`.
 
-Type `¬` as `\not` or `\n`.
+Type `\not` or `\n` for ¬.
 
-- **To prove** `¬p`: assume `p` with `intro hp`, then prove `False`.
-- **To use** `hnp : ¬p`: if you also have `hp : p`, then `hnp hp : False`. The tactic
-  `contradiction` spots such pairs.
-
-Because `¬p` unfolds to an implication, `show p → False` turns a goal `¬p` into that form.
+## Usage
+```
+intro hp          -- prove ¬p: assume p, then prove False
+exact hnp hp      -- use hnp : ¬p with hp : p to get False
+show p → False    -- unfold a goal ¬p
+```
 
 | p | ¬p |
 |---|---|

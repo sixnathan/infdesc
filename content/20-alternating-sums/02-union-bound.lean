@@ -40,17 +40,16 @@ disabled_theorems: Finset.card_union_le
 
 # Intro
 
-Since $|A \cap B| \ge 0$, inclusion–exclusion immediately gives the **union bound**
+**The union bound.** Since $|A \cap B| \ge 0$, inclusion–exclusion gives
 $$|A \cup B| \le |A| + |B|.$$
 
-(Mathlib has the bound as a lemma of its own, but it is switched off for this level.)
+> Mathlib's own lemma for the bound is switched off here.
 -/
 
 /-- For finite sets, $|A \cup B| \le |A| + |B|$. -/
 theorem alternating_sums_union_bound (A B : Finset ℕ) : (A ∪ B).card ≤ A.card + B.card := by
-  hint "Inclusion–exclusion is an equation, and the size of a set is never negative."
-  hint (hidden := true) "State inclusion–exclusion for `A` and `B` as a hypothesis, as in the
-  previous level."
+  hint "Inclusion–exclusion is an equation, and sizes are never negative."
+  hint (hidden := true) "State inclusion–exclusion for `A` and `B`, as before."
   hint (hidden := true) "Try `have h := Finset.card_union_add_card_inter A B`."
   have h := Finset.card_union_add_card_inter A B
   hint "The rest is arithmetic."
@@ -60,6 +59,6 @@ theorem alternating_sums_union_bound (A B : Finset ℕ) : (A ∪ B).card ≤ A.c
 /-!
 # Conclusion
 
-`omega` knows that a natural number such as `(A ∩ B).card` is never negative, and that is the
-whole proof.
+`omega` knows that a natural number such as `(A ∩ B).card` is never negative. That is the whole
+proof.
 -/

@@ -41,29 +41,26 @@ disabled_tactics: simp norm_num decide
 
 # Intro
 
-Sometimes it is easier to count what you *don't* want. If $A \subseteq B$, then $B$ is the
-disjoint union of $A$ and $B \setminus A$, so
-$$|B \setminus A| = |B| - |A|.$$
+**Counting the complement.** Sometimes it is easier to count what you *don't* want. If
+$A \subseteq B$, then $|B \setminus A| = |B| - |A|$.
 
-In Lean this is
+```
+Finset.card_sdiff_of_subset : A ⊆ B → (B \ A).card = B.card - A.card
+```
 
-    Finset.card_sdiff_of_subset : A ⊆ B → (B \ A).card = B.card - A.card
-
-(The difference `B \ A` is typed `\\`.) Here we count the elements of $B$ outside $A$.
+Type `\\` for the `\` in `B \ A`.
 -/
 
 /-- If $A \subseteq B$, $|B| = 10$ and $|A| = 3$, then $|B \setminus A| = 7$. -/
 theorem counting_complement (A B : Finset ℕ) (hAB : A ⊆ B) (hB : B.card = 10) (hA : A.card = 3) :
     (B \ A).card = 7 := by
-  hint "Since `{hAB} : A ⊆ B`, the size of `B \\ A` can be written in terms of sizes you know."
-  hint (hidden := true) "Rewrite with `Finset.card_sdiff_of_subset {hAB}`, then with `{hB}` and
-  `{hA}`."
+  hint "With `{hAB} : A ⊆ B`, the size of `B \\ A` follows from sizes you know."
+  hint (hidden := true) "Rewrite with `Finset.card_sdiff_of_subset {hAB}`, then `{hB}` and `{hA}`."
   hint (hidden := true) "Try `rw [Finset.card_sdiff_of_subset {hAB}, {hB}, {hA}]`."
   rw [Finset.card_sdiff_of_subset hAB, hB, hA]
 
 /-!
 # Conclusion
 
-Subtraction in `ℕ` is truncated (`3 - 5 = 0`), which is why the lemma needs `A ⊆ B`: without it
-the formula would be false.
+Subtraction in `ℕ` is truncated (`3 - 5 = 0`), so without `A ⊆ B` the formula would be false.
 -/

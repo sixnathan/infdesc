@@ -42,25 +42,23 @@ blocked_theorems: Nat.choose_symm_add Nat.choose_symm_of_eq_add
 
 # Intro
 
-Choosing which $k$ elements of an $n$-element set to *take* is the same as choosing which $n-k$
-to *leave behind*. The map "take the complement" is a bijection, so
-$$\binom{n}{n-k} = \binom{n}{k} \qquad (k \le n).$$
+**Symmetry.** Choosing the $k$ elements to *take* is choosing the $n-k$ to *leave behind*.
+Taking complements is a bijection, so $\binom{n}{n-k} = \binom{n}{k}$ for $k \le n$.
 
-In Lean:
+```
+Nat.choose_symm : k ≤ n → n.choose (n - k) = n.choose k
+```
 
-    Nat.choose_symm : k ≤ n → n.choose (n - k) = n.choose k
-
-Here we state it without subtraction: $\binom{n+k}{n} = \binom{n+k}{k}$.
+This level states it without subtraction.
 -/
 
 /-- $\binom{n+k}{n} = \binom{n+k}{k}$. -/
 theorem counting_symmetry (n k : ℕ) : (n + k).choose n = (n + k).choose k := by
-  hint "The top number here is `n + k`. Get the symmetry lemma for it as a hypothesis."
-  hint (hidden := true) "Instantiate `Nat.choose_symm` with the inequality `k ≤ n + k`. You can
-  prove a small fact on the spot with `show P by tac`, for example `show k ≤ n + k by omega`."
+  hint "The top number is `n + k`. Get the symmetry lemma for it."
+  hint (hidden := true) "Feed `Nat.choose_symm` the fact `show k ≤ n + k by omega`."
   hint (hidden := true) "Try `have h := Nat.choose_symm (show k ≤ n + k by omega)`."
   have h := Nat.choose_symm (show k ≤ n + k by omega)
-  hint "`{h}` mentions `n + k - k`, which is just `n`."
+  hint "`{h}` mentions `n + k - k`, which is `n`."
   hint (hidden := true) "Rewrite inside `{h}` with a `show … by omega` fact."
   hint (hidden := true) "Try `rw [show n + k - k = n by omega] at {h}`."
   rw [show n + k - k = n by omega] at h
@@ -71,6 +69,6 @@ theorem counting_symmetry (n k : ℕ) : (n + k).choose n = (n + k).choose k := b
 /-!
 # Conclusion
 
-`show P by tac` proves a small fact `P` on the spot. It is handy for feeding side conditions
-to `rw` and to lemmas.
+`show P by tac` proves a small fact on the spot. It is the usual way to feed side conditions to
+`rw` and to lemmas.
 -/

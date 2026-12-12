@@ -42,47 +42,48 @@ blocked_theorems: FiniteField.prod_univ_units_id_eq_neg_one ZMod.wilsons_lemma Z
 
 # Intro
 
-Modulo a prime `p`, every nonzero class `x` has an inverse `x⁻¹` (`ZMod p` is a field). Take
-the nonzero classes other than `-1`:
+Modulo a prime, every nonzero `x` has an inverse `x⁻¹`. Pair the classes other than `0` and
+`-1`, that is `(Finset.univ.erase 0).erase (-1)`, with their inverses: each pair multiplies to
+`1`. `Finset.prod_involution` turns that into a product of `1`, given four facts about the
+pairing `g`:
 
-`(Finset.univ.erase 0).erase (-1)`
+```
+Finset.prod_involution g h1 h2 h3 h4 : ∏ x ∈ s, f x = 1
+h1 : ∀ x hx, f x * f (g x hx) = 1     -- pairs multiply to 1
+h2 : ∀ x hx, f x ≠ 1 → g x hx ≠ x     -- only 1 may be its own partner
+h3 : ∀ x hx, g x hx ∈ s               -- partners stay in s
+h4 : ∀ x hx, g (g x hx) _ = x         -- the partner's partner is x
+```
 
-(`Finset.univ` is the set of all classes, `s.erase a` removes `a` from `s`, and
-`Finset.mem_erase : a ∈ s.erase b ↔ a ≠ b ∧ a ∈ s`). Their product is `1`.
+Also new:
 
-New: a product whose factors can be paired off is `1` when every pair multiplies to `1`:
-
-`Finset.prod_involution g h1 h2 h3 h4 : ∏ x ∈ s, f x = 1`
-
-for a pairing `g x hx` of `s` (`hx : x ∈ s`), given four facts:
-
-1. `h1 : ∀ x hx, f x * f (g x hx) = 1`: pairs multiply to `1`;
-2. `h2 : ∀ x hx, f x ≠ 1 → g x hx ≠ x`: only `1` may be its own partner;
-3. `h3 : ∀ x hx, g x hx ∈ s`: partners stay in `s`;
-4. `h4 : ∀ x hx, g (g x hx) _ = x`: the partner of the partner is `x`.
-
-Field facts: `mul_inv_cancel₀ : a ≠ 0 → a * a⁻¹ = 1`, `inv_ne_zero : a ≠ 0 → a⁻¹ ≠ 0`,
-`inv_inv a : a⁻¹⁻¹ = a`, `inv_neg : (-a)⁻¹ = -a⁻¹`, `inv_one : 1⁻¹ = 1`, and
-`Finset.mem_univ a : a ∈ Finset.univ`.
+```
+Finset.mem_erase : a ∈ s.erase b ↔ a ≠ b ∧ a ∈ s
+Finset.mem_univ a : a ∈ Finset.univ
+mul_inv_cancel₀ : a ≠ 0 → a * a⁻¹ = 1
+inv_ne_zero : a ≠ 0 → a⁻¹ ≠ 0
+inv_inv a : a⁻¹⁻¹ = a
+inv_neg : (-a)⁻¹ = -a⁻¹
+inv_one : 1⁻¹ = 1
+```
 -/
 
 /-- If $p$ is prime, the product of the classes modulo $p$ other than $0$ and $-1$ is $1$. -/
 theorem prod_pairing_eq_one (p : ℕ) [Fact (Nat.Prime p)] :
     ∏ x ∈ (Finset.univ.erase (0 : ZMod p)).erase (-1), x = 1 := by
-  hint "Pair the classes off so that each pair multiplies to `1`. Who is the partner of `x`?"
-  hint (hidden := true) "Pair `x` with `x⁻¹` using `Finset.prod_involution`. Only `x = 1` and
-  `x = -1` are their own inverse (previous level), and `-1` was removed."
+  hint "Who is the partner of `x`, so that each pair multiplies to `1`?"
+  hint (hidden := true) "Pair `x` with `x⁻¹`. The self-inverse `-1` was removed."
   hint (hidden := true) "Try `refine Finset.prod_involution (fun x _ => x⁻¹) ?_ ?_ ?_ ?_`."
   refine Finset.prod_involution (fun x _ => x⁻¹) ?_ ?_ ?_ ?_
-  · hint "Pairs multiply to `1`. Introduce `x` and its membership, and unpack the membership."
-    hint (hidden := true) "`intro x hx`, then `rw [Finset.mem_erase, Finset.mem_erase] at hx`."
+  · hint "Pairs multiply to `1`. Introduce `x` and unpack its membership."
+    hint (hidden := true) "Try `intro x hx`, then `rw [Finset.mem_erase, Finset.mem_erase] at hx`."
     intro x hx
     rw [Finset.mem_erase, Finset.mem_erase] at hx
-    hint "`hx : x ≠ -1 ∧ x ≠ 0 ∧ x ∈ Finset.univ`, and `mul_inv_cancel₀` needs `x ≠ 0`."
-    hint (hidden := true) "`exact mul_inv_cancel₀ hx.2.1`."
+    hint "`mul_inv_cancel₀` needs `x ≠ 0`. Where is it in `hx`?"
+    hint (hidden := true) "Try `exact mul_inv_cancel₀ hx.2.1`."
     exact mul_inv_cancel₀ hx.2.1
-  · hint "Nobody but `1` is their own partner. Introduce everything and unpack the membership."
-    hint (hidden := true) "`intro x hx h1 h2`, then `rw [Finset.mem_erase, Finset.mem_erase] at hx`."
+  · hint "Only `1` is its own partner. Introduce everything, unpack the membership."
+    hint (hidden := true) "Try `intro x hx h1 h2`, then `rw [Finset.mem_erase, Finset.mem_erase] at hx`."
     intro x hx h1 h2
     rw [Finset.mem_erase, Finset.mem_erase] at hx
     hint "From `h2 : x⁻¹ = x`, get `x * x = 1`."
@@ -99,27 +100,26 @@ have h3 : x * x = 1 := by
     rcases self_inverse_mod_prime p x h3 with h4 | h4
     · exact h1 h4
     · exact hx.1 h4
-  · hint "Partners stay in the set. Introduce `x` and unpack all the memberships."
-    hint (hidden := true) "`intro x hx`, then `rw [Finset.mem_erase, Finset.mem_erase] at *`."
+  · hint "Partners stay in the set. Introduce `x`, unpack all memberships."
+    hint (hidden := true) "Try `intro x hx`, then `rw [Finset.mem_erase, Finset.mem_erase] at *`."
     intro x hx
     rw [Finset.mem_erase, Finset.mem_erase] at *
-    hint "Three things to show: `x⁻¹ ≠ -1`, `x⁻¹ ≠ 0`, `x⁻¹ ∈ Finset.univ`. The last two are quick."
-    hint (hidden := true) "They are `inv_ne_zero hx.2.1` and `Finset.mem_univ _`:
-    `refine ⟨?_, inv_ne_zero hx.2.1, Finset.mem_univ _⟩`."
+    hint "Of the three parts, the last two are quick."
+    hint (hidden := true) "Try `refine ⟨?_, inv_ne_zero hx.2.1, Finset.mem_univ _⟩`."
     refine ⟨?_, inv_ne_zero hx.2.1, Finset.mem_univ _⟩
-    hint "If `x⁻¹ = -1`, then `x = (x⁻¹)⁻¹ = (-1)⁻¹ = -1`, but `x ≠ -1`."
-    hint (hidden := true) "`intro h`, `apply hx.1`, `rw [← inv_inv x, h, inv_neg, inv_one]`."
+    hint "If `x⁻¹ = -1`, then `x = (x⁻¹)⁻¹ = (-1)⁻¹ = -1`."
+    hint (hidden := true) "Try `intro h`, `apply hx.1`, `rw [← inv_inv x, h, inv_neg, inv_one]`."
     intro h
     apply hx.1
     rw [← inv_inv x, h, inv_neg, inv_one]
   · hint "The partner of the partner is `x⁻¹⁻¹`."
-    hint (hidden := true) "`intro x hx`, then `exact inv_inv x`."
+    hint (hidden := true) "Try `intro x hx`, then `exact inv_inv x`."
     intro x hx
     exact inv_inv x
 
 /-!
 # Conclusion
 
-Now in your inventory as `prod_pairing_eq_one`. Modulo `7`: `2 * 4 = 8 ≡ 1` and
-`3 * 5 = 15 ≡ 1`, so `1 * 2 * 3 * 4 * 5 ≡ 1`.
+Now in your inventory as `prod_pairing_eq_one`. Modulo `7`: `2 * 4 ≡ 1` and `3 * 5 ≡ 1`, so
+`1 * 2 * 3 * 4 * 5 ≡ 1`.
 -/

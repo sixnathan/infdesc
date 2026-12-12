@@ -42,35 +42,32 @@ blocked_theorems: Prime.dvd_of_dvd_pow
 
 # Intro
 
-If a prime divides `a ^ n`, it divides `a`.
+`pow_succ a n : a ^ (n + 1) = a ^ n * a` exposes one factor at a time. Euclid's lemma is now in
+your inventory:
 
-- `pow_zero a : a ^ 0 = 1` and `pow_succ a n : a ^ (n + 1) = a ^ n * a`.
-- From now on Euclid's lemma is in your inventory as
-  `Nat.Prime.dvd_mul hp : p ∣ m * n ↔ p ∣ m ∨ p ∣ n`.
+```
+Nat.Prime.dvd_mul hp : p ∣ m * n ↔ p ∣ m ∨ p ∣ n
+```
 -/
 
 /-- If $p$ is prime and $p \mid a^n$ then $p \mid a$. -/
 theorem primes_prime_dvd_pow (p a n : ℕ) (hp : Nat.Prime p) (h : p ∣ a ^ n) : p ∣ a := by
-  hint "`a ^ n = a * a * ⋯ * a`. Which lemma peels off one factor at a time?"
-  hint (hidden := true) "Euclid's lemma, once per factor: induct on `n`. Lean carries the
-    hypothesis `h` along automatically."
-  hint (hidden := true) "Try `induction n with | zero => … | succ n ih => …`: prove the case `0`,
-    then the case `n + 1` assuming the case `n`."
+  hint "Which lemma peels one factor off `a ^ n` at a time?"
+  hint (hidden := true) "Euclid's lemma, once per factor. Induct on `n`."
+  hint (hidden := true) "Try `induction n with | zero => … | succ n ih => …`."
   induction n with
   | zero =>
     hint "What is `a ^ 0`? Can a prime divide it?"
-    hint (hidden := true) "Here `h : p ∣ a ^ 0`, that is `p ∣ 1`. That is impossible for a prime."
-    hint (hidden := true) "`rw [pow_zero] at h`, then `have h1 := Nat.dvd_one.mp h`,
-    `have h2 := hp.two_le` and `omega` (or `linarith`)."
+    hint (hidden := true) "`h` says `p ∣ 1`, impossible for a prime."
+    hint (hidden := true) "Try `rw [pow_zero] at h`, `have h1 := Nat.dvd_one.mp h`, `have h2 := hp.two_le` and `omega`."
     rw [pow_zero] at h
     have h1 := Nat.dvd_one.mp h
     have h2 := hp.two_le
     omega
   | succ n ih =>
     hint "Make the last factor of `a ^ (n + 1)` visible."
-    hint (hidden := true) "Write `a ^ (n + 1)` as `a ^ n * a` and apply Euclid's lemma."
-    hint (hidden := true) "`rw [pow_succ] at h`, then
-    `rcases (Nat.Prime.dvd_mul hp).mp h with h' | h'`."
+    hint (hidden := true) "Write it as `a ^ n * a`, then use Euclid's lemma."
+    hint (hidden := true) "Try `rw [pow_succ] at h`, then `rcases (Nat.Prime.dvd_mul hp).mp h with h' | h'`."
     rw [pow_succ] at h
     rcases (Nat.Prime.dvd_mul hp).mp h with h' | h'
     · exact ih h'
@@ -79,6 +76,6 @@ theorem primes_prime_dvd_pow (p a n : ℕ) (hp : Nat.Prime p) (h : p ∣ a ^ n) 
 /-!
 # Conclusion
 
-This is `Nat.Prime.dvd_of_dvd_pow`. For instance, since `3 ∤ 2`, no power of `2` is a
+This is `Nat.Prime.dvd_of_dvd_pow`. Since `3` does not divide `2`, no power of `2` is a
 multiple of `3`.
 -/

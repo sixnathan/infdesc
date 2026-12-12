@@ -41,25 +41,23 @@ blocked_theorems: Nat.odd_of_mod_four_eq_three
 
 # Intro
 
-**Division theorem.** For integers `a` and `b` with `b > 0`, there are unique integers `q`
-and `r` with `a = q * b + r` and `0 ≤ r < b`. Lean writes `a / b` for the quotient `q` and
-`a % b` for the remainder `r`.
+**Division theorem.** For integers `a` and `b > 0` there are unique integers `q`, `r` with
+`a = q * b + r` and `0 ≤ r < b`. Lean writes `a / b` for `q` and `a % b` for `r`.
 
-The tactic `omega` proves goals about natural numbers and integers that use `+`, `-`,
-multiplication by constants, `/` and `%` by constants, and comparisons. It is complete for
-this kind of problem: if such a statement is true, `omega` proves it.
+`omega` proves every true statement about `ℕ` and `ℤ` built from `+`, `-`, comparisons, and
+multiplication, `/` and `%` by constants.
 -/
 
 /-- If $n$ leaves remainder $3$ when divided by $4$, then it leaves remainder $1$ when divided
 by $2$. -/
 theorem numbers_omega (n : ℕ) (h : n % 4 = 3) : n % 2 = 1 := by
-  hint "The statement involves only remainders by constants. Which tactic from this level handles that?"
+  hint "Only remainders by constants appear. Which tactic handles those?"
   hint (hidden := true) "Try `omega`."
   omega
 
 /-!
 # Conclusion
 
-`omega` treats products of variables, like `x * y`, as unknown quantities, so it cannot do
-non-linear reasoning. It also understands `a ∣ b` when `a` is a specific number.
+`omega` treats a product of variables like `x * y` as an unknown, so it does no non-linear
+reasoning. It does understand `a ∣ b` for a specific `a`.
 -/

@@ -40,28 +40,28 @@ new_tactics: funext
 
 # Intro
 
-Two functions `f g : X → Y` are equal when they give the same output on every input:
+**Definition.** Functions `f g : X → Y` are equal when `f x = g x` for every `x`.
 
-> To prove `f = g`, take an arbitrary `x` and show `f x = g x`.
+```
+funext y
+```
 
-The tactic `funext x` does exactly this. (It's the function version of `ext` for sets.)
-
-Here are two different-looking rules for the same function `ℤ → ℤ`.
+introduces an arbitrary `y` and leaves `f y = g y`. It is `ext` for functions.
 -/
 
 /-- The functions $x \mapsto (x+1)^2$ and $x \mapsto x^2 + 2x + 1$ on $\mathbb{Z}$ are equal. -/
 theorem functions_funext : (fun x : ℤ ↦ (x + 1) ^ 2) = (fun x ↦ x ^ 2 + 2 * x + 1) := by
   hint "How do you show two functions are equal?"
   hint (hidden := true) "Compare them at an arbitrary input."
-  hint (hidden := true) "`funext x`."
+  hint (hidden := true) "Try `funext x`."
   funext x
-  hint "What kind of statement is left? Which tactic proves those?"
-  hint (hidden := true) "It's an identity of integers, a job for algebra."
-  hint (hidden := true) "`ring`."
+  hint "What kind of statement is left?"
+  hint (hidden := true) "An identity of integers: a job for algebra."
+  hint (hidden := true) "Try `ring`."
   ring
 
 /-!
 # Conclusion
 
-A function is determined by its values, not by the formula used to describe it.
+A function is its values, not the formula that describes it.
 -/

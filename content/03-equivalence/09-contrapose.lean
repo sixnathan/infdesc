@@ -41,28 +41,25 @@ disabled_tactics: tauto
 
 # Intro
 
-The *contrapositive* of `p → q` is `¬q → ¬p`. They are logically equivalent.
-
-**Strategy (proof by contraposition).** To prove `p → q`, assume `¬q` and prove `¬p`.
-
-In Lean, when you have `hs : s` and the goal is `t`,
+**Strategy (proof by contraposition).** To prove `p → q`, assume `¬q` and prove `¬p`. The
+*contrapositive* `¬q → ¬p` is logically equivalent to `p → q`.
 
 ```
 contrapose! hs
 ```
 
-swaps them: the hypothesis becomes `hs : ¬t` and the goal becomes `¬s`. The `!` means that the
-negations are then pushed inside, as `push Not` would.
+turns `hs : s` and goal `t` into `hs : ¬t` and goal `¬s`. The `!` then pushes the negations
+inside, as `push Not` does.
 -/
 
 variable (p q : Prop)
 
 /-- If $\neg q \Rightarrow \neg p$, then $p \Rightarrow q$. -/
 theorem equivalence_contrapose (h : ¬q → ¬p) : p → q := by
-  hint "The goal is an implication. What can you assume?"
+  hint "The goal is an implication. What may you assume?"
   hint (hidden := true) "Try `intro hp`."
   intro hp
-  hint "`h` talks about `¬q` and `¬p`, but you have `p` and want `q`. Which new tactic helps?"
+  hint "`h` is about `¬q` and `¬p`. Which new tactic helps?"
   hint (hidden := true) "Swap the roles of `hp` and the goal."
   hint (hidden := true) "Try `contrapose! hp`."
   contrapose! hp
@@ -73,6 +70,6 @@ theorem equivalence_contrapose (h : ¬q → ¬p) : p → q := by
 /-!
 # Conclusion
 
-Don't confuse the contrapositive `¬q → ¬p` with the *converse* `q → p`. The converse is a
-different statement and may well be false.
+Don't confuse the contrapositive `¬q → ¬p` with the *converse* `q → p`, which may well be
+false.
 -/

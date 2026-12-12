@@ -41,9 +41,8 @@ blocked_theorems: add_right_surjective AddAction.surjective_vadd
 
 # Intro
 
-A function `f : X → Y` is *surjective* when every element of the codomain is an output:
-
-    Function.Surjective f  means  ∀ y, ∃ x, f x = y
+**Definition.** `f : X → Y` is *surjective* when every element of the codomain is an output:
+`Function.Surjective f` means `∀ y, ∃ x, f x = y`.
 -/
 
 /-- The function $x \mapsto x - 7$ on $\mathbb{Z}$ is surjective. -/
@@ -51,17 +50,17 @@ theorem injections_surjective : Function.Surjective (fun x : ℤ ↦ x - 7) := b
   hint "The definition starts with `∀ y`."
   hint (hidden := true) "Try `intro y`."
   intro y
-  hint "Which input does the function send to `y`? Work it out on scrap paper."
-  hint (hidden := true) "Solve `x - 7 = y` for `x`, then `use` your answer."
+  hint "Which input goes to `y`? Work it out on scrap paper."
+  hint (hidden := true) "Solve `x - 7 = y` for `x`."
   hint (hidden := true) "Try `use y + 7`."
   use y + 7
   hint "Check that your input works."
-  hint (hidden := true) "Plug in with `dsimp`, then `ring`."
+  hint (hidden := true) "Try `dsimp`, then `ring`."
   dsimp
   ring
 
 /-!
 # Conclusion
 
-The scrap-paper work (solving for `x`) doesn't appear in the proof: only the answer and the check.
+The scrap-paper work doesn't appear in the proof: only the answer and the check.
 -/

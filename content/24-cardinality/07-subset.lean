@@ -40,16 +40,18 @@ new_theorems: Cardinal.mk_le_mk_of_subset
 
 # Intro
 
-A subset is no bigger than the set containing it (the inclusion is injective):
+A subset is no bigger than the set containing it, since the inclusion is injective:
 
-    Cardinal.mk_le_mk_of_subset (h : s ⊆ t) : #s ≤ #t
+```
+Cardinal.mk_le_mk_of_subset (h : s ⊆ t) : #s ≤ #t
+```
 
-Here `#s` is the cardinality of the set `s`, viewed as a type.
+Inequalities between cardinals chain with `calc`:
 
-The order on cardinals is transitive, so inequalities can be chained with `calc`:
-
-    calc #s ≤ #t := proof1
-      _ ≤ #u := proof2
+```
+calc #s ≤ #t := proof1
+  _ ≤ #u := proof2
+```
 -/
 
 open Cardinal
@@ -58,16 +60,13 @@ open Cardinal
 theorem cardinality_subset {α : Type} (s t u : Set α) (h₁ : s ⊆ t) (h₂ : #t ≤ #u) :
     #s ≤ #u := by
   hint "Go from `#s` to `#u` through an intermediate cardinal."
-  hint (hidden := true) "Chain `#s ≤ #t` (from `h₁` and `Cardinal.mk_le_mk_of_subset`) and
-    `#t ≤ #u` with `calc`."
-  hint (hidden := true) "`calc #s ≤ #t := Cardinal.mk_le_mk_of_subset h₁`, then on the next line
-    `_ ≤ #u := h₂`."
+  hint (hidden := true) "Chain `h₁` (via `Cardinal.mk_le_mk_of_subset`) and `h₂` with `calc`."
+  hint (hidden := true) "Try `calc #s ≤ #t := Cardinal.mk_le_mk_of_subset h₁`, then `_ ≤ #u := h₂`."
   calc #s ≤ #t := Cardinal.mk_le_mk_of_subset h₁
     _ ≤ #u := h₂
 
 /-!
 # Conclusion
 
-`≤` on cardinals behaves like `≤` on numbers: reflexive, transitive, and (as you will see next)
-antisymmetric.
+`≤` on cardinals is reflexive and transitive, like `≤` on numbers. Antisymmetry is the hard part.
 -/

@@ -41,53 +41,45 @@ blocked_theorems: Cardinal.mk_int Cardinal.mk_eq_aleph0 Cardinal.mk_denumerable
 
 # Intro
 
-Prove that `ℤ` and `ℕ` have the same cardinality.
+`z.toNat` is `z` when `z ≥ 0`, and `0` otherwise. `Nat.pair a b : ℕ` encodes two naturals as one,
+and this decodes it:
 
-Some tools for encoding:
+```
+Nat.pair_eq_pair : Nat.pair a b = Nat.pair c d ↔ a = c ∧ b = d
+```
 
-- `z.toNat` is the integer `z` if `z ≥ 0`, and `0` otherwise.
-- `Nat.pair a b : ℕ` encodes a pair of naturals as a single natural, and
-  `Nat.pair_eq_pair : Nat.pair a b = Nat.pair c d ↔ a = c ∧ b = d` decodes it.
-
-(`simp` knows that both cardinalities equal `ℵ₀`, so it is switched off here.)
+> `simp` knows both cardinalities are ℵ₀, so it is off here.
 -/
 
 open Cardinal
 
 /-- $|\mathbb{Z}| = |\mathbb{N}|$. -/
 theorem cardinality_boss : #ℤ = #ℕ := by
-  hint "Strategy: find an injection each way, then let Schröder–Bernstein do the rest."
-  hint (hidden := true) "Start with the hard direction, an injection `ℤ → ℕ`. Encode an integer
-    `z` by a pair of naturals: its positive part `z.toNat` and its negative part `(-z).toNat`.
-    Then encode the pair with `Nat.pair`."
-  hint (hidden := true) "`have hf : Function.Injective (fun z : ℤ => Nat.pair z.toNat (-z).toNat) := by`
-    followed by its proof on indented lines."
+  hint "Find an injection each way, then apply Schröder–Bernstein."
+  hint (hidden := true) "Encode `z` by `z.toNat` and `(-z).toNat`, then `Nat.pair`."
+  hint (hidden := true) "Try `have hf : Function.Injective (fun z : ℤ => Nat.pair z.toNat (-z).toNat) := by`."
   have hf : Function.Injective (fun z : ℤ => Nat.pair z.toNat (-z).toNat) := by
-    hint (hidden := true) "`intro a b h`"
+    hint (hidden := true) "Try `intro a b h`."
     intro a b h
     hint "Decode `{h}`: if the codes agree, what do you know?"
-    hint (hidden := true) "`rw [Nat.pair_eq_pair] at {h}`"
+    hint (hidden := true) "Try `rw [Nat.pair_eq_pair] at {h}`."
     rw [Nat.pair_eq_pair] at h
-    hint (hidden := true) "`h` now says the positive and negative parts agree: `omega`."
+    hint (hidden := true) "Both parts agree. Try `omega`."
     omega
-  hint "Now an injection `ℕ → ℤ`. You have seen one before."
-  hint (hidden := true) "The inclusion, as in the injection level:
-    `have hg : Function.Injective (fun n : ℕ => (n : ℤ)) := by` and its proof."
+  hint "Now an injection `ℕ → ℤ`. You have seen one."
+  hint (hidden := true) "Try `have hg : Function.Injective (fun n : ℕ => (n : ℤ)) := by`."
   have hg : Function.Injective (fun n : ℕ => (n : ℤ)) := by
     intro a b h
-    hint (hidden := true) "`dsimp at h`, then `exact_mod_cast h`."
+    hint (hidden := true) "Try `dsimp at h`, then `exact_mod_cast h`."
     dsimp at h
     exact_mod_cast h
-  hint "Apply Schröder–Bernstein and turn the bijection into an equality of cardinals."
-  hint (hidden := true) "`obtain ⟨h, hh⟩ := Function.Embedding.schroeder_bernstein hf hg`, then
-    `exact Cardinal.mk_congr (Equiv.ofBijective h hh)`."
+  hint "Apply Schröder–Bernstein, then turn the bijection into equal cardinals."
+  hint (hidden := true) "Try `obtain ⟨h, hh⟩ := Function.Embedding.schroeder_bernstein hf hg`, then `exact Cardinal.mk_congr (Equiv.ofBijective h hh)`."
   obtain ⟨h, hh⟩ := Function.Embedding.schroeder_bernstein hf hg
   exact Cardinal.mk_congr (Equiv.ofBijective h hh)
 
 /-!
 # Conclusion
 
-`ℤ` and `ℕ` are the same size, although `ℕ ⊊ ℤ`. Neither of the injections you used is a
-bijection; Schröder–Bernstein supplied one for you. Next world: adding, multiplying and
-exponentiating cardinals.
+`ℤ` and `ℕ` have the same size although `ℕ ⊊ ℤ`, and neither injection you built is a bijection.
 -/

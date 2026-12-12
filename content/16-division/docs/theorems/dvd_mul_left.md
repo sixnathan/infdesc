@@ -1,3 +1,11 @@
-`dvd_mul_left a b : a ∣ b * a`: a number divides its multiples (multiplier on the left).
+A number divides its multiples, multiplier on the left.
 
-Example: `exact dvd_mul_left b a` closes `b ∣ a * b`.
+## Usage
+```
+dvd_mul_left a b : a ∣ b * a
+```
+
+## Example
+```
+exact dvd_mul_left b a   -- closes b ∣ a * b
+```

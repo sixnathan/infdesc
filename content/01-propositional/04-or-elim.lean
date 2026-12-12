@@ -40,31 +40,27 @@ new_tactics: rcases
 
 # Intro
 
-**Strategy (assuming a disjunction).** If you know `p ∨ q`, you do not know *which* of the two
-is true. So you split the proof into two cases: first assume `p` and prove the goal, then
-assume `q` and prove the goal again. This is *proof by cases*.
-
-In Lean, if `h : p ∨ q`, then
+**Strategy (assuming a disjunction).** From $p \vee q$ you don't know which side holds. So
+prove the goal twice, once assuming $p$ and once assuming $q$. This is *proof by cases*.
 
 ```
-rcases h with hp | hq
+rcases hab with ha | hb
 ```
 
-produces two goals. In the first you have `hp : p`; in the second you have `hq : q`. The bar
-`|` separates the two cases.
+splits `hab : a ∨ b` into two goals, one with `ha : a` and one with `hb : b`.
 -/
 
 /-- Disjunction is symmetric: if $p \vee q$ then $q \vee p$. -/
 theorem propositional_or_elim (p q : Prop) (h : p ∨ q) : q ∨ p := by
-  hint "What can you do with a hypothesis of the form `p ∨ q`?"
-  hint (hidden := true) "You do not know which of `p`, `q` holds, so split into cases."
+  hint "What can you do with a hypothesis `p ∨ q`?"
+  hint (hidden := true) "You don't know which holds. Split into cases."
   hint (hidden := true) "Try `rcases h with hp | hq`."
   rcases h with hp | hq
-  · hint "In this case you know `p`. Which side of the goal is that?"
+  · hint "You know `p` here. Which side of the goal is that?"
     hint (hidden := true) "Try `right`, then `exact hp`."
     right
     exact hp
-  · hint "In this case you know `q`. Which side of the goal is that?"
+  · hint "You know `q` here. Which side of the goal is that?"
     hint (hidden := true) "Try `left`, then `exact hq`."
     left
     exact hq
@@ -72,7 +68,6 @@ theorem propositional_or_elim (p q : Prop) (h : p ∨ q) : q ∨ p := by
 /-!
 # Conclusion
 
-`rcases` and `obtain` understand the same patterns: `⟨hp, hq⟩` takes apart an "and",
-`hp | hq` splits an "or". In fact `obtain ⟨hp, hq⟩ := h` and `rcases h with ⟨hp, hq⟩` do the
-same thing. Use whichever reads better.
+`rcases` and `obtain` read the same patterns: `⟨hp, hq⟩` for ∧, `hp | hq` for ∨. In fact
+`obtain pat := h` is `rcases h with pat`.
 -/

@@ -43,10 +43,12 @@ new_theorems: Cardinal.power_def
 
 Powers count functions:
 
-    Cardinal.power_def α β : #α ^ #β = #(β → α)
+```
+Cardinal.power_def α β : #α ^ #β = #(β → α)
+```
 
-Note the order: functions *from* `β` *to* `α` give `#α ^ #β`. For finite sets: each of the
-`|β|` inputs has `|α|` choices of output, `|α| ^ |β|` functions in all.
+Mind the order: functions *from* `β` *to* `α` give `#α ^ #β`. Each of the `|β|` inputs has `|α|`
+possible outputs.
 -/
 
 open Cardinal
@@ -54,8 +56,7 @@ open Cardinal
 /-- There are $2^3 = 8$ functions $[3] \to [2]$. -/
 theorem cardinal_arithmetic_power_finite : #(Fin 3 → Fin 2) = 8 := by
   hint "Same plan as before, with `Cardinal.power_def`."
-  hint (hidden := true) "`rw [← Cardinal.power_def, Cardinal.mk_fin, Cardinal.mk_fin]`, then
-    `norm_cast`."
+  hint (hidden := true) "Try `rw [← Cardinal.power_def, Cardinal.mk_fin, Cardinal.mk_fin]`, then `norm_cast`."
   rw [← Cardinal.power_def, Cardinal.mk_fin, Cardinal.mk_fin]
   norm_cast
 

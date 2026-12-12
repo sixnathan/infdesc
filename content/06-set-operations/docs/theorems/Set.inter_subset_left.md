@@ -1,1 +1,6 @@
-`Set.inter_subset_left : A ∩ B ⊆ A`, an intersection is contained in its left factor.
+An intersection is contained in its left factor.
+
+## Usage
+```
+Set.inter_subset_left : A ∩ B ⊆ A
+```

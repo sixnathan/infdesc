@@ -43,33 +43,36 @@ disabled_tactics: simp
 
 # Intro
 
-If `f : X → Y` and `g : Y → Z`, the *composite* `g ∘ f : X → Z` (type `\o` or `\comp`) first
-applies `f`, then `g`:
+**Definition.** The *composite* `g ∘ f` of `f : X → Y` and `g : Y → Z` applies `f`, then `g`:
+`(g ∘ f) x = g (f x)`.
 
-    Function.comp_apply : (g ∘ f) x = g (f x)
+Type `\o` for ∘.
 
-Expressions like `(g ∘ f) x` or `(fun x ↦ 2 * x) 5` are *equal by definition* to
-`g (f x)` and `2 * 5`. The tactic `dsimp` ("definitional simp") performs such unfolding: it
-plugs arguments into `fun`s and unfolds `∘`.
+```
+dsimp
+```
+
+takes steps that hold *by definition*. It unfolds `∘` and plugs arguments into `fun`s, so
+`(fun x ↦ 2 * x) 5` becomes `2 * 5`.
 -/
 
 /-- If $f(x) = x + 3$ and $g(x) = 2x$, then $(g \circ f)(x) = 2x + 6$. -/
 theorem functions_comp :
     (fun x : ℤ ↦ 2 * x) ∘ (fun x ↦ x + 3) = (fun x ↦ 2 * x + 6) := by
   hint "Two functions are equal. How did you start last time?"
-  hint (hidden := true) "`funext x`."
+  hint (hidden := true) "Try `funext x`."
   funext x
-  hint "The left side is a composite applied to `x`. Can you make it look plainer?"
-  hint (hidden := true) "Unfold the composition and plug `x` in with the new tactic."
-  hint (hidden := true) "`dsimp`."
+  hint "A composite is applied to `x`. Can you make it plainer?"
+  hint (hidden := true) "Unfold the composite with the new tactic."
+  hint (hidden := true) "Try `dsimp`."
   dsimp
   hint "What kind of statement is left?"
-  hint (hidden := true) "Now it's `2 * (x + 3) = 2 * x + 6`: `ring`."
+  hint (hidden := true) "Try `ring`."
   ring
 
 /-!
 # Conclusion
 
-`dsimp` only does steps that hold *by definition*, so it never changes the meaning of the goal.
-Write `dsimp at h` to simplify a hypothesis.
+`dsimp` never changes what the goal means, since every step holds by definition. `dsimp at h`
+works on a hypothesis.
 -/

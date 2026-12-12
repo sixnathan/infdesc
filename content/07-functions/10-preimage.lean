@@ -44,35 +44,34 @@ disabled_tactics: simp
 
 # Intro
 
-The *preimage* of a set `B ⊆ Y` under `f : X → Y` is the set of inputs that `f` sends into `B`.
-The book writes `f⁻¹[B]`; Lean writes `f ⁻¹' B` (type `\-1'`).
+**Definition.** The *preimage* $f^{-1}[B]$ is the set of inputs that `f` sends into `B`. Lean
+writes `f ⁻¹' B`, and `x ∈ f ⁻¹' B` means `f x ∈ B` by definition.
 
-    Set.mem_preimage : x ∈ f ⁻¹' B ↔ f x ∈ B
+Type `\-1'` for ⁻¹'.
 
-This holds by definition, and it's a good moment to learn `change`: it replaces the goal by
-another statement that is *equal by definition*, which you type in. Lean checks the two agree.
-For instance, with `g : ℕ → ℕ` and `S : Set ℕ`, a goal `n ∈ g ⁻¹' S` can be restated with
-`change g n ∈ S`.
+```
+change f x ∈ B
+```
+
+replaces the goal by a statement equal to it *by definition*. Lean checks that the two agree.
 -/
 
 /-- $f^{-1}[B \cap C] = f^{-1}[B] \cap f^{-1}[C]$. -/
 theorem functions_preimage_inter {X Y : Type} (f : X → Y) (B C : Set Y) :
     f ⁻¹' (B ∩ C) = f ⁻¹' B ∩ f ⁻¹' C := by
   hint "How do you prove two sets are equal?"
-  hint (hidden := true) "`ext x`."
+  hint (hidden := true) "Try `ext x`."
   ext x
-  hint "What does each membership mean? Can you restate the goal in plainer terms?"
-  hint (hidden := true) "Use `change`: the left side means `f x ∈ B ∩ C`, the right side means
-    `f x ∈ B ∧ f x ∈ C`."
-  hint (hidden := true) "`change f x ∈ B ∩ C ↔ f x ∈ B ∧ f x ∈ C`."
+  hint "What does each membership mean? Restate the goal plainly."
+  hint (hidden := true) "Use `change`. Both sides are statements about `f x`."
+  hint (hidden := true) "Try `change f x ∈ B ∩ C ↔ f x ∈ B ∧ f x ∈ C`."
   change f x ∈ B ∩ C ↔ f x ∈ B ∧ f x ∈ C
   hint "Have you seen a theorem that says exactly this?"
-  hint (hidden := true) "Now `rw [Set.mem_inter_iff]` finishes."
+  hint (hidden := true) "Try `rw [Set.mem_inter_iff]`."
   rw [Set.mem_inter_iff]
 
 /-!
 # Conclusion
 
-Preimages are very well behaved: they preserve `∩`, `∪` and complements. (Images only preserve
-`∪`.) The library calls this one `Set.preimage_inter`.
+Preimages preserve `∩`, `∪` and complements. Images preserve only `∪`.
 -/

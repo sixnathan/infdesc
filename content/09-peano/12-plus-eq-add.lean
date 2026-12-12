@@ -40,13 +40,10 @@ disabled_tactics: omega decide norm_num linarith nlinarith positivity simp
 
 # Intro
 
-Lean's own `+` on `ℕ` is defined by the very same recursion as `plus`. So the two should
-agree:
+Lean's own `+` on `ℕ` is defined by the same recursion as `plus`, so the two should agree.
 
-    plus m n = m + n
-
-When the two sides of a goal are equal **by definition** of Lean's `+`, such as `a = a + 0`,
-`rfl` checks it: it unfolds the definitions until both sides look the same.
+When both sides of a goal are equal *by definition*, as in `a = a + 0`, `rfl` closes it: it
+unfolds definitions until the sides match.
 -/
 
 /-- Addition built from the successor function, by recursion on the second argument:
@@ -67,16 +64,14 @@ theorem Peano.plus_eq_add (m n : ℕ) : plus m n = m + n := by
   hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint "Simplify the left side with one of the equations for `plus`."
-    hint (hidden := true) "Rewrite with `plus_zero`; what is left, `m = m + 0`, holds by
-      definition."
+    hint "Simplify the left side with an equation for `plus`."
+    hint (hidden := true) "After `plus_zero`, `m = m + 0` holds by definition."
     hint (hidden := true) "Try `rw [plus_zero]` and then `rfl`."
     rw [plus_zero]
     rfl
   | succ k ih =>
     hint "Unwind the left side and use the induction hypothesis."
-    hint (hidden := true) "After `plus_succ` and `ih`, the remaining goal
-      `m + k + 1 = m + (k + 1)` holds by definition of `+`."
+    hint (hidden := true) "What remains after `plus_succ` and `ih` holds by definition."
     hint (hidden := true) "Try `rw [plus_succ, ih]` and then `rfl`."
     rw [plus_succ, ih]
     rfl
@@ -84,7 +79,5 @@ theorem Peano.plus_eq_add (m n : ℕ) : plus m n = m + n := by
 /-!
 # Conclusion
 
-So Lean's `+` really is Peano's addition. From the next world on, we use `+`, `*` and
-tactics like `ring` freely: their algebraic laws all come from proofs like the ones you just
-wrote.
+So Lean's `+` is Peano's addition. From the next world on, `+`, `*` and `ring` are yours: their laws rest on proofs like these.
 -/

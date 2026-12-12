@@ -39,7 +39,8 @@ title: Related elements share a class
 
 # Intro
 
-If `R a b`, then `a` and `b` have **the same** class.
+Related elements have the same class. Each inclusion is one use of transitivity, and one of them
+needs symmetry too.
 -/
 
 /-- The equivalence class of `a`: all elements related to `a`. -/
@@ -49,7 +50,7 @@ def cls {α : Type*} (R : α → α → Prop) (a : α) : Set α := {x | R x a}
 theorem cls_eq_of_rel {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a b : X)
     (h : R a b) : cls R a = cls R b := by
   hint "Two sets are equal when they have the same elements."
-  hint (hidden := true) "`ext x` (from the Sets world) compares the sets element by element."
+  hint (hidden := true) "`ext x` compares the sets element by element."
   hint (hidden := true) "Try `ext x`."
   ext x
   hint "Split the `↔`."
@@ -58,7 +59,7 @@ theorem cls_eq_of_rel {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a
   · hint "Introduce the hypothesis."
     hint (hidden := true) "Try `intro hx`."
     intro hx
-    hint "`hx : x ∈ cls R a` means `R x a`, and you want `R x b`."
+    hint "`hx` means `R x a`, and you want `R x b`."
     hint (hidden := true) "Transitivity, with `h : R a b`."
     hint (hidden := true) "Try `exact hR.trans hx h`."
     exact hR.trans hx h
@@ -71,5 +72,5 @@ theorem cls_eq_of_rel {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a
 /-!
 # Conclusion
 
-From the next level on, this result is in your inventory as `cls_eq_of_rel`.
+This result joins your inventory as `cls_eq_of_rel`.
 -/

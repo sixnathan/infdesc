@@ -43,27 +43,28 @@ disabled_tactics: simp
 
 The infimum $a \sqcap b$ is the greatest lower bound, the mirror image of the supremum:
 
-* `inf_le_left : a ⊓ b ≤ a`;
-* `inf_le_right : a ⊓ b ≤ b`;
-* `le_inf : a ≤ b → a ≤ c → a ≤ b ⊓ c`.
+```
+inf_le_left : a ⊓ b ≤ a
+inf_le_right : a ⊓ b ≤ b
+le_inf : a ≤ b → a ≤ c → a ≤ b ⊓ c
+```
 
-Show one half of associativity: $a \sqcap (b \sqcap c) \le (a \sqcap b) \sqcap c$.
+Type `\inf` for ⊓.
 -/
 
 /-- In a lattice, $a \sqcap (b \sqcap c) \le (a \sqcap b) \sqcap c$. -/
 theorem orders_inf {α : Type} [Lattice α] (a b c : α) : a ⊓ (b ⊓ c) ≤ (a ⊓ b) ⊓ c := by
-  hint "The right side is a *greatest* lower bound. How do you get below it?"
-  hint (hidden := true) "To get below an infimum, get below both parts: `apply le_inf`."
+  hint "The right side is a greatest lower bound. How do you get below it?"
+  hint (hidden := true) "Get below both parts. Try `apply le_inf`."
   apply le_inf
   · hint "Again an infimum on the right."
-    hint (hidden := true) "`apply le_inf`"
+    hint (hidden := true) "Try `apply le_inf`."
     apply le_inf
     · hint "Which `inf_le` lemma is this?"
-      hint (hidden := true) "`exact inf_le_left`"
+      hint (hidden := true) "Try `exact inf_le_left`."
       exact inf_le_left
-    · hint "No single lemma does this. Pass through something in the middle."
-      hint (hidden := true) "`a ⊓ (b ⊓ c)` is below `b ⊓ c`, which is below `b`. Chain these with
-      `le_trans`."
+    · hint "No single lemma does this. Pass through something in between."
+      hint (hidden := true) "`a ⊓ (b ⊓ c) ≤ b ⊓ c ≤ b`. Chain with `le_trans`."
       hint (hidden := true) "Try `exact le_trans inf_le_right inf_le_left`."
       exact le_trans inf_le_right inf_le_left
   · hint "Pass through the middle again."
@@ -74,5 +75,5 @@ theorem orders_inf {α : Type} [Lattice α] (a b c : α) : a ⊓ (b ⊓ c) ≤ (
 /-!
 # Conclusion
 
-The other half is symmetric, so $\sqcap$ is associative. The same goes for $\sqcup$.
+The other half is symmetric, so $\sqcap$ is associative. So is $\sqcup$.
 -/

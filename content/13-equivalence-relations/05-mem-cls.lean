@@ -41,19 +41,14 @@ new_theorems: Equivalence.refl Equivalence.symm Equivalence.trans
 
 # Intro
 
-The **equivalence class** of `a` is the set of everything equivalent to `a`:
+**Definition.** The *equivalence class* of `a` is everything related to `a`,
+`cls R a = {x | R x a}`. So `x ∈ cls R a` means `R x a`. From `hR : Equivalence R` you get
 
-    cls R a = {x | R x a}
-
-so `x ∈ cls R a` means exactly `R x a`.
-
-If `hR : Equivalence R`, its three properties are `hR.refl`, `hR.symm` and `hR.trans`:
-
-    hR.refl x : R x x
-    hR.symm   : R x y → R y x
-    hR.trans  : R x y → R y z → R x z
-
-First: every element belongs to its own class.
+```
+hR.refl x : R x x
+hR.symm   : R x y → R y x
+hR.trans  : R x y → R y z → R x z
+```
 -/
 
 /-- The equivalence class of `a`: all elements related to `a`. -/
@@ -63,13 +58,12 @@ def cls {α : Type*} (R : α → α → Prop) (a : α) : Set α := {x | R x a}
 theorem eqrel_mem_cls {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a : X) :
     a ∈ cls R a := by
   hint "What does `a ∈ cls R a` mean?"
-  hint (hidden := true) "It means `R a a`. Lean will see that if you `exact` a proof of
-    `R a a`."
+  hint (hidden := true) "It means `R a a`: reflexivity."
   hint (hidden := true) "Try `exact hR.refl a`."
   exact hR.refl a
 
 /-!
 # Conclusion
 
-In particular, no equivalence class is empty, and every element is in some class.
+So no class is empty, and every element lies in some class.
 -/

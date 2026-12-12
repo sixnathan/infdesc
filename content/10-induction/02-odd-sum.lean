@@ -40,12 +40,10 @@ new_theorems: sumBelow_zero
 
 # Intro
 
-Add up the first few odd numbers: $1$, $1 + 3 = 4$, $1 + 3 + 5 = 9$, $1+3+5+7 = 16$. Squares!
+$1$, $1 + 3 = 4$, $1 + 3 + 5 = 9$, $1 + 3 + 5 + 7 = 16$: the sums of odd numbers are squares.
 
-$$\sum_{i=0}^{n-1} (2i + 1) = n^2.$$
-
-This time the sum has `n` terms. New in your inventory: `sumBelow_zero f : sumBelow f 0 = 0`,
-an empty sum is `0`.
+This sum has `n` terms, so the base case is an empty sum:
+`sumBelow_zero f : sumBelow f 0 = 0`.
 -/
 
 /-- `sumBelow f n` is `f 0 + f 1 + ⋯ + f (n - 1)`, defined by recursion on `n`. -/
@@ -66,9 +64,8 @@ theorem induction_odd_sum (n : ℕ) : sumBelow (fun i => 2 * i + 1) n = n ^ 2 :=
   induction n with
   | zero =>
     hint "The left side is an empty sum."
-    hint (hidden := true) "Rewrite with `sumBelow_zero`. Then the goal `0 = 0 ^ 2` is a
-      calculation."
-    hint (hidden := true) "Try `rw [sumBelow_zero]` and then `ring` (or `norm_num`)."
+    hint (hidden := true) "After `sumBelow_zero`, `0 = 0 ^ 2` is a calculation."
+    hint (hidden := true) "Try `rw [sumBelow_zero]` and then `ring`."
     rw [sumBelow_zero]
     ring
   | succ k ih =>
@@ -81,6 +78,5 @@ theorem induction_odd_sum (n : ℕ) : sumBelow (fun i => 2 * i + 1) n = n ^ 2 :=
 /-!
 # Conclusion
 
-The picture behind it: an $n \times n$ square grows into an $(n+1)\times(n+1)$ square by
-adding an L-shaped border of $2n + 1$ cells.
+The picture: an $n \times n$ square grows into an $(n+1)\times(n+1)$ square by an L-shaped border of $2n + 1$ cells.
 -/

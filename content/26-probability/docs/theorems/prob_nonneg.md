@@ -1,1 +1,6 @@
-`0 ≤ prob A` for every event `A`.
+Every probability is nonnegative.
+
+## Usage
+```
+prob_nonneg A : 0 ≤ prob A
+```

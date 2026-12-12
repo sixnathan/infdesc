@@ -4,10 +4,6 @@ chapter: "1.3"
 depends_on: [quantifiers]
 imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Nat.Choose.Dvd, Mathlib.Data.Nat.Totient, Mathlib.Algebra.Field.ZMod]
 intro: |
-  Two statements are *logically equivalent* if each implies the other: they are true in
-  exactly the same situations. Lean writes this `p ↔ q` ("p if and only if q").
-
-  Equivalences are useful because you may replace a statement by an equivalent one anywhere.
-  In this world you will learn to prove and use equivalences, to *rewrite* with them, to push
-  negations through a statement, and to prove an implication by proving its contrapositive.
-  The boss is a famous puzzle about a pub.
+  Two statements are *logically equivalent* when each implies the other. Lean writes `p ↔ q`.
+  This world proves and uses equivalences, rewrites with them, pushes negations inwards and
+  argues by contraposition. The boss is a puzzle about a pub.

@@ -46,14 +46,13 @@ A number that is not `0` must be a successor.
 /-- If $n \neq 0$, then $n = m + 1$ for some $m$. -/
 theorem peano_predecessor (n : ℕ) (h : n ≠ 0) : ∃ m, m + 1 = n := by
   hint "What can `n` be?"
-  hint (hidden := true) "Split `n` into its two cases with `cases`. One of them is impossible."
+  hint (hidden := true) "Split `n` with `cases`. One case is impossible."
   hint (hidden := true) "Try `cases n with | zero => ... | succ m => ...`."
   cases n with
   | zero =>
     hint "Look at `h` in this case."
-    hint (hidden := true) "`h : 0 ≠ 0` is absurd. `exfalso` and then apply `h` to `rfl`; or let
-      `contradiction` spot it."
-    hint (hidden := true) "Try `exfalso` then `exact h rfl`, or `exact absurd rfl h`."
+    hint (hidden := true) "`h : 0 ≠ 0` is absurd: apply it to `rfl`."
+    hint (hidden := true) "Try `exfalso` and then `exact h rfl`."
     exfalso
     exact h rfl
   | succ m =>
@@ -64,5 +63,5 @@ theorem peano_predecessor (n : ℕ) (h : n ≠ 0) : ∃ m, m + 1 = n := by
 /-!
 # Conclusion
 
-The number `m` here is the **predecessor** of `n`. Only `0` lacks one.
+`m` is the *predecessor* of `n`. Only `0` lacks one.
 -/

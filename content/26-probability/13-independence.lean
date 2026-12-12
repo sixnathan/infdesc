@@ -42,11 +42,13 @@ disabled_tactics: field_simp
 
 # Intro
 
-Events $A$ and $B$ are **independent** when knowing one tells you nothing about the other:
+**Definition.** Events $A$ and $B$ are *independent* when knowing one tells you nothing about
+the other:
 $$\mathbb{P}[A \cap B] = \mathbb{P}[A]\,\mathbb{P}[B].$$
-Here this is `Indep A B`.
+Here this is `Indep A B`. If $A$ is independent of $B$, it should also be independent of
+“not $B$”.
 
-If $A$ is independent of $B$, it should also be independent of "not $B$".
+Type `\|-` for ⊢.
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -163,19 +165,16 @@ lemma bayes {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (hA : pr
 theorem probability_independence {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] {A B : Finset Ω} (h : Indep A B) :
     Indep A Bᶜ := by
   hint "`Indep` is a definition, in the hypothesis and in the goal."
-  hint (hidden := true) "`unfold Indep at {h} ⊢`"
+  hint (hidden := true) "Try `unfold Indep at {h} ⊢`."
   unfold Indep at h ⊢
-  hint "Plan on paper: express `prob (A ∩ Bᶜ)` through `prob A` and `prob (A ∩ B)`. Which earlier
-  level relates them?"
-  hint (hidden := true) "`prob (A ∩ Bᶜ) = prob A - prob (A ∩ B) = prob A - prob A * prob B`. Bring in
-  the splitting `have t := prob_split A B`, and rewrite it with `{h}`."
-  hint (hidden := true) "Try `have t := prob_split A B` and then `rw [{h}] at t`."
+  hint "Which earlier level relates `prob (A ∩ Bᶜ)`, `prob A` and `prob (A ∩ B)`?"
+  hint (hidden := true) "Split `A` along `B`, then rewrite with `{h}`."
+  hint (hidden := true) "Try `have t := prob_split A B`, then `rw [{h}] at t`."
   have t := prob_split A B
   rw [h] at t
   hint "The goal mentions `prob Bᶜ`. Get rid of it."
-  hint (hidden := true) "Apply the complement rule to the goal, then `linarith` can finish: it
-  treats `prob A * prob B` as a single quantity."
-  hint (hidden := true) "`rw [prob_compl]`, then `linarith`."
+  hint (hidden := true) "Use the complement rule. `linarith` treats products as atoms."
+  hint (hidden := true) "Try `rw [prob_compl]`, then `linarith`."
   rw [prob_compl]
   linarith
 

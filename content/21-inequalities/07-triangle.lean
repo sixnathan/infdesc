@@ -40,8 +40,7 @@ provides: true
 
 # Intro
 
-Time for the first real theorem of the chapter. The **triangle inequality** says that for all
-real numbers `x` and `y`,
+**The triangle inequality.** For all real `x` and `y`,
 
 $$|x + y| \le |x| + |y|.$$
 
@@ -51,26 +50,23 @@ Everything you need has appeared in the last few levels.
 /-- **Triangle inequality.** For all real $x, y$: $|x + y| \le |x| + |y|$. -/
 theorem inequalities_triangle (x y : ℝ) : |x + y| ≤ |x| + |y| := by
   hint "The goal bounds a magnitude. What is such a bound, really?"
-  hint (hidden := true) "It is two bounds at once: `-(|x| + |y|) ≤ x + y` and
-  `x + y ≤ |x| + |y|`. The lemma `abs_le` turns the goal into these."
+  hint (hidden := true) "Two bounds at once. `abs_le` turns the goal into them."
   hint (hidden := true) "Try `rw [abs_le]`."
   rw [abs_le]
   hint "Prove the two halves separately."
-  hint (hidden := true) "Split with `constructor`."
+  hint (hidden := true) "Try `constructor`."
   constructor
   · hint "Lower bound. Which facts bound `x` and `y` from below by their magnitudes?"
-    hint (hidden := true) "`linarith` needs to know `-|x| ≤ x` and `-|y| ≤ y`."
-    hint (hidden := true) "`linarith [neg_abs_le x, neg_abs_le y]`"
+    hint (hidden := true) "`linarith` needs `-|x| ≤ x` and `-|y| ≤ y`."
+    hint (hidden := true) "Try `linarith [neg_abs_le x, neg_abs_le y]`."
     linarith [neg_abs_le x, neg_abs_le y]
   · hint "Upper bound: the same idea, the other way round."
-    hint (hidden := true) "`linarith [le_abs_self x, le_abs_self y]`"
+    hint (hidden := true) "Try `linarith [le_abs_self x, le_abs_self y]`."
     linarith [le_abs_self x, le_abs_self y]
 
 /-!
 # Conclusion
 
-Mathlib calls this result `abs_add_le`; it joins your inventory in the next level.
-
-The name comes from geometry: in the plane, one side of a triangle is never longer than the
-other two put together. On the real line the "triangle" is squashed flat.
+Mathlib calls it `abs_add_le`. In the plane, no side of a triangle is longer than the other two
+together; on the line the triangle is squashed flat.
 -/

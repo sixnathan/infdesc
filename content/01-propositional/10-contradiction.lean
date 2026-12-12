@@ -40,18 +40,21 @@ new_tactics: contradiction
 
 # Intro
 
-**Strategy (assuming a negation).** If you know both `p` and `¬p`, you have a contradiction,
-and the proof is finished.
+**Strategy (assuming a negation).** If you know both $p$ and $\neg p$, you have a
+contradiction, and the proof is finished.
 
-The `contradiction` tactic looks through your hypotheses for an obvious clash, such as some
-`hp : p` next to `hnp : ¬p` (or a hypothesis `False`), and closes the goal if it finds one,
-whatever the goal is.
+```
+contradiction
+```
+
+searches the hypotheses for an obvious clash, such as `ha : a` beside `hna : ¬a`, or
+`h : False`. If it finds one, it closes any goal.
 -/
 
 /-- From $p \wedge \neg p$, any $q$ follows. -/
 theorem propositional_contradiction (p q : Prop) (h : p ∧ ¬p) : q := by
   hint "Look closely at `h`. What is inside it?"
-  hint (hidden := true) "The clash is hidden inside `h`. Take it apart first."
+  hint (hidden := true) "The clash hides inside `h`. Take it apart first."
   hint (hidden := true) "Try `obtain ⟨hp, hnp⟩ := h`."
   obtain ⟨hp, hnp⟩ := h
   hint "Do any of your hypotheses clash now?"
@@ -62,6 +65,6 @@ theorem propositional_contradiction (p q : Prop) (h : p ∧ ¬p) : q := by
 /-!
 # Conclusion
 
-`contradiction` only finds clashes that are already sitting in the hypotheses. If you first
-need to do some work to reach `False`, use `exfalso` (or `apply` a negation) instead.
+`contradiction` only looks. If reaching `False` takes work, use `exfalso` or `apply` a
+negation instead.
 -/

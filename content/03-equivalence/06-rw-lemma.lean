@@ -41,22 +41,23 @@ disabled_tactics: tauto
 
 # Intro
 
-Lean's library contains many logical equivalences, and you can `rw` with any of them. Two of
-them are now in your inventory:
+Lean's library holds many equivalences, and `rw` works with all of them. Two are now in your
+inventory:
 
-- `not_or : ¬(p ∨ q) ↔ ¬p ∧ ¬q` (the law you just proved);
-- `not_not : ¬¬p ↔ p` (double negation).
+```
+not_or  : ¬(p ∨ q) ↔ ¬p ∧ ¬q
+not_not : ¬¬p ↔ p
+```
 
-The propositions `p`, `q` are filled in automatically when Lean finds the pattern in the goal or
-hypothesis.
+Lean fills in `p` and `q` when it finds the pattern.
 -/
 
 variable (p q : Prop)
 
 /-- If $\neg(p \vee \neg q)$, then $q \wedge \neg p$. -/
 theorem equivalence_rw_lemma (h : ¬(p ∨ ¬q)) : q ∧ ¬p := by
-  hint "`h` is the negation of an `∨`. Is there a theorem in your inventory for that shape?"
-  hint (hidden := true) "Rewrite `h` with `not_or`, and then with `not_not`."
+  hint "`h` negates an `∨`. Which inventory theorem fits that shape?"
+  hint (hidden := true) "Rewrite `h` with `not_or`, then with `not_not`."
   hint (hidden := true) "Try `rw [not_or, not_not] at h`."
   rw [not_or, not_not] at h
   hint "What shape is `h` now?"
@@ -70,5 +71,5 @@ theorem equivalence_rw_lemma (h : ¬(p ∨ ¬q)) : q ∧ ¬p := by
 /-!
 # Conclusion
 
-The order matters: `not_not` only applies after `not_or` has exposed the `¬¬q`.
+Order matters: `not_not` applies only once `not_or` has exposed the `¬¬q`.
 -/

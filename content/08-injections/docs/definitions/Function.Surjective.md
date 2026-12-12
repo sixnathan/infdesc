@@ -1,6 +1,11 @@
-`Function.Surjective f`: `f` is surjective (onto), i.e. every element of the codomain is an output.
+`Function.Surjective f`: `f` is surjective (onto). Every element of the codomain is an output.
 
-By definition `Function.Surjective f` means `∀ y, ∃ x, f x = y`.
+## Usage
+```
+intro y                    -- to prove it, then use x
+obtain ⟨x, hx⟩ := hf y     -- use it at one y
+choose g hg using hf       -- use it at every y at once
+```
 
-- To prove it: `intro y`, then `use x` for a suitable `x`.
-- To use `hf`: `obtain ⟨x, hx⟩ := hf y`, or `choose g hg using hf` for all `y` at once.
+## Notes
+- By definition it means `∀ y, ∃ x, f x = y`.

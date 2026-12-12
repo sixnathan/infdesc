@@ -42,16 +42,15 @@ blocked_theorems: instCountableProd countable_prod_swap Encodable.countable coun
 
 # Intro
 
-Is `ℕ × ℕ` countable? It is like an infinite grid. Cantor's idea: walk through the grid along
-diagonals, `(0,0), (0,1), (1,0), (0,2), (1,1), (2,0), …`, and number the points as you go.
+`ℕ × ℕ` is an infinite grid. Cantor walked it along diagonals, `(0,0), (0,1), (1,0), (0,2), …`,
+numbering the points as he went. Mathlib's `Nat.pair a b` numbers the grid too, and no two pairs
+share a number:
 
-Mathlib has a pairing function `Nat.pair : ℕ → ℕ → ℕ` that turns a pair into a single number,
-and it never sends two different pairs to the same number:
+```
+Nat.pair_eq_pair : Nat.pair a b = Nat.pair c d ↔ a = c ∧ b = d
+```
 
-    Nat.pair_eq_pair : Nat.pair a b = Nat.pair c d ↔ a = c ∧ b = d
-
-For a pair `p`, `p.1` and `p.2` are its two coordinates. A pattern `⟨a, b⟩` in `intro`, `rintro`
-or `obtain` splits a pair into its coordinates as it is introduced.
+`p.1` and `p.2` are the coordinates of a pair `p`, and the pattern `⟨a, b⟩` splits it.
 -/
 
 /-- $\mathbb{N} \times \mathbb{N}$ is countable. -/
@@ -59,28 +58,25 @@ theorem countable_pairs : Countable (ℕ × ℕ) := by
   hint "Start as usual by unfolding `Countable`."
   hint (hidden := true) "Try `rw [countable_iff_exists_injective]`."
   rw [countable_iff_exists_injective]
-  hint "You need an injective labelling `ℕ × ℕ → ℕ`. Which new definition turns a pair into a
-    single number?"
+  hint "Which new definition turns a pair into a single number?"
   hint (hidden := true) "Send `p` to `Nat.pair p.1 p.2`."
   hint (hidden := true) "Try `use fun p => Nat.pair p.1 p.2`."
   use fun p => Nat.pair p.1 p.2
-  hint "Take two pairs with the same label. It helps to split them into coordinates right away."
+  hint "Take two pairs with the same label, split into coordinates."
   hint (hidden := true) "Try `rintro ⟨a, b⟩ ⟨c, d⟩ h`."
   rintro ⟨a, b⟩ ⟨c, d⟩ h
-  hint "What does `Nat.pair a b = Nat.pair c d` tell you about the coordinates?"
+  hint "What does `h` say about the coordinates?"
   hint (hidden := true) "Try `rw [Nat.pair_eq_pair] at h`."
   rw [Nat.pair_eq_pair] at h
-  hint "Now `h : a = c ∧ b = d`. Substitute both equations away."
+  hint "Substitute both equations in `h` away."
   hint (hidden := true) "Try `obtain ⟨rfl, rfl⟩ := h`."
   obtain ⟨rfl, rfl⟩ := h
-  hint (hidden := true) "Both sides are now `(a, b)`: `rfl`."
+  hint (hidden := true) "Both sides are `(a, b)`. Try `rfl`."
   rfl
 
 /-!
 # Conclusion
 
-Writing `rfl` as a pattern in `obtain` substitutes the equation everywhere, a handy trick.
-
-Mathlib knows that `ℕ × ℕ` is countable, so from now on Lean finds this fact by itself whenever an
-argument needs it.
+`rfl` as a pattern in `obtain` substitutes the equation everywhere. From now on Lean knows by
+itself that `ℕ × ℕ` is countable.
 -/

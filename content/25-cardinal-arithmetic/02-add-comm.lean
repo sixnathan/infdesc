@@ -43,24 +43,25 @@ blocked_theorems: AddCommMagma.add_comm add_comm' AddCommSemigroup.add_comm AddC
 
 # Intro
 
-Why is `#α + #β = #β + #α`? Because `α ⊕ β` and `β ⊕ α` are in bijection: swap the tags "left"
-and "right". Mathlib names that bijection
+`α ⊕ β` and `β ⊕ α` are in bijection: swap the tags “left” and “right”.
 
-    Equiv.sumComm α β : α ⊕ β ≃ β ⊕ α
+```
+Equiv.sumComm α β : α ⊕ β ≃ β ⊕ α
+```
 
-(The general `add_comm` is locked here.)
+> The general `add_comm` is locked here.
 -/
 
 open Cardinal
 
 /-- For all cardinals, $|\alpha| + |\beta| = |\beta| + |\alpha|$. -/
 theorem cardinal_arithmetic_add_comm {α β : Type} : #α + #β = #β + #α := by
-  hint "Turn both sides into cardinalities of types, so that a bijection can compare them."
+  hint "Turn both sides into cardinalities of types."
   hint (hidden := true) "Unfold both sums with `Cardinal.add_def`."
-  hint (hidden := true) "`rw [Cardinal.add_def, Cardinal.add_def]`"
+  hint (hidden := true) "Try `rw [Cardinal.add_def, Cardinal.add_def]`."
   rw [Cardinal.add_def, Cardinal.add_def]
   hint "Two types in bijection have the same cardinality."
-  hint (hidden := true) "`exact Cardinal.mk_congr (Equiv.sumComm α β)`."
+  hint (hidden := true) "Try `exact Cardinal.mk_congr (Equiv.sumComm α β)`."
   exact Cardinal.mk_congr (Equiv.sumComm α β)
 
 /-!

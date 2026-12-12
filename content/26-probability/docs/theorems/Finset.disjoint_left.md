@@ -1,4 +1,8 @@
-`Disjoint s t ↔ ∀ a, a ∈ s → a ∉ t`.
+Disjointness, one element at a time.
 
-Use `rw [Finset.disjoint_left]` to prove disjointness one element at a time: then
-`intro x hxs hxt` and derive `False`.
+## Usage
+```
+Finset.disjoint_left : Disjoint s t ↔ ∀ a, a ∈ s → a ∉ t
+rw [Finset.disjoint_left]
+intro x hxs hxt   -- then derive False
+```

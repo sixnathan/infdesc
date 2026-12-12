@@ -41,9 +41,7 @@ blocked_theorems: Nat.succ_ne_self Nat.add_one_ne_self Nat.ne_add_one
 
 # Intro
 
-Time for a first real proof by induction.
-
-**Claim.** For every `n`, we have `n + 1 ≠ n`.
+Your first real proof by induction.
 -/
 
 /-- For every natural number $n$, $n + 1 \neq n$. -/
@@ -54,22 +52,21 @@ theorem peano_succ_ne_self (n : ℕ) : n + 1 ≠ n := by
   induction n with
   | zero =>
     hint "Which Peano axiom is about `0`?"
-    hint (hidden := true) "`0 + 1 ≠ 0` says `0` is not a successor."
+    hint (hidden := true) "`Nat.succ_ne_zero 0 : 0 + 1 ≠ 0`."
     hint (hidden := true) "Try `exact Nat.succ_ne_zero 0`."
     exact Nat.succ_ne_zero 0
   | succ k ih =>
-    hint "Now `ih : k + 1 ≠ k`, and the goal is a `≠`."
+    hint "The goal is a `≠`, an implication in disguise."
     hint (hidden := true) "Assume the equation you want to refute."
     hint (hidden := true) "Try `intro h`."
     intro h
-    hint "`h : k + 1 + 1 = k + 1`. Which axiom simplifies an equation between successors?"
-    hint (hidden := true) "`Nat.succ.inj h` gives `k + 1 = k`. What does `ih` say about that?"
+    hint "Which axiom simplifies an equation between successors?"
+    hint (hidden := true) "`Nat.succ.inj h : k + 1 = k`. What does `ih` say?"
     hint (hidden := true) "Try `exact ih (Nat.succ.inj h)`."
     exact ih (Nat.succ.inj h)
 
 /-!
 # Conclusion
 
-Notice the shape: the base case used "zero is not a successor", the step used "successor is
-injective", and induction glued them together. All three axioms in one proof.
+The base case used "zero is not a successor", the step "successor is injective", and induction glued them: all three axioms in one proof.
 -/

@@ -1,9 +1,13 @@
 `p ∧ q` ("p and q"): true exactly when both `p` and `q` are true.
 
-Type `∧` as `\and`.
+Type `\and` for ∧.
 
-- **To prove** `p ∧ q`: prove both parts, with `constructor` (or `exact ⟨hp, hq⟩`).
-- **To use** `h : p ∧ q`: take it apart with `obtain ⟨hp, hq⟩ := h`.
+## Usage
+```
+constructor             -- prove p ∧ q: one goal for p, one for q
+exact ⟨hp, hq⟩          -- or build it from both parts
+obtain ⟨hp, hq⟩ := h    -- use h : p ∧ q
+```
 
 | p | q | p ∧ q |
 |---|---|---|

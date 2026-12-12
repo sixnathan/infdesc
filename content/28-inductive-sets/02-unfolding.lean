@@ -41,17 +41,16 @@ disabled_tactics: simp decide norm_num
 
 # Intro
 
-For trees with unknown parts, `rfl` is not the right tool. Instead, rewrite with the defining
-equations. `rw [BTree.leaves]` rewrites with whichever equation of `leaves` fits the first
-match in the goal: `leaf.leaves = 1` or `(node l r).leaves = l.leaves + r.leaves`.
+For an unknown tree, `rfl` cannot compute. Rewrite with the defining equations instead:
+rewriting with a definition's name uses whichever of its equations matches first in the goal.
 
-Also new is the number of nodes (the internal vertices, not counting leaves):
+New here, the number of internal nodes:
 
-    def nodes : BTree → ℕ
-      | leaf => 0
-      | node l r => nodes l + nodes r + 1
-
-Here the tree `t` is arbitrary.
+```
+def nodes : BTree → ℕ
+  | leaf => 0
+  | node l r => nodes l + nodes r + 1
+```
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -74,15 +73,9 @@ open BTree
 
 /-- For every tree $t$, `(node t leaf).nodes = t.nodes + 1`. -/
 theorem inductive_sets_unfolding (t : BTree) : (node t leaf).nodes = t.nodes + 1 := by
-  hint "`rfl` won't help with an unknown `t`. What do the defining equations of `nodes` say?"
-  hint (hidden := true) "Unfold `nodes` on the outer node: `rw [BTree.nodes]`."
+  hint "`rfl` can't compute with an unknown `t`. What do the equations of `nodes` say?"
+  hint (hidden := true) "Unfold the outer node. Try `rw [BTree.nodes]`."
   rw [BTree.nodes]
   hint "Now `leaf.nodes` appears. Unfold once more."
   hint (hidden := true) "Try `rw [BTree.nodes]`."
   rw [BTree.nodes]
-
-/-!
-# Conclusion
-
-Each `rw [BTree.nodes]` used one defining equation. Lean picked the equation that matched.
--/

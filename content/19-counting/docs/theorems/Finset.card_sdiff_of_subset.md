@@ -1,4 +1,10 @@
-Counting a complement: if `h : s ⊆ t` then `(t \ s).card = t.card - s.card`.
+Counting a complement inside a superset.
 
-The hypothesis matters because subtraction in `ℕ` is truncated.
-Usage: `rw [Finset.card_sdiff_of_subset h]`.
+## Usage
+```
+Finset.card_sdiff_of_subset : s ⊆ t → (t \ s).card = t.card - s.card
+rw [Finset.card_sdiff_of_subset h]
+```
+
+## Notes
+- The hypothesis matters: subtraction in `ℕ` is truncated.

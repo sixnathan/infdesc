@@ -42,8 +42,7 @@ blocked_theorems: Function.Surjective.of_comp_iff
 
 # Intro
 
-If `f` hits everything in `Y` and `g` hits everything in `Z`, then `g ∘ f` hits everything in
-`Z`.
+Work backwards from an element of `Z`: first through `g`, then through `f`.
 -/
 
 /-- If $f$ and $g$ are surjective, so is $g \circ f$. -/
@@ -53,7 +52,7 @@ theorem injections_surjective_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
   hint "Take an arbitrary element of `Z`."
   hint (hidden := true) "Try `intro z`."
   intro z
-  hint "Work backwards from `z`. Which hypothesis tells you something about `z`?"
+  hint "Which hypothesis tells you something about `z`?"
   hint (hidden := true) "Surjectivity of `g` gives `y` with `g y = z`."
   hint (hidden := true) "Try `obtain ⟨y, hy⟩ := hg z`."
   obtain ⟨y, hy⟩ := hg z
@@ -64,15 +63,8 @@ theorem injections_surjective_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
   hint "Which input does `g ∘ f` send to `z`?"
   hint (hidden := true) "Try `use x`."
   use x
-  hint "The goal is `(g ∘ f) x = z`."
-  hint (hidden := true) "Unfold `∘` with `dsimp`, then rewrite with `hx` and `hy`."
-  hint (hidden := true) "Try `dsimp` then `rw [hx, hy]`."
+  hint "What does `(g ∘ f) x` unfold to?"
+  hint (hidden := true) "Unfold `∘`, then rewrite with `hx` and `hy`."
+  hint (hidden := true) "Try `dsimp`, then `rw [hx, hy]`."
   dsimp
   rw [hx, hy]
-
-/-!
-# Conclusion
-
-Compare with injections: composites of injections are injective, composites of surjections are
-surjective.
--/

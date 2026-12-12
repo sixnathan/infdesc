@@ -40,7 +40,8 @@ provides: true
 
 # Intro
 
-Show that "`n` divides `a - b`" is an equivalence relation on `ℤ`.
+`n ∣ m` is an `∃`: it means `∃ k, m = n * k`. Take it apart with an `rintro` pattern, and build
+it with `use`.
 -/
 
 /-- For every integer $n$, the relation $n \mid a - b$ is an equivalence relation on
@@ -50,18 +51,16 @@ theorem cong_equivalence (n : ℤ) : Equivalence (fun a b : ℤ => n ∣ a - b) 
   hint (hidden := true) "Try `constructor`."
   constructor
   · hint "Reflexive: which multiple of `n` is `a - a`?"
-    hint (hidden := true) "`a - a = n * 0`. Introduce `a`, give the multiplier, then do the
-      algebra."
+    hint (hidden := true) "`a - a = n * 0`, and `ring` checks that."
     hint (hidden := true) "Try `intro a`, then `use 0`, then `ring`."
     intro a
     use 0
     ring
-  · hint "Symmetric: introduce `a` and `b`, and take the divisibility hypothesis apart."
+  · hint "Symmetric: introduce `a` and `b`, and unpack the divisibility."
     hint (hidden := true) "Try `rintro a b ⟨k, hk⟩`."
     rintro a b ⟨k, hk⟩
-    hint "`hk : a - b = n * k`. Which multiple of `n` is `b - a`?"
-    hint (hidden := true) "`b - a = n * (-k)`, and `linarith` (from the Numbers world) can
-      derive that from `hk`."
+    hint "Which multiple of `n` is `b - a`?"
+    hint (hidden := true) "`b - a = n * (-k)`. `linarith` derives it from `hk`."
     hint (hidden := true) "Try `use -k` and then `linarith`."
     use -k
     linarith
@@ -69,8 +68,7 @@ theorem cong_equivalence (n : ℤ) : Equivalence (fun a b : ℤ => n ∣ a - b) 
     hint (hidden := true) "Try `rintro a b c ⟨k, hk⟩ ⟨l, hl⟩`."
     rintro a b c ⟨k, hk⟩ ⟨l, hl⟩
     hint "Which multiple of `n` is `a - c`?"
-    hint (hidden := true) "`a - c = (a - b) + (b - c) = n * (k + l)`, which `linarith` derives
-      from `hk` and `hl`."
+    hint (hidden := true) "`a - c = (a - b) + (b - c)`, so take `k + l`."
     hint (hidden := true) "Try `use k + l` and then `linarith`."
     use k + l
     linarith

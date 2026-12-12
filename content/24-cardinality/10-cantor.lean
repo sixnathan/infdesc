@@ -40,14 +40,17 @@ new_theorems: Cardinal.mk_set Cardinal.cantor
 
 # Intro
 
-The power set `Set α` has cardinality `2 ^ #α` (a subset is a choice of "in" or "out" for every
-element):
+A subset of `α` chooses “in” or “out” for every element, so
 
-    Cardinal.mk_set : #(Set α) = 2 ^ #α
+```
+Cardinal.mk_set : #(Set α) = 2 ^ #α
+```
 
-Cantor's theorem, in cardinal form, says every cardinal is strictly smaller than `2` to its power:
+*Cantor's theorem*, in cardinal form:
 
-    Cardinal.cantor (a : Cardinal) : a < 2 ^ a
+```
+Cardinal.cantor (a : Cardinal) : a < 2 ^ a
+```
 -/
 
 open Cardinal
@@ -55,14 +58,13 @@ open Cardinal
 /-- $|\alpha| < |\mathcal{P}(\alpha)|$. -/
 theorem cardinality_cantor {α : Type} : #α < #(Set α) := by
   hint "Express `#(Set α)` in terms of `#α`."
-  hint (hidden := true) "Rewrite the power set's cardinality: `rw [Cardinal.mk_set]`."
+  hint (hidden := true) "Try `rw [Cardinal.mk_set]`."
   rw [Cardinal.mk_set]
-  hint (hidden := true) "Now `exact Cardinal.cantor #α`."
+  hint (hidden := true) "Try `exact Cardinal.cantor #α`."
   exact Cardinal.cantor #α
 
 /-!
 # Conclusion
 
-`<` on cardinals means `≤` but not `=`: there is an injection `α → Set α` (namely `a ↦ {a}`)
-but no bijection.
+`a ↦ {a}` injects `α` into `Set α`, but no bijection exists. That is what `<` means here.
 -/

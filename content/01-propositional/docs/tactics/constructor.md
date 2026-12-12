@@ -1,24 +1,17 @@
-Splits a goal built from parts (such as `p ∧ q` or `p ↔ q`) into one goal per part.
+Splits a goal built from parts, such as `p ∧ q` or `p ↔ q`, into one goal per part.
 
 ## Usage
-
 ```
-constructor
+constructor    -- p ∧ q gives goals p and q; p ↔ q gives p → q and q → p
 ```
-
-- On a goal `p ∧ q`, produces two goals: `p` and `q`.
-- On a goal `p ↔ q`, produces two goals: `p → q` and `q → p`.
 
 ## Example
-
 ```
-example (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
-  constructor
-  · exact hp
-  · exact hq
+constructor
+· exact hp
+· exact hq
 ```
+Type `\.` for the `·` that focuses each new goal.
 
-## Tips
-
-- Use `·` (type `\.`) to focus on each new goal in turn.
-- If you already have proofs of both parts, `exact ⟨hp, hq⟩` does the same in one step.
+## Notes
+- With both parts at hand, `exact ⟨hp, hq⟩` does the same in one step.

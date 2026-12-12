@@ -40,38 +40,28 @@ blocked_theorems: Set.inter_union_distrib_left
 
 # Intro
 
-Did you notice? Every proof in this world went: `ext x`, unfold the memberships, then pure logic.
-After unfolding, `x ∈ A`, `x ∈ B`, `x ∈ C` behave like propositional variables `p`, `q`, `r`, and
-the set identity becomes a tautology, which `tauto` can prove.
-
-So here is a fast route for any identity built from `∩`, `∪`, `\` and `ᶜ`:
-
-    ext x
-    simp only [Set.mem_inter_iff, Set.mem_union, Set.mem_sdiff, Set.mem_compl_iff]
-    tauto
-
-The statement below is the distributive law. (Of course, you may also prove it by hand!)
+After `ext`, the memberships `x ∈ A`, `x ∈ B`, `x ∈ C` behave like propositions `p`, `q`, `r`,
+and a set identity built from `∩`, `∪`, `\` and `ᶜ` becomes a tautology in disguise.
 -/
 
 /-- $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$. -/
 theorem setops_inter_union_distrib {α : Type} (A B C : Set α) :
     A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) := by
   hint "How do you prove two sets are equal?"
-  hint (hidden := true) "`ext x`."
+  hint (hidden := true) "Try `ext x`."
   ext x
   hint "Unfold all the memberships at once."
-  hint (hidden := true) "Which membership lemmas does the goal need? `simp only [...]` takes them
-    all."
-  hint (hidden := true) "`simp only [Set.mem_inter_iff, Set.mem_union]`."
+  hint (hidden := true) "List the needed membership lemmas for `simp only`."
+  hint (hidden := true) "Try `simp only [Set.mem_inter_iff, Set.mem_union]`."
   simp only [Set.mem_inter_iff, Set.mem_union]
-  hint "Look at the shape of what's left. Is it pure logic?"
-  hint (hidden := true) "It's `p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r)`, a tautology."
-  hint (hidden := true) "`tauto`."
+  hint "Look at what's left. Is it pure logic?"
+  hint (hidden := true) "It's `p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r)`."
+  hint (hidden := true) "Try `tauto`."
   tauto
 
 /-!
 # Conclusion
 
-This is what the book means by comparing set operations with logical operators: `∩`, `∪`, `ᶜ`
-mirror `∧`, `∨`, `¬`, and `⊆`, `=` mirror `→`, `↔`.
+`∩`, `∪`, `ᶜ` mirror `∧`, `∨`, `¬`, and `⊆`, `=` mirror `→`, `↔`. That is the book's
+comparison of set operations with logical operators.
 -/

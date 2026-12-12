@@ -41,11 +41,8 @@ blocked_theorems: imp_iff_not_or Decidable.imp_iff_not_or not_or_of_imp
 
 # Intro
 
-An implication `p → q` is false only when `p` is true and `q` is false. So it is equivalent to
-`¬p ∨ q`: "either `p` fails, or `q` holds". This equivalence is how the book shows that the
-truth table of `→` is forced on us.
-
-Prove it by hand.
+An implication `p → q` fails only when `p` holds and `q` fails, so it is equivalent to
+`¬p ∨ q`. The book uses this to show that the truth table of `→` is forced. Prove it by hand.
 -/
 
 variable (p q : Prop)
@@ -55,8 +52,8 @@ theorem equivalence_imp_or : (p → q) ↔ (¬p ∨ q) := by
   hint "How do you prove a biconditional?"
   hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "Assume `p → q`. Which side of the `∨` can you prove? Does it depend on something?"
-    hint (hidden := true) "It depends on whether `p` holds. This direction needs the law of excluded middle."
+  · hint "Assume `p → q`. Which side of the `∨` can you prove? It depends."
+    hint (hidden := true) "It depends on `p`. Use excluded middle."
     hint (hidden := true) "Try `intro h`, then `by_cases hp : p`."
     intro h
     by_cases hp : p
@@ -68,12 +65,12 @@ theorem equivalence_imp_or : (p → q) ↔ (¬p ∨ q) := by
       hint (hidden := true) "Try `left`, then `exact hp`."
       left
       exact hp
-  · hint "What can you assume in this direction? Look at the shape of each assumption."
-    hint (hidden := true) "Assume `¬p ∨ q` (splitting into cases) and assume `p`."
+  · hint "What may you assume here? Look at the shape of each assumption."
+    hint (hidden := true) "Assume `¬p ∨ q`, splitting into cases, then `p`."
     hint (hidden := true) "Try `rintro (hnp | hq) hp`."
     rintro (hnp | hq) hp
     · hint "Do any of your hypotheses clash?"
-      hint (hidden := true) "Here `hnp` and `hp` clash."
+      hint (hidden := true) "`hnp` and `hp` clash."
       hint (hidden := true) "Try `contradiction`."
       contradiction
     · hint "Is the goal one of your hypotheses?"
@@ -83,5 +80,5 @@ theorem equivalence_imp_or : (p → q) ↔ (¬p ∨ q) := by
 /-!
 # Conclusion
 
-This equivalence is in the library under the name `imp_iff_not_or`.
+The library calls this `imp_iff_not_or`. Only the forward direction needed excluded middle.
 -/

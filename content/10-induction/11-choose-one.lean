@@ -42,16 +42,13 @@ disabled_tactics: simp
 
 # Intro
 
-The **binomial coefficient** $\binom{n}{k}$, written `n.choose k` or `choose n k`, counts the
-ways to choose $k$ things out of $n$. It can be defined by recursion, following Pascal's
-triangle:
+**Definition.** The *binomial coefficient* $\binom{n}{k}$, `n.choose k`, counts the ways to
+choose $k$ things out of $n$. It follows Pascal's triangle:
 
 $$\binom{n}{0} = 1, \qquad \binom{0}{k+1} = 0, \qquad
 \binom{n+1}{k+1} = \binom{n}{k} + \binom{n}{k+1}.$$
 
-The first and last of these are `Nat.choose_zero_right` and `Nat.choose_succ_succ`.
-
-Let's check that there are $n$ ways to choose one thing out of $n$.
+The first and last are `choose_zero_right` and `choose_succ_succ`.
 -/
 
 open Nat
@@ -62,7 +59,7 @@ theorem induction_choose_one (n : ℕ) : n.choose 1 = n := by
   hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint "`choose 0 1` is covered by one of the defining equations."
+    hint "`choose 0 1` is one of the defining equations."
     hint (hidden := true) "It holds by definition. Try `rfl`."
     rfl
   | succ k ih =>
@@ -71,7 +68,7 @@ theorem induction_choose_one (n : ℕ) : n.choose 1 = n := by
     hint (hidden := true) "Try `rw [choose_succ_succ]`."
     rw [choose_succ_succ]
     hint "Now you see `k.choose 0` and `k.choose 1`."
-    hint (hidden := true) "`ih` handles one of them, `choose_zero_right` the other."
+    hint (hidden := true) "`ih` handles one, `choose_zero_right` the other."
     hint (hidden := true) "Try `rw [ih, choose_zero_right]` and then `ring`."
     rw [ih, choose_zero_right]
     ring
@@ -79,6 +76,5 @@ theorem induction_choose_one (n : ℕ) : n.choose 1 = n := by
 /-!
 # Conclusion
 
-Lean saw `1` as `0 + 1` so that Pascal's rule could apply, just as it saw numerals as
-successors in the Peano world.
+Lean read `1` as `0 + 1` so that Pascal's rule applied, just as it read numerals as successors in the Peano world.
 -/

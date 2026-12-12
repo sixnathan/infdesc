@@ -41,15 +41,17 @@ disabled_tactics: simp decide norm_num
 
 # Intro
 
-The **height** of a tree is the length of its longest path from the root down to a leaf:
+The *height* of a tree is the length of a longest path from the root down to a leaf.
 
-    def height : BTree → ℕ
-      | leaf => 0
-      | node l r => max (height l) (height r) + 1
+```
+def height : BTree → ℕ
+  | leaf => 0
+  | node l r => max (height l) (height r) + 1
+```
 
-Every step down a longest path passes a node, so the height is at most the number of nodes.
+Each step down such a path passes a node, so the height is at most the number of nodes.
 
-Note that `omega` understands `max` and `min` on natural numbers.
+> `omega` understands `max` and `min` on ℕ.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -83,17 +85,15 @@ open BTree
 /-- The height of a tree is at most its number of nodes. -/
 theorem inductive_sets_height (t : BTree) : t.height ≤ t.nodes := by
   hint "How do you prove something about every tree?"
-  hint (hidden := true) "Induct on `t`."
+  hint (hidden := true) "Try `induction t with`."
   induction t with
   | leaf =>
     hint "Both sides are concrete numbers."
-    hint (hidden := true) "Both sides are `0`: `rfl`."
+    hint (hidden := true) "Both sides are `0`. Try `rfl`."
     rfl
   | node l r ihl ihr =>
-    hint "Unfold the definitions. The goal then involves `max`, which is no problem for one of
-    your tactics."
-    hint (hidden := true) "Unfold `height` and `nodes`, then `omega` (it uses `{ihl}` and `{ihr}`
-    from the context)."
+    hint "Unfold the definitions. Which tactic handles `max`?"
+    hint (hidden := true) "Unfold both. `omega` uses `{ihl}` and `{ihr}` from context."
     hint (hidden := true) "Try `rw [BTree.height, BTree.nodes]` and then `omega`."
     rw [BTree.height, BTree.nodes]
     omega

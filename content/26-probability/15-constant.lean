@@ -41,12 +41,14 @@ disabled_tactics: simp field_simp
 
 # Intro
 
-A random variable that always takes the value $c$ has expectation $c$. Summing $c$ over the
-$|\Omega|$ outcomes gives $|\Omega| \cdot c$, and dividing by $|\Omega|$ gives $c$ back.
+A random variable that always takes the value $c$ has expectation $c$. The sum is
+$|\Omega| \cdot c$, and dividing by $|\Omega|$ gives $c$ back. Three lemmas do it:
 
-* `Finset.sum_const` and `Finset.card_univ` compute the sum as `Fintype.card Ω • c`;
-* `nsmul_eq_mul : n • a = n * a` turns `•` into multiplication;
-* `mul_div_cancel_left₀ (b) : a ≠ 0 → a * b / a = b` cancels.
+```
+Finset.sum_const : ∑ _x ∈ s, c = s.card • c
+nsmul_eq_mul : n • a = n * a
+mul_div_cancel_left₀ (b) : a ≠ 0 → a * b / a = b
+```
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -180,19 +182,18 @@ lemma expect_add {Ω : Type} [Fintype Ω] (X Y : Ω → ℚ) :
 /-- $\mathbb{E}[c] = c$. -/
 theorem probability_constant {Ω : Type} [Fintype Ω] [Nonempty Ω] (c : ℚ) : expect (fun _ : Ω => c) = c := by
   hint "Look inside `expect`."
-  hint (hidden := true) "`unfold expect`"
+  hint (hidden := true) "Try `unfold expect`."
   unfold expect
   hint "What is the sum of `c` over all outcomes?"
-  hint (hidden := true) "Compute the sum with `Finset.sum_const` and `Finset.card_univ`, turn `•`
-  into `*`, then cancel."
+  hint (hidden := true) "Compute the sum, turn `•` into `*`, then cancel."
   hint (hidden := true) "Try `rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_div_cancel_left₀]`."
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_div_cancel_left₀]
   hint "The side condition: `|Ω| ≠ 0`."
-  hint (hidden := true) "`exact_mod_cast Fintype.card_ne_zero`"
+  hint (hidden := true) "Try `exact_mod_cast Fintype.card_ne_zero`."
   exact_mod_cast Fintype.card_ne_zero
 
 /-!
 # Conclusion
 
-Together with linearity, this gives $\mathbb{E}[X + c] = \mathbb{E}[X] + c$.
+With linearity this gives $\mathbb{E}[X + c] = \mathbb{E}[X] + c$.
 -/

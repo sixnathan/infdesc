@@ -42,28 +42,27 @@ new_definitions: EmptyCollection
 
 # Intro
 
-The *empty set* `∅` (type `\empty`) has no elements at all: `Set.notMem_empty x` is a proof of
-`x ∉ ∅`, that is, of `x ∈ ∅ → False`.
+The *empty set* `∅` has no elements: `Set.notMem_empty x` proves `x ∉ ∅`, that is,
+`x ∈ ∅ → False`.
 
-Here is a famous slightly strange fact: `∅` is a subset of *every* set.
+Type `\empty` for ∅.
 -/
 
 /-- The empty set is a subset of every set: $\varnothing \subseteq A$. -/
 theorem sets_empty_subset {α : Type} (A : Set α) : ∅ ⊆ A := by
   hint "How do you start a subset proof?"
-  hint (hidden := true) "Start as for any containment: `intro x hx`."
+  hint (hidden := true) "Try `intro x hx`."
   intro x hx
-  hint "Can `hx : x ∈ ∅` really hold? What follows from an impossible hypothesis?"
-  hint (hidden := true) "`hx` is impossible, so anything follows. Switch the goal to `False` with `exfalso`."
+  hint "Can `hx : x ∈ ∅` hold? What follows from the impossible?"
+  hint (hidden := true) "Try `exfalso`."
   exfalso
-  hint "Which theorem in your inventory says that nothing is in `∅`?"
-  hint (hidden := true) "`Set.notMem_empty x` proves `x ∉ ∅`, so `exact Set.notMem_empty x hx`
-    proves `False`."
+  hint "Which theorem says nothing is in `∅`?"
+  hint (hidden := true) "Try `exact Set.notMem_empty x hx`."
   exact Set.notMem_empty x hx
 
 /-!
 # Conclusion
 
-Such statements are called *vacuously true*: there is no element of `∅` that could fail to be in
-`A`. The library calls this `Set.empty_subset`.
+Such statements are *vacuously true*: no element of `∅` could fail to be in `A`. The
+library calls this `Set.empty_subset`.
 -/

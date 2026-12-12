@@ -40,16 +40,14 @@ disabled_tactics: tauto
 
 # Intro
 
-The book writes `∃! x, P x` for "there is a *unique* `x` such that `P x`". It means two things:
+**Definition.** The book's `∃! x, P x`, "there is a *unique* `x` with `P x`", means
 
-1. *existence*: some `a` satisfies `P a`; and
-2. *uniqueness*: any `y` with `P y` is equal to `a`.
+```
+∃ x, P x ∧ ∀ y, P y → y = x
+```
 
-Written out, `∃! x, P x` is `∃ x, P x ∧ ∀ y, P y → y = x`, and that is how the statement below
-is phrased.
-
-**Strategy (proving unique existence).** Exhibit a witness `a`, show `P a`, then let `y` be
-arbitrary with `P y` and prove `y = a`.
+**Strategy (proving unique existence).** Exhibit a witness $a$ and show $P(a)$. Then let $y$
+be arbitrary with $P(y)$ and prove $y = a$.
 -/
 
 variable (α : Type) (P : α → Prop)
@@ -58,8 +56,8 @@ variable (α : Type) (P : α → Prop)
 $x$ satisfying $P(x)$. -/
 theorem quantifiers_exists_unique (h : ∀ x y, P x → P y → x = y) (a : α) (ha : P a) :
     ∃ x, P x ∧ ∀ y, P y → y = x := by
-  hint "The goal has three parts: a witness, existence and uniqueness. Which can you supply right away?"
-  hint (hidden := true) "Provide the witness `a` and the existence part `ha`, leaving uniqueness as a hole with `refine`."
+  hint "Witness, existence, uniqueness. Which can you supply right away?"
+  hint (hidden := true) "Supply `a` and `ha`, and leave uniqueness as a hole."
   hint (hidden := true) "Try `refine ⟨a, ha, ?_⟩`."
   refine ⟨a, ha, ?_⟩
   hint "Uniqueness: what does the goal ask you to assume?"
@@ -73,6 +71,6 @@ theorem quantifiers_exists_unique (h : ∀ x y, P x → P y → x = y) (a : α) 
 /-!
 # Conclusion
 
-Uniqueness proofs usually look like this: assume a second object with the same property and
-show it equals the first.
+Most uniqueness proofs look like this. Take a second object with the same property and show it
+equals the first.
 -/

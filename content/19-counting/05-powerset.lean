@@ -42,13 +42,14 @@ disabled_tactics: simp norm_num decide
 
 # Intro
 
-How many subsets does an $n$-element set have? Build a subset by going through the elements one
-at a time and deciding *in* or *out*. That is $n$ independent two-way choices, so by the product
-principle there are $2^n$ subsets.
+**Counting subsets.** Build a subset of an $n$-element set by deciding *in* or *out* for each
+element. By the product principle there are $2^n$ subsets.
 
-Lean's `s.powerset` is the finset of all subsets of `s`, and
+`s.powerset` is the finset of all subsets of `s`:
 
-    Finset.card_powerset : s.powerset.card = 2 ^ s.card
+```
+Finset.card_powerset : s.powerset.card = 2 ^ s.card
+```
 -/
 
 /-- A 3-element set has 8 subsets. -/
@@ -57,13 +58,13 @@ theorem counting_powerset (s : Finset ℕ) (h : s.card = 3) : s.powerset.card = 
   hint (hidden := true) "Rewrite with `Finset.card_powerset`, then with `{h}`."
   hint (hidden := true) "Try `rw [Finset.card_powerset, {h}]`."
   rw [Finset.card_powerset, h]
-  hint "The goal is `2 ^ 3 = 8`: both sides are concrete numbers."
-  hint (hidden := true) "`rfl` asks Lean to compute both sides."
+  hint "Both sides of `2 ^ 3 = 8` are concrete numbers."
+  hint (hidden := true) "Lean can compute both sides. Try `rfl`."
   rfl
 
 /-!
 # Conclusion
 
-`rfl` closes an equation whose two sides compute to the same value. That works for small
-concrete numbers like `2 ^ 3`.
+`rfl` closes an equation whose two sides compute to the same value, as small concrete numbers
+like `2 ^ 3` do.
 -/

@@ -41,17 +41,14 @@ disabled_tactics: simp field_simp
 
 # Intro
 
-The **indicator** of an event $A$ is the random variable that is $1$ on outcomes in $A$ and $0$
-elsewhere. Its expectation is exactly $\mathbb{P}[A]$, which links the two halves of this world.
-Combined with linearity, this is the standard trick for computing expected counts: the expected
-number of events among $A_1, \ldots, A_n$ that happen is $\sum_i \mathbb{P}[A_i]$.
+The *indicator* of $A$ is $1$ on outcomes in $A$ and $0$ elsewhere. Its expectation is
+$\mathbb{P}[A]$, which joins the two halves of this world. A sum of ones counts:
 
-You'll need three lemmas:
-
-* `Finset.sum_boole : (∑ x ∈ s, if p x then 1 else 0) = ↑{x ∈ s | p x}.card` (a sum of ones
-  counts);
-* `Finset.filter_mem_eq_inter : {i ∈ s | i ∈ t} = s ∩ t`;
-* `Finset.univ_inter : univ ∩ s = s`.
+```
+Finset.sum_boole : (∑ x ∈ s, if p x then 1 else 0) = ↑{x ∈ s | p x}.card
+Finset.filter_mem_eq_inter : {i ∈ s | i ∈ t} = s ∩ t
+Finset.univ_inter : univ ∩ s = s
+```
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -192,17 +189,16 @@ lemma expect_const {Ω : Type} [Fintype Ω] [Nonempty Ω] (c : ℚ) : expect (fu
 theorem probability_indicator {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A : Finset Ω) :
     expect (fun ω => if ω ∈ A then 1 else 0) = prob A := by
   hint "Both sides are definitions."
-  hint (hidden := true) "Unfold both: `unfold expect prob`."
+  hint (hidden := true) "Try `unfold expect prob`."
   unfold expect prob
-  hint "The numerator on the left is a sum of ones and zeros. What does it count?"
-  hint (hidden := true) "Turn the sum into a count with `Finset.sum_boole`, then simplify the finset
-  you get."
+  hint "The left numerator sums ones and zeros. What does it count?"
+  hint (hidden := true) "Turn the sum into a count, then simplify the finset."
   hint (hidden := true) "Try `rw [Finset.sum_boole, Finset.filter_mem_eq_inter, Finset.univ_inter]`."
   rw [Finset.sum_boole, Finset.filter_mem_eq_inter, Finset.univ_inter]
 
 /-!
 # Conclusion
 
-So `expect_add` and `expect_indicator` together compute expected counts without listing a
-single outcome.
+With linearity, indicators give expected counts: of the events $A_1, \ldots, A_n$, on average
+$\sum_i \mathbb{P}[A_i]$ happen.
 -/

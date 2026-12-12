@@ -42,32 +42,29 @@ disabled_theorems: Nat.gcd_comm
 
 # Intro
 
-The **greatest common divisor** `Nat.gcd a b` is the largest number dividing both `a` and `b`
-(with `Nat.gcd 0 0 = 0`). The useful way to think about it is through three facts:
+**Definition.** `Nat.gcd a b` is the *greatest common divisor* of `a` and `b`. It divides
+`a` (`Nat.gcd_dvd_left`) and `b` (`Nat.gcd_dvd_right`), and every common divisor divides it:
 
-- `Nat.gcd_dvd_left a b : Nat.gcd a b ∣ a`,
-- `Nat.gcd_dvd_right a b : Nat.gcd a b ∣ b`,
-- `Nat.dvd_gcd : k ∣ a → k ∣ b → k ∣ Nat.gcd a b`: every common divisor divides the gcd.
+```
+Nat.dvd_gcd : k ∣ a → k ∣ b → k ∣ Nat.gcd a b
+```
 
-So the gcd is the common divisor that every other common divisor divides. Recall also that on
-ℕ two numbers that each divide the other are equal (`dvd_antisymm`).
+> On ℕ, two numbers that divide each other are equal (`dvd_antisymm`).
 -/
 
 /-- $\gcd(a, b) = \gcd(b, a)$. -/
 theorem division_gcd_comm (a b : ℕ) : Nat.gcd a b = Nat.gcd b a := by
-  hint "The three gcd facts are about divisibility, not equality. How can you turn an equation
-    between natural numbers into divisibility?"
-  hint (hidden := true) "Show each side divides the other, using antisymmetry."
-  hint (hidden := true) "Try `apply dvd_antisymm`. It leaves two divisibility goals."
+  hint "The gcd facts speak of divisibility. How can that prove an equation?"
+  hint (hidden := true) "Show each side divides the other."
+  hint (hidden := true) "Try `apply dvd_antisymm`."
   apply dvd_antisymm
-  · hint "Which of the three facts has a conclusion of the form `k ∣ Nat.gcd b a`?"
-    hint (hidden := true) "To show something divides `Nat.gcd b a`, show it divides `b` and `a`."
-    hint (hidden := true) "`apply Nat.dvd_gcd`, then `exact Nat.gcd_dvd_right a b` and
-    `exact Nat.gcd_dvd_left a b`."
+  · hint "Which fact concludes `k ∣ Nat.gcd b a`?"
+    hint (hidden := true) "Show it divides both `b` and `a`."
+    hint (hidden := true) "Try `apply Nat.dvd_gcd`, then `exact Nat.gcd_dvd_right a b` and `exact Nat.gcd_dvd_left a b`."
     apply Nat.dvd_gcd
     · exact Nat.gcd_dvd_right a b
     · exact Nat.gcd_dvd_left a b
-  · hint (hidden := true) "The same again, with `a` and `b` swapped."
+  · hint (hidden := true) "The same, with `a` and `b` swapped. Try `apply Nat.dvd_gcd`."
     apply Nat.dvd_gcd
     · exact Nat.gcd_dvd_right b a
     · exact Nat.gcd_dvd_left b a
@@ -75,8 +72,6 @@ theorem division_gcd_comm (a b : ℕ) : Nat.gcd a b = Nat.gcd b a := by
 /-!
 # Conclusion
 
-"Show each divides the other" is the standard way to prove gcd identities. The library's
-name for this one is `Nat.gcd_comm`.
-
-There is also `Int.gcd` for integers; it returns a natural number, and behaves the same way.
+"Each divides the other" proves most gcd identities. The library calls this one
+`Nat.gcd_comm`.
 -/

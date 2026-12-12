@@ -39,13 +39,12 @@ title: One solution gives many
 
 # Intro
 
-A **linear Diophantine equation** asks for integer solutions of `a * x + b * y = c`.
+**Definition.** A *linear Diophantine equation* asks for integer solutions of
+`a * x + b * y = c`. One solution `(x₀, y₀)` gives infinitely many.
 
-If you have found one solution `(x₀, y₀)`, you get infinitely many for free, as this level
-shows.
+Type `\l` for ←.
 
-(The book goes further and shows that, after dividing by the gcd, every solution has this
-form.)
+> The book also shows that, after dividing by the gcd, every solution has this form.
 -/
 
 /-- If $ax_0 + by_0 = c$ then $a(x_0 + bt) + b(y_0 - at) = c$ for every integer $t$. -/
@@ -54,16 +53,8 @@ theorem division_diophantine_family (a b c x₀ y₀ : ℤ) (h : a * x₀ + b * 
   hint "The goal starts with `∀ t`."
   hint (hidden := true) "Try `intro t`."
   intro t
-  hint "How much does the left side change compared with `a * x₀ + b * y₀`?"
-  hint (hidden := true) "It changes by `a * b * t - b * a * t = 0`. Replace `c` using `h`
-    (backwards), and the goal becomes an identity."
-  hint (hidden := true) "`rw [← h]` and then `ring`."
+  hint "How does the left side differ from `a * x₀ + b * y₀`?"
+  hint (hidden := true) "It changes by `a * b * t - b * a * t = 0`."
+  hint (hidden := true) "Try `rw [← h]`, then `ring`."
   rw [← h]
   ring
-
-/-!
-# Conclusion
-
-`rw [← h]` replaced `c` by `a * x₀ + b * y₀`, turning the goal into a pure identity.
-`linarith` would also work here, since the goal is linear in `h` once expanded.
--/

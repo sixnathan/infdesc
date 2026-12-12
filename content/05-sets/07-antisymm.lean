@@ -40,33 +40,28 @@ new_theorems: Set.Subset.antisymm
 
 # Intro
 
-The book's favourite way to prove `A = B` is *double containment*: prove `A ⊆ B` and `B ⊆ A`.
-The library packages this as
+**Strategy (proof by double containment).** To prove `A = B`, prove `A ⊆ B` and `B ⊆ A`.
 
-    Set.Subset.antisymm : A ⊆ B → B ⊆ A → A = B
-
-so `apply Set.Subset.antisymm` replaces a goal `A = B` by the two goals `A ⊆ B` and `B ⊆ A`.
-
-Here three sets sit in a circle of containments. Show the first two are equal.
+The library's `Set.Subset.antisymm` turns those two containments into the equality, so
+applying it leaves exactly those two goals.
 -/
 
 /-- If $A \subseteq B$, $B \subseteq C$ and $C \subseteq A$, then $A = B$. -/
 theorem sets_antisymm {α : Type} (A B C : Set α) (h1 : A ⊆ B) (h2 : B ⊆ C) (h3 : C ⊆ A) :
     A = B := by
-  hint "How can you split an equality of sets into two easier goals?"
-  hint (hidden := true) "Prove the equality by double containment: `apply Set.Subset.antisymm`."
+  hint "How can you split a set equality into two easier goals?"
+  hint (hidden := true) "Try `apply Set.Subset.antisymm`."
   apply Set.Subset.antisymm
   · hint "This containment is one of your hypotheses."
-    hint (hidden := true) "`exact h1`."
+    hint (hidden := true) "Try `exact h1`."
     exact h1
   · hint "Which hypotheses lead from `B` back to `A`?"
-    hint (hidden := true) "Go the long way round the circle: from `B` to `C` to `A`."
-    hint (hidden := true) "`exact Set.Subset.trans h2 h3` works. So does `intro x hx` followed by
-      `exact h3 (h2 hx)`."
+    hint (hidden := true) "Go the long way round: `B` to `C` to `A`."
+    hint (hidden := true) "Try `exact Set.Subset.trans h2 h3`."
     exact Set.Subset.trans h2 h3
 
 /-!
 # Conclusion
 
-Double containment splits one hard goal into two easier ones, each proved by "take an element".
+Double containment trades one equation for two containments, each proved element by element.
 -/

@@ -40,35 +40,25 @@ new_theorems: Int.alternating_sum_range_choose
 
 # Intro
 
-A row of Pascal's triangle adds up to $2^n$. With alternating signs it adds up to $0$, provided
-$n \ge 1$:
+**The alternating row sum.** With alternating signs, a row of Pascal's triangle adds up to $0$
+when $n \ge 1$:
 $$\binom{n}{0} - \binom{n}{1} + \binom{n}{2} - \cdots \pm \binom{n}{n} = 0.$$
-Combinatorially: an $n$-element set with $n \ge 1$ has as many subsets of even size as subsets
-of odd size. (Toggle a fixed element in or out: that is an involution which changes the parity of
-the size.)
+Toggling a fixed element pairs the subsets of even size with those of odd size. Mathlib covers
+every $n$:
 
-Mathlib's version covers all $n$ at once:
-
-    Int.alternating_sum_range_choose :
-      ∑ m ∈ range (n + 1), (-1) ^ m * ↑(n.choose m) = if n = 0 then 1 else 0
-
-This level is about row $n + 1$, which is never row $0$.
+```
+Int.alternating_sum_range_choose :
+  ∑ m ∈ range (n + 1), (-1) ^ m * ↑(n.choose m) = if n = 0 then 1 else 0
+```
 -/
 
 /-- For $n \ge 0$, $\sum_{m=0}^{n+1} (-1)^m \binom{n+1}{m} = 0$. -/
 theorem alternating_sums_row (n : ℕ) :
     ∑ m ∈ Finset.range (n + 2), (-1 : ℤ) ^ m * ((n + 1).choose m) = 0 := by
-  hint "This is Mathlib's alternating row sum, for the row `n + 1`."
-  hint (hidden := true) "Rewrite with `Int.alternating_sum_range_choose`. (Lean matches `n + 2`
-  with `(n + 1) + 1`.)"
+  hint "This is Mathlib's alternating row sum, for row `n + 1`."
+  hint (hidden := true) "Use `Int.alternating_sum_range_choose`; `n + 2` matches `(n + 1) + 1`."
   hint (hidden := true) "Try `rw [Int.alternating_sum_range_choose]`."
   rw [Int.alternating_sum_range_choose]
-  hint "The goal is `(if n + 1 = 0 then 1 else 0) = 0`. Is the condition true?"
-  hint (hidden := true) "The condition is false; `norm_num` can see that and simplify."
+  hint "Is the condition `n + 1 = 0` true?"
+  hint (hidden := true) "It is false, and `norm_num` sees that. Try `norm_num`."
   norm_num
-
-/-!
-# Conclusion
-
-`norm_num` evaluated the condition `n + 1 = 0` to `False` and then simplified the `if`.
--/

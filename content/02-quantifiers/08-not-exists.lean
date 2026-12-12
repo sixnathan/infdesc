@@ -41,22 +41,20 @@ blocked_theorems: forall_not_of_not_exists not_exists
 
 # Intro
 
-How do negation and quantifiers interact? If there is *no* `x` with `P x`, then every `x`
-fails to satisfy `P`.
-
-Remember that `¬ P x` means `P x → False`.
+If *no* $x$ satisfies $P(x)$, then every $x$ fails to. As before, `¬ P x` means
+`P x → False`.
 -/
 
 variable (α : Type) (P : α → Prop)
 
 /-- If no $x$ satisfies $P(x)$, then $\neg P(x)$ for all $x$. -/
 theorem quantifiers_not_exists (h : ¬ ∃ x, P x) : ∀ x, ¬ P x := by
-  hint "The goal is `∀ x, ¬ P x`, and `¬ P x` is an implication. What can you introduce?"
-  hint (hidden := true) "Introduce an arbitrary `x`, and then the assumption `P x`."
+  hint "`¬ P x` is an implication too. What can you introduce?"
+  hint (hidden := true) "An arbitrary `x`, then the assumption `P x`."
   hint (hidden := true) "Try `intro x hx`."
   intro x hx
   hint "You need `False`. Which hypothesis can produce it?"
-  hint (hidden := true) "`h` turns a proof of `∃ x, P x` into `False`."
+  hint (hidden := true) "`h` turns a proof of the `∃` into `False`."
   hint (hidden := true) "Try `apply h`."
   apply h
   hint "The goal is an `∃`. Do you know an object that works?"
@@ -66,6 +64,5 @@ theorem quantifiers_not_exists (h : ¬ ∃ x, P x) : ∀ x, ¬ P x := by
 /-!
 # Conclusion
 
-`use x` closed the goal on its own: after choosing `x`, the remaining goal `P x` was exactly
-the hypothesis `hx`.
+`use x` closed the goal by itself. The remaining goal `P x` was exactly `hx`.
 -/

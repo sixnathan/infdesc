@@ -41,32 +41,31 @@ new_definitions: Set.ofPred
 
 # Intro
 
-The most common way to describe a set is by a property its elements share. The set of all `x`
-of type `α` satisfying a property `P` is written `{x | P x}` (read "the set of `x` such that
-`P x`").
+**Definition.** The set `{x | P x}` holds exactly the `x` with property `P`. The theorem
+`Set.mem_ofPred_eq` says `(a ∈ {x | P x}) = P a`, so you can rewrite with it:
 
-By definition, an object `a` belongs to `{x | P x}` exactly when `P a` is true. Lean records this
-as the theorem `Set.mem_ofPred_eq`, which says `(a ∈ {x | P x}) = P a`. Because it is an equation,
-you can rewrite with it: `rw [Set.mem_ofPred_eq]` turns a goal `b ∈ {n | n > 3}` into `b > 3`.
+```
+rw [Set.mem_ofPred_eq] at hb
+```
 
-Type `∈` as `\in`.
+turns `hb : b ∈ {n | n > 3}` into `hb : b > 3`. Without `at`, it rewrites the goal.
+
+Type `\in` for ∈.
 -/
 
 /-- If `a` has property `P`, then `a ∈ {x | P x}`. -/
 theorem sets_mem_ofPred {α : Type} (P : α → Prop) (a : α) (h : P a) : a ∈ {x | P x} := by
-  hint "Membership in a set-builder set just means having the property. Which theorem in your
-    inventory says so?"
+  hint "Which theorem unfolds membership in `{x | P x}`?"
   hint (hidden := true) "Rewrite the goal with `Set.mem_ofPred_eq`."
-  hint (hidden := true) "Type `rw [Set.mem_ofPred_eq]`."
+  hint (hidden := true) "Try `rw [Set.mem_ofPred_eq]`."
   rw [Set.mem_ofPred_eq]
   hint "Compare the goal with your hypotheses."
-  hint (hidden := true) "The goal is exactly `h`: `exact h`."
+  hint (hidden := true) "Try `exact h`."
   exact h
 
 /-!
 # Conclusion
 
-Membership in `{x | P x}` is *by definition* the statement `P x`. In fact Lean sees through the
-definition on its own, so `exact h` would have worked straight away; rewriting just makes the
-step visible, which helps when proofs get longer.
+Lean sees through the definition, so `exact h` works without the rewrite. The `rw` makes
+the step visible, which helps in longer proofs.
 -/

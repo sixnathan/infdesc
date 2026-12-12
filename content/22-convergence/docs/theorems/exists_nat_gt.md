@@ -1,3 +1,7 @@
-`exists_nat_gt x : ∃ N : ℕ, x < N` — the Archimedean property: some natural number exceeds any given real number.
+The Archimedean property: some natural number exceeds any real number.
 
-Typical use: `obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)`.
+## Usage
+```
+exists_nat_gt x : ∃ N : ℕ, x < N
+obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)
+```

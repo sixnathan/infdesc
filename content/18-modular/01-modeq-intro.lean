@@ -40,32 +40,32 @@ disabled_tactics: decide norm_num simp omega rfl tauto
 
 # Intro
 
-Fix an integer `n`. We say `a` is **congruent to `b` modulo `n`**, written `a ≡ b [ZMOD n]`,
-when `n ∣ b - a`: `a` and `b` differ by a multiple of `n`. Equivalently, they leave the same
-remainder on division by `n`, and that is how Lean defines it: `a % n = b % n`.
+**Definition.** Integers `a` and `b` are *congruent modulo `n`*, written `a ≡ b [ZMOD n]`,
+when `n ∣ b - a`. Lean defines it by equal remainders, `a % n = b % n`. This rewrite gives the
+divisibility form:
 
-To work with the divisibility version, rewrite with
+```
+Int.modEq_iff_dvd : a ≡ b [ZMOD n] ↔ n ∣ b - a
+```
 
-`Int.modEq_iff_dvd : a ≡ b [ZMOD n] ↔ n ∣ b - a`.
-
-(Type `≡` as `\equiv`.)
+Type `\equiv` for ≡.
 -/
 
 /-- $38 \equiv 3 \pmod 7$. -/
 theorem modular_modeq_intro : (38 : ℤ) ≡ 3 [ZMOD 7] := by
-  hint "A congruence is easier to work with in its divisibility form."
+  hint "Work with the divisibility form of the congruence."
   hint (hidden := true) "Rewrite with `Int.modEq_iff_dvd`."
   hint (hidden := true) "Try `rw [Int.modEq_iff_dvd]`."
   rw [Int.modEq_iff_dvd]
-  hint "Now `7 ∣ 3 - 38`. What is `3 - 38` as a multiple of `7`?"
-  hint (hidden := true) "`3 - 38 = -35 = 7 * (-5)`, so the multiplier is `-5`."
-  hint (hidden := true) "`use -5`, and if anything is left, `ring` checks the arithmetic."
+  hint "Which multiple of `7` is `3 - 38`?"
+  hint (hidden := true) "`3 - 38 = -35 = 7 * (-5)`."
+  hint (hidden := true) "Try `use -5`, then `ring`."
   use -5
   ring
 
 /-!
 # Conclusion
 
-The book writes this `38 ≡ 3 (mod 7)`. Lean's `[ZMOD n]` is for integers; there is also
-`[MOD n]` for natural numbers.
+The book writes `38 ≡ 3 (mod 7)`. Lean's `[ZMOD n]` is for integers; `[MOD n]` is the version
+for natural numbers.
 -/

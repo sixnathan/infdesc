@@ -41,37 +41,33 @@ disabled_tactics: simp norm_num decide
 
 # Intro
 
-Suppose you choose a first thing from a set $A$ and then, independently, a second thing from a
-set $B$. The possible outcomes are the pairs $(a, b)$, that is, the elements of the Cartesian
-product $A \times B$, and there are $|A| \cdot |B|$ of them. This is the **product principle**.
+**The product principle.** Choose an element of $A$, then independently one of $B$. The outcomes
+are the pairs in $A \times B$, and there are $|A| \cdot |B|$ of them.
 
-In Lean, the product of two finsets is written `A ×ˢ B` (type `\x` then `ˢ` with `\^s`), and the
-product principle is the lemma `Finset.card_product`:
+With `Finset.range n` the finset $\{0, 1, \ldots, n-1\}$:
 
-    (s ×ˢ t).card = s.card * t.card
+```
+Finset.card_product : (s ×ˢ t).card = s.card * t.card
+Finset.card_range : (Finset.range n).card = n
+```
 
-We also need to count `Finset.range n`, the finset $\{0, 1, \ldots, n-1\}$. The lemma
-`Finset.card_range` says `(Finset.range n).card = n`.
-
-Count the points of the grid $\{0,\ldots,n-1\} \times \{0,\ldots,m-1\}$.
+Type `\x` then `\^s` for ×ˢ.
 -/
 
 /-- The grid $\{0,\ldots,n-1\}\times\{0,\ldots,m-1\}$ has $nm$ points. -/
 theorem counting_product (n m : ℕ) : (Finset.range n ×ˢ Finset.range m).card = n * m := by
-  hint "The goal counts the elements of a product of two finsets. Which principle counts those?"
-  hint (hidden := true) "The product principle is `Finset.card_product`. Rewrite with it."
+  hint "Which principle counts the elements of a product?"
+  hint (hidden := true) "That is `Finset.card_product`. Rewrite with it."
   hint (hidden := true) "Try `rw [Finset.card_product]`."
   rw [Finset.card_product]
-  hint "Now both factors count a `Finset.range`."
-  hint (hidden := true) "`Finset.card_range` counts them. You can rewrite with it twice in one
-  `rw`."
+  hint "Both factors count a `Finset.range`."
+  hint (hidden := true) "`Finset.card_range` counts them. One `rw` can use it twice."
   hint (hidden := true) "Try `rw [Finset.card_range, Finset.card_range]`."
   rw [Finset.card_range, Finset.card_range]
 
 /-!
 # Conclusion
 
-On paper: a point of the grid is a choice of first coordinate ($n$ ways) followed by a choice of
-second coordinate ($m$ ways), so there are $nm$ points. The Lean proof is the same argument, with
-each sentence replaced by the lemma that justifies it.
+On paper: $n$ choices of first coordinate, then $m$ of the second. The Lean proof is that
+sentence, with each step replaced by its lemma.
 -/

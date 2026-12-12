@@ -1,3 +1,7 @@
-A nonempty finite type has nonzero size: `Fintype.card α ≠ 0`, given an instance `[Nonempty α]`.
+A nonempty finite type has nonzero size.
 
-To use it in `ℚ`, write `exact_mod_cast Fintype.card_ne_zero`.
+## Usage
+```
+Fintype.card_ne_zero : Fintype.card α ≠ 0   -- needs [Nonempty α]
+exact_mod_cast Fintype.card_ne_zero   -- the same in ℚ
+```

@@ -41,15 +41,14 @@ disabled_tactics: tauto
 
 # Intro
 
-Very often you `intro` a hypothesis only to take it apart with `obtain` on the next line.
-`rintro` does both at once: it introduces hypotheses and lets you write patterns for them.
+An `intro` followed by `obtain` is common enough to have its own tactic.
 
 ```
 rintro ha ⟨y, hy⟩
 ```
 
-introduces `ha` as it is, and splits the second hypothesis (an `∃` or `∧`) into `y` and `hy`.
-Patterns with `|` work too, giving one goal per case.
+introduces `ha` as it is and splits the next hypothesis, an `∃` or `∧`, into `y` and `hy`.
+Patterns with `|` give one goal per case.
 -/
 
 variable (α : Type) (P Q : α → Prop)
@@ -58,7 +57,7 @@ variable (α : Type) (P Q : α → Prop)
 the existence of an $x$ with $Q(x)$. -/
 theorem quantifiers_rintro : (∀ x, P x → Q x) → (∃ x, P x) → ∃ x, Q x := by
   hint "There are two hypotheses to introduce. What shape is the second one?"
-  hint (hidden := true) "Introduce both, taking the second (an `∃`) apart as you go."
+  hint (hidden := true) "Introduce both, splitting the `∃` as you go."
   hint (hidden := true) "Try `rintro h ⟨x, hx⟩`."
   rintro h ⟨x, hx⟩
   hint "Which object can you offer as the witness?"

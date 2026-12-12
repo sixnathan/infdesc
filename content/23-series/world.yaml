@@ -6,17 +6,11 @@ recommends: [inequalities]
 useful: [{id: modular, reason: "the book lists 7.3 as useful for 9.3 (expansions in number bases)"}, {id: countable, reason: "the book lists 6.2 (countable sets) as useful for 9.3"}]
 imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Nat.Choose.Dvd, Mathlib.Data.Nat.Totient, Mathlib.Algebra.Field.ZMod]
 intro: |
-  What could $1 + \frac12 + \frac14 + \frac18 + \cdots$ mean? We cannot add infinitely many
-  numbers directly. Instead we add the first `n` of them, getting the **partial sum**
-  $s_n = \sum_{k=0}^{n-1} a_k$, and ask whether the sequence $(s_n)$ converges. If it converges to
-  `L`, we say the **series** $\sum a_k$ converges and has sum `L`.
+  A *series* $\sum a_k$ converges to `L` when its *partial sums* $s_n = \sum_{k<n} a_k$ do:
 
-  In this world:
+  ```
+  def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a k
+  ```
 
-      def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a k
-
-  Here `Finset.range n` is the finite set $\{0, 1, \dots, n-1\}$, and `∑ k ∈ s, f k` is the sum of
-  `f k` over `k ∈ s`. You will learn to compute partial sums, compare them, collapse telescoping
-  sums, find the sum of a geometric series, and finally prove the **comparison test**.
-
-  `ConvergesTo` is the same ε–N definition as in the Convergence world.
+  `Finset.range n` is $\{0, 1, \dots, n-1\}$. You compute, compare and telescope partial sums,
+  then sum a geometric series. The boss is the comparison test.

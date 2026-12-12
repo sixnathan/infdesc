@@ -39,23 +39,18 @@ title: "Boss: partitions give equivalence relations"
 
 # Intro
 
-We've seen that equivalence classes partition a set. The converse holds too: every partition
-comes from an equivalence relation.
+Classes partition a set. Conversely, every partition comes from an equivalence relation: `x ∼ y`
+when `x` and `y` lie in a common block. `hcover` says the blocks cover `X`, and `hdisj` that
+overlapping blocks are equal. The pattern
 
-Let `P` be a collection of subsets of `X` (a `Set (Set X)`) such that
+```
+⟨A, hA, hx, hy⟩
+```
 
-* every `x` lies in some block `A ∈ P` (`hcover`), and
-* two blocks that share an element are equal (`hdisj`).
-
-Define `x ∼ y` to mean "`x` and `y` are in the same block": `∃ A ∈ P, x ∈ A ∧ y ∈ A`. Prove
-that it is an equivalence relation.
-
-A pattern like `⟨A, hA, hx, hy⟩` takes apart `∃ A ∈ P, x ∈ A ∧ y ∈ A`, and the same anonymous
-constructor builds one.
+takes apart, or builds, `∃ A ∈ P, x ∈ A ∧ y ∈ A`.
 -/
 
-/-- If $P$ is a collection of subsets of $X$ that covers $X$ and whose overlapping members are
-equal, then "lying in a common member of $P$" is an equivalence relation. -/
+/-- If $P$ covers $X$ and its overlapping members are equal, then lying in a common member of $P$ is an equivalence relation. -/
 theorem eqrel_partition {X : Type*} (P : Set (Set X)) (hcover : ∀ x, ∃ A ∈ P, x ∈ A)
     (hdisj : ∀ A ∈ P, ∀ B ∈ P, (∃ x, x ∈ A ∧ x ∈ B) → A = B) :
     Equivalence (fun x y => ∃ A ∈ P, x ∈ A ∧ y ∈ A) := by
@@ -67,7 +62,7 @@ theorem eqrel_partition {X : Type*} (P : Set (Set X)) (hcover : ∀ x, ∃ A ∈
     hint (hidden := true) "Try `intro x` and then `obtain ⟨A, hA, hx⟩ := hcover x`."
     intro x
     obtain ⟨A, hA, hx⟩ := hcover x
-    hint "`A` is a block containing `x`, and `x` too."
+    hint "`A` contains `x`, and here both elements are `x`."
     hint (hidden := true) "Try `exact ⟨A, hA, hx, hx⟩`."
     exact ⟨A, hA, hx, hx⟩
   · hint "Symmetric: introduce everything and take the hypothesis apart."
@@ -79,12 +74,12 @@ theorem eqrel_partition {X : Type*} (P : Set (Set X)) (hcover : ∀ x, ∃ A ∈
   · hint "Transitive: introduce everything and take both hypotheses apart."
     hint (hidden := true) "Try `rintro x y z ⟨A, hA, hx, hy⟩ ⟨B, hB, hy', hz⟩`."
     rintro x y z ⟨A, hA, hx, hy⟩ ⟨B, hB, hy', hz⟩
-    hint "`x` is in `A` and `z` is in `B`. Which hypothesis haven't you used yet?"
-    hint (hidden := true) "The blocks `A` and `B` share `y`, so `hdisj` makes them equal."
+    hint "`x ∈ A` and `z ∈ B`. Which hypothesis is still unused?"
+    hint (hidden := true) "`A` and `B` share `y`, so `hdisj` equates them."
     hint (hidden := true) "Try `have hAB : A = B := hdisj A hA B hB ⟨y, hy, hy'⟩`."
     have hAB : A = B := hdisj A hA B hB ⟨y, hy, hy'⟩
     hint "Now `x` and `z` are in the same block."
-    hint (hidden := true) "Move `hz` into `A` by rewriting with `hAB`, then build the answer."
+    hint (hidden := true) "Rewrite `hz` with `hAB` backwards, then build the answer."
     hint (hidden := true) "Try `rw [← hAB] at hz` and then `exact ⟨A, hA, hx, hz⟩`."
     rw [← hAB] at hz
     exact ⟨A, hA, hx, hz⟩
@@ -92,10 +87,6 @@ theorem eqrel_partition {X : Type*} (P : Set (Set X)) (hcover : ∀ x, ∃ A ∈
 /-!
 # Conclusion
 
-Equivalence relations and partitions are two descriptions of the same thing: from a relation
-take its classes, from a partition take "same block". Going around the loop gives back what
-you started with.
-
-Next stops: modular arithmetic builds on congruence classes, and the Orders world takes the
-other branch, relations that are reflexive, *anti*symmetric and transitive.
+Relations and partitions are two descriptions of one thing: classes one way, “same block” the
+other. Going round the loop returns what you started with.
 -/

@@ -1,1 +1,6 @@
-`Nat.dvd_antisymm : m ∣ n → n ∣ m → m = n`: on `ℕ`, divisibility is antisymmetric.
+On `ℕ`, divisibility is antisymmetric.
+
+## Usage
+```
+Nat.dvd_antisymm : m ∣ n → n ∣ m → m = n
+```

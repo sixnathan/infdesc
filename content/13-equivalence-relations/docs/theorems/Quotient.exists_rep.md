@@ -1,1 +1,7 @@
-`Quotient.exists_rep q : ∃ a, ⟦a⟧ = q`: every class has a representative.
+Every class has a representative.
+
+## Usage
+
+```
+Quotient.exists_rep q : ∃ a, ⟦a⟧ = q
+```

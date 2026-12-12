@@ -41,12 +41,12 @@ disabled_tactics: decide omega
 
 # Intro
 
-For congruence mod `3`, the classes are the three sets of integers with remainder `0`, `1`
-and `2`. So `7` and `1` should have the same class.
+Mod `3` there are three classes: remainder `0`, `1` and `2`. Your result from the previous levels
+is in your inventory:
 
-Your result from the previous levels is now in your inventory:
-
-    cls_eq_of_rel R hR a b : R a b → cls R a = cls R b
+```
+cls_eq_of_rel R hR a b : R a b → cls R a = cls R b
+```
 -/
 
 /-- The equivalence class of `a`: all elements related to `a`. -/
@@ -65,15 +65,14 @@ lemma cls_eq_of_rel {α : Type*} (R : α → α → Prop) (hR : Equivalence R) (
 theorem eqrel_cls_mod_three :
     cls (fun a b : ℤ => 3 ∣ a - b) 7 = cls (fun a b : ℤ => 3 ∣ a - b) 1 := by
   hint "Which result in your inventory proves two classes equal?"
-  hint (hidden := true) "`apply cls_eq_of_rel` reduces the goal to two: the relation is an
-    equivalence, and `7` and `1` are related."
+  hint (hidden := true) "`apply cls_eq_of_rel` leaves two goals."
   hint (hidden := true) "Try `apply cls_eq_of_rel`."
   apply cls_eq_of_rel
   · hint "You proved this relation is an equivalence in an earlier level."
     hint (hidden := true) "It's `cong_equivalence`, with `n = 3`."
     hint (hidden := true) "Try `exact cong_equivalence 3`."
     exact cong_equivalence 3
-  · hint "Show `3 ∣ 7 - 1`."
+  · hint "Which multiple of `3` is `7 - 1`?"
     hint (hidden := true) "`7 - 1 = 3 * 2`."
     hint (hidden := true) "Try `use 2` and then `norm_num`."
     use 2
@@ -82,6 +81,6 @@ theorem eqrel_cls_mod_three :
 /-!
 # Conclusion
 
-Writing `[a]` for the class of `a`, the set of classes mod `3` is `{[0], [1], [2]}`, with
-`[7] = [1]`, `[-1] = [2]`, and so on. Mathlib calls this set `ZMod 3`.
+Writing `[a]` for the class of `a`, the classes mod `3` are `[0]`, `[1]` and `[2]`, with
+`[7] = [1]`. Mathlib calls this set `ZMod 3`.
 -/

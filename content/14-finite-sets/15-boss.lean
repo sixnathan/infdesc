@@ -40,14 +40,12 @@ new_theorems: Finset.union_subset Finset.card_range
 
 # Intro
 
-Two sets `s` and `t`, each with `6` elements, are both drawn from the ten numbers
-`{0, 1, …, 9}` (that is, `Finset.range 10`). Show that they must share an element.
+`Finset.range 10` is `{0, 1, …, 9}`. Two new facts are in your inventory:
 
-Two new facts are in your inventory. A union of subsets of `u` is a subset of `u`:
-
-    Finset.union_subset : s ⊆ u → t ⊆ u → s ∪ t ⊆ u
-
-and `Finset.card_range n : (Finset.range n).card = n`.
+```
+Finset.union_subset : s ⊆ u → t ⊆ u → s ∪ t ⊆ u
+Finset.card_range n : (Finset.range n).card = n
+```
 -/
 
 /-- Two $6$-element subsets of $\{0, 1, \ldots, 9\}$ cannot be disjoint. -/
@@ -58,16 +56,14 @@ theorem finite_sets_boss (s t : Finset ℕ) (hs : s ⊆ Finset.range 10) (ht : t
   hint (hidden := true) "Try `intro hd`."
   intro hd
   hint "If `s` and `t` were disjoint, how big would `s ∪ t` be?"
-  hint (hidden := true) "Count the union with the addition principle,
-    `Finset.card_union_of_disjoint`."
+  hint (hidden := true) "Use the addition principle, `Finset.card_union_of_disjoint`."
   hint (hidden := true) "Try `have h1 := Finset.card_union_of_disjoint hd`."
   have h1 := Finset.card_union_of_disjoint hd
   hint "Now bound `s ∪ t` from above."
-  hint (hidden := true) "It sits inside `Finset.range 10`: combine `Finset.union_subset` with
-    `Finset.card_le_card`."
+  hint (hidden := true) "Combine `Finset.union_subset` with `Finset.card_le_card`."
   hint (hidden := true) "Try `have h2 := Finset.card_le_card (Finset.union_subset hs ht)`."
   have h2 := Finset.card_le_card (Finset.union_subset hs ht)
-  hint "Turn `(Finset.range 10).card` into a number; then the numbers contradict each other."
+  hint "Make `(Finset.range 10).card` a number. Do the numbers clash?"
   hint (hidden := true) "Rewrite `h2` with `Finset.card_range`, then `omega`."
   hint (hidden := true) "Try `rw [Finset.card_range] at h2`, then `omega`."
   rw [Finset.card_range] at h2
@@ -76,7 +72,5 @@ theorem finite_sets_boss (s t : Finset ℕ) (hs : s ⊆ Finset.range 10) (ht : t
 /-!
 # Conclusion
 
-This is pigeonhole reasoning on sets: `12` elements' worth of "room" are needed, only `10` are
-available. You now know how to measure finite sets, compare them with functions, and count unions
-and products. Next: what happens when sets are infinite?
+Pigeonhole on sets: the two sets need `12` elements' worth of room, and only `10` are available.
 -/

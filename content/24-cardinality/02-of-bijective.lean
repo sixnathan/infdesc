@@ -40,12 +40,12 @@ new_theorems: Equiv.ofBijective
 
 # Intro
 
-Usually you have a function `f : α → β` and a proof `hf` that it is bijective, not an `Equiv`.
-Mathlib can build the equivalence for you:
+A bijective function `f` with proof `hf` is not yet an `Equiv`. Mathlib builds one by choosing an
+inverse:
 
-    Equiv.ofBijective f hf : α ≃ β
-
-(Behind the scenes it chooses an inverse, as in the book's section on inverses.)
+```
+Equiv.ofBijective f hf : α ≃ β
+```
 -/
 
 open Cardinal
@@ -53,14 +53,7 @@ open Cardinal
 /-- If $f : \alpha \to \beta$ is a bijection, then $|\alpha| = |\beta|$. -/
 theorem cardinality_of_bijective {α β : Type} (f : α → β) (hf : Function.Bijective f) :
     #α = #β := by
-  hint "You have a bijective function, and you know how to get from an `Equiv` to equal
-    cardinals."
-  hint (hidden := true) "Build the `Equiv` with `Equiv.ofBijective`, then use `Cardinal.mk_congr`."
-  hint (hidden := true) "`exact Cardinal.mk_congr (Equiv.ofBijective f hf)`"
+  hint "A bijective function, and a way from `Equiv` to cardinals."
+  hint (hidden := true) "Build the `Equiv` with `Equiv.ofBijective`."
+  hint (hidden := true) "Try `exact Cardinal.mk_congr (Equiv.ofBijective f hf)`."
   exact Cardinal.mk_congr (Equiv.ofBijective f hf)
-
-/-!
-# Conclusion
-
-This is the strategy the book calls *proving equal cardinality*: exhibit a bijection.
--/

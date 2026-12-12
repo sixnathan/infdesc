@@ -1,1 +1,6 @@
-Reflexivity: `a ≤ a`.
+Reflexivity.
+
+## Usage
+```
+le_rfl : a ≤ a
+```

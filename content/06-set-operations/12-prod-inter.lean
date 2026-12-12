@@ -46,20 +46,13 @@ The product distributes over intersection.
 /-- $A \times (B \cap C) = (A \times B) \cap (A \times C)$. -/
 theorem setops_prod_inter {α β : Type} (A : Set α) (B C : Set β) :
     A ×ˢ (B ∩ C) = (A ×ˢ B) ∩ (A ×ˢ C) := by
-  hint "This is a set identity. Remember the fast route from the level on set identities
-    and tautologies?"
-  hint (hidden := true) "Compare pairs: `ext p`."
+  hint "A set identity. Remember the fast route?"
+  hint (hidden := true) "Try `ext p`."
   ext p
   hint "Unfold all the memberships."
-  hint (hidden := true) "Add `Set.mem_prod` to the list of lemmas for `simp only`."
-  hint (hidden := true) "`simp only [Set.mem_prod, Set.mem_inter_iff]`."
+  hint (hidden := true) "Add `Set.mem_prod` to the `simp only` list."
+  hint (hidden := true) "Try `simp only [Set.mem_prod, Set.mem_inter_iff]`."
   simp only [Set.mem_prod, Set.mem_inter_iff]
   hint "Is what's left pure logic?"
-  hint (hidden := true) "`tauto`."
+  hint (hidden := true) "Try `tauto`."
   tauto
-
-/-!
-# Conclusion
-
-Products of more than two sets work the same way, with tuples instead of pairs.
--/

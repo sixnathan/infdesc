@@ -43,27 +43,30 @@ blocked_theorems: Nat.lcm_dvd_mul
 
 # Intro
 
-The **least common multiple** `Nat.lcm a b` is the gcd's mirror image:
+**Definition.** `Nat.lcm a b` is the *least common multiple* of `a` and `b`. It mirrors the
+gcd. `a` and `b` divide it (`Nat.dvd_lcm_left`, `Nat.dvd_lcm_right`), and it divides every
+common multiple:
 
-- `Nat.dvd_lcm_left a b : a ∣ Nat.lcm a b` and `Nat.dvd_lcm_right a b : b ∣ Nat.lcm a b`;
-- `Nat.lcm_dvd : a ∣ m → b ∣ m → Nat.lcm a b ∣ m`: it divides every common multiple.
+```
+Nat.lcm_dvd : a ∣ m → b ∣ m → Nat.lcm a b ∣ m
+```
 -/
 
 /-- $\operatorname{lcm}(a, b) \mid ab$. -/
 theorem division_lcm (a b : ℕ) : Nat.lcm a b ∣ a * b := by
   hint "Is `a * b` a multiple of both `a` and `b`?"
-  hint (hidden := true) "The lcm divides every common multiple: use `Nat.lcm_dvd`."
+  hint (hidden := true) "The lcm divides every common multiple."
   hint (hidden := true) "Try `apply Nat.lcm_dvd`."
   apply Nat.lcm_dvd
   · hint "A library fact from earlier in this world says this."
-    hint (hidden := true) "`exact dvd_mul_right a b`."
+    hint (hidden := true) "Try `exact dvd_mul_right a b`."
     exact dvd_mul_right a b
-  · hint (hidden := true) "`exact dvd_mul_left b a`."
+  · hint (hidden := true) "Try `exact dvd_mul_left b a`."
     exact dvd_mul_left b a
 
 /-!
 # Conclusion
 
-In fact `Nat.gcd a b * Nat.lcm a b = a * b` (`Nat.gcd_mul_lcm`), so the lcm is `a * b`
-exactly when `a` and `b` are coprime.
+Since `Nat.gcd a b * Nat.lcm a b = a * b` (`Nat.gcd_mul_lcm`), the lcm is `a * b` exactly
+when `a` and `b` are coprime.
 -/

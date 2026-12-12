@@ -41,10 +41,14 @@ disabled_tactics: simp norm_num field_simp
 
 # Intro
 
-A probability is a number of outcomes divided by a number of outcomes, so it can't be
-negative. The tactic `positivity` proves goals of the form `0 ≤ e` or `0 < e` by looking at how
-`e` is built: for instance, a cast of a natural number is nonnegative, and so is a quotient of
-nonnegatives.
+A probability is a count divided by a count, so it is never negative.
+
+```
+positivity
+```
+
+proves `0 ≤ e` and `0 < e` from the way `e` is built: casts of natural numbers and quotients of
+nonnegative numbers are nonnegative.
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -67,15 +71,14 @@ lemma prob_empty {Ω : Type} [Fintype Ω] : prob (∅ : Finset Ω) = 0 := by
 
 /-- For every event $A$, $0 \le \mathbb{P}[A]$. -/
 theorem probability_nonneg {Ω : Type} [Fintype Ω] (A : Finset Ω) : 0 ≤ prob A := by
-  hint "Write the probability as the fraction it is. How is that fraction built?"
-  hint (hidden := true) "Unfold `prob` and call `positivity`."
+  hint "Unfold `prob`. How is the fraction built?"
+  hint (hidden := true) "Try `unfold prob`, then `positivity`."
   unfold prob
   positivity
 
 /-!
 # Conclusion
 
-This is the first of the book's probability axioms: probabilities are nonnegative. The
-others say $\mathbb{P}[\Omega] = 1$ (you proved it) and that probability adds over disjoint events
-(coming soon).
+This is the first of the book's probability axioms. The second, $\mathbb{P}[\Omega] = 1$, you
+proved two levels ago.
 -/

@@ -42,26 +42,22 @@ blocked_theorems: subset_trans Preorder.le_trans ge_trans le_trans' ge_trans' le
 
 # Intro
 
-A hypothesis `hAB : A ⊆ B` is a function in disguise: give it a proof `hx : x ∈ A` and it
-returns a proof `hAB hx : x ∈ B`. This is just modus ponens for the hidden implication.
-
-Use that to show that being a subset is *transitive*.
+A hypothesis `hAB : A ⊆ B` is a function: given `hx : x ∈ A`, it returns `hAB hx : x ∈ B`.
+This is modus ponens for the hidden implication. Use it to show that `⊆` is *transitive*.
 -/
 
 /-- If $A \subseteq B$ and $B \subseteq C$, then $A \subseteq C$. -/
 theorem sets_subset_trans {α : Type} (A B C : Set α) (hAB : A ⊆ B) (hBC : B ⊆ C) : A ⊆ C := by
-  hint "How do you start proving a subset statement?"
-  hint (hidden := true) "Take an element: `intro x hx`."
+  hint "How do you start a subset proof?"
+  hint (hidden := true) "Try `intro x hx`."
   intro x hx
-  hint "You have `x ∈ A` and want `x ∈ C`. Which hypotheses lead from `A` to `C`?"
-  hint (hidden := true) "From `hx : x ∈ A` the hypothesis `hAB` gives `x ∈ B`, and then `hBC` gives
-    `x ∈ C`. You can do this in one step by feeding the proofs into each other."
-  hint (hidden := true) "Try `exact hBC (hAB hx)`. (Or `apply hBC` followed by `apply hAB`.)"
+  hint "Which hypotheses lead from `A` to `C`?"
+  hint (hidden := true) "`hAB hx : x ∈ B`. Feed that to `hBC`."
+  hint (hidden := true) "Try `exact hBC (hAB hx)`."
   exact hBC (hAB hx)
 
 /-!
 # Conclusion
 
-`hBC (hAB hx)` chains two implications. The library calls this fact `Set.Subset.trans`: given
-`hAB : A ⊆ B` and `hBC : B ⊆ C`, the term `Set.Subset.trans hAB hBC` proves `A ⊆ C`.
+The library calls this `Set.Subset.trans`: `Set.Subset.trans hAB hBC` proves `A ⊆ C`.
 -/

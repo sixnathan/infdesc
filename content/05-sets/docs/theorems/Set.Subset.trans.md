@@ -1,4 +1,10 @@
-`Set.Subset.trans : A ⊆ B → B ⊆ C → A ⊆ C`, subset is transitive.
+Subset is transitive.
 
-Usage: if `hAB : A ⊆ B` and `hBC : B ⊆ C`, then `Set.Subset.trans hAB hBC : A ⊆ C`.
-Equivalently, for `hx : x ∈ A`, the term `hBC (hAB hx)` proves `x ∈ C`.
+## Usage
+```
+Set.Subset.trans : A ⊆ B → B ⊆ C → A ⊆ C
+Set.Subset.trans hAB hBC : A ⊆ C
+```
+
+## Notes
+- Element by element, `hBC (hAB hx)` proves `x ∈ C` from `hx : x ∈ A`.

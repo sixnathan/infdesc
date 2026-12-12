@@ -41,13 +41,12 @@ blocked_theorems: Quotient.mk_surjective Quotient.mk''_surjective Quot.mk_surjec
 
 # Intro
 
-The **quotient map** `Quotient.mk s : X → Quotient s` sends `a` to its class `⟦a⟧`. Every
-class is the class of something (a **representative**):
+**Definition.** The *quotient map* `Quotient.mk s` sends `a` to `⟦a⟧`. Every class has a
+*representative*:
 
-    Quotient.exists_rep q : ∃ a, ⟦a⟧ = q
-
-So the quotient map is surjective. Recall that `Function.Surjective g` means
-`∀ q, ∃ a, g a = q`.
+```
+Quotient.exists_rep q : ∃ a, ⟦a⟧ = q
+```
 -/
 
 /-- The quotient map $X \to X/{\approx}$ is surjective. -/
@@ -66,7 +65,6 @@ theorem eqrel_quotient_map {X : Type*} (s : Setoid X) : Function.Surjective (Quo
 /-!
 # Conclusion
 
-`use a` closed the goal `⟦a⟧ = q` itself, by spotting `ha`. The quotient map is surjective,
-and by the previous level it identifies exactly the equivalent elements. So `≈` is the kernel
-of the quotient map, as promised in the second level.
+`use a` closed `⟦a⟧ = q` by spotting `ha`. The quotient map is surjective and identifies exactly
+the equivalent elements, so `≈` is its kernel.
 -/

@@ -40,19 +40,18 @@ new_definitions: Function.Bijective
 
 # Intro
 
-A *bijection* is a function that is both injective and surjective:
-
-    Function.Bijective f  means  Function.Injective f ∧ Function.Surjective f
+**Definition.** A *bijection* is both injective and surjective: `Function.Bijective f` means
+`Function.Injective f ∧ Function.Surjective f`.
 -/
 
 /-- The function $x \mapsto 3 - x$ on $\mathbb{Z}$ is a bijection. -/
 theorem injections_bijective : Function.Bijective (fun x : ℤ ↦ 3 - x) := by
   hint "A bijection is two properties at once."
-  hint (hidden := true) "Split the goal into injective and surjective."
+  hint (hidden := true) "Split into injective and surjective."
   hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "Injective: proceed as in the first level of this world."
-    hint (hidden := true) "Take `a` and `b` with the same output, plug in, and solve."
+  · hint "Injective: proceed as in this world's first level."
+    hint (hidden := true) "Take equal outputs, plug in, and solve."
     hint (hidden := true) "Try `intro a b h`, `dsimp at h`, then `linarith`."
     intro a b h
     dsimp at h
@@ -70,6 +69,5 @@ theorem injections_bijective : Function.Bijective (fun x : ℤ ↦ 3 - x) := by
 /-!
 # Conclusion
 
-Bijections pair up the elements of the domain and codomain perfectly, which is why they're used
-to compare sizes of sets later on.
+A bijection pairs up domain and codomain exactly. That is how sizes of sets get compared.
 -/

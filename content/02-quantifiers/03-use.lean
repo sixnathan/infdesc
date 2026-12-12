@@ -42,13 +42,16 @@ disabled_tactics: tauto
 
 # Intro
 
-**Strategy (proving an existential statement).** To prove `∃ x, P x`, find a specific object
-`a` (the *witness*) and prove `P a`.
+**Strategy (proving an existential statement).** To prove $\exists x, P(x)$, find a specific
+object $b$, the *witness*, and prove $P(b)$.
 
-In Lean, `use a` proposes `a` as the witness and changes the goal to `P a`. If that remaining
-goal is obvious (for instance a hypothesis says exactly it), `use` closes it for you.
+```
+use b
+```
 
-Type `∃` as `\exists` or `\ex`.
+proposes `b` and changes the goal to `P b`. If that goal is obvious, `use` closes it too.
+
+Type `\exists` for ∃.
 -/
 
 variable (α : Type) (P Q : α → Prop)
@@ -59,7 +62,7 @@ theorem quantifiers_use (h : ∀ x, P x) (a : α) : ∃ x, P x ∨ Q x := by
   hint "Which object can you offer as the witness?"
   hint (hidden := true) "Try `use a`."
   use a
-  hint "Now prove `P a ∨ Q a` for the specific `a` you chose. Which side can you prove?"
+  hint "Which side of `P a ∨ Q a` can you prove?"
   hint (hidden := true) "`h` gives `P` for every object, so go left."
   hint (hidden := true) "Try `left`."
   left
@@ -70,6 +73,6 @@ theorem quantifiers_use (h : ∀ x, P x) (a : α) : ∃ x, P x ∨ Q x := by
 /-!
 # Conclusion
 
-Notice the hypothesis `a : α`. Without some object to offer, you could not prove an
-existential statement at all: the type `α` might be empty.
+The hypothesis `a : α` mattered. With no object to offer, no existential statement can be
+proved. The type `α` might be empty.
 -/

@@ -40,36 +40,35 @@ disabled_tactics: nlinarith positivity
 
 # Intro
 
-For non-negative reals `x` and `y`, the **geometric mean** $\sqrt{xy}$ never exceeds the
-**arithmetic mean** $\frac{x+y}{2}$. This is the two-term AM–GM inequality.
+**AM–GM.** For non-negative reals $x$ and $y$, the *geometric mean* $\sqrt{xy}$ never exceeds the
+*arithmetic mean* $\frac{x+y}{2}$.
 
-To stay away from square roots, write $x = u^2$ and $y = v^2$ with $u, v \ge 0$, so that
-$\sqrt{xy} = uv$. The claim becomes $uv \le \frac{u^2 + v^2}{2}$. In fact this holds for *all*
-real `u` and `v`, so the Lean statement does not even need $u, v \ge 0$; those conditions only
-matter for reading $uv$ as $\sqrt{xy}$.
+To avoid square roots, write $x = u^2$ and $y = v^2$. The claim $uv \le \frac{u^2 + v^2}{2}$
+then holds for all real $u, v$. `linarith` multiplies out polynomials in its hypotheses, and
+this fact from the Numbers world helps:
 
-Remember `sq_nonneg a : 0 ≤ a ^ 2` from the Numbers world. Also useful: `linarith` multiplies
-out the polynomial expressions in its hypotheses before combining them.
+```
+sq_nonneg a : 0 ≤ a ^ 2
+```
 -/
 
-/-- **AM–GM for two terms.** If $x = u^2$ and $y = v^2$, then $uv \le \frac{x + y}{2}$.
-For $u, v \ge 0$ this says $\sqrt{xy} \le \frac{x+y}{2}$. -/
+/-- **AM–GM for two terms.** If $x = u^2$ and $y = v^2$, then $uv \le \frac{x + y}{2}$, which for
+$u, v \ge 0$ says $\sqrt{xy} \le \frac{x+y}{2}$. -/
 theorem inequalities_am_gm (x y u v : ℝ) (hx : x = u ^ 2) (hy : y = v ^ 2) :
     u * v ≤ (x + y) / 2 := by
   hint "Get rid of `x` and `y`."
-  hint (hidden := true) "Replace them by the squares: `rw [{hx}, {hy}]`."
+  hint (hidden := true) "Try `rw [{hx}, {hy}]`."
   rw [hx, hy]
-  hint "Squares are never negative. Which square, expanded, involves `u * v`, `u ^ 2` and `v ^ 2`?"
+  hint "Which square, expanded, involves `u * v`, `u ^ 2` and `v ^ 2`?"
   hint (hidden := true) "The key fact is `0 ≤ (u - v) ^ 2 = u ^ 2 - 2 * u * v + v ^ 2`."
   hint (hidden := true) "Try `have h := sq_nonneg (u - v)`."
   have h := sq_nonneg (u - v)
   hint "Rearrange."
-  hint (hidden := true) "`linarith` expands `(u - v) ^ 2` and finishes."
+  hint (hidden := true) "`linarith` expands `(u - v) ^ 2`. Try `linarith`."
   linarith
 
 /-!
 # Conclusion
 
-Equality holds exactly when $(u - v)^2 = 0$, that is when $x = y$. The inequality of means
-generalises to $n$ terms, and is a favourite tool in competition mathematics.
+Equality holds exactly when $(u - v)^2 = 0$, that is, when $x = y$.
 -/

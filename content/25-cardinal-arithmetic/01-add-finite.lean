@@ -41,39 +41,35 @@ new_theorems: Cardinal.add_def Cardinal.mk_fin
 
 # Intro
 
-The sum of two cardinals is the size of a disjoint union:
+The sum of two cardinals is the size of a disjoint union, and `Fin n` has `n` elements:
 
-    Cardinal.add_def α β : #α + #β = #(α ⊕ β)
+```
+Cardinal.add_def α β : #α + #β = #(α ⊕ β)
+Cardinal.mk_fin n : #(Fin n) = n
+```
 
-For finite sets this is the addition principle. The cardinality of `Fin n` is the natural number
-`n`, viewed as a cardinal:
+`norm_cast` moves an equation between casts, such as `(↑4 : Cardinal) = ↑1 + ↑3`, back into `ℕ`
+and closes it there if it can.
 
-    Cardinal.mk_fin n : #(Fin n) = n
-
-Show `|[2] ⊔ [3]| = 5`.
-
-The tactic `norm_cast` moves an equation between casts of natural numbers, such as
-`(↑4 : Cardinal) = ↑1 + ↑3`, back into `ℕ`, and closes it there if it can.
+Type `\oplus` for ⊕.
 -/
 
 open Cardinal
 
 /-- $|[2] \sqcup [3]| = 5$. -/
 theorem cardinal_arithmetic_add_finite : #(Fin 2 ⊕ Fin 3) = 5 := by
-  hint "You know how to compute the size of each part. Turn the disjoint union into a sum of
-    cardinals."
+  hint "Turn the disjoint union into a sum of cardinals."
   hint (hidden := true) "Use `Cardinal.add_def` backwards."
-  hint (hidden := true) "`rw [← Cardinal.add_def]`"
+  hint (hidden := true) "Try `rw [← Cardinal.add_def]`."
   rw [← Cardinal.add_def]
   hint "Now compute `#(Fin 2)` and `#(Fin 3)`."
-  hint (hidden := true) "`rw [Cardinal.mk_fin, Cardinal.mk_fin]`"
+  hint (hidden := true) "Try `rw [Cardinal.mk_fin, Cardinal.mk_fin]`."
   rw [Cardinal.mk_fin, Cardinal.mk_fin]
-  hint (hidden := true) "The goal is `↑2 + ↑3 = 5` among cardinals; `norm_cast` reduces it to
-    `2 + 3 = 5` in `ℕ` and closes it."
+  hint (hidden := true) "Move `↑2 + ↑3 = 5` into `ℕ`. Try `norm_cast`."
   norm_cast
 
 /-!
 # Conclusion
 
-Natural numbers sit inside the cardinals, and cardinal addition extends ordinary addition.
+The natural numbers sit inside the cardinals, and cardinal addition extends theirs.
 -/

@@ -41,25 +41,25 @@ disabled_tactics: simp
 
 # Intro
 
-Antisymmetry is how one proves two elements of a partial order equal: show each is below the
-other.
+To prove two elements equal, show each is below the other:
 
-    LE.le.antisymm : a ≤ b → b ≤ a → a = b
+```
+LE.le.antisymm : a ≤ b → b ≤ a → a = b
+```
 
-The odd-looking name allows *dot notation*: if `h1 : a ≤ b` and `h2 : b ≤ a`, then
-`h1.antisymm h2 : a = b`. Mathlib also has the same lemma under the name `le_antisymm`.
+The name allows *dot notation*: `h1.antisymm h2 : a = b`.
 
-If $a \le b \le c \le a$, the three elements must all be equal. Show that $a = b$.
+> Mathlib also calls it `le_antisymm`.
 -/
 
 /-- In a partial order, if $a \le b \le c \le a$ then $a = b$. -/
 theorem orders_antisymmetry {α : Type} [PartialOrder α] (a b c : α) (h1 : a ≤ b) (h2 : b ≤ c)
     (h3 : c ≤ a) : a = b := by
   hint "How do you prove two elements of a partial order equal?"
-  hint (hidden := true) "Use antisymmetry: `apply LE.le.antisymm` leaves two inequalities to prove."
+  hint (hidden := true) "Try `apply LE.le.antisymm`."
   apply LE.le.antisymm
   · hint "This one is a hypothesis."
-    hint (hidden := true) "`exact {h1}`"
+    hint (hidden := true) "Try `exact {h1}`."
     exact h1
   · hint "Go the long way round, via `c`."
     hint (hidden := true) "Try `exact le_trans {h2} {h3}`."
@@ -68,5 +68,5 @@ theorem orders_antisymmetry {α : Type} [PartialOrder α] (a b c : α) (h1 : a �
 /-!
 # Conclusion
 
-Antisymmetry is the order-theoretic version of proving two sets equal by double containment.
+Antisymmetry is the order version of proving two sets equal by double containment.
 -/

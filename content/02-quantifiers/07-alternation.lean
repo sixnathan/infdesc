@@ -40,12 +40,10 @@ disabled_tactics: tauto
 
 # Intro
 
-A predicate can have more than one variable: `R x y` might say "`x` loves `y`", or
-"`x ≤ y`".
+A predicate can take two variables: `R x y` might say "`x` loves `y`" or "`x ≤ y`".
 
-As you saw last level, the order of `∀` and `∃` matters. One direction of swapping is always
-valid, though: if there is one `x` that is related to every `y`, then every `y` is related to
-some `x`.
+Swapping `∀` and `∃` is not valid in general, but one direction is. If one `x` is related to
+every `y`, then every `y` is related to some `x`.
 -/
 
 variable (α β : Type) (R : α → β → Prop)
@@ -71,7 +69,6 @@ theorem quantifiers_alternation (h : ∃ x, ∀ y, R x y) : ∀ y, ∃ x, R x y 
 /-!
 # Conclusion
 
-Would it work to `intro y` first and only then take `h` apart? Yes, here it would, because the
-`x` from `h` does not depend on `y`. The converse statement, from `∀ y, ∃ x, R x y` to
-`∃ x, ∀ y, R x y`, is false in general: each `y` may need a different `x`.
+Taking `h` apart after `intro y` works too, since its `x` does not depend on `y`. The converse
+fails: each `y` may need a different `x`.
 -/

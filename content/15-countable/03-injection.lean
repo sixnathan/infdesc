@@ -40,22 +40,21 @@ new_theorems: Function.Injective.countable
 
 # Intro
 
-If `β` is countable and `f : α → β` is injective, then `α` is countable too: label `a` by the
-label of `f a`. Distinct `a`s have distinct images, so they get distinct labels.
+If `f : α → β` is injective and `β` is countable, then so is `α`: label `a` by the label of
+`f a`.
 
-Mathlib's version is
+```
+Function.Injective.countable [Countable β] (hf : Function.Injective f) : Countable α
+```
 
-    Function.Injective.countable [Countable β] (hf : Function.Injective f) : Countable α
-
-The square brackets mean Lean finds the proof that `β` is countable by itself. Because the name
-starts with `Function.Injective`, you can also write `hf.countable` when `hf` is an injectivity
-proof.
+The square brackets mean Lean finds the proof that `β` is countable itself. Since the name starts
+with `Function.Injective`, `hf.countable` works too.
 -/
 
 /-- If $f : \alpha \to \beta$ is injective and $\beta$ is countable, then $\alpha$ is countable. -/
 theorem countable_injection {α β : Type} [Countable β] (f : α → β) (hf : Function.Injective f) :
     Countable α := by
-  hint "Is there a theorem in your inventory that matches this goal exactly?"
+  hint "Which theorem in your inventory matches this goal exactly?"
   hint (hidden := true) "`Function.Injective.countable` applies to `hf`."
   hint (hidden := true) "Try `exact hf.countable`."
   exact hf.countable
@@ -63,5 +62,5 @@ theorem countable_injection {α β : Type} [Countable β] (f : α → β) (hf : 
 /-!
 # Conclusion
 
-In particular, any subset of a countable set is countable: the inclusion map is injective.
+In particular, a subset of a countable set is countable: the inclusion map is injective.
 -/

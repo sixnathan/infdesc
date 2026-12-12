@@ -1,8 +1,13 @@
-`s.card` is the number of elements of the finite set `s`, written `|s|` on paper.
+The number of elements of a finite set `s`, written `|s|` on paper.
 
-## Example
+## Usage
 
-`({2, 3, 5, 7} : Finset ℕ).card = 4`, and `(Finset.range n).card = n`.
+```
+s.card
+({2, 3, 5, 7} : Finset ℕ).card = 4   -- rfl or decide
+(Finset.range n).card = n            -- Finset.card_range
+```
 
-For an explicitly listed set, `rfl` or `decide` can compute the size. For sets involving
-variables, use theorems such as `Finset.card_union_le` or `Finset.card_le_card`.
+## Notes
+
+- For sets with variables, use theorems such as `Finset.card_union_le` or `Finset.card_le_card`.

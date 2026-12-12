@@ -1,9 +1,12 @@
-Split into one goal for each value a bounded natural number (or integer) can take.
+Splits into one goal for each value a bounded natural number or integer can take.
 
-**Usage.** With `h₁ : 2 ≤ n` and `h₂ : n < 5` in context, `interval_cases n` produces three
-goals, with `n` replaced by `2`, `3` and `4`.
+## Usage
+```
+interval_cases n             -- with h₁ : 2 ≤ n, h₂ : n < 5: goals for n = 2, 3, 4
+interval_cases n <;> omega   -- close every case the same way
+```
 
-It finds the bounds among the hypotheses (for `ℕ` the lower bound `0` is automatic). If it
-can't, add them with `have`.
-
-**Tip.** Combine with `<;>` to close every case the same way: `interval_cases n <;> omega`.
+## Notes
+- The bounds come from hypotheses. In `ℕ`, `0 ≤ n` is automatic.
+- If a bound is missing, add it with `have`.
+- `t1 <;> t2` runs `t2` on every goal `t1` produces.

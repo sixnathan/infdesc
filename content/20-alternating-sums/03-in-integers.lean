@@ -39,10 +39,10 @@ title: Subtracting in ℤ
 
 # Intro
 
-The textbook form of inclusion–exclusion uses subtraction:
+**Careful.** The textbook form subtracts:
 $$|A \cup B| = |A| + |B| - |A \cap B|.$$
-In `ℕ` subtraction is truncated, so the honest place to state this is `ℤ`. The sizes are natural
-numbers, so Lean inserts casts `↑` to view them as integers.
+Subtraction in `ℕ` is truncated, so this belongs in `ℤ`. Lean inserts casts `↑` to view the
+sizes as integers.
 -/
 
 /-- $|A \cup B| = |A| + |B| - |A \cap B|$, as integers. -/
@@ -52,8 +52,7 @@ theorem alternating_sums_in_integers (A B : Finset ℕ) :
   hint (hidden := true) "Try `have h := Finset.card_union_add_card_inter A B`."
   have h := Finset.card_union_add_card_inter A B
   hint "Now restate `{h}` as an equation in `ℤ`."
-  hint (hidden := true) "Write the integer statement in a `have` and prove it with
-  `exact_mod_cast {h}`, which moves casts around until `{h}` fits."
+  hint (hidden := true) "State it with `have`; prove it with `exact_mod_cast {h}`."
   hint (hidden := true) "Try
   `have h' : ((A ∪ B).card : ℤ) + (A ∩ B).card = A.card + B.card := by exact_mod_cast {h}`."
   have h' : ((A ∪ B).card : ℤ) + (A ∩ B).card = A.card + B.card := by exact_mod_cast h
@@ -64,6 +63,6 @@ theorem alternating_sums_in_integers (A B : Finset ℕ) :
 /-!
 # Conclusion
 
-The pattern *prove it in `ℕ`, transfer it to `ℤ` with a cast tactic, then do algebra* comes up
+Prove it in `ℕ`, move it to `ℤ` with a cast tactic, then do algebra. The pattern returns
 whenever counting meets subtraction.
 -/

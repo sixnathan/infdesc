@@ -40,10 +40,7 @@ disabled_tactics: simp
 
 # Intro
 
-Let's compute an actual image. Adding `1` to every non-negative integer gives exactly the
-integers that are at least `1`.
-
-If you see something like `(fun n ↦ n + 1) m` in the goal, `dsimp` plugs `m` in.
+If the goal shows `(fun n ↦ n + 1) m`, `dsimp` plugs `m` in.
 -/
 
 /-- $\{n + 1 \mid n \in \mathbb{Z},\ n \ge 0\} = \{n \in \mathbb{Z} \mid n \ge 1\}$. -/
@@ -51,43 +48,41 @@ theorem functions_image_concrete :
     (fun n : ℤ ↦ n + 1) '' {n | 0 ≤ n} = {n | 1 ≤ n} := by
   hint "How do you prove two sets are equal?"
   hint (hidden := true) "Compare elements, in both directions."
-  hint (hidden := true) "`ext n`, then `constructor`."
+  hint (hidden := true) "Try `ext n`, then `constructor`."
   ext n
   constructor
   · hint "What do you know about an element of an image?"
     hint (hidden := true) "Unpack it, substituting the equation away with `rfl`."
-    hint (hidden := true) "`rintro ⟨m, hm, rfl⟩`."
+    hint (hidden := true) "Try `rintro ⟨m, hm, rfl⟩`."
     rintro ⟨m, hm, rfl⟩
-    hint "Make the memberships and the function application plain, then it's an inequality."
-    hint (hidden := true) "Unfold the set-builder memberships with `Set.mem_ofPred_eq`, plug in
-      with `dsimp`, and finish with `linarith`."
-    hint (hidden := true) "`rw [Set.mem_ofPred_eq] at hm ⊢`, `dsimp`, `linarith`."
+    hint "Unfold the memberships and the `fun`. What remains?"
+    hint (hidden := true) "Unfold with `Set.mem_ofPred_eq` and `dsimp`, then `linarith`."
+    hint (hidden := true) "Try `rw [Set.mem_ofPred_eq] at hm ⊢`, `dsimp`, `linarith`."
     rw [Set.mem_ofPred_eq] at hm ⊢
     dsimp
     linarith
   · hint "Introduce the hypothesis and unfold its set-builder membership."
-    hint (hidden := true) "`intro hn` then `rw [Set.mem_ofPred_eq] at hn`."
+    hint (hidden := true) "Try `intro hn`, then `rw [Set.mem_ofPred_eq] at hn`."
     intro hn
     rw [Set.mem_ofPred_eq] at hn
     hint "The goal says `n` is an output. Of which input?"
     hint (hidden := true) "Which `m` does `fun n ↦ n + 1` send to `n`?"
-    hint (hidden := true) "`use n - 1`."
+    hint (hidden := true) "Try `use n - 1`."
     use n - 1
     hint "What is there to check?"
-    hint (hidden := true) "Two things: `n - 1 ∈ {n | 0 ≤ n}`, and that `n - 1 + 1 = n`. Split
-      with `constructor`."
+    hint (hidden := true) "Membership, and `n - 1 + 1 = n`. Try `constructor`."
     constructor
-    · hint "Unfold the membership. What's left is an inequality."
-      hint (hidden := true) "`rw [Set.mem_ofPred_eq]` then `linarith`."
+    · hint "Unfold the membership. What is left?"
+      hint (hidden := true) "Try `rw [Set.mem_ofPred_eq]`, then `linarith`."
       rw [Set.mem_ofPred_eq]
       linarith
     · hint "What kind of statement is this?"
-      hint (hidden := true) "`dsimp` if you like, then `ring`."
+      hint (hidden := true) "Try `ring`."
       ring
 
 /-!
 # Conclusion
 
-Computing an image means proving two containments: every output lands in the claimed set, and
-every element of the claimed set is an output.
+Computing an image takes two containments: every output lands in the set, and every element of
+the set is an output.
 -/

@@ -1,7 +1,14 @@
-`Countable α` says that the type `α` is countable: there is an injection `α → ℕ`.
+The type `α` is countable: there is an injection `α → ℕ`.
 
-Countable includes finite. A non-empty countable type can be listed as `a₀, a₁, a₂, …` (with
-possible repeats), i.e. there is a surjection `ℕ → α`.
+## Usage
 
-Lean knows many instances automatically: `ℕ`, `ℤ`, `ℚ`, products and sums of countable types,
-finite types. To prove it by hand, `rw [countable_iff_exists_injective]` and give an injection.
+```
+rw [countable_iff_exists_injective]   -- then give an injection
+```
+
+## Notes
+
+- Countable includes finite. A non-empty countable type can be listed: there is a surjection
+  `ℕ → α`.
+- Lean knows many instances itself: `ℕ`, `ℤ`, `ℚ`, finite types, and products and sums of
+  countable types.

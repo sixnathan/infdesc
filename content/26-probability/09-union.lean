@@ -43,10 +43,11 @@ disabled_tactics: field_simp
 
 For events that may overlap,
 $$\mathbb{P}[A \cup B] = \mathbb{P}[A] + \mathbb{P}[B] - \mathbb{P}[A \cap B].$$
+The book derives this from the axioms, and so can you. Intersections commute:
 
-The book derives it from the axioms, and so can you, without counting.
-
-* `Finset.inter_comm : s ∩ t = t ∩ s`
+```
+Finset.inter_comm : s ∩ t = t ∩ s
+```
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -122,32 +123,30 @@ lemma prob_split {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) :
 theorem probability_union {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) :
     prob (A ∪ B) = prob A + prob B - prob (A ∩ B) := by
   hint "Can you write `A ∪ B` as a union of two disjoint events?"
-  hint (hidden := true) "`A ∪ B` is the disjoint union of `A` and `B ∩ Aᶜ`. Prove the set equation
-  `A ∪ B = A ∪ (B ∩ Aᶜ)` first."
-  hint (hidden := true) "Try `have e : A ∪ B = A ∪ (B ∩ Aᶜ) := by` then `ext x`, `simp`, `tauto`."
+  hint (hidden := true) "First prove `A ∪ B = A ∪ (B ∩ Aᶜ)`."
+  hint (hidden := true) "Try `have e : A ∪ B = A ∪ (B ∩ Aᶜ) := by`, then `ext x`, `simp`, `tauto`."
   have e : A ∪ B = A ∪ (B ∩ Aᶜ) := by
     ext x
     simp
     tauto
   hint "Show that `A` and `B ∩ Aᶜ` are disjoint, as in the last level."
-  hint (hidden := true) "`have d : Disjoint A (B ∩ Aᶜ) := by`, then `rw [Finset.disjoint_left]`,
+  hint (hidden := true) "Try `have d : Disjoint A (B ∩ Aᶜ) := by`, then `rw [Finset.disjoint_left]`,
   `intro x hx hx'`, `simp at hx'`, `exact hx'.2 hx`."
   have d : Disjoint A (B ∩ Aᶜ) := by
     rw [Finset.disjoint_left]
     intro x hx hx'
     simp at hx'
     exact hx'.2 hx
-  hint "Now compute `prob (A ∪ B)` with `{e}` and additivity. How can you bring `prob B` in?"
-  hint (hidden := true) "Rewrite with `{e}` and additivity, split `prob B` with `prob_split B A`,
-  and match up `B ∩ A` with `A ∩ B`."
+  hint "Use `{e}` and additivity. How can `prob B` enter?"
+  hint (hidden := true) "Split `prob B` with `prob_split B A`, then flip `B ∩ A`."
   hint (hidden := true) "Try `rw [{e}, prob_union_of_disjoint _ _ {d}, prob_split B A,
-  Finset.inter_comm B A]` and then `ring`."
+  Finset.inter_comm B A]`, then `ring`."
   rw [e, prob_union_of_disjoint _ _ d, prob_split B A, Finset.inter_comm B A]
   ring
 
 /-!
 # Conclusion
 
-Compare this with the counting version in the alternating-sums world: there we counted, here
-we only used the axioms of probability.
+The alternating-sums world proved the counting version by counting. This proof used only the
+axioms.
 -/

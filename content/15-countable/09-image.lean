@@ -40,27 +40,29 @@ new_theorems: Set.Countable.image
 
 # Intro
 
-The image of a countable set under any function is countable: if `s` is listed as
-`a₀, a₁, a₂, …`, then `f '' s` is listed (perhaps with repeats) as `f a₀, f a₁, f a₂, …`.
+If `s` is listed as `a₀, a₁, a₂, …`, then `f '' s` is listed, perhaps with repeats, as
+`f a₀, f a₁, f a₂, …`.
 
-    Set.Countable.image (hs : s.Countable) (f : α → β) : (f '' s).Countable
+```
+Set.Countable.image (hs : s.Countable) (f : α → β) : (f '' s).Countable
+```
 -/
 
 /-- If $s$ and $t$ are countable, so is $f[s] \cup t$. -/
 theorem countable_image {α β : Type} (f : α → β) (s : Set α) (t : Set β) (hs : s.Countable)
     (ht : t.Countable) : (f '' s ∪ t).Countable := by
   hint "What shape is the goal? Which closure property produces that shape?"
-  hint (hidden := true) "The goal is a union: reduce it to two goals with `Set.Countable.union`."
+  hint (hidden := true) "It's a union. Split it with `Set.Countable.union`."
   hint (hidden := true) "Try `apply Set.Countable.union`."
   apply Set.Countable.union
   · hint "This is the image of a countable set."
     hint (hidden := true) "Try `exact Set.Countable.image hs f`."
     exact Set.Countable.image hs f
-  · hint (hidden := true) "This is `ht`."
+  · hint (hidden := true) "Try `exact ht`."
     exact ht
 
 /-!
 # Conclusion
 
-Subsets, images and finite unions of countable sets are countable. Next, a set that is not.
+Subsets, images and finite unions of countable sets stay countable.
 -/

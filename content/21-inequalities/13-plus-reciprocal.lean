@@ -40,35 +40,33 @@ disabled_tactics: nlinarith
 
 # Intro
 
-Here is a classic: for every positive real `x`,
+A classic: for every positive real $x$,
 
 $$x + \frac{1}{x} \ge 2.$$
 -/
 
 /-- For $x > 0$: $x + \frac{1}{x} \ge 2$. -/
 theorem inequalities_plus_reciprocal (x : ℝ) (hx : 0 < x) : x + 1 / x ≥ 2 := by
-  hint "Look at the difference `x + 1 / x - 2`. Can you write it as a single fraction whose sign
-  is obvious?"
-  hint (hidden := true) "It equals `(x - 1) ^ 2 / x`, a square over a positive number. State that
-  identity with `have`."
-  hint (hidden := true) "Write `have h : x + 1 / x - 2 = (x - 1) ^ 2 / x := by` followed by a
-  proof on the next lines."
+  hint "Can `x + 1 / x - 2` be written as one fraction with an obvious sign?"
+  hint (hidden := true) "It equals `(x - 1) ^ 2 / x`. State that with `have`."
+  hint (hidden := true) "Try `have h : x + 1 / x - 2 = (x - 1) ^ 2 / x := by`, with
+  the proof on the next lines."
   have h : x + 1 / x - 2 = (x - 1) ^ 2 / x := by
     hint "Clear the denominators, then it is algebra."
-    hint (hidden := true) "`field_simp`, then `ring`. (`field_simp` knows `x ≠ 0` from `{hx}`.)"
+    hint (hidden := true) "`field_simp` knows `x ≠ 0` from `{hx}`. Try `field_simp`, then `ring`."
     field_simp
     ring
-  hint "Why is the right-hand side of `{h}` non-negative?"
-  hint (hidden := true) "It is a square over a positive number, which `positivity` handles."
+  hint "Why is the right side of `{h}` non-negative?"
+  hint (hidden := true) "A square over a positive number: `positivity` handles that."
   hint (hidden := true) "Try `have h2 : 0 ≤ (x - 1) ^ 2 / x := by positivity`."
   have h2 : 0 ≤ (x - 1) ^ 2 / x := by positivity
   hint "Combine the two facts."
-  hint (hidden := true) "`linarith` combines `{h}` and `{h2}`."
+  hint (hidden := true) "`linarith` combines `{h}` and `{h2}`. Try `linarith`."
   linarith
 
 /-!
 # Conclusion
 
-This is AM–GM again in disguise: the geometric mean of `x` and `1/x` is `1`, so their
-arithmetic mean is at least `1`.
+AM–GM again in disguise: the geometric mean of $x$ and $\frac{1}{x}$ is $1$, so their arithmetic
+mean is at least $1$.
 -/

@@ -40,12 +40,9 @@ new_theorems: Finset.sum_le_sum
 
 # Intro
 
-If each term of one series is at most the corresponding term of another, the same goes for the
-partial sums: $a_k \le b_k$ for all $k$ implies $\sum_{k<n} a_k \le \sum_{k<n} b_k$.
+If $a_k \le b_k$ term by term, the same holds for the partial sums.
 
-* `Finset.sum_le_sum : (∀ i ∈ s, f i ≤ g i) → ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`
-
-Applied to a goal `∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`, it leaves the goal `∀ i ∈ s, f i ≤ g i`.
+`Finset.sum_le_sum` says so: it reduces `∑ i ∈ s, f i ≤ ∑ i ∈ s, g i` to `∀ i ∈ s, f i ≤ g i`.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -56,15 +53,15 @@ def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a 
 /-- If $a_k \le b_k$ for all $k$, then $\sum_{k<n} a_k \le \sum_{k<n} b_k$. -/
 theorem series_compare (a b : ℕ → ℝ) (h : ∀ k, a k ≤ b k) (n : ℕ) :
     partialSum a n ≤ partialSum b n := by
-  hint "Once the sums are visible, which lemma compares two sums term by term?"
-  hint (hidden := true) "`unfold partialSum`, then `apply Finset.sum_le_sum`."
+  hint "Once the sums are visible, which lemma compares them term by term?"
+  hint (hidden := true) "Try `unfold partialSum`, then `apply Finset.sum_le_sum`."
   unfold partialSum
   apply Finset.sum_le_sum
   hint "The goal is a *for all* statement."
-  hint (hidden := true) "Introduce the index and the (unused) membership proof: `intro k hk`."
+  hint (hidden := true) "`hk` goes unused. Try `intro k hk`."
   intro k hk
   hint "This is an instance of `{h}`."
-  hint (hidden := true) "`exact {h} k`"
+  hint (hidden := true) "Try `exact {h} k`."
   exact h k
 
 /-!

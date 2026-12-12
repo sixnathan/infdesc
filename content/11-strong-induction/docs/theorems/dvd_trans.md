@@ -1,1 +1,6 @@
-`dvd_trans : a ∣ b → b ∣ c → a ∣ c`: divisibility is transitive.
+Divisibility is transitive.
+
+## Usage
+```
+dvd_trans : a ∣ b → b ∣ c → a ∣ c
+```

@@ -41,22 +41,18 @@ new_definitions: sumBelow
 
 # Intro
 
-The classic first induction proof: $0 + 1 + 2 + \dots + n = \frac{n(n+1)}{2}$. Division is
-awkward in `ℕ`, so we prove it doubled:
+Division is awkward in `ℕ`, so the classic $0 + 1 + \dots + n = \frac{n(n+1)}{2}$ is proved
+doubled.
 
-$$2 \sum_{i=0}^{n} i = n(n+1).$$
+**Definition.** A sum is defined by recursion, like `plus` in the Peano world:
 
-A sum like $f(0) + f(1) + \dots + f(n-1)$ is defined by recursion, just like `plus`
-in the Peano world. Here it is `sumBelow f n`:
+```
+sumBelow f 0       = 0
+sumBelow f (n + 1) = sumBelow f n + f n
+```
 
-    sumBelow f 0       = 0
-    sumBelow f (n + 1) = sumBelow f n + f n
-
-So $\sum_{i=0}^{n} i$ is `sumBelow (fun i => i) (n + 1)`, where `fun i => i` is the function
-$i \mapsto i$. The second equation is `sumBelow_succ`: a sum with one more term is the old
-sum plus the last term.
-
-Also new: the distributive law `mul_add a b c : a * (b + c) = a * b + a * c`.
+The second equation is `sumBelow_succ`. `fun i => i` is the function $i \mapsto i$. Also new:
+`mul_add a b c : a * (b + c) = a * b + a * c`.
 -/
 
 /-- `sumBelow f n` is `f 0 + f 1 + ⋯ + f (n - 1)`, defined by recursion on `n`. -/
@@ -80,13 +76,12 @@ theorem induction_sum_first_n (n : ℕ) : 2 * sumBelow (fun i => i) (n + 1) = n 
     hint (hidden := true) "Lean can evaluate this small sum. Try `rfl`."
     rfl
   | succ k ih =>
-    hint "How does the sum in the goal relate to the sum in `ih`?"
-    hint (hidden := true) "It has one more term. Peel the last term off with `sumBelow_succ`."
+    hint "How does this sum relate to the one in `ih`?"
+    hint (hidden := true) "It has one more term. Peel it off with `sumBelow_succ`."
     hint (hidden := true) "Try `rw [sumBelow_succ]`."
     rw [sumBelow_succ]
     hint "Can you make the left side of `ih` appear in the goal?"
-    hint (hidden := true) "The goal is `2 * (sumBelow (fun i => i) (k + 1) + (k + 1)) = …`.
-      Distribute with `mul_add`, and then the left part is exactly the left side of `ih`."
+    hint (hidden := true) "Distribute with `mul_add`, and the left side of `ih` appears."
     hint (hidden := true) "Try `rw [mul_add, ih]`."
     rw [mul_add, ih]
     hint "Only algebra is left."
@@ -96,7 +91,5 @@ theorem induction_sum_first_n (n : ℕ) : 2 * sumBelow (fun i => i) (n + 1) = n 
 /-!
 # Conclusion
 
-Informally: "Suppose $2\sum_{i=0}^{k} i = k(k+1)$. Then
-$2\sum_{i=0}^{k+1} i = k(k+1) + 2(k+1) = (k+1)(k+2)$." The Lean proof follows the same
-steps: peel off the last term, use the hypothesis, simplify.
+On paper: $2\sum_{i=0}^{k+1} i = k(k+1) + 2(k+1) = (k+1)(k+2)$. The Lean proof takes the same steps.
 -/

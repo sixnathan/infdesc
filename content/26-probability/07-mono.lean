@@ -41,10 +41,13 @@ disabled_tactics: simp norm_num field_simp
 
 # Intro
 
-If $A \subseteq B$ (whenever $A$ happens, so does $B$), then $\mathbb{P}[A] \le \mathbb{P}[B]$.
+If $A \subseteq B$, then whenever $A$ happens so does $B$, and $\mathbb{P}[A] \le \mathbb{P}[B]$.
+The denominators agree, so compare numerators:
 
-* `div_le_div_of_nonneg_right : a ≤ b → 0 ≤ c → a / c ≤ b / c`;
-* `Finset.card_le_card : A ⊆ B → A.card ≤ B.card`.
+```
+div_le_div_of_nonneg_right : a ≤ b → 0 ≤ c → a / c ≤ b / c
+Finset.card_le_card : A ⊆ B → A.card ≤ B.card
+```
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -97,20 +100,20 @@ lemma prob_compl {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] (A : Fi
 
 /-- If $A \subseteq B$ then $\mathbb{P}[A] \le \mathbb{P}[B]$. -/
 theorem probability_mono {Ω : Type} [Fintype Ω] {A B : Finset Ω} (h : A ⊆ B) : prob A ≤ prob B := by
-  hint "Both probabilities are fractions with the same denominator. How do you compare them?"
-  hint (hidden := true) "Unfold `prob`, then `apply div_le_div_of_nonneg_right`."
+  hint "Same denominator on both sides. How do you compare the fractions?"
+  hint (hidden := true) "Try `unfold prob`, then `apply div_le_div_of_nonneg_right`."
   unfold prob
   apply div_le_div_of_nonneg_right
   · hint "Compare the numerators: a subset has no more elements."
     hint (hidden := true) "Try `exact_mod_cast Finset.card_le_card {h}`."
     exact_mod_cast Finset.card_le_card h
   · hint "The denominator is a cast of a natural number."
-    hint (hidden := true) "`positivity`"
+    hint (hidden := true) "Try `positivity`."
     positivity
 
 /-!
 # Conclusion
 
-Combined with `prob_le_one` and `prob_nonneg`, this pins every probability between those of
-$\varnothing$ and $\Omega$.
+Monotonicity alone gives $\mathbb{P}[\varnothing] \le \mathbb{P}[A] \le \mathbb{P}[\Omega]$,
+the bounds of the earlier levels.
 -/

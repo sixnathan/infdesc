@@ -40,26 +40,20 @@ new_definitions: Finset Finset.card
 
 # Intro
 
-A `Finset α` is a finite set of elements of `α`. You can write one down by listing its elements
-between braces, just as on paper: `({2, 3, 5, 7} : Finset ℕ)`.
-
-Its size, the number of distinct elements, is written `s.card` (read "the cardinality of `s`").
-On paper this is `|s|`.
+**Definition.** A `Finset α` is a finite set of elements of `α`, written by listing them:
+`({2, 3, 5, 7} : Finset ℕ)`. Its size, `|s|` on paper, is `s.card`.
 -/
 
 /-- The set $\{2, 3, 5, 7\}$ has exactly $4$ elements. -/
 theorem finite_sets_card_explicit : ({2, 3, 5, 7} : Finset ℕ).card = 4 := by
-  hint "The set is written out explicitly. Lean can count its elements by itself."
-  hint (hidden := true) "`rfl` (\"this holds by computation\") or `decide` will do it."
+  hint "The set is listed explicitly. Lean can count it itself."
+  hint (hidden := true) "Counting is computation: `rfl` or `decide`."
   hint (hidden := true) "Try `rfl`."
   rfl
 
 /-!
 # Conclusion
 
-Counting by computation only works for sets written out explicitly. For sets like
-`Finset.range n` (the numbers below a variable `n`) or for abstract sets you need theorems, which is
-what the rest of this world is about.
-
-Try `({1, 1, 2} : Finset ℕ).card` in your head: repeats do not count, so it is `2`.
+Computation only counts sets written out explicitly. Repeats don't count:
+`({1, 1, 2} : Finset ℕ).card = 2`.
 -/

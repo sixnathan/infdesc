@@ -1,6 +1,13 @@
-`ℵ₀` (`Cardinal.aleph0`, read "aleph-null") is the cardinality of `ℕ`, the smallest infinite cardinal.
+`ℵ₀` (`Cardinal.aleph0`, “aleph-null”) is the cardinality of `ℕ`, the smallest infinite cardinal.
 
-Type it as `\aleph0`, or write `ℵ₀` directly after `open Cardinal`. A set is countably infinite
-exactly when its cardinality is `ℵ₀`.
+## Usage
+```
+ℵ₀             -- after open Cardinal
+#ℕ = ℵ₀        -- Cardinal.mk_nat
+ℵ₀ + ℵ₀ = ℵ₀   -- also ℵ₀ * ℵ₀ = ℵ₀ and ↑n + ℵ₀ = ℵ₀
+```
+Type `\aleph0` for ℵ₀.
 
-Facts: `#ℕ = ℵ₀`, `ℵ₀ + ℵ₀ = ℵ₀`, `ℵ₀ * ℵ₀ = ℵ₀`, `n + ℵ₀ = ℵ₀`, and `ℵ₀ < 2 ^ ℵ₀`.
+## Notes
+- A set is countably infinite exactly when its cardinality is `ℵ₀`.
+- `ℵ₀ < 2 ^ ℵ₀`.

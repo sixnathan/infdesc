@@ -1,23 +1,16 @@
-Split a goal into cases according to how a value was built, e.g. a natural number is `0` or `m + 1`.
+Splits into cases by how a value was built: a natural number is `0` or `m + 1`.
 
-**Usage.** For a natural number `n`:
+## Usage
+```
+cases n with
+| zero => ...      -- n is 0
+| succ m => ...    -- n is m + 1
+cases h with       -- h : P ∨ Q
+| inl hp => ...
+| inr hq => ...
+```
 
-    cases n with
-    | zero => ...      -- here n has been replaced by 0
-    | succ m => ...    -- here n has been replaced by m + 1
-
-Each branch is an ordinary tactic proof. Without the `with` part, `cases n` makes two goals and
-picks names for you.
-
-**Other types.** `cases` works on anything built from a list of alternatives. On a hypothesis
-`h : P ∨ Q` it gives a case with `h : P` and a case with `h : Q`:
-
-    cases h with
-    | inl hp => ...
-    | inr hq => ...
-
-**Compare.** `rcases` does the same job with pattern syntax, `rcases n with _ | m`, and can take
-apart nested structure in one go. Use whichever reads better.
-
-**Common mistake.** `cases` gives you no induction hypothesis. If the `succ` case needs the
-statement for `m`, use `induction` instead.
+## Notes
+- Without `with`, `cases n` picks the names for you.
+- `rcases n with _ | m` does the same with a pattern.
+- `cases` gives no induction hypothesis. If the `succ` case needs the statement for `m`, use `induction`.

@@ -105,8 +105,8 @@ lemma MyList.append_nil {α : Type} (xs : MyList α) : xs.append MyList.nil = xs
 /-- `append` is associative. -/
 theorem inductive_sets_append_assoc {α : Type} (xs ys zs : MyList α) :
     (xs.append ys).append zs = xs.append (ys.append zs) := by
-  hint "Which list should you induct on? Look at which argument the functions recurse on."
-  hint (hidden := true) "Induct on `xs`."
+  hint "Which list should you induct on? Where do the functions recurse?"
+  hint (hidden := true) "Try `induction xs with`."
   induction xs with
   | nil => rfl
   | cons x xs ih =>

@@ -39,8 +39,8 @@ title: "Boss: a close call"
 
 # Intro
 
-Consider the relation "`a` is at most one more than `b`" on `ℤ`: `a ≤ b + 1`. Which
-properties does it have? Prove that it is reflexive, but neither symmetric nor transitive.
+“`a` is at most one more than `b`”: `a ≤ b + 1` on `ℤ`. Three facts to prove, one per
+property.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -69,36 +69,31 @@ theorem relations_boss :
   · hint "Reflexive: unfold the definition."
     hint (hidden := true) "Try `intro a`."
     intro a
-    hint "The goal `a ≤ a + 1` is a linear inequality."
+    hint "A linear inequality is left."
     hint (hidden := true) "Try `linarith`."
     linarith
   hint "Two parts left."
-  hint (hidden := true) "Try `constructor` again."
+  hint (hidden := true) "Try `constructor`."
   constructor
   · hint "Not symmetric: you need a counterexample."
     hint (hidden := true) "Try `intro h`."
     intro h
-    hint "Find `a` and `b` with `a ≤ b + 1` but not `b ≤ a + 1`."
-    hint (hidden := true) "For instance `a = 0`, `b = 5`."
-    hint (hidden := true) "Try `have h1 : (5 : ℤ) ≤ 0 + 1 := h 0 5 (by norm_num)` and then
-      `norm_num at h1`."
+    hint "Find `a`, `b` with `a ≤ b + 1` but not `b ≤ a + 1`."
+    hint (hidden := true) "For instance `a = 0` and `b = 5`."
+    hint (hidden := true) "Try `have h1 : (5 : ℤ) ≤ 0 + 1 := h 0 5 (by norm_num)`, then `norm_num at h1`."
     have h1 : (5 : ℤ) ≤ 0 + 1 := h 0 5 (by norm_num)
     norm_num at h1
   · hint "Not transitive: small steps add up."
     hint (hidden := true) "Try `intro h`."
     intro h
-    hint "Find `a`, `b`, `c` with `a ≤ b + 1` and `b ≤ c + 1` but not `a ≤ c + 1`."
-    hint (hidden := true) "Step down by one twice: `2 ≤ 1 + 1` and `1 ≤ 0 + 1`, but not
-      `2 ≤ 0 + 1`."
-    hint (hidden := true) "Try `have h1 : (2 : ℤ) ≤ 0 + 1 := h 2 1 0 (by norm_num) (by norm_num)`
-      and then `norm_num at h1`."
+    hint "Find `a`, `b`, `c` with `a ≤ b + 1`, `b ≤ c + 1`, not `a ≤ c + 1`."
+    hint (hidden := true) "Step down by one twice: `2`, `1`, `0`."
+    hint (hidden := true) "Try `have h1 : (2 : ℤ) ≤ 0 + 1 := h 2 1 0 (by norm_num) (by norm_num)`, then `norm_num at h1`."
     have h1 : (2 : ℤ) ≤ 0 + 1 := h 2 1 0 (by norm_num) (by norm_num)
     norm_num at h1
 
 /-!
 # Conclusion
 
-Being "close" is a typical non-transitive relation: small differences add up. Next, the
-relations that have all three good properties, reflexive, symmetric and transitive: the
-**equivalence relations**.
+Closeness is the typical non-transitive relation: small differences add up.
 -/

@@ -39,8 +39,7 @@ title: Overlapping classes coincide
 
 # Intro
 
-Two equivalence classes are either **equal** or **disjoint**. Put differently: if they
-share an element `x`, they are equal.
+Equivalence classes never partly overlap: two classes are either equal or disjoint.
 -/
 
 /-- The equivalence class of `a`: all elements related to `a`. -/
@@ -61,19 +60,18 @@ theorem eqrel_classes_overlap {X : Type*} (R : X → X → Prop) (hR : Equivalen
   hint "Unpack the common element."
   hint (hidden := true) "Try `obtain ⟨x, hxa, hxb⟩ := h`."
   obtain ⟨x, hxa, hxb⟩ := h
-  hint "Which result turns equality of classes into a statement about `a` and `b`?"
+  hint "Which result reduces equal classes to `R a b`?"
   hint (hidden := true) "By `cls_eq_of_rel`, it's enough to show `R a b`."
   hint (hidden := true) "Try `apply cls_eq_of_rel R hR`."
   apply cls_eq_of_rel R hR
-  hint "`hxa : R x a`, `hxb : R x b`. How do you get from `a` to `b`?"
-  hint (hidden := true) "Go from `a` back to `x` (symmetry), then on to `b` (transitivity)."
+  hint "How do you get from `a` to `b` by way of `x`?"
+  hint (hidden := true) "Symmetry takes `a` to `x`, transitivity on to `b`."
   hint (hidden := true) "Try `exact hR.trans (hR.symm hxa) hxb`."
   exact hR.trans (hR.symm hxa) hxb
 
 /-!
 # Conclusion
 
-Every element lies in a class (its own), and different classes don't overlap. So the
-classes form a **partition** of the set: a way of cutting it into nonempty, non-overlapping
-pieces.
+Every element lies in its own class, and different classes don't overlap. So the classes form a
+*partition*: nonempty pieces that cover the set without overlapping.
 -/

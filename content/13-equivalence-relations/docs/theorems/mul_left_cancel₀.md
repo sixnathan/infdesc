@@ -1,3 +1,8 @@
-`mul_left_cancel₀ : a ≠ 0 → a * b = a * c → b = c`: a nonzero factor can be cancelled.
+Cancels a nonzero factor on the left.
 
-`apply mul_left_cancel₀ ha` changes a goal `b = c` into `a * b = a * c`.
+## Usage
+
+```
+mul_left_cancel₀ : a ≠ 0 → a * b = a * c → b = c
+apply mul_left_cancel₀ ha   -- goal b = c becomes a * b = a * c
+```

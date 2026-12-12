@@ -43,9 +43,9 @@ new_theorems: Cardinal.mul_def
 
 The product of two cardinals is the size of a Cartesian product:
 
-    Cardinal.mul_def α β : #α * #β = #(α × β)
-
-Compute `|[2] × [3]|`.
+```
+Cardinal.mul_def α β : #α * #β = #(α × β)
+```
 -/
 
 open Cardinal
@@ -54,13 +54,6 @@ open Cardinal
 theorem cardinal_arithmetic_mul_finite : #(Fin 2 × Fin 3) = 6 := by
   hint "Have you computed something similar before?"
   hint (hidden := true) "Same plan as for the sum, with `Cardinal.mul_def`."
-  hint (hidden := true) "`rw [← Cardinal.mul_def, Cardinal.mk_fin, Cardinal.mk_fin]`, then
-    `norm_cast`."
+  hint (hidden := true) "Try `rw [← Cardinal.mul_def, Cardinal.mk_fin, Cardinal.mk_fin]`, then `norm_cast`."
   rw [← Cardinal.mul_def, Cardinal.mk_fin, Cardinal.mk_fin]
   norm_cast
-
-/-!
-# Conclusion
-
-Cardinal multiplication extends multiplication of natural numbers, just like addition.
--/

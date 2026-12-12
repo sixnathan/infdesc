@@ -41,24 +41,23 @@ disabled_tactics: omega decide norm_num linarith nlinarith positivity simp
 
 # Intro
 
-The fourth Peano axiom says the successor function is **injective**: different numbers have
-different successors. Put the other way, if two successors are equal then so are the numbers
-they came from. In Lean:
+The fourth Peano axiom: the successor function is *injective*. Equal successors come from
+equal numbers.
 
-    Nat.succ.inj : m + 1 = n + 1 → m = n
+```
+Nat.succ.inj : m + 1 = n + 1 → m = n
+```
 -/
 
 /-- If $m + 1 = n + 1$ then $m = n$. -/
 theorem peano_succ_inj (m n : ℕ) (h : m + 1 = n + 1) : m = n := by
-  hint "`h` is an equation between two successors. Which axiom is about those?"
-  hint (hidden := true) "Feed `h` to the axiom `Nat.succ.inj`."
+  hint "`h` equates two successors. Which axiom is about those?"
+  hint (hidden := true) "Feed `h` to `Nat.succ.inj`."
   hint (hidden := true) "Try `exact Nat.succ.inj h`."
   exact Nat.succ.inj h
 
 /-!
 # Conclusion
 
-Without this axiom there could be a "shortcut", say two different numbers whose successors
-are both `5`. Injectivity rules that out, so every chain of successors carries on without
-merging into another.
+Injectivity rules out shortcuts, such as two different numbers whose successors are both `5`. No two chains of successors ever merge.
 -/

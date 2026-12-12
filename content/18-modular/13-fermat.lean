@@ -43,34 +43,34 @@ blocked_theorems: Int.ModEq.pow_prime_eq_self ZMod.pow_card FiniteField.pow_card
 # Intro
 
 **Fermat's little theorem.** If `p` is prime, then `a ^ p ≡ a (mod p)` for every integer `a`.
-As in the book, you prove it for `a ≥ 0` (a negative `a` can be replaced by its remainder
-modulo `p`).
+As in the book, prove it for `a ≥ 0`; a negative `a` can be replaced by its remainder modulo
+`p`. New facts:
 
-New facts about casts and powers:
-
-* `Nat.cast_succ n : ((n + 1 : ℕ) : ℤ) = (n : ℤ) + 1` and `Nat.cast_zero : ((0 : ℕ) : ℤ) = 0`;
-* `zero_pow : n ≠ 0 → 0 ^ n = 0` and `one_pow n : 1 ^ n = 1`;
-* `Nat.Prime.ne_zero`: a prime is not `0`, so `hp.ne_zero : p ≠ 0`.
+```
+Nat.cast_succ n : ((n + 1 : ℕ) : ℤ) = (n : ℤ) + 1
+Nat.cast_zero : ((0 : ℕ) : ℤ) = 0
+zero_pow : n ≠ 0 → 0 ^ n = 0
+one_pow n : 1 ^ n = 1
+hp.ne_zero : p ≠ 0              -- for hp : Nat.Prime p
+```
 -/
 
 /-- Fermat: if $p$ is prime, then $a^p \equiv a \pmod p$ for every $a \in \mathbb{N}$. -/
 theorem fermat_little (p : ℕ) (hp : Nat.Prime p) (a : ℕ) : (a : ℤ) ^ p ≡ a [ZMOD p] := by
   hint "Prove it for `0`, then pass from `a` to `a + 1`."
-  hint (hidden := true) "Use induction on `a`: `induction a with | zero => … | succ a ih => …`."
+  hint (hidden := true) "Try `induction a with | zero => … | succ a ih => …`."
   induction a with
   | zero =>
     hint "Both sides should be `0`."
-    hint (hidden := true) "Turn `↑0` into `0` with `Nat.cast_zero`; then `zero_pow` needs `p ≠ 0`,
-    which is `hp.ne_zero`."
+    hint (hidden := true) "`Nat.cast_zero`, then `zero_pow`, which needs `hp.ne_zero`."
     hint (hidden := true) "Try `rw [Nat.cast_zero, zero_pow hp.ne_zero]`."
     rw [Nat.cast_zero, zero_pow hp.ne_zero]
   | succ a ih =>
-    hint "The step is the freshman's dream with `b = 1`. First tidy the cast `↑(a + 1)`."
+    hint "The freshman's dream with `b = 1`. First tidy the cast `↑(a + 1)`."
     hint (hidden := true) "Try `rw [Nat.cast_succ]`."
     rw [Nat.cast_succ]
-    hint "Now chain `(a + 1) ^ p ≡ a ^ p + 1 ^ p = a ^ p + 1 ≡ a + 1` in a `calc`."
-    hint (hidden := true) "The steps are `freshmans_dream p hp a 1`, `by rw [one_pow]` and
-    `ih.add_right 1`."
+    hint "Chain `(a + 1) ^ p ≡ a ^ p + 1 ^ p = a ^ p + 1 ≡ a + 1` in a `calc`."
+    hint (hidden := true) "Steps: `freshmans_dream p hp a 1`, `by rw [one_pow]`, `ih.add_right 1`."
     hint (hidden := true) "```
 calc ((a : ℤ) + 1) ^ p ≡ (a : ℤ) ^ p + 1 ^ p [ZMOD p] := freshmans_dream p hp a 1
   _ = (a : ℤ) ^ p + 1 := by rw [one_pow]
@@ -83,6 +83,6 @@ calc ((a : ℤ) + 1) ^ p ≡ (a : ℤ) ^ p + 1 ^ p [ZMOD p] := freshmans_dream p
 /-!
 # Conclusion
 
-This is the book's Theorem 7.3.22, now in your inventory as `fermat_little`. For example
+The book's Theorem 7.3.22, now in your inventory as `fermat_little`. For example
 `2 ^ 7 = 128 = 18 * 7 + 2 ≡ 2 (mod 7)`.
 -/

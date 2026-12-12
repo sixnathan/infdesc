@@ -40,26 +40,26 @@ new_theorems: le_abs_self neg_abs_le
 
 # Intro
 
-Whatever the sign of `x`, we always have $-|x| \le x \le |x|$. In Lean:
+Whatever the sign of $x$, $-|x| \le x \le |x|$:
 
-* `le_abs_self x : x ≤ |x|`
-* `neg_abs_le x : -|x| ≤ x`
+```
+le_abs_self x : x ≤ |x|
+neg_abs_le x : -|x| ≤ x
+```
 
-These are typically fed straight to `linarith` as extra facts, using the syntax
-`linarith [fact₁, fact₂]`, for example `linarith [le_abs_self a, neg_abs_le b]`.
+Feed such facts straight to `linarith`, as in `linarith [le_abs_self a, neg_abs_le b]`.
 -/
 
 /-- If $|x| < 3$, then $x < 3$. -/
 theorem inequalities_le_abs_self (x : ℝ) (h : |x| < 3) : x < 3 := by
   hint "How does `x` compare with `|x|`?"
-  hint (hidden := true) "Chain `x ≤ |x|` with `{h}`. The first fact is `le_abs_self x`; hand it
-  to `linarith`."
+  hint (hidden := true) "Chain `le_abs_self x` with `{h}`, using `linarith`."
   hint (hidden := true) "Try `linarith [le_abs_self x]`."
   linarith [le_abs_self x]
 
 /-!
 # Conclusion
 
-`linarith` treats `|x|` as just another variable; the lemma tells it how that variable relates
+`linarith` treats `|x|` as just another variable. The lemma tells it how that variable relates
 to `x`.
 -/

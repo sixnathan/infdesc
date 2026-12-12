@@ -41,51 +41,44 @@ blocked_theorems: Set.inter_iUnion
 
 # Intro
 
-Time to put it all together. Intersecting a set with a union of a family is the same as taking
-the union of the intersections. `tauto` won't help here because there's a quantifier hiding in
-`⋃`.
+Intersecting a set with a family's union gives the union of the intersections. `tauto` can't
+help: `⋃` hides a quantifier.
 -/
 
 /-- $B \cap \bigcup_i A_i = \bigcup_i (B \cap A_i)$. -/
 theorem setops_boss {α I : Type} (A : I → Set α) (B : Set α) :
     B ∩ (⋃ i, A i) = ⋃ i, (B ∩ A i) := by
   hint "How do you prove two sets are equal?"
-  hint (hidden := true) "Compare elements with `ext x`, then prove both directions with
-    `constructor`."
+  hint (hidden := true) "Try `ext x`, then `constructor`."
   ext x
   constructor
   · hint "Assume the left side and unfold what it says."
-    hint (hidden := true) "`intro hx`, then rewrite `hx` with `Set.mem_inter_iff` and
-      `Set.mem_iUnion`."
-    hint (hidden := true) "`rw [Set.mem_inter_iff, Set.mem_iUnion] at hx`, then take it apart
-      with nested brackets: `obtain ⟨hb, i, hi⟩ := hx`."
+    hint (hidden := true) "Rewrite `hx` with `Set.mem_inter_iff` and `Set.mem_iUnion`, then split it."
+    hint (hidden := true) "Try `intro hx`, `rw [Set.mem_inter_iff, Set.mem_iUnion] at hx`, then `obtain ⟨hb, i, hi⟩ := hx`."
     intro hx
     rw [Set.mem_inter_iff, Set.mem_iUnion] at hx
     obtain ⟨hb, i, hi⟩ := hx
     hint "The goal is a union. What does it ask for?"
     hint (hidden := true) "Unfold it and give an index."
-    hint (hidden := true) "`rw [Set.mem_iUnion]` and `use i`."
+    hint (hidden := true) "Try `rw [Set.mem_iUnion]`, then `use i`."
     rw [Set.mem_iUnion]
     use i
     hint "Do you have both halves?"
-    hint (hidden := true) "`exact ⟨hb, hi⟩`."
+    hint (hidden := true) "Try `exact ⟨hb, hi⟩`."
     exact ⟨hb, hi⟩
   · hint "Now assume the right side. What does it give you?"
-    hint (hidden := true) "Unfold with `Set.mem_iUnion`, take out an index `i`, and split
-      `x ∈ B ∩ A i`."
-    hint (hidden := true) "`intro hx`, `rw [Set.mem_iUnion] at hx`,
-      `obtain ⟨i, hb, hi⟩ := hx`, then `rw [Set.mem_inter_iff, Set.mem_iUnion]`."
+    hint (hidden := true) "Unfold, take out an index, split the intersection."
+    hint (hidden := true) "Try `intro hx`, `rw [Set.mem_iUnion] at hx`, `obtain ⟨i, hb, hi⟩ := hx`, then `rw [Set.mem_inter_iff, Set.mem_iUnion]`."
     intro hx
     rw [Set.mem_iUnion] at hx
     obtain ⟨i, hb, hi⟩ := hx
     rw [Set.mem_inter_iff, Set.mem_iUnion]
-    hint "The goal pairs a membership with an existential. Can you build it in one go?"
-    hint (hidden := true) "`exact ⟨hb, i, hi⟩`."
+    hint "The goal pairs a membership with an `∃`. Build it in one go?"
+    hint (hidden := true) "Try `exact ⟨hb, i, hi⟩`."
     exact ⟨hb, i, hi⟩
 
 /-!
 # Conclusion
 
-Excellent! This is the indexed version of the distributive law. You now speak the language of
-sets; next you'll study functions between them.
+The distributive law for a family: `∩` distributes over `⋃` as `∧` distributes over `∃`.
 -/

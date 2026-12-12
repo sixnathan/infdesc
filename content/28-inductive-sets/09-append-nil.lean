@@ -41,8 +41,7 @@ disabled_tactics: simp decide norm_num
 
 # Intro
 
-By definition `nil.append ys = ys`. The other side, `xs.append nil = xs`, is not a defining
-equation. It needs induction.
+By definition `nil.append ys = ys`. The other side, `xs.append nil = xs`, is no defining equation, so it needs induction.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -98,8 +97,8 @@ lemma MyList.length_append {α : Type} (xs ys : MyList α) :
 
 /-- Appending the empty list changes nothing. -/
 theorem inductive_sets_append_nil {α : Type} (xs : MyList α) : xs.append MyList.nil = xs := by
-  hint "Which list should you induct on? Look at which argument the functions recurse on."
-  hint (hidden := true) "Induct on `xs`."
+  hint "Which list should you induct on? Where do the functions recurse?"
+  hint (hidden := true) "Try `induction xs with`."
   induction xs with
   | nil => rfl
   | cons x xs ih =>

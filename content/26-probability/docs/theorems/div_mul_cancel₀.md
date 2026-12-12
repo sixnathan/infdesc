@@ -1,3 +1,7 @@
-`b ≠ 0 → a / b * b = a`.
+Dividing by `b` and then multiplying by `b` cancels.
 
-Usage: `rw [div_mul_cancel₀ _ h]` where `h : b ≠ 0`.
+## Usage
+```
+div_mul_cancel₀ : b ≠ 0 → a / b * b = a
+rw [div_mul_cancel₀ _ h]   -- h : b ≠ 0
+```

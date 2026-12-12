@@ -43,25 +43,25 @@ blocked_theorems: Set.image_subset_iff
 
 # Intro
 
-The other order: push `A` forward, then pull back. You get back at least `A`, but possibly more
-(other inputs might have the same outputs as elements of `A`).
+The other order: push `A` forward, then pull back. You get at least `A`, maybe more: other
+inputs can share outputs with elements of `A`.
 -/
 
 /-- $A \subseteq f^{-1}[f[A]]$. -/
 theorem functions_preimage_image {X Y : Type} (f : X → Y) (A : Set X) : A ⊆ f ⁻¹' (f '' A) := by
   hint "What does `⊆` ask you to do?"
-  hint (hidden := true) "Take `x ∈ A`: `intro x hx`."
+  hint (hidden := true) "Try `intro x hx`."
   intro x hx
   hint "What does the goal really mean?"
-  hint (hidden := true) "Use `change` to say it: membership of a preimage is about `f x`."
-  hint (hidden := true) "`change f x ∈ f '' A`."
+  hint (hidden := true) "Preimage membership is about `f x`. Use `change`."
+  hint (hidden := true) "Try `change f x ∈ f '' A`."
   change f x ∈ f '' A
   hint "What witness shows `f x` is in the image?"
-  hint (hidden := true) "`exact ⟨x, hx, rfl⟩`."
+  hint (hidden := true) "Try `exact ⟨x, hx, rfl⟩`."
   exact ⟨x, hx, rfl⟩
 
 /-!
 # Conclusion
 
-In the next world you'll see that equality holds here exactly when `f` is *injective*.
+Equality holds here exactly when `f` is *injective*.
 -/

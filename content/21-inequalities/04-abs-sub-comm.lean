@@ -40,26 +40,21 @@ new_theorems: abs_sub_comm
 
 # Intro
 
-The distance from `x` to `y` equals the distance from `y` to `x`:
+**Symmetry.** The distance from `x` to `y` equals the distance from `y` to `x`:
 
-`abs_sub_comm a b : |a - b| = |b - a|`
+```
+abs_sub_comm a b : |a - b| = |b - a|
+```
 
-Because this is an equation, you can `rw` with it. Give it arguments to say *which* occurrence
-to flip; `rw [abs_sub_comm]` alone flips the first one Lean finds.
+Give the arguments to choose which occurrence to flip. Plain `rw [abs_sub_comm]` flips the first
+one Lean finds.
 -/
 
 /-- If the distance from $x$ to $y$ is less than $1$, so is the distance from $y$ to $x$. -/
 theorem inequalities_abs_sub_comm (x y : ℝ) (h : |x - y| < 1) : |y - x| < 1 := by
-  hint "`{h}` measures the same distance as the goal, in the other direction."
-  hint (hidden := true) "Flip the goal with `abs_sub_comm`; then it is exactly `{h}`."
+  hint "`{h}` measures the same distance as the goal, the other way round."
+  hint (hidden := true) "Flip the goal with `abs_sub_comm`; then it is `{h}`."
   hint (hidden := true) "Try `rw [abs_sub_comm y x]`."
   rw [abs_sub_comm y x]
-  hint (hidden := true) "`exact {h}`"
+  hint (hidden := true) "Try `exact {h}`."
   exact h
-
-/-!
-# Conclusion
-
-Symmetry of distance looks trivial on paper, and in Lean it is one rewrite away. It comes up
-whenever a hypothesis and a goal measure the same distance in opposite directions.
--/

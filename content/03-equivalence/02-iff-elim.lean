@@ -41,30 +41,31 @@ disabled_tactics: tauto
 
 # Intro
 
-If `h : s ↔ t`, then its two directions are
+If `h : s ↔ t`, its two directions are implications:
 
-- `h.mp : s → t` (read "modus ponens", the forward direction), and
-- `h.mpr : t → s` (the reverse direction).
+```
+h.mp  : s → t
+h.mpr : t → s
+```
 
-So `h.mp hs : t` whenever `hs : s`. You can also take `h` apart with
-`obtain ⟨hst, hts⟩ := h`, just like an "and".
+So `h.mp hs : t` whenever `hs : s`. Or split `h` like an ∧ with `obtain ⟨hst, hts⟩ := h`.
 -/
 
 variable (p q : Prop)
 
 /-- If $p \Leftrightarrow q$ and $\neg q$, then $\neg p$. -/
 theorem equivalence_iff_elim (h : p ↔ q) (hnq : ¬q) : ¬p := by
-  hint "The goal is a negation. What does that let you assume?"
+  hint "The goal is a negation. What may you assume?"
   hint (hidden := true) "Assume `p`."
   hint (hidden := true) "Try `intro hp`."
   intro hp
-  hint "You need `False`. Which hypothesis can produce it, and what does it need?"
-  hint (hidden := true) "`hnq` needs a proof of `q`. Turn `hp : p` into one using the forward direction of `h`."
+  hint "Which hypothesis yields `False`, and what does it need?"
+  hint (hidden := true) "`hnq` needs `q`. Get it from `hp` with `h.mp`."
   hint (hidden := true) "Try `exact hnq (h.mp hp)`."
   exact hnq (h.mp hp)
 
 /-!
 # Conclusion
 
-The names `mp` and `mpr` are a little cryptic, but you will see them everywhere.
+`mp` stands for *modus ponens*, `mpr` for its reverse. Both names are everywhere in Lean.
 -/

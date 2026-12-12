@@ -1,1 +1,7 @@
-`mul_left_cancel : a * b = a * c → b = c`, in a group (for example the units `(ZMod n)ˣ`).
+In a group, such as the units `(ZMod n)ˣ`, a common left factor cancels.
+
+## Usage
+
+```
+mul_left_cancel : a * b = a * c → b = c
+```

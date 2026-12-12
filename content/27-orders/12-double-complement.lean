@@ -42,12 +42,13 @@ blocked_theorems: compl_compl
 
 # Intro
 
-Now use uniqueness of complements. Lemmas from earlier levels come in as inventory items. This
-one says
+Uniqueness of complements, from the last level:
 
-    eq_compl_of_inf_sup : a ⊓ b = ⊥ → a ⊔ b = ⊤ → b = aᶜ
+```
+eq_compl_of_inf_sup : a ⊓ b = ⊥ → a ⊔ b = ⊤ → b = aᶜ
+```
 
-Recall that `h.symm` turns `h : x = y` into `y = x`.
+`h.symm` turns `h : x = y` into `y = x`.
 -/
 
 /-- Complements are unique (proved in the previous level). -/
@@ -62,21 +63,20 @@ lemma eq_compl_of_inf_sup {α : Type} [BooleanAlgebra α] {a b : α} (h1 : a ⊓
 
 /-- In a Boolean algebra, $a^{cc} = a$. -/
 theorem orders_double_complement {α : Type} [BooleanAlgebra α] (a : α) : aᶜᶜ = a := by
-  hint "`aᶜᶜ` is the complement of `aᶜ`. Which element do you expect to be a complement of `aᶜ`?"
-  hint (hidden := true) "Show that `a` is a complement of `aᶜ`: prove `aᶜ ⊓ a = ⊥` and `aᶜ ⊔ a = ⊤`
-  first."
+  hint "`aᶜᶜ` complements `aᶜ`. Which other element should complement `aᶜ`?"
+  hint (hidden := true) "Prove `aᶜ ⊓ a = ⊥` and `aᶜ ⊔ a = ⊤` first."
   hint (hidden := true) "Try `have h1 : aᶜ ⊓ a = ⊥ := by rw [inf_comm, inf_compl_eq_bot]`."
   have h1 : aᶜ ⊓ a = ⊥ := by rw [inf_comm, inf_compl_eq_bot]
   hint (hidden := true) "Try `have h2 : aᶜ ⊔ a = ⊤ := by rw [sup_comm, sup_compl_eq_top]`."
   have h2 : aᶜ ⊔ a = ⊤ := by rw [sup_comm, sup_compl_eq_top]
   hint "Now use uniqueness of complements."
-  hint (hidden := true) "`eq_compl_of_inf_sup {h1} {h2} : a = aᶜᶜ`. Flip it with `.symm`."
+  hint (hidden := true) "`eq_compl_of_inf_sup {h1} {h2} : a = aᶜᶜ`. Flip it."
   hint (hidden := true) "Try `exact (eq_compl_of_inf_sup {h1} {h2}).symm`."
   exact (eq_compl_of_inf_sup h1 h2).symm
 
 /-!
 # Conclusion
 
-Complementing twice gets you back where you started. For sets: the complement of the complement
-of $A$ is $A$. For propositions: $\neg\neg p \iff p$, which is classical logic.
+For sets, the complement of the complement of $A$ is $A$. For propositions, $\neg\neg p \iff p$:
+classical logic.
 -/

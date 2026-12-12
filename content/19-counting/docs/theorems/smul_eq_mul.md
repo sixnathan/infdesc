@@ -1,1 +1,7 @@
-`a • b = a * b` when both live in the same ring, e.g. `ℕ`.
+Scalar multiplication `•` within one ring, such as `ℕ`, is ordinary multiplication.
+
+## Usage
+```
+a • b = a * b
+rw [smul_eq_mul]
+```

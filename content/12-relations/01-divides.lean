@@ -40,11 +40,10 @@ disabled_tactics: decide omega linarith nlinarith simp positivity
 
 # Intro
 
-Our main example in this world is **divisibility** on the integers: `a ∣ b` (type `\mid`)
-means `b = a * k` for some integer `k`. It is a relation: for each pair `a, b` it is a
-statement, true or false. As a function, it is `fun a b : ℤ => a ∣ b`.
+*Divisibility* on `ℤ`: `a ∣ b` means `b = a * k` for some integer `k`. It is a relation,
+`fun a b : ℤ => a ∣ b`. To prove `a ∣ b`, name `k` with `use`.
 
-To prove `a ∣ b`, give the `k` with `use`. Let's start with an easy one: `3 ∣ 12`.
+Type `\mid` for ∣.
 -/
 
 /-- $3$ divides $12$. -/
@@ -53,14 +52,12 @@ theorem relations_divides : (3 : ℤ) ∣ 12 := by
   hint (hidden := true) "Provide it with `use`."
   hint (hidden := true) "Try `use 4`."
   use 4
-  hint "Left to check: `12 = 3 * 4`, a numerical fact."
-  hint (hidden := true) "`norm_num` (from the Numbers world) verifies numerical facts like
-    this. Try `norm_num`."
+  hint "Only a numerical fact is left."
+  hint (hidden := true) "`norm_num` checks numerical facts. Try `norm_num`."
   norm_num
 
 /-!
 # Conclusion
 
-To prove `a ∣ b`, you name the multiplier and check the arithmetic. Taking apart a hypothesis
-`h : a ∣ b` works the other way: `obtain ⟨k, hk⟩ := h` gives `hk : b = a * k`.
+To use `h : a ∣ b` instead, `obtain ⟨k, hk⟩ := h` gives `hk : b = a * k`.
 -/

@@ -41,37 +41,33 @@ blocked_theorems: eq_of_inf_eq_sup_eq
 
 # Intro
 
-In a distributive lattice you can cancel: if $a \sqcap b = a \sqcap c$ and $a \sqcup b = a \sqcup c$,
-then $b = c$. (In the non-distributive "diamond" lattice this fails, so distributivity really is
-needed.)
+In a distributive lattice you can cancel. In the non-distributive “diamond” lattice you cannot.
 
-Recall that a chain of equalities is written with `calc`, each step with its own proof:
+A chain of equations is a `calc`, each step with its own proof:
 
-    calc x = y := by ...
-      _ = z := by ...
+```
+calc x = y := by ...
+  _ = z := by ...
+```
 -/
 
 /-- In a distributive lattice, if $a \sqcap b = a \sqcap c$ and $a \sqcup b = a \sqcup c$ then $b = c$. -/
 theorem orders_cancellation {α : Type} [DistribLattice α] (a b c : α) (h1 : a ⊓ b = a ⊓ c)
     (h2 : a ⊔ b = a ⊔ c) : b = c := by
-  hint "Strategy: a `calc` chain of equalities from `b` to `c`, where each step is one or two
-  rewrites with absorption (`inf_sup_self`), commutativity, distributivity or a hypothesis. How
-  can absorption bring `a` into the picture?"
-  hint (hidden := true) "The chain: `b = b ⊓ (a ⊔ b) = b ⊓ (a ⊔ c) = (b ⊓ a) ⊔ (b ⊓ c) =
-  (a ⊓ c) ⊔ (b ⊓ c) = (a ⊔ b) ⊓ c = (a ⊔ c) ⊓ c = c`."
-  hint (hidden := true) "Type it as `calc b = b ⊓ (a ⊔ b) := by ...`, then one line
-  `_ = ... := by ...` per further step, and fill in the steps one at a time."
+  hint "Chain from `b` to `c` with `calc`. How can absorption bring in `a`?"
+  hint (hidden := true) "The chain: `b = b ⊓ (a ⊔ b) = b ⊓ (a ⊔ c) = (b ⊓ a) ⊔ (b ⊓ c) = (a ⊓ c) ⊔ (b ⊓ c) = (a ⊔ b) ⊓ c = (a ⊔ c) ⊓ c = c`."
+  hint (hidden := true) "Try `calc b = b ⊓ (a ⊔ b) := by ...`, one step per line."
   calc b = b ⊓ (a ⊔ b) := by
         hint "Absorption is stated for `b ⊓ (b ⊔ a)`. Swap with `sup_comm a b` first."
         hint (hidden := true) "Try `rw [sup_comm a b, inf_sup_self]`."
         rw [sup_comm a b, inf_sup_self]
     _ = b ⊓ (a ⊔ c) := by
         hint "Which hypothesis mentions `a ⊔ b`?"
-        hint (hidden := true) "`rw [{h2}]`"
+        hint (hidden := true) "Try `rw [{h2}]`."
         rw [h2]
     _ = (b ⊓ a) ⊔ (b ⊓ c) := by
         hint "Distribute."
-        hint (hidden := true) "`rw [inf_sup_left]`"
+        hint (hidden := true) "Try `rw [inf_sup_left]`."
         rw [inf_sup_left]
     _ = (a ⊓ c) ⊔ (b ⊓ c) := by
         hint "Swap `b ⊓ a` into `a ⊓ b`, then use `{h1}`."
@@ -79,10 +75,10 @@ theorem orders_cancellation {α : Type} [DistribLattice α] (a b c : α) (h1 : a
         rw [inf_comm b a, h1]
     _ = (a ⊔ b) ⊓ c := by
         hint "Factor `c` out, right-hand side first."
-        hint (hidden := true) "`rw [inf_sup_right]`"
+        hint (hidden := true) "Try `rw [inf_sup_right]`."
         rw [inf_sup_right]
     _ = (a ⊔ c) ⊓ c := by
-        hint (hidden := true) "`rw [{h2}]`"
+        hint (hidden := true) "Try `rw [{h2}]`."
         rw [h2]
     _ = c := by
         hint "Rearrange into the shape of `inf_sup_self`."
@@ -92,6 +88,5 @@ theorem orders_cancellation {α : Type} [DistribLattice α] (a b c : α) (h1 : a
 /-!
 # Conclusion
 
-Each `_ = ... := by ...` line of a `calc` is its own small goal, so long equational arguments
-stay readable.
+Each `calc` step is its own small goal, so long equational arguments stay readable.
 -/

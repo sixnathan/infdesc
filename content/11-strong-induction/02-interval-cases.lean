@@ -41,25 +41,25 @@ disabled_tactics: nlinarith
 
 # Intro
 
-Strong induction proofs often end up with a few small cases to check by hand. When `a` is a
-natural number with known bounds, the tactic `interval_cases a` makes one goal for each
-possible value, with `a` replaced by that value.
+When a natural number `a` has known bounds, `interval_cases a` makes one goal per possible value,
+with `a` replaced by that value.
 
-You then need to close every goal. `t1 <;> t2` runs `t1` and then `t2` on **every** goal that
-`t1` produced; for example `interval_cases a <;> norm_num` tries `norm_num` on every case.
+```
+interval_cases a <;> norm_num
+```
+
+`t1 <;> t2` runs `t2` on every goal that `t1` produces.
 -/
 
 /-- If $n < 4$ and $n^2 = 9$, then $n = 3$. -/
 theorem strong_interval_cases (n : ℕ) (h : n < 4) (h2 : n * n = 9) : n = 3 := by
   hint "`n` has only a few possible values."
-  hint (hidden := true) "`interval_cases n` tries `n = 0, 1, 2, 3`. Follow it with `<;>` and a
-    tactic that finishes each case."
+  hint (hidden := true) "Split with `interval_cases n`, and close every case with `<;>`."
   hint (hidden := true) "Try `interval_cases n <;> omega`."
   interval_cases n <;> omega
 
 /-!
 # Conclusion
 
-`interval_cases` finds the bounds by itself, from hypotheses like `h : n < 4` (and `0 ≤ n`, which
-is automatic in `ℕ`). If it complains, add the missing bound as a hypothesis with `have`.
+`interval_cases` reads the bounds from hypotheses like `h : n < 4`. In `ℕ`, `0 ≤ n` comes for free. If a bound is missing, add it with `have`.
 -/

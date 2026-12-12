@@ -1,7 +1,11 @@
-`Set.mem_ofPred_eq : (a ∈ {x | p x}) = p a`, membership in a set-builder set.
+Membership in a set-builder set is having the property.
 
-An object belongs to `{x | p x}` exactly when it satisfies `p`. Since this is an equation, use it
-with `rw [Set.mem_ofPred_eq]` or `simp only [Set.mem_ofPred_eq]` (both also work `at h`).
+## Usage
+```
+Set.mem_ofPred_eq : (a ∈ {x | p x}) = p a
+rw [Set.mem_ofPred_eq] at h ⊢
+simp only [Set.mem_ofPred_eq]
+```
 
-The two sides are equal *by definition*, so `exact`, `intro` and `obtain` usually see through the
-membership without rewriting. Rewriting makes the goal easier to read.
+## Notes
+- The sides are equal by definition, so `exact`, `intro` and `obtain` see through it. Rewriting makes the goal easier to read.

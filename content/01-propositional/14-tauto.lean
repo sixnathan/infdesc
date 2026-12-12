@@ -40,29 +40,28 @@ new_tactics: tauto
 
 # Intro
 
-A *tautology* is a propositional formula that is true whatever the truth values of its
-variables. The book checks tautologies with *truth tables*: list every combination of truth
-values and check the formula is true in each row.
+A *tautology* is true whatever truth values its variables take. The book checks one with a
+*truth table*, a mechanical job that Lean can do.
 
-Checking truth tables is mechanical, so Lean can do it for you. The `tauto` tactic proves any
-goal that follows from the hypotheses by propositional logic alone (∧, ∨, →, ¬, ↔, True,
-False).
+```
+tauto
+```
 
-The statement below is *Peirce's law*. It is hard to prove by hand, but it is a tautology:
-try a truth table on paper with the two variables `p` and `q`.
+proves any goal that follows from the hypotheses by propositional logic alone.
+
+> Peirce's law is hard by hand. Try its truth table on paper.
 -/
 
 /-- Peirce's law: $((p \Rightarrow q) \Rightarrow p) \Rightarrow p$. -/
 theorem propositional_tauto (p q : Prop) : ((p → q) → p) → p := by
-  hint "What kind of formula is this, and what in this level deals with such formulas?"
-  hint (hidden := true) "This is a tautology, so `tauto` can prove it."
+  hint "What kind of formula is this? What handles such formulas?"
+  hint (hidden := true) "It is a tautology, so `tauto` proves it."
   hint (hidden := true) "Try `tauto`."
   tauto
 
 /-!
 # Conclusion
 
-`tauto` is a powerful tool, so later levels sometimes switch it off to make you practise the
-moves it automates. It also knows nothing about quantifiers (∀, ∃) beyond what pure
-propositional reasoning gives, and nothing about numbers. Those come next.
+Later levels sometimes switch `tauto` off so you practise its moves by hand. It knows nothing
+about numbers, and about ∀ and ∃ only what propositional logic gives.
 -/

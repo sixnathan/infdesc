@@ -1,3 +1,8 @@
-Transitivity: `a ≤ b → b ≤ c → a ≤ c`.
+Transitivity: chains two inequalities.
 
-`le_trans h1 h2` chains two inequalities. Backwards: `apply le_trans h1` leaves the second.
+## Usage
+```
+le_trans : a ≤ b → b ≤ c → a ≤ c
+le_trans h1 h2      -- a ≤ c
+apply le_trans h1   -- leaves b ≤ c
+```

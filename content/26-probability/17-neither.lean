@@ -41,10 +41,9 @@ disabled_tactics: field_simp
 
 # Intro
 
-Two independent machines fail with probabilities $p$ and $q$. The chance that *neither* fails
-should be $(1-p)(1-q)$. Prove it: if $A$ and $B$ are independent then
+Two independent machines fail with probabilities $p$ and $q$. Then neither fails with
+probability $(1-p)(1-q)$:
 $$\mathbb{P}[A^c \cap B^c] = (1 - \mathbb{P}[A])(1 - \mathbb{P}[B]).$$
-
 Everything you need is in your inventory.
 -/
 
@@ -191,32 +190,26 @@ lemma expect_indicator {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A : Finset Ω)
 /-- If $A$ and $B$ are independent, then $\mathbb{P}[A^c \cap B^c] = (1 - \mathbb{P}[A])(1 - \mathbb{P}[B])$. -/
 theorem probability_neither {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] {A B : Finset Ω} (h : Indep A B) :
     prob (Aᶜ ∩ Bᶜ) = (1 - prob A) * (1 - prob B) := by
-  hint "Plan: split the event `Bᶜ` along `A`. One piece is `Aᶜ ∩ Bᶜ`; what do you know about the
-  other?"
-  hint (hidden := true) "The other piece is `A ∩ Bᶜ`, and `A` and `Bᶜ` are independent by the
-  previous level."
-  hint (hidden := true) "`have h1 := Indep.compl_right {h}`"
+  hint "One piece of `Bᶜ` is `Aᶜ ∩ Bᶜ`. What do you know about the other?"
+  hint (hidden := true) "`A` and `Bᶜ` are independent, by an earlier level."
+  hint (hidden := true) "Try `have h1 := Indep.compl_right {h}`."
   have h1 := Indep.compl_right h
   hint "Make `{h1}` an equation of probabilities."
-  hint (hidden := true) "`unfold Indep at {h1}`"
+  hint (hidden := true) "Try `unfold Indep at {h1}`."
   unfold Indep at h1
-  hint "Now split `Bᶜ` along `A`."
-  hint (hidden := true) "`have t := prob_split Bᶜ A`"
+  hint "Split `Bᶜ` along `A`."
+  hint (hidden := true) "Try `have t := prob_split Bᶜ A`."
   have t := prob_split Bᶜ A
-  hint "The pieces in `t` are written `Bᶜ ∩ A` and `Bᶜ ∩ Aᶜ`. Make them match `{h1}` and the goal."
-  hint (hidden := true) "Flip both intersections in `t` with `Finset.inter_comm`, then substitute
-  `{h1}` and the complement rule."
+  hint "Flip the pieces of `t` to match `{h1}` and the goal."
+  hint (hidden := true) "Use `Finset.inter_comm` twice, then `{h1}` and `prob_compl`."
   hint (hidden := true) "Try `rw [Finset.inter_comm Bᶜ A, Finset.inter_comm Bᶜ Aᶜ, {h1}, prob_compl] at t`."
   rw [Finset.inter_comm Bᶜ A, Finset.inter_comm Bᶜ Aᶜ, h1, prob_compl] at t
   hint "`t` now pins down `prob (Aᶜ ∩ Bᶜ)`."
-  hint (hidden := true) "Finish with `linarith`."
+  hint (hidden := true) "Try `linarith`."
   linarith
 
 /-!
 # Conclusion
 
-World complete. You have built uniform discrete probability from scratch: the axioms, the
-complement rule, inclusion–exclusion and the union bound, conditional probability and Bayes,
-independence, and expectation with its linearity. Mathlib's `MeasureTheory` does all of this in
-much greater generality, but the ideas are the ones you used here.
+Mathlib's `MeasureTheory` proves all of this for general measures, from the same ideas.
 -/

@@ -1,9 +1,17 @@
-`MyList α` is the inductive type of lists with entries in `α`: `nil` (the empty list) or
-`cons x xs` (the entry `x` in front of the list `xs`).
+The inductive type of lists with entries in `α`: `nil`, or `cons x xs` with `x` in front of `xs`.
 
-    inductive MyList (α : Type) where
-      | nil : MyList α
-      | cons : α → MyList α → MyList α
+```
+inductive MyList (α : Type) where
+  | nil : MyList α
+  | cons : α → MyList α → MyList α
+```
 
-A copy of Lean's `List`, defined in this game so that no facts about it come for free. Induct with
-`induction xs with | nil => ... | cons x xs ih => ...`.
+## Usage
+```
+induction xs with
+| nil => ...
+| cons x xs ih => ...
+```
+
+## Notes
+- A copy of Lean's `List`, so that no facts about it come for free.

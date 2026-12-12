@@ -41,10 +41,9 @@ blocked_theorems: not_or_intro
 
 # Intro
 
-Here is the other De Morgan law, which says that "neither `p` nor `q`" means "not `p` and not
-`q`". Unlike the boss of the propositional world, this law needs no proof by contradiction.
-
-Both directions use the strategies you already know. Take your time.
+The other De Morgan law: “neither $p$ nor $q$” means “not $p$ and not $q$”. Unlike the boss of
+the propositional world, it needs no proof by contradiction. Both directions use strategies you
+already know.
 -/
 
 variable (p q : Prop)
@@ -54,26 +53,26 @@ theorem equivalence_de_morgan : ¬(p ∨ q) ↔ ¬p ∧ ¬q := by
   hint "Prove the two directions one at a time."
   hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "What can you assume in this direction, and what do you then have to prove?"
-    hint (hidden := true) "Assume `¬(p ∨ q)`. You then need to prove two negations."
+  · hint "What may you assume here, and what must you prove?"
+    hint (hidden := true) "Assume `¬(p ∨ q)`, then prove two negations."
     hint (hidden := true) "Try `intro h`, then `constructor`."
     intro h
     constructor
-    · hint "To prove `¬p`, assume `p` and derive `False`. Which hypothesis can give `False`?"
-      hint (hidden := true) "Assume `p` with `intro hp`; then `apply h`, and prove `p ∨ q`."
+    · hint "To prove `¬p`, assume `p`. Which hypothesis gives `False`?"
+      hint (hidden := true) "After `intro hp`, `apply h` and prove `p ∨ q`."
       hint (hidden := true) "Try `intro hp`, `apply h`, `left`, `exact hp`."
       intro hp
       apply h
       left
       exact hp
-    · hint "This is like the previous part."
+    · hint "This mirrors the previous part."
       hint (hidden := true) "Try `intro hq`, `apply h`, `right`, `exact hq`."
       intro hq
       apply h
       right
       exact hq
-  · hint "What can you assume in this direction? Look at the shape of each assumption."
-    hint (hidden := true) "Assume `¬p ∧ ¬q`, taking it apart. Then assume `p ∨ q`, splitting it into cases. `rintro` can do all of this at once."
+  · hint "What may you assume here? Look at the shape of each assumption."
+    hint (hidden := true) "`rintro` can split `¬p ∧ ¬q` and case-split `p ∨ q` together."
     hint (hidden := true) "Try `rintro ⟨hnp, hnq⟩ (hp | hq)`."
     rintro ⟨hnp, hnq⟩ (hp | hq)
     · hint "Which two hypotheses clash?"
@@ -86,6 +85,5 @@ theorem equivalence_de_morgan : ¬(p ∨ q) ↔ ¬p ∧ ¬q := by
 /-!
 # Conclusion
 
-From now on you will not need to prove laws like this by hand every time: they are in Lean's
-library, ready for `rw`.
+Lean's library has this law as `not_or`, ready for `rw`.
 -/

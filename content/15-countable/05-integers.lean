@@ -41,41 +41,38 @@ blocked_theorems: instCountableInt Encodable.countable Countable.of_linearOrder_
 
 # Intro
 
-Countability passes along surjections as well: if `α` is countable and `f : α → β` is
-surjective, then `β` is countable. (List the elements of `α` and apply `f`; every element of `β`
-shows up somewhere in the new list.)
+Countability also passes along surjections: list `α`, apply `f`, and every element of `β` shows
+up.
 
-    Function.Surjective.countable [Countable α] (hf : Function.Surjective f) : Countable β
+```
+Function.Surjective.countable [Countable α] (hf : Function.Surjective f) : Countable β
+```
 
-You know that `ℕ × ℕ` is countable, and Lean knows it too.
-
-For an integer `z`, `z.toNat` is the natural number `z` if `z ≥ 0`, and `0` otherwise. `omega`
-understands `toNat`.
+Lean knows that `ℕ × ℕ` is countable. For an integer `z`, `z.toNat` is `z` if `z ≥ 0` and `0`
+otherwise. `omega` understands `toNat`.
 -/
 
 /-- $\mathbb{Z}$ is countable. -/
 theorem countable_integers : Countable ℤ := by
   hint "Which countable type could you map onto `ℤ`?"
-  hint (hidden := true) "Every integer is a difference of two naturals, so `(a, b) ↦ a - b` is a
-    surjection `ℕ × ℕ → ℤ`. Name it with `Function.Surjective.countable (f := …)`."
+  hint (hidden := true) "`(a, b) ↦ a - b` maps `ℕ × ℕ` onto `ℤ`."
   hint (hidden := true) "Try
     `apply Function.Surjective.countable (f := fun p : ℕ × ℕ => (p.1 : ℤ) - p.2)`."
   apply Function.Surjective.countable (f := fun p : ℕ × ℕ => (p.1 : ℤ) - p.2)
   hint "Surjectivity is a `∀`: take an arbitrary integer."
   hint (hidden := true) "Try `intro z`."
   intro z
-  hint "Which pair of naturals has difference `z`? Think about `z ≥ 0` and `z < 0` separately, then
-    find one formula for both."
-  hint (hidden := true) "`z.toNat` is the positive part of `z` and `(-z).toNat` the negative part."
+  hint "Which pair of naturals has difference `z`, whatever its sign?"
+  hint (hidden := true) "Use the positive part `z.toNat` and negative part `(-z).toNat`."
   hint (hidden := true) "Try `use (z.toNat, (-z).toNat)`."
   use (z.toNat, (-z).toNat)
-  hint (hidden := true) "Tidy up the goal with `dsimp`, then `omega` finishes."
+  hint (hidden := true) "Try `dsimp`, then `omega`."
   dsimp
   omega
 
 /-!
 # Conclusion
 
-The book lists the integers as `0, 1, -1, 2, -2, …`. Composing surjections gives the same result
-with less bookkeeping.
+The book lists `ℤ` as `0, 1, -1, 2, -2, …`. A surjection gets the same result with less
+bookkeeping.
 -/

@@ -41,9 +41,13 @@ disabled_tactics: omega linarith
 
 # Intro
 
-Often you already have the right fact, only in `ℕ` instead of `ℤ`. Then `exact_mod_cast h` is
-`exact h` "modulo casts": it normalises the casts in both `h` and the goal, and checks they
-match.
+When the right fact is in `ℕ` but the goal is in `ℤ`,
+
+```
+exact_mod_cast hab
+```
+
+is `exact hab` up to casts. It normalises the casts in `hab` and the goal, then checks they match.
 -/
 
 /-- If $|s| + 1 < |t|$ in $\mathbb{N}$, then the same holds in $\mathbb{Z}$. -/
@@ -57,5 +61,5 @@ theorem finite_sets_exact_mod_cast (s t : Finset ℕ) (h : s.card + 1 < t.card) 
 /-!
 # Conclusion
 
-Note that `1` became `(1 : ℤ)` automatically: `exact_mod_cast` knows that `↑(a + 1) = ↑a + 1`.
+The `1` became `(1 : ℤ)` by itself: `exact_mod_cast` knows that `↑(a + 1) = ↑a + 1`.
 -/

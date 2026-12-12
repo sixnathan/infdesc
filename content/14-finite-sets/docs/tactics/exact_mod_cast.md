@@ -1,14 +1,20 @@
-`exact_mod_cast h` closes the goal with `h` when they agree once casts are normalised.
+Closes the goal with `h` when the two agree once casts are normalised.
+
+## Usage
+
+```
+exact_mod_cast h
+```
 
 ## Example
 
-    h : s.card + 1 < t.card
-    ⊢ (s.card : ℤ) + 1 < (t.card : ℤ)
+```
+h : s.card + 1 < t.card
+⊢ (s.card : ℤ) + 1 < (t.card : ℤ)
+```
 
 `exact_mod_cast h` closes this goal.
 
-## Details
+## Notes
 
-It normalises casts in both `h` and the goal, in the same way `norm_cast` does, then works like
-`exact`. If you get a type mismatch, the two statements differ by more than casts: check that the
-inequality or equation really is the same.
+- A type mismatch means the two statements differ by more than casts.

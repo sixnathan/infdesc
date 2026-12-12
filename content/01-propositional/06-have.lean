@@ -40,27 +40,22 @@ new_tactics: have
 
 # Intro
 
-Written proofs are full of sentences like "we first show that `q` holds". Once `q` is
-established, it can be used as often as we like.
-
-In Lean, `have` does this. Writing
+A written proof often establishes a fact first and uses it later.
 
 ```
 have hb : b := hab ha
 ```
 
-adds a new hypothesis `hb : b`, proved by the term after `:=`. Here `hab ha` means "apply the
-implication `hab : a → b` to the proof `ha : a`" — this is *modus ponens*, the strategy for
-using an implication.
+adds `hb : b`, proved by the term after `:=`. Here `hab ha` applies `hab : a → b` to `ha : a`.
+This is *modus ponens*, the strategy for using an implication.
 
-You can also write `have hb : b` on its own line, without `:=`; then Lean asks you to prove
-`b` first, and afterwards continues with `hb` available.
+> Without `:= …`, Lean asks you to prove `b` first, then continues with `hb`.
 -/
 
 /-- If $p$, $p \Rightarrow q$ and $q \Rightarrow r$ all hold, then $q \wedge r$ holds. -/
 theorem propositional_have (p q r : Prop) (hp : p) (hpq : p → q) (hqr : q → r) : q ∧ r := by
-  hint "Both halves of the goal need `q`. Could you establish it once, first?"
-  hint (hidden := true) "Use `have` to add `q` as a hypothesis. Which hypotheses together give `q`?"
+  hint "Both halves of the goal need `q`. Could you establish it first?"
+  hint (hidden := true) "Add `q` as a hypothesis. Which hypotheses give it?"
   hint (hidden := true) "Try `have hq : q := hpq hp`."
   have hq : q := hpq hp
   hint "What is the shape of the goal?"
@@ -75,6 +70,6 @@ theorem propositional_have (p q r : Prop) (hp : p) (hpq : p → q) (hqr : q → 
 /-!
 # Conclusion
 
-If `h : p → q` and `hp : p`, then `h hp : q`. Implications behave like functions: feed in a
-proof of the hypothesis, get out a proof of the conclusion.
+If `h : p → q` and `hp : p`, then `h hp : q`. An implication works like a function: a proof
+goes in, a proof comes out.
 -/

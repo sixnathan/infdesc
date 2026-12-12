@@ -41,29 +41,25 @@ blocked_theorems: inf_le_sup
 
 # Intro
 
-Everything so far holds in *every* lattice. The motivating example is `Set α`, ordered by
-$\subseteq$. There `≤` *is* `⊆`, `⊔` *is* `∪` and `⊓` *is* `∩`, by definition. So you can prove
-lattice statements about sets by chasing elements, as in the sets world.
-
-Show $s \sqcap t \le s \sqcup t$ that way.
+The motivating lattice is `Set α`, ordered by $\subseteq$. There `≤` is `⊆`, `⊔` is `∪` and `⊓` is
+`∩`, by definition. So lattice statements about sets yield to element chasing, as in the sets
+world.
 -/
 
 /-- For sets, $s \sqcap t \le s \sqcup t$. -/
 theorem orders_sets {α : Type} (s t : Set α) : s ⊓ t ≤ s ⊔ t := by
-  hint "`≤` between sets means `⊆`. How do you start a subset proof?"
-  hint (hidden := true) "Introduce an element: `intro x hx` works straight away, because `≤`
-  unfolds to `⊆`."
+  hint "`≤` between sets means `⊆`. How does a subset proof start?"
+  hint (hidden := true) "`≤` unfolds to `⊆`. Try `intro x hx`."
   intro x hx
-  hint "`{hx}` says `x ∈ s ∩ t`, and the goal is `x ∈ s ∪ t`. Which side of the union will you
-  aim for?"
-  hint (hidden := true) "Go left and use the first half of `{hx}`."
-  hint (hidden := true) "Try `left` and then `exact {hx}.1`."
+  hint "`{hx} : x ∈ s ∩ t`. Which side of the union will you aim for?"
+  hint (hidden := true) "Go left, with the first half of `{hx}`."
+  hint (hidden := true) "Try `left`, then `exact {hx}.1`."
   left
   exact hx.1
 
 /-!
 # Conclusion
 
-The abstract proof also works: `le_trans inf_le_left le_sup_left`. Lattice theory proves facts
-about sets, about divisibility, about propositions (where `⊔` is `∨`) all at once.
+The abstract proof works too: `le_trans inf_le_left le_sup_left`. It proves the fact for sets,
+divisibility and propositions at once.
 -/

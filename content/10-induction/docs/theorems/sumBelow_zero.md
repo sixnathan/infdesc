@@ -1,1 +1,6 @@
-`sumBelow_zero f : sumBelow f 0 = 0`: the empty sum is zero.
+The empty sum is `0`.
+
+## Usage
+```
+sumBelow_zero f : sumBelow f 0 = 0
+```

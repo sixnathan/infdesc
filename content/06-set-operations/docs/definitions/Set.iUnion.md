@@ -1,4 +1,7 @@
-`⋃ i, A i`, the union of an indexed family of sets.
+`⋃ i, A i`, the union of an indexed *family* `A : I → Set α`.
 
-Type `⋃` as `\U` or `\bigcup`. A family is a function `A : I → Set α` from an index type `I`.
-`x ∈ ⋃ i, A i` means `∃ i, x ∈ A i` (see `Set.mem_iUnion`).
+## Usage
+```
+x ∈ ⋃ i, A i ↔ ∃ i, x ∈ A i   -- Set.mem_iUnion
+```
+Type `\U` or `\bigcup` for ⋃.

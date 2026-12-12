@@ -1,1 +1,6 @@
-`Cardinal.mk_bool : #Bool = 2`. The two-element type `Bool` has cardinality `2`.
+The type `Bool` has two elements.
+
+## Usage
+```
+Cardinal.mk_bool : #Bool = 2
+```

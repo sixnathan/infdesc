@@ -41,15 +41,14 @@ new_tactics: simp
 # Intro
 
 Unfolding the same definition again and again with `rw` is tedious. The *simplifier* rewrites
-with a list of lemmas as often as it can, everywhere in the goal:
+with the lemmas you list, as often as it can:
 
-    simp only [Set.mem_ofPred_eq]
+```
+simp only [lemma₁, lemma₂]
+```
 
-unfolds every set-builder membership in one go. Add `at h` to work on a hypothesis instead, or
-`at h ⊢` for both.
-
-Unlike `rw`, `simp only` can also rewrite under binders such as `∀ x,` and `fun x ↦`, and it
-doesn't fail when a lemma is used zero times or many times.
+Add `at h' ⊢` to include a hypothesis `h'`. Unlike `rw`, it rewrites under binders like `∀ x,`, and
+doesn't fail when a lemma is used zero or many times.
 -/
 
 /-- If $\{x \mid P(x)\} \subseteq \{x \mid Q(x)\}$, then every $x$ with $P(x)$ also has $Q(x)$. -/
@@ -58,28 +57,23 @@ theorem sets_simp_only {α : Type} (P Q : α → Prop) (h : {x | P x} ⊆ {x | Q
   hint "Take `x` and the assumption `P x`."
   hint (hidden := true) "Try `intro x hx`."
   intro x hx
-  hint "`h` turns membership of `{x | P x}` into membership of `{x | Q x}`. What would you need to
-    feed it?"
-  hint (hidden := true) "`h` needs a proof of `x ∈ {x | P x}`. Produce one with `have`, unfolding the
-    membership with `simp only [Set.mem_ofPred_eq]`."
+  hint "What would you need to feed `h`?"
+  hint (hidden := true) "Build `x ∈ {x | P x}` with `have` and `simp only`."
   hint (hidden := true) "Try `have hx' : x ∈ {x | P x} := by simp only [Set.mem_ofPred_eq]; exact hx`."
   have hx' : x ∈ {x | P x} := by
     simp only [Set.mem_ofPred_eq]
     exact hx
-  hint "Now feed `hx'` to `h`. What do you get?"
-  hint (hidden := true) "`h hx'` is a proof that `x ∈ {x | Q x}`. Name it with `have`, then unfold it
-    with `simp only [Set.mem_ofPred_eq] at ...`."
+  hint "Feed `hx'` to `h`. What do you get?"
+  hint (hidden := true) "Try `have hq := h hx'`, then `simp only [Set.mem_ofPred_eq] at hq`."
   have hq := h hx'
   simp only [Set.mem_ofPred_eq] at hq
   hint "Compare `hq` with the goal."
-  hint (hidden := true) "`exact hq`."
+  hint (hidden := true) "Try `exact hq`."
   exact hq
 
 /-!
 # Conclusion
 
-This is the converse of the level "Subsets from implications": containment of set-builder sets
-is the same as implication between their properties.
-
-`simp only [lemmas]` uses exactly the lemmas you list. In the next level you meet plain `simp`.
+This is the converse of “Subsets from implications”: containment of set-builder sets is
+implication between their properties.
 -/

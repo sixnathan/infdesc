@@ -40,14 +40,11 @@ new_theorems: Finset.sum_mul
 
 # Intro
 
-A constant factor can be pulled out of a finite sum (distributivity, `n` times over):
+A constant factor comes out of a finite sum: distributivity, `n` times over.
 
-$$\sum_{k<n} a_k\,c = \Bigl(\sum_{k<n} a_k\Bigr) c.$$
+`Finset.sum_mul` states `(∑ i ∈ s, f i) * c = ∑ i ∈ s, f i * c`. A rewrite with `←` goes the other way.
 
-* `Finset.sum_mul s f c : (∑ i ∈ s, f i) * c = ∑ i ∈ s, f i * c`
-
-Note the direction: in the lemma the constant is *outside* on the left-hand side. Recall that
-`rw [← h]` rewrites from right to left.
+Type `\l` for ←.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -59,15 +56,8 @@ def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a 
 theorem series_constant_factor (a : ℕ → ℝ) (c : ℝ) (n : ℕ) :
     partialSum (fun k => a k * c) n = partialSum a n * c := by
   hint "Make the sums visible first."
-  hint (hidden := true) "`unfold partialSum`"
+  hint (hidden := true) "Try `unfold partialSum`."
   unfold partialSum
-  hint "The two sides differ only in where `c` sits. Use `Finset.sum_mul` in one direction or the
-  other."
-  hint (hidden := true) "`rw [Finset.sum_mul]` pushes the `c` on the right-hand side into the sum."
+  hint "The sides differ in where `c` sits. Which way does `Finset.sum_mul` go?"
+  hint (hidden := true) "Try `rw [Finset.sum_mul]`."
   rw [Finset.sum_mul]
-
-/-!
-# Conclusion
-
-As before, `rw` finished with `rfl`: both sides became the same sum.
--/

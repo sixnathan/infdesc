@@ -40,33 +40,33 @@ new_theorems: abs_add_le sub_add_cancel
 
 # Intro
 
-From now on you may use the triangle inequality as `abs_add_le a b : |a + b| ≤ |a| + |b|`.
-
-A useful consequence is the **reverse triangle inequality**:
-
+**The reverse triangle inequality.** A consequence of the triangle inequality:
 $$|x| - |y| \le |x - y|.$$
+The triangle inequality is now in your inventory, together with `sub_add_cancel`:
 
-You also get `sub_add_cancel a b : a - b + b = a`. You can ask for any instance of a lemma as a
-hypothesis, as in `have h := abs_add_le (2 * a) b`.
+```
+abs_add_le a b : |a + b| ≤ |a| + |b|
+sub_add_cancel a b : a - b + b = a
+```
+
+Any instance of a lemma can become a hypothesis, as in `have h := abs_add_le (2 * a) b`.
 -/
 
 /-- **Reverse triangle inequality.** For all real $x, y$: $|x| - |y| \le |x - y|$. -/
 theorem inequalities_reverse_triangle (x y : ℝ) : |x| - |y| ≤ |x - y| := by
   hint "Can you write `x` as a sum, one of whose pieces is `x - y`?"
-  hint (hidden := true) "`x = (x - y) + y`. Get the triangle inequality for the pieces `x - y`
-  and `y`."
+  hint (hidden := true) "`x = (x - y) + y`. Apply the triangle inequality to those pieces."
   hint (hidden := true) "Try `have h := abs_add_le (x - y) y`."
   have h := abs_add_le (x - y) y
   hint "`{h}` mentions `|x - y + y|`. That is just `|x|`."
-  hint (hidden := true) "Clean it up with `rw [sub_add_cancel] at {h}`."
+  hint (hidden := true) "Try `rw [sub_add_cancel] at {h}`."
   rw [sub_add_cancel] at h
   hint "Rearrange."
-  hint (hidden := true) "Now `linarith`."
+  hint (hidden := true) "Try `linarith`."
   linarith
 
 /-!
 # Conclusion
 
-The trick of adding and subtracting the same quantity, here `y`, is everywhere in analysis. You
-will use it again to prove that limits are unique.
+Adding and subtracting the same quantity, here `y`, is a trick you will meet all over analysis.
 -/

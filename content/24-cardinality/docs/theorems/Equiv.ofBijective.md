@@ -1,7 +1,11 @@
-`Equiv.ofBijective f (hf : Function.Bijective f) : α ≃ β`. Turns a bijective function into an equivalence.
+Turns a bijective function into an equivalence.
+
+## Usage
+```
+Equiv.ofBijective f (hf : Function.Bijective f) : α ≃ β
+```
 
 ## Example
-
-    exact Cardinal.mk_congr (Equiv.ofBijective f hf)
-
-proves `#α = #β` from a bijection `f : α → β`.
+```
+exact Cardinal.mk_congr (Equiv.ofBijective f hf)   -- #α = #β
+```

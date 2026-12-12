@@ -40,19 +40,16 @@ new_theorems: exists_nat_gt Nat.cast_le
 
 # Intro
 
-To make $\frac{1}{n}$ small, `n` must be large. The fact that guarantees there are large enough
-natural numbers is the **Archimedean property**: for every real number `x` there is a natural
-number `N` with `x < N`.
+**Archimedean property.** Every real number `x` is exceeded by some natural number.
 
-* `exists_nat_gt x : ∃ N : ℕ, x < N`
+```
+obtain ⟨N, hN⟩ := exists_nat_gt x
+```
 
-Here `N : ℕ` appears inside a statement about reals, so Lean silently inserts a *cast*
-`(N : ℝ)` (displayed as `↑N`). To move an inequality between naturals into the reals, use
+gives `hN : x < N`, with `N` silently *cast* to `ℝ` (shown `↑N`). `Nat.cast_le.mpr h` moves
+`h : m ≤ n` from `ℕ` to `ℝ`.
 
-* `Nat.cast_le : (m : ℝ) ≤ (n : ℝ) ↔ m ≤ n`, so `Nat.cast_le.mpr h` turns `h : m ≤ n` into
-  `(m : ℝ) ≤ n`.
-
-Here you will show that the terms `n` eventually exceed any given bound $\frac{1}{ε}$.
+Type `\<` `\>` for ⟨ ⟩.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -60,24 +57,24 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
 
 /-- For every real $ε$ there is $N$ such that $n > \frac{1}{ε}$ for all $n \ge N$. -/
 theorem convergence_archimedes (ε : ℝ) : ∃ N : ℕ, ∀ n ≥ N, 1 / ε < n := by
-  hint "Which natural number would make a good `N`? Something has to be bigger than `1 / ε`."
-  hint (hidden := true) "The Archimedean property gives one: `obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)`."
+  hint "Which natural number `N` is bigger than `1 / ε`?"
+  hint (hidden := true) "Try `obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)`."
   obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)
   hint "Is this `N` good enough?"
-  hint (hidden := true) "`use N`, then `intro n hn`."
+  hint (hidden := true) "Try `use N`, then `intro n hn`."
   use N
   intro n hn
-  hint "You know `{hN} : 1 / ε < N` in `ℝ`, but `{hn} : n ≥ N` lives in `ℕ`."
+  hint "`{hN}` lives in `ℝ`, but `{hn}` lives in `ℕ`."
   hint (hidden := true) "Move `{hn}` to `ℝ` with `Nat.cast_le`."
-  hint (hidden := true) "`have h : (N : ℝ) ≤ n := Nat.cast_le.mpr {hn}`"
+  hint (hidden := true) "Try `have h : (N : ℝ) ≤ n := Nat.cast_le.mpr {hn}`."
   have h : (N : ℝ) ≤ n := Nat.cast_le.mpr hn
-  hint "The goal now follows from two inequalities you have."
-  hint (hidden := true) "`linarith`"
+  hint "The goal follows from two inequalities you have."
+  hint (hidden := true) "Try `linarith`."
   linarith
 
 /-!
 # Conclusion
 
-Notice that `ε` did not even need to be positive here (in Lean, `1 / 0 = 0`). Positivity of
-`ε` matters in the next level, where we turn $\frac1ε < n$ into $\frac1n < ε$.
+`ε` did not need to be positive here: in Lean, `1 / 0 = 0`. Positivity matters next, when
+$\frac1ε < n$ becomes $\frac1n < ε$.
 -/

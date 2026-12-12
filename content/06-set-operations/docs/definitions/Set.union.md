@@ -1,4 +1,7 @@
-`A ∪ B`, the union: the elements in `A` or in `B` (or both).
+The *union* `A ∪ B`: the elements in `A` or in `B`, or both.
 
-Type `∪` as `\cup` or `\union`. By definition `x ∈ A ∪ B` means `x ∈ A ∨ x ∈ B`
-(see `Set.mem_union`).
+## Usage
+```
+x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B   -- Set.mem_union
+```
+Type `\cup` or `\union` for ∪.

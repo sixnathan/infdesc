@@ -40,37 +40,36 @@ new_theorems: abs_of_nonneg abs_of_neg abs_of_pos
 
 # Intro
 
-The **magnitude** (or absolute value) of a real number is
+**Definition.** The *magnitude* (or absolute value) of a real number is
 
 $$|x| = \begin{cases} x & \text{if } x \ge 0 \\ -x & \text{if } x < 0. \end{cases}$$
 
-Type `|` with the ordinary bar key. Lean does not unfold `|x|` by itself: you tell it which case
-you are in, using a library lemma.
+Lean does not unfold $|x|$ by itself. Pick the case by rewriting with a lemma given a proof of the sign:
+`abs_of_nonneg` (`0 ≤ a`) and `abs_of_pos` (`0 < a`) turn `|a|` into `a`, `abs_of_neg` (`a < 0`) into `-a`.
 
-* `abs_of_nonneg : 0 ≤ a → |a| = a`
-* `abs_of_pos : 0 < a → |a| = a`
-* `abs_of_neg : a < 0 → |a| = -a`
+```
+rw [lemma hsign]    -- hsign proves the sign
+```
 
-Each lemma needs a proof of its sign condition: with `h : a < 0`, the rewrite
-`rw [abs_of_neg h]` replaces `|a|` by `-a`.
+Type `|` with the ordinary bar key.
 -/
 
 /-- If $x < 5$ then $|x - 5| = 5 - x$. -/
 theorem inequalities_magnitude (x : ℝ) (hx : x < 5) : |x - 5| = 5 - x := by
-  hint "Which case of the definition are you in? Look at the sign of `x - 5`."
-  hint (hidden := true) "`x - 5` is negative. Record that as a hypothesis first."
+  hint "Which case are you in? Look at the sign of `x - 5`."
+  hint (hidden := true) "`x - 5` is negative. Record that first."
   hint (hidden := true) "Try `have h : x - 5 < 0 := by linarith`."
   have h : x - 5 < 0 := by linarith
-  hint "Now use the lemma for that case to remove the bars."
-  hint (hidden := true) "Try `rw [abs_of_neg {h}]`: it replaces `|x - 5|` by `-(x - 5)`."
+  hint "Use the lemma for that case to remove the bars."
+  hint (hidden := true) "Try `rw [abs_of_neg {h}]`."
   rw [abs_of_neg h]
   hint "What is left has no magnitudes in it."
-  hint (hidden := true) "It is pure algebra: `ring`."
+  hint (hidden := true) "Pure algebra. Try `ring`."
   ring
 
 /-!
 # Conclusion
 
-Deciding the sign, then rewriting, is the basic move for magnitudes. Most of the time, though,
-you will not know the sign, and will work with `|x|` as a whole: that is the next few levels.
+Deciding the sign, then rewriting, is the basic move. When the sign is unknown, you work with
+$|x|$ as a whole instead.
 -/

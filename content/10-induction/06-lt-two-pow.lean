@@ -40,7 +40,7 @@ blocked_theorems: Nat.lt_two_pow_self
 
 # Intro
 
-Induction works for inequalities as well as equations. **Claim.** $n < 2^n$.
+Induction proves inequalities as well as equations.
 -/
 
 open Nat
@@ -59,15 +59,12 @@ theorem induction_lt_two_pow (n : ℕ) : n < 2 ^ n := by
     hint (hidden := true) "Try `rw [pow_succ]`."
     rw [pow_succ]
     hint "How does the goal follow from `ih`?"
-    hint (hidden := true) "Informally: `k + 1 < 2 ^ k + 1 ≤ 2 ^ k + 2 ^ k = 2 ^ k * 2`, since
-      `2 ^ k ≥ 1`. That is linear arithmetic in `k` and `2 ^ k`."
+    hint (hidden := true) "`k + 1 < 2 ^ k + 1 ≤ 2 ^ k * 2`, linear in `2 ^ k`."
     hint (hidden := true) "Try `linarith`."
     linarith
 
 /-!
 # Conclusion
 
-In this case `linarith` didn't even need $2^k \ge 1$: since `k ≥ 0`, the hypothesis
-`k < 2 ^ k` already gives $2^k \ge 1$. Inequalities by induction often need a little slack like
-this in the step.
+`linarith` never needed $2^k \ge 1$ separately: `k < 2 ^ k` already implies it. Inequality steps often need a little slack like this.
 -/

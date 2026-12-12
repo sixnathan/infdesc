@@ -41,13 +41,15 @@ disabled_tactics: simp decide norm_num
 
 # Intro
 
-The mirror image of a tree swaps left and right at every node:
+The mirror image swaps left and right at every node.
 
-    def mirror : BTree → BTree
-      | leaf => leaf
-      | node l r => node (mirror r) (mirror l)
+```
+def mirror : BTree → BTree
+  | leaf => leaf
+  | node l r => node (mirror r) (mirror l)
+```
 
-Reflecting twice should give back the original tree.
+Mirroring twice should give back the tree.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -76,19 +78,17 @@ open BTree
 /-- Mirroring a tree twice gives the original tree. -/
 theorem inductive_sets_mirror (t : BTree) : t.mirror.mirror = t := by
   hint "How do you prove something about every tree?"
-  hint (hidden := true) "Induct on `t`."
+  hint (hidden := true) "Try `induction t with`."
   induction t with
   | leaf => rfl
   | node l r ihl ihr =>
     hint "Unfold the definitions until the induction hypotheses apply."
-    hint (hidden := true) "Unfold `mirror` twice (the inner one first), then use the induction
-    hypotheses."
+    hint (hidden := true) "Unfold `mirror` twice, inner first, then use both hypotheses."
     hint (hidden := true) "Try `rw [BTree.mirror, BTree.mirror, {ihl}, {ihr}]`."
     rw [BTree.mirror, BTree.mirror, ihl, ihr]
 
 /-!
 # Conclusion
 
-So `mirror` is an involution, just like the maps in the alternating-sums world. In particular
-it is a bijection from trees to trees.
+So `mirror` is an involution, and hence a bijection from trees to trees.
 -/

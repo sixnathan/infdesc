@@ -41,19 +41,18 @@ new_theorems: Set.Finite.countable Set.Countable.union
 
 # Intro
 
-Two more facts:
+Finite sets are countable, and a union of two countable sets is countable: list them alternately.
 
-- finite sets are countable: `Set.Finite.countable : s.Finite → s.Countable`;
-- the union of two countable sets is countable (list them alternately):
-  `Set.Countable.union : s.Countable → t.Countable → (s ∪ t).Countable`.
-
-Below `s` is finite and `t` countable. Show `s ∪ t` is countable.
+```
+Set.Finite.countable : s.Finite → s.Countable
+Set.Countable.union : s.Countable → t.Countable → (s ∪ t).Countable
+```
 -/
 
 /-- The union of a finite set and a countable set is countable. -/
 theorem countable_union {α : Type} (s t : Set α) (hs : s.Finite) (ht : t.Countable) :
     (s ∪ t).Countable := by
-  hint "The union rule needs both sets to be countable. What do you know about `s`?"
+  hint "The union rule needs both sets countable. What about `s`?"
   hint (hidden := true) "Turn `hs : s.Finite` into `s.Countable` with `Set.Finite.countable`."
   hint (hidden := true) "Try `have hs' := Set.Finite.countable hs`."
   have hs' := Set.Finite.countable hs
@@ -64,5 +63,5 @@ theorem countable_union {α : Type} (s t : Set α) (hs : s.Finite) (ht : t.Count
 /-!
 # Conclusion
 
-You could also write it in one go as `hs.countable.union ht`.
+In one go: `hs.countable.union ht`.
 -/

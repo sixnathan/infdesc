@@ -1,4 +1,12 @@
-`f '' A`, the image of `A` under `f`: the set of outputs `f x` for `x ∈ A`.
+`f '' A`, the image of `A` under `f`: the outputs `f x` with `x ∈ A`.
 
-The book writes `f[A]`. If `f : X → Y` and `A : Set X`, then `f '' A : Set Y`, and
-`y ∈ f '' A ↔ ∃ x ∈ A, f x = y` (see `Set.mem_image`). Type it with two single quotes.
+## Usage
+```
+rw [Set.mem_image]     -- y ∈ f '' A ↔ ∃ x ∈ A, f x = y
+exact ⟨x, hx, rfl⟩     -- proves f x ∈ f '' A
+rintro ⟨x, hx, rfl⟩    -- uses an element of f '' A
+```
+Type `''` as two single quotes.
+
+## Notes
+- The book writes `f[A]`. If `A : Set X`, then `f '' A : Set Y`.

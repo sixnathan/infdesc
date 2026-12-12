@@ -41,31 +41,34 @@ boss: true
 
 # Intro
 
-If you know `h : Q → R` and you want to prove `R`, it is enough to prove `Q`. The tactic
-`apply h` makes exactly that move: the goal `R` becomes `Q`.
+Given `h : Q → R`, to prove `R` it is enough to prove `Q`.
 
-Reasoning backwards from the goal like this is often easier than reasoning forwards from the
-hypotheses.
+```
+apply h
+```
+
+turns the goal `R` into `Q`. Working backwards from the goal is often easier than working
+forwards from the hypotheses.
 -/
 
 
-/-- Implication is transitive: from `P → Q` and `Q → R` we get `P → R`. -/
+/-- Implication is transitive: `P → Q` and `Q → R` give `P → R`. -/
 theorem tutorial_apply (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R := by
   hint "What does the shape of the goal suggest you do first?"
-  hint (hidden := true) "The goal is an implication, so assume its left side: try `intro hp`."
+  hint (hidden := true) "The goal is an implication. Try `intro hp`."
   intro hp
   hint "Which hypothesis has `R` as its conclusion?"
-  hint (hidden := true) "To get `R`, it is enough to get `Q`, because of `hqr`. Try `apply hqr`."
+  hint (hidden := true) "`hqr` reduces `R` to `Q`. Try `apply hqr`."
   apply hqr
   hint "Now `Q` is the goal. Which hypothesis ends in `Q`?"
-  hint (hidden := true) "`apply hpq` turns the goal into `P`, and then `exact {hp}` finishes."
+  hint (hidden := true) "Try `apply hpq`, then `exact {hp}`."
   apply hpq
-  hint (hidden := true) "The goal is `P`, and `{hp}` proves it."
+  hint (hidden := true) "`{hp}` proves `P`. Try `exact {hp}`."
   exact hp
 
 /-!
 # Conclusion
 
-`apply h` works backwards through `h`. With `exact`, `intro` and `apply` you can already prove
-any statement built from implications alone.
+With `exact`, `intro` and `apply` you can already prove any statement built from implications
+alone.
 -/

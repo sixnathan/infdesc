@@ -1,1 +1,7 @@
-`Quotient.exact : ⟦a⟧ = ⟦b⟧ → a ≈ b`: elements with the same class are equivalent.
+Elements with the same class are equivalent.
+
+## Usage
+
+```
+Quotient.exact : ⟦a⟧ = ⟦b⟧ → a ≈ b
+```

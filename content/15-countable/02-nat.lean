@@ -40,8 +40,8 @@ blocked_theorems: instCountableNat Encodable.countable Countable.of_linearOrder_
 
 # Intro
 
-The simplest countable infinite set is `ℕ` itself. Lean's identity function is
-`id : ℕ → ℕ`, with `id n = n`.
+`ℕ` is the simplest infinite countable set. Lean's identity function is `id : ℕ → ℕ`, with
+`id n = n`.
 -/
 
 /-- $\mathbb{N}$ is countable. -/
@@ -50,18 +50,11 @@ theorem countable_nat : Countable ℕ := by
   hint (hidden := true) "Try `rw [countable_iff_exists_injective]`."
   rw [countable_iff_exists_injective]
   hint "Which labelling of the natural numbers is obviously injective?"
-  hint (hidden := true) "Label each `n` by `n` itself, using the identity function `id`."
+  hint (hidden := true) "Label each `n` by itself, with `id`."
   hint (hidden := true) "Try `use id`."
   use id
   hint "Injectivity is a `∀`: take two inputs with the same image."
   hint (hidden := true) "Try `intro a b h`."
   intro a b h
-  hint (hidden := true) "`id a` is just `a`, so `h` already says `a = b`: `exact h`."
+  hint (hidden := true) "`h` already says `a = b`. Try `exact h`."
   exact h
-
-/-!
-# Conclusion
-
-A countable set is one that "looks no bigger than `ℕ`". So far so obvious; the interesting
-question is which *other* sets are countable.
--/

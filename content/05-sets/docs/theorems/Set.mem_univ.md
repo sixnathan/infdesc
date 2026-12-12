@@ -1,3 +1,9 @@
-`Set.mem_univ x : x ∈ Set.univ`, everything is in the universal set.
+Everything is in the universal set.
 
-`simp` knows this lemma, so it turns `x ∈ Set.univ` into `True`.
+## Usage
+```
+Set.mem_univ x : x ∈ Set.univ
+```
+
+## Notes
+- `simp` knows it, and turns `x ∈ Set.univ` into `True`.

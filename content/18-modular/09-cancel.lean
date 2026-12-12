@@ -40,18 +40,15 @@ disabled_tactics: simp
 
 # Intro
 
-Cancelling is not always allowed in modular arithmetic: `2 * 1 ≡ 2 * 4 (mod 6)` but
-`1 ≢ 4`. It is allowed when the factor has an inverse.
+Cancelling is not always allowed modulo `n`: `2 * 1 ≡ 2 * 4 (mod 6)`, but `1 ≢ 4`. It is
+allowed when the factor has an inverse.
 -/
 
 /-- If $ua \equiv 1$ and $ax \equiv ay \pmod n$, then $x \equiv y \pmod n$. -/
 theorem modular_cancel (n a x y u : ℤ) (hu : u * a ≡ 1 [ZMOD n]) (h : a * x ≡ a * y [ZMOD n]) :
     x ≡ y [ZMOD n] := by
-  hint "The inverse `u` undoes the factor `a`. Use it to get from `a * x` back to `x`."
-  hint (hidden := true) "Multiply both sides of `h` by `u`, in a `calc` chain from `x` to `y` that
-  mixes `=` and `≡`:
-  `x = 1 * x ≡ (u * a) * x = u * (a * x) ≡ u * (a * y) = (u * a) * y ≡ 1 * y = y`.
-  The `≡` steps are `hu.symm.mul_right x`, `h.mul_left u` and `hu.mul_right y`."
+  hint "Use the inverse `u` to get from `a * x` back to `x`."
+  hint (hidden := true) "A `calc` from `x` to `y`, via `hu.symm.mul_right x`, `h.mul_left u`, `hu.mul_right y`."
   hint (hidden := true) "```
 calc x = 1 * x := by ring
   _ ≡ u * a * x [ZMOD n] := hu.symm.mul_right x
@@ -72,6 +69,6 @@ calc x = 1 * x := by ring
 /-!
 # Conclusion
 
-Modulo a prime `p`, you can cancel any factor not divisible by `p`. Modular arithmetic modulo
-a prime behaves very much like arithmetic with fractions.
+Modulo a prime `p`, any factor not divisible by `p` cancels. Arithmetic modulo a prime behaves
+much like arithmetic with fractions.
 -/

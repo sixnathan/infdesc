@@ -1,1 +1,7 @@
-`h.symm : b ≡ a [ZMOD n]` for `h : a ≡ b [ZMOD n]`: congruence is symmetric.
+Congruence is symmetric.
+
+## Usage
+
+```
+h.symm : b ≡ a [ZMOD n]     -- h : a ≡ b [ZMOD n]
+```

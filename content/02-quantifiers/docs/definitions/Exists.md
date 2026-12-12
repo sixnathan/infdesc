@@ -1,12 +1,14 @@
 `∃ x, P x` ("there exists x such that P x"): at least one `x` satisfies `P x`.
 
-Type `∃` as `\exists` or `\ex`.
+Type `\exists` or `\ex` for ∃.
 
-- **To prove** `∃ x, P x`: give a witness `a` with `use a`, then prove `P a`.
-  Or all at once: `exact ⟨a, ha⟩`.
-- **To use** `h : ∃ x, P x`: name the object it provides with `obtain ⟨x, hx⟩ := h`.
-  You learn nothing about `x` beyond `hx : P x`.
+## Usage
+```
+use a                  -- prove ∃ x, P x: give a witness a, then prove P a
+exact ⟨a, ha⟩          -- or all at once
+obtain ⟨x, hx⟩ := h    -- use h : ∃ x, P x
+```
 
-**Unique existence.** "There is exactly one `x` with `P x`", written `∃! x, P x` in the book,
-means `∃ x, P x ∧ ∀ y, P y → y = x`. Prove it with `refine ⟨a, ha, ?_⟩` and then show any `y`
-with `P y` equals `a`.
+## Notes
+- From `obtain` you learn nothing about `x` beyond `hx : P x`.
+- The book's `∃! x, P x` means `∃ x, P x ∧ ∀ y, P y → y = x`. Start its proof with `refine ⟨a, ha, ?_⟩`.

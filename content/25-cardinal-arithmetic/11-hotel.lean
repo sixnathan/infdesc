@@ -42,22 +42,17 @@ blocked_theorems: Cardinal.mk_eq_aleph0 Cardinal.mk_denumerable
 
 # Intro
 
-`n` new guests arrive at the full hotel; everyone moves up `n` rooms. As cardinals:
+`n` new guests arrive at the full hotel. Everyone moves up `n` rooms. As cardinals:
 
-    Cardinal.nat_add_aleph0 n : ↑n + ℵ₀ = ℵ₀
+```
+Cardinal.nat_add_aleph0 n : ↑n + ℵ₀ = ℵ₀
+```
 -/
 
 open Cardinal
 
 /-- $|[n] \sqcup \mathbb{N}| = \aleph_0$. -/
 theorem cardinal_arithmetic_hotel (n : ℕ) : #(Fin n ⊕ ℕ) = ℵ₀ := by
-  hint "Rewrite as a sum, compute both parts, and use `Cardinal.nat_add_aleph0`."
-  hint (hidden := true) "`rw [← Cardinal.add_def, Cardinal.mk_fin, Cardinal.mk_nat,
-    Cardinal.nat_add_aleph0]`."
+  hint "Rewrite as a sum, compute both parts, then use `Cardinal.nat_add_aleph0`."
+  hint (hidden := true) "Try `rw [← Cardinal.add_def, Cardinal.mk_fin, Cardinal.mk_nat, Cardinal.nat_add_aleph0]`."
   rw [← Cardinal.add_def, Cardinal.mk_fin, Cardinal.mk_nat, Cardinal.nat_add_aleph0]
-
-/-!
-# Conclusion
-
-Adding finitely many elements to a countably infinite set does not change its cardinality.
--/

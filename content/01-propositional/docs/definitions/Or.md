@@ -1,9 +1,13 @@
 `p ∨ q` ("p or q"): true when at least one of `p`, `q` is true (inclusive or).
 
-Type `∨` as `\or`.
+Type `\or` for ∨.
 
-- **To prove** `p ∨ q`: choose a side with `left` or `right`, then prove it.
-- **To use** `h : p ∨ q`: split into cases with `rcases h with hp | hq`.
+## Usage
+```
+left                     -- prove p ∨ q by proving p
+right                    -- or by proving q
+rcases h with hp | hq    -- use h : p ∨ q: one goal per case
+```
 
 | p | q | p ∨ q |
 |---|---|---|

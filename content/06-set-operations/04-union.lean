@@ -44,31 +44,33 @@ blocked_theorems: Set.subset_union_of_subset_left
 
 # Intro
 
-The *union* `A ∪ B` (type `\cup` or `\union`) consists of the elements that are in `A` **or** in
-`B`:
+**Definition.** The *union* `A ∪ B` holds the elements in `A` or in `B`:
 
-    Set.mem_union x A B : x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B
+```
+Set.mem_union x A B : x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B
+```
 
-So membership of a union is a disjunction of two memberships.
+Type `\cup` or `\union` for ∪.
 -/
 
 /-- $A \subseteq A \cup B$. -/
 theorem setops_subset_union_left {α : Type} (A B : Set α) : A ⊆ A ∪ B := by
   hint "What does `⊆` ask you to do?"
-  hint (hidden := true) "Take an element of `A`: `intro x hx`."
+  hint (hidden := true) "Try `intro x hx`."
   intro x hx
   hint "What does `x ∈ A ∪ B` mean?"
   hint (hidden := true) "Rewrite the goal with `Set.mem_union` to see the `∨`."
-  hint (hidden := true) "`rw [Set.mem_union]`."
+  hint (hidden := true) "Try `rw [Set.mem_union]`."
   rw [Set.mem_union]
   hint "Which side of the `∨` do you know?"
   hint (hidden := true) "You know `x ∈ A`, the left side."
-  hint (hidden := true) "`left` then `exact hx`."
+  hint (hidden := true) "Try `left`, then `exact hx`."
   left
   exact hx
 
 /-!
 # Conclusion
 
-Similarly `B ⊆ A ∪ B`. These are `Set.subset_union_left` and `Set.subset_union_right`.
+Likewise `B ⊆ A ∪ B`. The library has both: `Set.subset_union_left` and
+`Set.subset_union_right`.
 -/

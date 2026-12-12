@@ -43,30 +43,30 @@ blocked_theorems: Set.mem_inter
 
 # Intro
 
-The *intersection* `A ∩ B` (type `\cap` or `\inter`) consists of the elements that are in `A`
-**and** in `B`:
+**Definition.** The *intersection* `A ∩ B` holds the elements in both `A` and `B`:
 
-    Set.mem_inter_iff x A B : x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B
+```
+Set.mem_inter_iff x A B : x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B
+```
 
-So membership of an intersection is a conjunction of two memberships.
+Type `\cap` or `\inter` for ∩.
 -/
 
 /-- If $x \in A$ and $x \in B$, then $x \in A \cap B$. -/
 theorem setops_mem_inter {α : Type} (A B : Set α) (x : α) (ha : x ∈ A) (hb : x ∈ B) :
     x ∈ A ∩ B := by
-  hint "What does `x ∈ A ∩ B` mean? Is there a theorem in your inventory that says?"
-  hint (hidden := true) "`Set.mem_inter_iff` turns the goal into a conjunction. Rewrite with it."
+  hint "What does `x ∈ A ∩ B` mean? Which theorem says?"
+  hint (hidden := true) "Rewrite the goal with `Set.mem_inter_iff`."
   hint (hidden := true) "Try `rw [Set.mem_inter_iff]`."
   rw [Set.mem_inter_iff]
-  hint "Now it's a conjunction. How do you prove one, and do you have the pieces?"
-  hint (hidden := true) "`ha` and `hb` are the two halves. Use `constructor`, or build the pair
-    directly."
-  hint (hidden := true) "`exact ⟨ha, hb⟩`."
+  hint "A conjunction. Do you have both pieces?"
+  hint (hidden := true) "`ha` and `hb` are the two halves."
+  hint (hidden := true) "Try `exact ⟨ha, hb⟩`."
   exact ⟨ha, hb⟩
 
 /-!
 # Conclusion
 
-Like set-builder membership, `x ∈ A ∩ B` is *by definition* `x ∈ A ∧ x ∈ B`, so `constructor`,
-`obtain ⟨ha, hb⟩ := h` and `exact ⟨ha, hb⟩` all work even without rewriting first.
+`x ∈ A ∩ B` is *by definition* `x ∈ A ∧ x ∈ B`, so `obtain` and `⟨ha, hb⟩` work without
+rewriting first.
 -/

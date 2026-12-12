@@ -41,25 +41,24 @@ new_theorems: Cardinal.mk_congr
 
 # Intro
 
-For a type `α`, `#α` is its **cardinality**, a *cardinal number*. Type `#` normally; it is
-available after `open Cardinal`, which every level here does for you.
+**Definition.** `#α` is the *cardinality* of the type `α`, a *cardinal number*. Type `#` as is. It
+works after `open Cardinal`, which every level here does.
 
-Two types have the same cardinality exactly when there is a bijection between them. In Lean, a
-bijection packaged together with its inverse is an `Equiv`, written `α ≃ β` (type `\equiv`).
-The theorem
+A bijection packaged with its inverse is an `Equiv`, written `α ≃ β`. It gives equal cardinals:
 
-    Cardinal.mk_congr (e : α ≃ β) : #α = #β
+```
+Cardinal.mk_congr (e : α ≃ β) : #α = #β
+```
 
-turns such an equivalence into an equality of cardinals.
+Type `\equiv` for ≃.
 -/
 
 open Cardinal
 
 /-- If there is a bijection $\alpha \to \beta$, then $|\alpha| = |\beta|$. -/
 theorem cardinality_mk_congr {α β : Type} (e : α ≃ β) : #α = #β := by
-  hint "Which theorem turns an equivalence into an equality of cardinals?"
-  hint (hidden := true) "Type `exact Cardinal.mk_congr e` (since `Cardinal` is open, `exact
-    mk_congr e` also works)."
+  hint "Which theorem turns an equivalence into equal cardinals?"
+  hint (hidden := true) "Try `exact Cardinal.mk_congr e`."
   exact Cardinal.mk_congr e
 
 /-!

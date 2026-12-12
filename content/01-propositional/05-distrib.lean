@@ -39,34 +39,31 @@ title: Nested patterns
 
 # Intro
 
-"And" distributes over "or", just like multiplication distributes over addition.
-
-Patterns can be nested. If `h : a ∧ (b ∨ c)`, then
+Patterns nest. For `h : a ∧ (b ∨ c)`,
 
 ```
 obtain ⟨ha, hb | hc⟩ := h
 ```
 
-takes the "and" apart *and* splits the "or" in one step, giving two goals: one with `ha` and
-`hb`, one with `ha` and `hc`.
+splits the ∧ and the ∨ in one step. One goal gets `ha` and `hb`, the other `ha` and `hc`.
 -/
 
 /-- $p \wedge (q \vee r)$ implies $(p \wedge q) \vee (p \wedge r)$. -/
 theorem propositional_distrib (p q r : Prop) : p ∧ (q ∨ r) → (p ∧ q) ∨ (p ∧ r) := by
   hint "What is the shape of the goal?"
-  hint (hidden := true) "The goal is an implication. Assume its left side with `intro h`."
+  hint (hidden := true) "An implication. Try `intro h`."
   intro h
   hint "What can you get out of `h`?"
-  hint (hidden := true) "Take `h` apart. You can do it in one line with a nested pattern."
+  hint (hidden := true) "Take `h` apart in one line, with a nested pattern."
   hint (hidden := true) "Try `obtain ⟨hp, hq | hr⟩ := h`."
   obtain ⟨hp, hq | hr⟩ := h
-  · hint "In this case you know `p` and `q`. Which side of the goal can you prove?"
+  · hint "You know `p` and `q` here. Which side can you prove?"
     hint (hidden := true) "Try `left`, then `constructor`."
     left
     constructor
     · exact hp
     · exact hq
-  · hint "In this case you know `p` and `r`. Which side of the goal can you prove?"
+  · hint "You know `p` and `r` here. Which side can you prove?"
     hint (hidden := true) "Try `right`, then `constructor`."
     right
     constructor
@@ -76,7 +73,7 @@ theorem propositional_distrib (p q r : Prop) : p ∧ (q ∨ r) → (p ∧ q) ∨
 /-!
 # Conclusion
 
-Notice how the shape of the proof follows the shape of the statement: an implication gave an
-`intro`, the hypothesis gave an `obtain`, and the goal gave `left`/`right` and `constructor`.
-Most proofs in this world can be found by reading the goal and the hypotheses like this.
+The proof followed the statement's shape. The implication gave `intro`, the hypothesis
+`obtain`, the goal `left`, `right` and `constructor`. Reading shapes finds most proofs in this
+world.
 -/

@@ -42,20 +42,23 @@ disabled_tactics: tauto
 
 # Intro
 
-A type `α` is **countable** if we can give every element its own natural-number label, with no
-label used twice. That is, there is an injection `α → ℕ`. Lean writes `Countable α`, and the
-theorem
+**Definition.** A type `α` is *countable* if every element can get its own natural-number label:
+there is an injection `α → ℕ`. Lean writes `Countable α`, and
 
-    countable_iff_exists_injective α : Countable α ↔ ∃ f : α → ℕ, Function.Injective f
+```
+countable_iff_exists_injective α : Countable α ↔ ∃ f : α → ℕ, Function.Injective f
+```
 
-unfolds it. (Finite sets are countable too: "countable" means "finite or listable".)
+unfolds it.
+
+> Finite sets count too: “countable” means finite or listable.
 -/
 
 /-- If $\alpha$ injects into $\mathbb{N}$, then $\alpha$ is countable. -/
 theorem countable_countable_def {α : Type} (f : α → ℕ) (hf : Function.Injective f) :
     Countable α := by
-  hint "`Countable α` is hard to work with directly. Is there a theorem that says what it means?"
-  hint (hidden := true) "`countable_iff_exists_injective` turns the goal into an `∃`. Rewrite with it."
+  hint "Which theorem says what `Countable α` means?"
+  hint (hidden := true) "Rewrite with `countable_iff_exists_injective`."
   hint (hidden := true) "Try `rw [countable_iff_exists_injective]`."
   rw [countable_iff_exists_injective]
   hint "You need an injective function `α → ℕ`. Look at your hypotheses."
@@ -65,5 +68,5 @@ theorem countable_countable_def {α : Type} (f : α → ℕ) (hf : Function.Inje
 /-!
 # Conclusion
 
-`use f` supplied the function and then noticed that `hf` proves the rest.
+`use f` supplied the function, then noticed that `hf` proves the rest.
 -/

@@ -1,8 +1,11 @@
-`A.Nonempty`, the set `A` is inhabited: it has at least one element.
+`A.Nonempty` says the set `A` is *inhabited*: it has an element.
 
-By definition `A.Nonempty` means `∃ x, x ∈ A`.
+## Usage
+```
+use a              -- prove A.Nonempty, then show a ∈ A
+obtain ⟨x, hx⟩ := h  -- use h : A.Nonempty
+```
 
-- To prove it: `use a`, then show `a ∈ A`.
-- To use it: `obtain ⟨x, hx⟩ := h`.
-
-The book calls such sets *inhabited*. It is equivalent to `A ≠ ∅`, but the definitions differ.
+## Notes
+- By definition `A.Nonempty` means `∃ x, x ∈ A`.
+- It is equivalent to `A ≠ ∅` by classical logic, but the two statements differ.

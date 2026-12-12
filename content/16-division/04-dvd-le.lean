@@ -41,9 +41,9 @@ disabled_theorems: Nat.le_of_dvd dvd_antisymm
 
 # Intro
 
-Now we move to the natural numbers. A divisor of a *positive* number can't exceed it.
+Back to ℕ. A divisor of a *positive* number is at most that number.
 
-The positivity assumption matters: every number divides `0`.
+> The hypothesis `0 < b` matters: every number divides `0`.
 -/
 
 /-- If $a \mid b$ and $b > 0$, then $a \le b$ (for natural numbers). -/
@@ -51,23 +51,20 @@ theorem division_dvd_le (a b : ℕ) (h : a ∣ b) (hb : 0 < b) : a ≤ b := by
   hint "What does `h` give you?"
   hint (hidden := true) "Try `obtain ⟨k, rfl⟩ := h`."
   obtain ⟨k, rfl⟩ := h
-  hint "Why is `a ≤ a * k`? What must be true of `k`, given `hb`?"
-  hint (hidden := true) "`hb` rules out `k = 0`, and `k ≥ 1` gives the inequality. Split on
-    whether `k` is zero, with `cases k with | zero => … | succ m => …`, or with
-    `rcases k with _ | m`."
+  hint "Why is `a ≤ a * k`? What does `hb` say about `k`?"
+  hint (hidden := true) "`hb` rules out `k = 0`. Split cases on `k`."
   hint (hidden := true) "Try `rcases k with _ | m`."
   rcases k with _ | m
   · hint "Here `hb` says `0 < a * 0`. Is that possible?"
-    hint (hidden := true) "It is absurd, and `linarith` can see it."
+    hint (hidden := true) "It is absurd. Try `linarith`."
     linarith
-  · hint "Now the goal is `a ≤ a * (m + 1)`, a nonlinear inequality."
+  · hint "The goal `a ≤ a * (m + 1)` is a nonlinear inequality."
     hint (hidden := true) "Try `nlinarith`."
     nlinarith
 
 /-!
 # Conclusion
 
-This is `Nat.le_of_dvd : 0 < n → m ∣ n → m ≤ n`. A cousin you'll use soon is
-`dvd_antisymm : m ∣ n → n ∣ m → m = n`: on ℕ, two numbers dividing each other are equal.
-(On ℤ they are only equal up to sign.)
+This is `Nat.le_of_dvd`. Its cousin `dvd_antisymm` says two natural numbers that divide
+each other are equal. On ℤ they agree only up to sign.
 -/

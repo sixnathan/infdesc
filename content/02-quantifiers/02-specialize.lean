@@ -41,25 +41,24 @@ disabled_tactics: tauto
 
 # Intro
 
-When you want to use a universal hypothesis for one particular object, you can replace it by
-that instance. If `h : ∀ y, R y` and `b` is an object, then
+To use a universal hypothesis for one object, replace it by that instance.
 
 ```
 specialize h b
 ```
 
-turns `h` into `h : R b`.
+turns `h : ∀ y, R y` into `h : R b`.
 -/
 
 variable (α : Type) (P Q : α → Prop)
 
 /-- If every $x$ with $P(x)$ satisfies $Q(x)$, and $P(a)$ holds, then $Q(a)$ holds. -/
 theorem quantifiers_specialize (h : ∀ x, P x → Q x) (a : α) (ha : P a) : Q a := by
-  hint "`h` talks about every `x`. Which particular object does the goal care about?"
-  hint (hidden := true) "Specialise `h` to the object `a`."
+  hint "`h` talks about every `x`. Which object does the goal care about?"
+  hint (hidden := true) "Specialise `h` to `a`."
   hint (hidden := true) "Try `specialize h a`."
   specialize h a
-  hint "Now `h` is an ordinary implication. Do you have a proof of its hypothesis?"
+  hint "`h` is now an implication. Can you prove its hypothesis?"
   hint (hidden := true) "Apply `h` to `ha`."
   hint (hidden := true) "Try `exact h ha`."
   exact h ha
@@ -67,7 +66,6 @@ theorem quantifiers_specialize (h : ∀ x, P x → Q x) (a : α) (ha : P a) : Q 
 /-!
 # Conclusion
 
-`specialize` replaces the general hypothesis, so afterwards the original `∀` statement is
-gone. If you still need it, use `have ha' := h a` instead, which keeps `h`. And as in the
-last level, `exact h a ha` would have done everything in one step.
+`specialize` replaces `h`. To keep the general statement, write `have ha' := h a` instead. And
+`exact h a ha` does everything in one step.
 -/

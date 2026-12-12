@@ -1,4 +1,8 @@
-Casting a subtraction: if `h : m ≤ n` then `((n - m : ℕ) : R) = n - m`.
+Casts a subtraction in `ℕ`, which is truncated, to a true subtraction when `m ≤ n`.
 
-Truncated subtraction in `ℕ` agrees with real subtraction only when `m ≤ n`, hence the hypothesis.
-Usage: `rw [Nat.cast_sub h]` or `rw [Nat.cast_sub (by omega)]`.
+## Usage
+```
+Nat.cast_sub : m ≤ n → ((n - m : ℕ) : R) = n - m
+rw [Nat.cast_sub h]
+rw [Nat.cast_sub (by omega)]
+```

@@ -43,29 +43,23 @@ blocked_theorems: Set.powerset_mono
 
 # Intro
 
-The *power set* `𝒫 A` (type `\powerset`) is the set of all subsets of `A`. Its elements are
-themselves sets:
+**Definition.** The *power set* `𝒫 A` is the set of all subsets of `A`. Its elements are sets:
 
-    Set.mem_powerset_iff : X ∈ 𝒫 A ↔ X ⊆ A
+```
+Set.mem_powerset_iff : X ∈ 𝒫 A ↔ X ⊆ A
+```
 
-Rewrite with it to translate between the two.
+Type `\powerset` for 𝒫.
 -/
 
 /-- If $A \subseteq B$ then $\mathcal{P}(A) \subseteq \mathcal{P}(B)$. -/
 theorem sets_powerset_mono {α : Type} (A B : Set α) (h : A ⊆ B) : 𝒫 A ⊆ 𝒫 B := by
   hint "Elements of `𝒫 A` are sets. How does a subset proof start?"
-  hint (hidden := true) "Take one: `intro X hX`."
+  hint (hidden := true) "Try `intro X hX`."
   intro X hX
   hint "Translate both memberships into subset statements."
-  hint (hidden := true) "`rw [Set.mem_powerset_iff] at hX ⊢`."
+  hint (hidden := true) "Try `rw [Set.mem_powerset_iff] at hX ⊢`."
   rw [Set.mem_powerset_iff] at hX ⊢
-  hint "You have `X ⊆ A` and `A ⊆ B`. You've seen this before."
-  hint (hidden := true) "`exact Set.Subset.trans hX h`."
+  hint "You have `X ⊆ A` and `A ⊆ B`. Seen this before?"
+  hint (hidden := true) "Try `exact Set.Subset.trans hX h`."
   exact Set.Subset.trans hX h
-
-/-!
-# Conclusion
-
-Don't let the extra layer confuse you: `X ∈ 𝒫 A` is a statement about the set `X`, and it means
-`X ⊆ A`.
--/

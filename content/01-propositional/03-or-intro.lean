@@ -41,32 +41,33 @@ new_definitions: Or
 
 # Intro
 
-A *disjunction* `p ∨ q` (read "p or q") is true when at least one of `p`, `q` is true. In
-mathematics "or" is always inclusive: both may be true.
+A *disjunction* $p \vee q$ ("p or q") is true when at least one side is true, possibly both.
 
-**Strategy (proving a disjunction).** To prove `p ∨ q`, it is enough to prove `p`, or it is
-enough to prove `q`. You pick the side you can prove.
+**Strategy (proving a disjunction).** To prove $p \vee q$, prove $p$, or prove $q$. Pick the
+side you can prove.
 
-In Lean, `left` changes the goal `p ∨ q` into `p`, and `right` changes it into `q`.
-To type `∨`, write `\or`.
+```
+left
+```
 
-In this level the goal is a conjunction of two disjunctions, so you will use everything you
-have learned so far.
+turns the goal `p ∨ q` into `p`, and `right` turns it into `q`.
+
+Type `\or` for ∨.
 -/
 
 /-- If $p$ is true, then both $q \vee p$ and $p \vee r$ are true. -/
 theorem propositional_or_intro (p q r : Prop) (hp : p) : (q ∨ p) ∧ (p ∨ r) := by
   hint "What is the outermost connective of the goal?"
-  hint (hidden := true) "The goal is a conjunction, so split it into two goals."
+  hint (hidden := true) "A conjunction, so split it into two goals."
   hint (hidden := true) "Try `constructor`."
   constructor
   · hint "Which side of `q ∨ p` can you prove?"
-    hint (hidden := true) "You know `p`, which is the *right* side of `q ∨ p`."
+    hint (hidden := true) "You know `p`, which is the right side."
     hint (hidden := true) "Try `right`, then `exact hp`."
     right
     exact hp
   · hint "Which side of `p ∨ r` can you prove?"
-    hint (hidden := true) "This time `p` is on the *left*."
+    hint (hidden := true) "This time `p` is on the left."
     hint (hidden := true) "Try `left`, then `exact hp`."
     left
     exact hp
@@ -74,6 +75,6 @@ theorem propositional_or_intro (p q r : Prop) (hp : p) : (q ∨ p) ∧ (p ∨ r)
 /-!
 # Conclusion
 
-Be careful choosing a side: after `left` you are committed to proving the left part, and if
-it is false you are stuck. (You can always delete the line and choose again.)
+After `left` you must prove the left side, even if it is false. If you get stuck, delete the
+line and choose again.
 -/

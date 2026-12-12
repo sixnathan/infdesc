@@ -42,14 +42,14 @@ disabled_tactics: omega decide norm_num linarith nlinarith positivity simp unfol
 
 # Intro
 
-Multiplication is defined by recursion on top of addition: multiplying by `n + 1` means
-multiplying by `n` and then adding one more `m`.
+**Definition.** Multiplying by `n + 1` is multiplying by `n` and adding one more `m`:
 
-    times m 0       = 0
-    times m (n + 1) = plus (times m n) m
+```
+times m 0       = 0
+times m (n + 1) = plus (times m n) m
+```
 
-The equations are the theorems `times_zero` and `times_succ`. The statement below says that
-`times` agrees with Lean's `*`.
+These equations are the theorems `times_zero` and `times_succ`.
 -/
 
 /-- Addition built from the successor function, by recursion on the second argument:
@@ -85,25 +85,22 @@ theorem Peano.times_eq_mul (m n : ℕ) : times m n = m * n := by
   hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint "Simplify the left side with one of the equations for `times`."
-    hint (hidden := true) "`times_zero` turns the left side into `0`; the right side `m * 0` is
-      `0` by definition, so `rfl` finishes (or `ring`)."
+    hint "Simplify the left side with an equation for `times`."
+    hint (hidden := true) "After `times_zero`, `0 = m * 0` holds by definition."
     hint (hidden := true) "Try `rw [times_zero]` and then `rfl`."
     rw [times_zero]
     rfl
   | succ k ih =>
-    hint "Unwind the left side. You will meet `plus` again, and you already know how to turn
-      `plus` into `+`."
+    hint "Unwind the left side, then turn `plus` into `+`."
     hint (hidden := true) "Rewrite with `times_succ`, then `plus_eq_add`, then `ih`."
     hint (hidden := true) "Try `rw [times_succ, plus_eq_add, ih]`."
     rw [times_succ, plus_eq_add, ih]
-    hint "Everything is now in terms of `+` and `*`: `m * k + m = m * (k + 1)`."
+    hint "Only `+` and `*` are left."
     hint (hidden := true) "Try `ring`."
     ring
 
 /-!
 # Conclusion
 
-Addition and multiplication have both been rebuilt from the successor function. (Lean's `ring`
-tactic can be trusted because Mathlib proves the ring laws for `ℕ` in essentially this way.)
+Addition and multiplication are both rebuilt from the successor. You can trust `ring` because Mathlib proves the ring laws for `ℕ` in much this way.
 -/

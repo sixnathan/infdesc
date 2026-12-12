@@ -1,5 +1,12 @@
-`t.mirror` is the mirror image of `t`, with left and right swapped at every node.
+`t.mirror` swaps left and right at every node of `t`.
 
-    def mirror : BTree → BTree
-      | leaf => leaf
-      | node l r => node (mirror r) (mirror l)
+```
+def mirror : BTree → BTree
+  | leaf => leaf
+  | node l r => node (mirror r) (mirror l)
+```
+
+## Usage
+```
+rw [BTree.mirror]   -- unfolds one equation
+```

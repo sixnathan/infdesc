@@ -42,22 +42,20 @@ provides: true
 
 # Intro
 
-The book proves Euler's theorem with the set `X` of the `φ(n)` classes modulo `n` that are
-coprime to `n`. These are exactly the classes with a multiplicative inverse, the **units** of
-`ZMod n`. Lean writes this set `(ZMod n)ˣ` (type `ˣ` as `\^x`); its elements can be
-multiplied, and every `u` has an inverse `u⁻¹`.
+The book's proof of Euler's theorem uses the *units* of `ZMod n`, the classes with an inverse,
+written `(ZMod n)ˣ`. Multiplying all units by one unit `u` only shuffles them. New: reindexing
+along a bijection, and two cancellation laws.
 
-The first step of the proof: if `u` is a unit, multiplying every unit by `u` just shuffles
-the units, so the products `∏ x, u * x` and `∏ x, x` over all units are equal.
+```
+Fintype.prod_bijective e he f g h : ∏ x, f x = ∏ x, g x
+    -- he : Function.Bijective e,  h : ∀ x, f x = g (e x)
+mul_left_cancel : a * b = a * c → b = c
+mul_inv_cancel_left a b : a * (a⁻¹ * b) = b
+```
 
-New: a product can be reindexed along a bijection,
+Type `\^x` for ˣ.
 
-`Fintype.prod_bijective e he f g h : ∏ x, f x = ∏ x, g x`
-
-for a bijection `e` (proof `he`) with `h : ∀ x, f x = g (e x)`. Also new:
-`mul_left_cancel : a * b = a * c → b = c` and `mul_inv_cancel_left a b : a * (a⁻¹ * b) = b`.
-
-(`[NeZero n]` says `n ≠ 0`, so that `ZMod n` is finite.)
+> `[NeZero n]` says `n ≠ 0`, so that `ZMod n` is finite.
 -/
 
 /-- If $u$ is a unit modulo $n$, then $\prod_x ux = \prod_x x$, the products over all units. -/
@@ -70,25 +68,25 @@ theorem prod_units_mul_left (n : ℕ) [NeZero n] (u : (ZMod n)ˣ) :
   · hint "Bijective means injective and surjective: `constructor`."
     constructor
     · hint "Injective: if `u * x = u * y`, why is `x = y`?"
-      hint (hidden := true) "`intro x y h`, then cancel `u` in `h` with `mul_left_cancel`."
-      hint (hidden := true) "`intro x y h`, then `exact mul_left_cancel h`."
+      hint (hidden := true) "Cancel `u` in `h` with `mul_left_cancel`."
+      hint (hidden := true) "Try `intro x y h`, then `exact mul_left_cancel h`."
       intro x y h
       exact mul_left_cancel h
     · hint "Surjective: given `y`, which `x` has `u * x = y`?"
-      hint (hidden := true) "`intro y`, then `use u⁻¹ * y`."
+      hint (hidden := true) "Try `intro y`, then `use u⁻¹ * y`."
       intro y
       use u⁻¹ * y
       hint "Cancel `u` against `u⁻¹`."
       hint (hidden := true) "Try `exact mul_inv_cancel_left u y`."
       exact mul_inv_cancel_left u y
   · hint "Check that the factors match."
-    hint (hidden := true) "`intro x`, then `rfl`: both sides are `u * x` by definition."
+    hint (hidden := true) "Both are `u * x`. Try `intro x`, then `rfl`."
     intro x
     rfl
 
 /-!
 # Conclusion
 
-Now in your inventory as `prod_units_mul_left`. For example, the units modulo `8` are
-`1, 3, 5, 7`, and multiplying them by `3` gives `3, 1, 7, 5`.
+Now in your inventory as `prod_units_mul_left`. Modulo `8` the units are `1, 3, 5, 7`; times
+`3` they become `3, 1, 7, 5`.
 -/

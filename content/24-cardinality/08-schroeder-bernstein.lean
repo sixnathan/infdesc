@@ -40,31 +40,29 @@ new_theorems: Function.Embedding.schroeder_bernstein
 
 # Intro
 
-If there are injections `f : α → β` and `g : β → α`, is there a bijection `α → β`? For finite
-sets this is easy counting. For infinite sets it is a real theorem, the
-**Cantor–Schröder–Bernstein theorem**. The proof traces each element backwards along `g` and `f`
-and decides where to send it depending on where its chain of ancestors starts.
+Injections `f : α → β` and `g : β → α` give a bijection `α → β`. For infinite sets this is the
+*Cantor–Schröder–Bernstein theorem*. Its proof traces each element back along `g` and `f`, and
+sends it according to where that chain starts.
 
-Mathlib has done that work:
-
-    Function.Embedding.schroeder_bernstein (hf : Function.Injective f)
-      (hg : Function.Injective g) : ∃ h : α → β, Function.Bijective h
+```
+Function.Embedding.schroeder_bernstein (hf : Function.Injective f)
+  (hg : Function.Injective g) : ∃ h : α → β, Function.Bijective h
+```
 -/
 
 open Cardinal
 
-/-- **Cantor–Schröder–Bernstein.** Injections $\alpha \to \beta$ and $\beta \to \alpha$ give a
-bijection $\alpha \to \beta$. -/
+/-- Injections $\alpha \to \beta$ and $\beta \to \alpha$ give a bijection $\alpha \to \beta$. -/
 theorem cardinality_schroeder_bernstein {α β : Type} (f : α → β) (g : β → α)
     (hf : Function.Injective f) (hg : Function.Injective g) :
     ∃ h : α → β, Function.Bijective h := by
   hint "Apply the theorem to `hf` and `hg`."
-  hint (hidden := true) "`exact Function.Embedding.schroeder_bernstein hf hg`."
+  hint (hidden := true) "Try `exact Function.Embedding.schroeder_bernstein hf hg`."
   exact Function.Embedding.schroeder_bernstein hf hg
 
 /-!
 # Conclusion
 
-The bijection is not built from `f` and `g` in any simple way. That is why the theorem is so
-useful: injections are usually much easier to find than bijections.
+The bijection is not built from `f` and `g` in any simple way. That is the theorem's value:
+injections are much easier to find.
 -/

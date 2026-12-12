@@ -43,12 +43,8 @@ blocked_theorems: Function.RightInverse.injective Function.HasLeftInverse.inject
 
 # Intro
 
-A function `g : Y → X` is a *left inverse* of `f : X → Y` when `g` undoes `f`: `g (f x) = x`
-for every `x`. In Lean:
-
-    Function.LeftInverse g f  means  ∀ x, g (f x) = x
-
-A function with a left inverse can't lose information, so it is injective.
+**Definition.** `g : Y → X` is a *left inverse* of `f` when `g` undoes `f`:
+`Function.LeftInverse g f` means `∀ x, g (f x) = x`.
 -/
 
 /-- If $f$ has a left inverse, then $f$ is injective. -/
@@ -58,15 +54,12 @@ theorem injections_left_inverse {X Y : Type} (f : X → Y) (g : Y → X)
   hint (hidden := true) "Try `intro a b h`."
   intro a b h
   hint "How can you get from `a` to `b`, passing through `g`?"
-  hint (hidden := true) "Follow the chain `a = g (f a) = g (f b) = b`. A chain of equations is
-    a job for `calc`."
-  hint (hidden := true) "Try:
+  hint (hidden := true) "Chain `a = g (f a) = g (f b) = b` with `calc`."
+  hint (hidden := true) "Try this `calc`:
 
     calc a = g (f a) := (hg a).symm
       _ = g (f b) := by rw [h]
-      _ = b := hg b
-
-  Alternatively: `rw [← hg a, ← hg b, h]`."
+      _ = b := hg b"
   calc a = g (f a) := (hg a).symm
     _ = g (f b) := by rw [h]
     _ = b := hg b
@@ -74,6 +67,5 @@ theorem injections_left_inverse {X Y : Type} (f : X → Y) (g : Y → X)
 /-!
 # Conclusion
 
-`hg a : g (f a) = a`, and `.symm` flips an equation. The library calls this result
-`Function.LeftInverse.injective`.
+`hg a : g (f a) = a`, and `.symm` flips an equation.
 -/

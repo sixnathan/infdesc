@@ -43,28 +43,21 @@ disabled_tactics: simp
 
 # Intro
 
-The *identity function* `id : X → X` sends each `x` to itself: `id x = x`. It does nothing when
-you compose with it, on either side.
+**Definition.** The *identity function* `id : X → X` sends each `x` to itself: `id x = x`.
 -/
 
 /-- $f \circ \mathrm{id}_X = f$ and $\mathrm{id}_Y \circ f = f$. -/
 theorem functions_id {X Y : Type} (f : X → Y) : f ∘ id = f ∧ id ∘ f = f := by
   hint "How many equations are there?"
-  hint (hidden := true) "Two equations: `constructor`."
+  hint (hidden := true) "Try `constructor`."
   constructor
   · hint "Two functions are equal. How do you start?"
-    hint (hidden := true) "`funext x`."
+    hint (hidden := true) "Try `funext x`."
     funext x
     hint "What is each side, by definition?"
-    hint (hidden := true) "Both sides are `f x` by definition: `rfl`."
+    hint (hidden := true) "Both sides are `f x`. Try `rfl`."
     rfl
-  · hint "Just like the first equation."
-    hint (hidden := true) "`funext x` then `rfl`."
+  · hint "Same as the first equation."
+    hint (hidden := true) "Try `funext x`, then `rfl`."
     funext x
     rfl
-
-/-!
-# Conclusion
-
-These are `Function.comp_id` and `Function.id_comp`.
--/

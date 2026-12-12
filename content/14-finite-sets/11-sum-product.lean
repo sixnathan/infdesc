@@ -42,14 +42,17 @@ disabled_tactics: simp decide norm_num rfl tauto
 
 # Intro
 
-Finite sets are closed under building new sets:
+Sizes multiply under products and add under disjoint unions:
 
-- `α × β`, the pairs `(a, b)`, has `|α| · |β|` elements (`Fintype.card_prod α β`);
-- `α ⊕ β`, the *disjoint union* (every element of `α` and every element of `β`, kept apart, even
-  if `α` and `β` overlap) has `|α| + |β|` elements (`Fintype.card_sum`);
-- `Bool = {true, false}` has `2` elements (`Fintype.card_bool`).
+```
+Fintype.card_prod α β : Fintype.card (α × β) = Fintype.card α * Fintype.card β
+Fintype.card_sum : Fintype.card (α ⊕ β) = Fintype.card α + Fintype.card β
+Fintype.card_bool : Fintype.card Bool = 2
+```
 
-Type `⊕` as `\oplus` and `×` as `\x`. Count the elements of `(Fin 3 × Bool) ⊕ Fin 2`.
+The *disjoint union* `α ⊕ β` keeps a copy of `α` and a copy of `β` apart, even if they overlap.
+
+Type `\oplus` for ⊕ and `\x` for ×.
 -/
 
 /-- $|([3] \times \{\mathrm{true}, \mathrm{false}\}) \sqcup [2]| = 8$. -/
@@ -63,14 +66,13 @@ theorem finite_sets_sum_product : Fintype.card ((Fin 3 × Bool) ⊕ Fin 2) = 8 :
   hint (hidden := true) "Try `rw [Fintype.card_prod]`."
   rw [Fintype.card_prod]
   hint "Only sets whose sizes you know are left."
-  hint (hidden := true) "`Fintype.card_fin` and `Fintype.card_bool` give the sizes; Lean then
-    checks `3 * 2 + 2 = 8` by itself."
+  hint (hidden := true) "`Fintype.card_fin` and `Fintype.card_bool`. Lean checks the arithmetic."
   hint (hidden := true) "Try `rw [Fintype.card_fin, Fintype.card_bool, Fintype.card_fin]`."
   rw [Fintype.card_fin, Fintype.card_bool, Fintype.card_fin]
 
 /-!
 # Conclusion
 
-This is how counting arguments are built: break a set into sums and products of sets whose sizes
-you already know.
+Counting arguments work like this: break a set into sums and products of sets whose sizes you
+know.
 -/

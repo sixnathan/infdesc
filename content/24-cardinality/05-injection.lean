@@ -42,12 +42,13 @@ blocked_theorems: Cardinal.mk_int
 
 # Intro
 
-The book defines `|X| ≤ |Y|` to mean there is an injection `X → Y`. Mathlib:
+**Book.** §10.1.8: to prove $|X| \le |Y|$, find an injection $X \to Y$. In Mathlib:
 
-    Cardinal.mk_le_of_injective (hf : Function.Injective f) : #α ≤ #β
+```
+Cardinal.mk_le_of_injective (hf : Function.Injective f) : #α ≤ #β
+```
 
-You can name the function `f` when applying it: `apply Cardinal.mk_le_of_injective (f := g)`.
-Here, show `|ℕ| ≤ |ℤ|`.
+Name the function when applying it, as in `apply Cardinal.mk_le_of_injective (f := g)`.
 -/
 
 open Cardinal
@@ -55,20 +56,18 @@ open Cardinal
 /-- $|\mathbb{N}| \le |\mathbb{Z}|$. -/
 theorem cardinality_injection : #ℕ ≤ #ℤ := by
   hint "Which obvious function `ℕ → ℤ` is injective?"
-  hint (hidden := true) "The inclusion `n ↦ (n : ℤ)`. Name it when applying
-    `Cardinal.mk_le_of_injective`."
-  hint (hidden := true) "`apply Cardinal.mk_le_of_injective (f := fun n : ℕ => (n : ℤ))`"
+  hint (hidden := true) "The inclusion `n ↦ (n : ℤ)`, named with `(f := …)`."
+  hint (hidden := true) "Try `apply Cardinal.mk_le_of_injective (f := fun n : ℕ => (n : ℤ))`."
   apply Cardinal.mk_le_of_injective (f := fun n : ℕ => (n : ℤ))
-  hint "Prove injectivity: take two inputs with the same image."
-  hint (hidden := true) "`intro a b h`"
+  hint "Injectivity: take two inputs with the same image."
+  hint (hidden := true) "Try `intro a b h`."
   intro a b h
-  hint (hidden := true) "Simplify `h` with `dsimp at h`, so `h : (a : ℤ) = (b : ℤ)`; then
-    `exact_mod_cast h`."
+  hint (hidden := true) "Try `dsimp at h`, then `exact_mod_cast h`."
   dsimp at h
   exact_mod_cast h
 
 /-!
 # Conclusion
 
-`dsimp` was needed to evaluate `(fun n => ↑n) a` to `↑a` before the cast tactic could see it.
+`dsimp` evaluated `(fun n => ↑n) a` to `↑a`, so the cast tactic could see it.
 -/

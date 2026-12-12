@@ -40,14 +40,12 @@ new_theorems: Finset.sum_range_sub Finset.sum_range_sub'
 
 # Intro
 
-In a sum of differences of consecutive values, everything cancels except the ends:
+In a sum of consecutive differences everything cancels but the ends, like a collapsing telescope:
 
-$$\sum_{k=0}^{n-1} \bigl(f(k+1) - f(k)\bigr) = \bigl(f(1) - f(0)\bigr) + \bigl(f(2) - f(1)\bigr) + \cdots + \bigl(f(n) - f(n-1)\bigr) = f(n) - f(0).$$
+$$\sum_{k<n} \bigl(f(k+1) - f(k)\bigr) = f(n) - f(0).$$
 
-Like a collapsing telescope. Mathlib has both orders of subtraction:
-
-* `Finset.sum_range_sub f n : ∑ i ∈ Finset.range n, (f (i + 1) - f i) = f n - f 0`
-* `Finset.sum_range_sub' f n : ∑ i ∈ Finset.range n, (f i - f (i + 1)) = f 0 - f n`
+`Finset.sum_range_sub f n` states this; `Finset.sum_range_sub'` has each difference the other
+way round.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -59,15 +57,15 @@ def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a 
 theorem series_telescoping (f : ℕ → ℝ) (n : ℕ) :
     partialSum (fun k => f (k + 1) - f k) n = f n - f 0 := by
   hint "Make the sum visible first."
-  hint (hidden := true) "`unfold partialSum`"
+  hint (hidden := true) "Try `unfold partialSum`."
   unfold partialSum
   hint "Which of the two lemmas has the subtraction in the right order?"
-  hint (hidden := true) "`rw [Finset.sum_range_sub]`"
+  hint (hidden := true) "Try `rw [Finset.sum_range_sub]`."
   rw [Finset.sum_range_sub]
 
 /-!
 # Conclusion
 
-Telescoping is the main way to find exact closed forms for partial sums. The trick is spotting
-that each term is a difference $f(k+1) - f(k)$ — next level shows how to arrange that.
+Telescoping gives exact closed forms. The trick is to spot each term as a difference
+$f(k+1) - f(k)$.
 -/

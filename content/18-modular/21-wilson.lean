@@ -41,20 +41,22 @@ blocked_theorems: ZMod.wilsons_lemma ZMod.prod_Ico_one_prime Nat.prime_iff_fac_e
 
 # Intro
 
-**Wilson's theorem, the prime half.** If `p` is prime, then `(p - 1)! ≡ -1 (mod p)` (the
-book's Exercise 7.3.39).
+**Wilson's theorem, the prime half.** If `p` is prime, then `(p - 1)! ≡ -1 (mod p)`, the book's
+Exercise 7.3.39. Modulo `p`, the factors `1, …, p - 1` are exactly the nonzero classes. This
+level provides that as `factorial_eq_prod_nonzero p`:
 
-Modulo `p`, the factors `1, 2, …, p - 1` of `(p - 1)!` are exactly the nonzero classes. This
-level provides that bookkeeping as `factorial_eq_prod_nonzero p`:
+```
+(((p - 1)! : ℤ) : ZMod p) = ∏ x ∈ Finset.univ.erase 0, x
+```
 
-`(((p - 1)! : ℤ) : ZMod p) = ∏ x ∈ Finset.univ.erase 0, x`.
+Also new:
 
-New: one factor can be taken out of a product,
-
-`Finset.mul_prod_erase s f h : f a * ∏ x ∈ s.erase a, f x = ∏ x ∈ s, f x` (for `h : a ∈ s`).
-
-Also new: `neg_ne_zero : -a ≠ 0 ↔ a ≠ 0`, `one_ne_zero : 1 ≠ 0` and
-`Int.cast_neg : ((-a : ℤ) : R) = -(a : R)`.
+```
+Finset.mul_prod_erase s f h : f a * ∏ x ∈ s.erase a, f x = ∏ x ∈ s, f x   -- h : a ∈ s
+neg_ne_zero : -a ≠ 0 ↔ a ≠ 0
+one_ne_zero : 1 ≠ 0
+Int.cast_neg : ((-a : ℤ) : R) = -(a : R)
+```
 -/
 
 open scoped Nat
@@ -93,32 +95,28 @@ theorem factorial_eq_prod_nonzero (p : ℕ) [Fact (Nat.Prime p)] :
 
 /-- Wilson: if $p$ is prime, then $(p-1)! \equiv -1 \pmod p$. -/
 theorem modular_wilson (p : ℕ) [Fact (Nat.Prime p)] : ((p - 1)! : ℤ) ≡ -1 [ZMOD p] := by
-  hint "Strategy: in `ZMod p`, `(p - 1)!` is the product of the nonzero classes. Take the factor
-  `-1` out, and the rest pairs off to `1`."
-  hint (hidden := true) "Move to `ZMod p` and use the bookkeeping lemma `factorial_eq_prod_nonzero`."
+  hint "Take the factor `-1` out; the rest pairs off to `1`."
+  hint (hidden := true) "Move to `ZMod p`, then use `factorial_eq_prod_nonzero`."
   hint (hidden := true) "Try `rw [← ZMod.intCast_eq_intCast_iff, factorial_eq_prod_nonzero]`."
   rw [← ZMod.intCast_eq_intCast_iff, factorial_eq_prod_nonzero]
   hint "Tidy the casts on the right-hand side."
   hint (hidden := true) "Try `rw [Int.cast_neg, Int.cast_one]`."
   rw [Int.cast_neg, Int.cast_one]
-  hint "To take `-1` out of the product, you need it to be one of the factors."
+  hint "To take `-1` out, it must be one of the factors."
   hint (hidden := true) "Try `have h : (-1 : ZMod p) ∈ Finset.univ.erase 0 := by`."
   have h : (-1 : ZMod p) ∈ Finset.univ.erase 0 := by
     hint "`-1 ≠ 0` in `ZMod p`, and every class is in `Finset.univ`."
-    hint (hidden := true) "`rw [Finset.mem_erase]`, then
-    `exact ⟨neg_ne_zero.mpr one_ne_zero, Finset.mem_univ _⟩`."
+    hint (hidden := true) "Try `rw [Finset.mem_erase]`, then `exact ⟨neg_ne_zero.mpr one_ne_zero, Finset.mem_univ _⟩`."
     rw [Finset.mem_erase]
     exact ⟨neg_ne_zero.mpr one_ne_zero, Finset.mem_univ _⟩
   hint "Take `-1` out of the product, then pair off the rest."
-  hint (hidden := true) "`Finset.mul_prod_erase _ _ h` takes it out; `prod_pairing_eq_one` does the rest."
-  hint (hidden := true) "`rw [← Finset.mul_prod_erase _ _ h, prod_pairing_eq_one, mul_one]`."
+  hint (hidden := true) "`Finset.mul_prod_erase _ _ h`, then `prod_pairing_eq_one`."
+  hint (hidden := true) "Try `rw [← Finset.mul_prod_erase _ _ h, prod_pairing_eq_one, mul_one]`."
   rw [← Finset.mul_prod_erase _ _ h, prod_pairing_eq_one, mul_one]
 
 /-!
 # Conclusion
 
-For example `6! = 720 = 103 * 7 - 1 ≡ -1 (mod 7)`. The book's Example 7.3.40 combines this
-with Fermat: modulo `47`, `3 ^ 45 * 44! ≡ 16 * 23 ≡ 39`.
-
-The converse, that `(n - 1)! ≡ -1 (mod n)` forces `n` to be prime, is the next level.
+For example `6! = 720 = 103 * 7 - 1 ≡ -1 (mod 7)`. With Fermat, the book's Example 7.3.40
+finds `3 ^ 45 * 44! ≡ 16 * 23 ≡ 39 (mod 47)`.
 -/

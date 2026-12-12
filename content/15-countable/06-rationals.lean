@@ -41,35 +41,33 @@ blocked_theorems: Encodable.countable inferInstance Rat.instEncodable not_uncoun
 
 # Intro
 
-The rationals are dense: between any two there are infinitely many more. Even so, `ℚ` is
-countable!
+`ℚ` is dense, with infinitely many rationals between any two, and still countable. Every rational
+is an integer numerator over a natural-number denominator:
 
-Every rational `q` is a fraction `q.num / q.den` of an integer numerator and a natural-number
-denominator:
+```
+Rat.num_div_den q : (q.num : ℚ) / (q.den : ℚ) = q
+```
 
-    Rat.num_div_den q : (q.num : ℚ) / (q.den : ℚ) = q
-
-Lean knows that products of countable types, such as `ℤ × ℕ`, are countable.
+Lean knows that `ℤ × ℕ` is countable.
 -/
 
 /-- $\mathbb{Q}$ is countable. -/
 theorem countable_rationals : Countable ℚ := by
-  hint "The same idea as for `ℤ` works: map a countable type onto `ℚ`."
-  hint (hidden := true) "Every rational is an integer divided by a natural, so `(a, b) ↦ a / b` is
-    a surjection `ℤ × ℕ → ℚ`."
+  hint "Map a countable type onto `ℚ`, as you did for `ℤ`."
+  hint (hidden := true) "`(a, b) ↦ a / b` maps `ℤ × ℕ` onto `ℚ`."
   hint (hidden := true) "Try
     `apply Function.Surjective.countable (f := fun p : ℤ × ℕ => (p.1 : ℚ) / p.2)`."
   apply Function.Surjective.countable (f := fun p : ℤ × ℕ => (p.1 : ℚ) / p.2)
-  hint (hidden := true) "Take an arbitrary rational: `intro q`."
+  hint (hidden := true) "Take an arbitrary rational. Try `intro q`."
   intro q
   hint "Which pair maps to `q`?"
-  hint (hidden := true) "Pick the numerator and denominator of `q`: `use (q.num, q.den)`."
+  hint (hidden := true) "Numerator and denominator. Try `use (q.num, q.den)`."
   use (q.num, q.den)
-  hint (hidden := true) "This is `Rat.num_div_den q`."
+  hint (hidden := true) "Try `exact Rat.num_div_den q`."
   exact Rat.num_div_den q
 
 /-!
 # Conclusion
 
-Many pairs hit the same rational (`1/2 = 2/4`), but a surjection is allowed to repeat itself.
+Many pairs hit the same rational, `1/2 = 2/4`, but a surjection may repeat itself.
 -/

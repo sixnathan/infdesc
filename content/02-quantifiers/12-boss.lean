@@ -41,22 +41,20 @@ blocked_theorems: Classical.exists_not_of_not_forall Classical.not_forall not_fo
 
 # Intro
 
-If it is not true that every `x` satisfies `P`, then some `x` fails to satisfy `P`.
-
-This sounds obvious, but there is no witness in sight: you only know that `∀ x, P x` leads to a
-contradiction.
+If not every $x$ satisfies $P(x)$, then some $x$ fails to. It sounds obvious, but there is no
+witness in sight. You only know that $\forall x, P(x)$ leads to a contradiction.
 -/
 
 variable (α : Type) (P : α → Prop)
 
 /-- If $\neg \forall x, P(x)$, then $\exists x, \neg P(x)$. -/
 theorem quantifiers_boss (h : ¬ ∀ x, P x) : ∃ x, ¬ P x := by
-  hint "There is no witness in sight. Which proof strategy does not need one?"
+  hint "No witness is in sight. Which strategy does not need one?"
   hint (hidden := true) "Proof by contradiction: suppose there is no such `x`."
   hint (hidden := true) "Try `by_contra hne`."
   by_contra hne
   hint "The goal is `False`. Which hypothesis could produce it?"
-  hint (hidden := true) "To contradict `h`, you need to prove `∀ x, P x`."
+  hint (hidden := true) "To contradict `h`, prove `∀ x, P x`."
   hint (hidden := true) "Try `apply h`."
   apply h
   hint "The goal starts with `∀ x`."
@@ -67,7 +65,7 @@ theorem quantifiers_boss (h : ¬ ∀ x, P x) : ∃ x, ¬ P x := by
   hint (hidden := true) "Try `by_contra hx`."
   by_contra hx
   hint "Which hypothesis does `hx : ¬ P x` let you contradict?"
-  hint (hidden := true) "Now `x` would be exactly the object that `hne` says does not exist."
+  hint (hidden := true) "Then `x` is the object `hne` says does not exist."
   hint (hidden := true) "Try `apply hne`, then `use x`."
   apply hne
   use x
@@ -75,10 +73,6 @@ theorem quantifiers_boss (h : ¬ ∀ x, P x) : ∃ x, ¬ P x := by
 /-!
 # Conclusion
 
-Excellent! Together with the earlier levels you now have both rules for negating quantifiers:
-
-- `¬ ∀ x, P x` is equivalent to `∃ x, ¬ P x`;
-- `¬ ∃ x, P x` is equivalent to `∀ x, ¬ P x`.
-
-In the next world you will meet a tactic that applies these rules automatically.
+You now have both rules for negating quantifiers. `¬ ∀ x, P x` is equivalent to
+`∃ x, ¬ P x`, and `¬ ∃ x, P x` to `∀ x, ¬ P x`.
 -/

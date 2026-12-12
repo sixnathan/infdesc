@@ -41,25 +41,29 @@ disabled_tactics: simp decide norm_num
 
 # Intro
 
-Our second inductive type: lists with entries from a type `α`.
+A list with entries from `α` is empty, or an entry in front of a list.
 
-    inductive MyList (α : Type) where
-      | nil : MyList α
-      | cons : α → MyList α → MyList α
+```
+inductive MyList (α : Type) where
+  | nil : MyList α
+  | cons : α → MyList α → MyList α
+```
 
-A list is empty (`nil`) or an entry `x` in front of a list `xs` (`cons x xs`). Two recursive
-functions:
+`length` and `append` recurse on the first list:
 
-    def length : MyList α → ℕ
-      | nil => 0
-      | cons _ xs => length xs + 1
+```
+def length : MyList α → ℕ
+  | nil => 0
+  | cons _ xs => length xs + 1
 
-    def append : MyList α → MyList α → MyList α
-      | nil, ys => ys
-      | cons x xs, ys => cons x (append xs ys)
+def append : MyList α → MyList α → MyList α
+  | nil, ys => ys
+  | cons x xs, ys => cons x (append xs ys)
+```
 
-(Lean's built-in `List` works the same way; we use our own copy so that nothing is proved for
-us.) Induction on a list has the cases `| nil => ...` and `| cons x xs ih => ...`.
+Induction on a list has the cases `| nil => ...` and `| cons x xs ih => ...`.
+
+> Lean's own `List` works the same way. This copy proves nothing for you.
 -/
 
 /-- Binary trees: a tree is either a leaf, or a node with a left and a right subtree. -/
@@ -108,9 +112,8 @@ def MyList.append {α : Type} : MyList α → MyList α → MyList α
 
 /-- The length of $xs$ followed by $ys$ is the sum of the lengths. -/
 theorem inductive_sets_lists {α : Type} (xs ys : MyList α) : (xs.append ys).length = xs.length + ys.length := by
-  hint "Which list should you induct on? Look at which argument `append` recurses on."
-  hint (hidden := true) "`append` recurses on its *first* argument, so induct on `xs`: the cases
-  are `| nil => ...` and `| cons x xs ih => ...`."
+  hint "Which list should you induct on? Which argument does `append` recurse on?"
+  hint (hidden := true) "It recurses on the first. Try `induction xs with`."
   induction xs with
   | nil =>
     hint "Use the defining equations for `nil`."
@@ -128,5 +131,5 @@ theorem inductive_sets_lists {α : Type} (xs ys : MyList α) : (xs.append ys).le
 /-!
 # Conclusion
 
-This result is now in your inventory as `MyList.length_append`.
+Now in your inventory as `MyList.length_append`.
 -/

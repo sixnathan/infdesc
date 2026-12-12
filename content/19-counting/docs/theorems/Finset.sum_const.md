@@ -1,3 +1,10 @@
-A constant sum: `∑ _x ∈ s, b = s.card • b`.
+A constant sum is a multiple of the constant.
 
-`•` is repeated addition. In `ℕ` turn it into multiplication with `smul_eq_mul`.
+## Usage
+```
+∑ _x ∈ s, b = s.card • b
+rw [Finset.sum_const, smul_eq_mul]
+```
+
+## Notes
+- `•` is repeated addition. In `ℕ`, `smul_eq_mul` turns it into `*`.

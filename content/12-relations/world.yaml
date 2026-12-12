@@ -6,14 +6,6 @@ recommends: [{id: functions, reason: "the book recommends 3.1 for 5.1: every fun
 useful: [{id: injections, reason: "the book lists 3.2 as useful for 5.1"}, {id: induction, reason: "the book lists 4.2 as useful for 5.1"}]
 imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Nat.Choose.Dvd, Mathlib.Data.Nat.Totient, Mathlib.Algebra.Field.ZMod]
 intro: |
-  A **relation** on a set `X` says, for each pair of elements `x, y`, whether `x` is related
-  to `y`. Think of `≤`, `=`, `≠`, "divides", "is a sibling of". The book defines a relation as
-  the set of pairs `(x, y)` that are related; in Lean it is a function
-  `R : X → X → Prop` taking `x` and `y` to the statement "`x` is related to `y`".
-
-  Relations are classified by a handful of properties: **reflexive**, **symmetric**,
-  **transitive**, **antisymmetric**, **irreflexive**. In this world you will prove that
-  relations have, or fail to have, these properties, and how the properties interact.
-
-  A few levels use the arithmetic tactics from the Numbers world (`norm_num`, `linarith`,
-  `ring`); hints explain them where they appear.
+  A *relation* `R : X → X → Prop` says, for each pair `x, y`, whether `x` is related to `y`, as
+  `≤`, `=` and “divides” do. This world asks which relations are reflexive, symmetric,
+  transitive, antisymmetric or irreflexive. The boss: “at most one more than”.

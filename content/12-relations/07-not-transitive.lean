@@ -40,8 +40,7 @@ disabled_tactics: decide omega simp
 
 # Intro
 
-The statement says `≠` on `ℤ` is not transitive: `x ≠ y` and `y ≠ z` together don't force
-`x ≠ z`.
+`x ≠ y` and `y ≠ z` together don't force `x ≠ z`. One counterexample refutes transitivity.
 -/
 
 /-- `R` is reflexive: every `x` is related to itself. -/
@@ -59,15 +58,12 @@ theorem relations_not_transitive : ¬ IsTransitive (fun a b : ℤ => a ≠ b) :=
   hint (hidden := true) "Try `intro h`."
   intro h
   hint "Find `x`, `y`, `z` with `x ≠ y` and `y ≠ z` but `x = z`."
-  hint (hidden := true) "Go out and come back: `0 ≠ 1` and `1 ≠ 0`, so `h` gives `0 ≠ 0`, and
-    applying that to `rfl : 0 = 0` gives `False`. Each of `(0 : ℤ) ≠ 1` and `(1 : ℤ) ≠ 0` can
-    be proved `by norm_num`."
+  hint (hidden := true) "Go out and come back: `0 ≠ 1` and `1 ≠ 0`."
   hint (hidden := true) "Try `exact h 0 1 0 (by norm_num) (by norm_num) rfl`."
   exact h 0 1 0 (by norm_num) (by norm_num) rfl
 
 /-!
 # Conclusion
 
-The counterexample went out and came back: `x = z = 0`. The same out-and-back trick appears
-again soon, this time in a proof rather than a counterexample.
+The counterexample went out and came back, `x = z = 0`. The same out-and-back move will prove things too.
 -/

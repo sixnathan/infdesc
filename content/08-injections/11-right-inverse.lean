@@ -43,13 +43,10 @@ blocked_theorems: Function.LeftInverse.surjective Function.HasRightInverse.surje
 
 # Intro
 
-A function `g : Y → X` is a *right inverse* of `f : X → Y` when `f (g y) = y` for every `y`:
-`f ∘ g = id`. In Lean:
+**Definition.** `g : Y → X` is a *right inverse* of `f` when `f (g y) = y` for every `y`, that
+is `f ∘ g = id`. Lean writes `Function.RightInverse g f`.
 
-    Function.RightInverse g f  means  ∀ y, f (g y) = y
-
-(Careful: Lean's argument order puts `g` first in both `LeftInverse g f` and
-`RightInverse g f`.)
+**Careful.** Lean puts `g` first in both `LeftInverse g f` and `RightInverse g f`.
 -/
 
 /-- If $f$ has a right inverse, then $f$ is surjective. -/
@@ -63,10 +60,3 @@ theorem injections_right_inverse {X Y : Type} (f : X → Y) (g : Y → X)
   hint (hidden := true) "Try `use g y`, then `exact hg y`."
   use g y
   exact hg y
-
-/-!
-# Conclusion
-
-The library calls this `Function.RightInverse.surjective`. The converse, that every surjection has
-a right inverse, is next, and it needs a new principle.
--/

@@ -1,10 +1,14 @@
 `∀ x, P x` ("for all x, P x"): `P x` holds for every `x`.
 
-Type `∀` as `\forall` or `\all`. A type can be given: `∀ n : ℕ, P n`. Several variables:
-`∀ x y, R x y`.
+Type `\forall` or `\all` for ∀.
 
-- **To prove** `∀ x, P x`: let `x` be arbitrary with `intro x`, then prove `P x`.
-- **To use** `h : ∀ x, P x`: for a particular `a`, `h a : P a`. Or `specialize h a`.
+## Usage
+```
+intro x           -- prove ∀ x, P x: let x be arbitrary
+exact h a         -- use h : ∀ x, P x: h a proves P a
+specialize h a    -- or turn h itself into P a
+```
 
-An implication `p → q` is a special case: proofs of both are functions, and both are proved
-with `intro` and used by application.
+## Notes
+- With a type, `∀ n : ℕ, P n`. Several variables, `∀ x y, R x y`.
+- An implication `p → q` is a special case: both are proved with `intro` and used by application.

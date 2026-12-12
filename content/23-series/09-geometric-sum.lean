@@ -41,15 +41,15 @@ blocked_theorems: geom_sum_eq
 
 # Intro
 
-Dividing the identity from the last level by $x - 1$ gives the familiar formula
+Divide the last level's identity, given here as `h`, by $x - 1$.
 
-$$\sum_{k=0}^{n-1} x^k = \frac{x^n - 1}{x - 1} \qquad (x \ne 1).$$
+```
+rw [eq_div_iff hc]
+```
 
-The previous level is given to you as the hypothesis `h`. To clear the division in the goal, use
+turns `a = b / c` into `a * c = b`, given `hc : c ≠ 0`.
 
-* `eq_div_iff (hc : c ≠ 0) : a = b / c ↔ a * c = b`
-
-and remember `sub_ne_zero : a - b ≠ 0 ↔ a ≠ b` (from the Convergence world).
+> `sub_ne_zero : a - b ≠ 0 ↔ a ≠ b` comes from the Convergence world.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -57,23 +57,23 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
 
 def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a k
 
-/-- For $x \ne 1$: $\sum_{k<n} x^k = \frac{x^n - 1}{x - 1}$. -/
+/-- For $x \ne 1$, $\sum_{k<n} x^k = \frac{x^n - 1}{x - 1}$. -/
 theorem series_geometric_sum (x : ℝ) (hx : x ≠ 1) (n : ℕ)
     (h : partialSum (fun k => x ^ k) n * (x - 1) = x ^ n - 1) :
     partialSum (fun k => x ^ k) n = (x ^ n - 1) / (x - 1) := by
-  hint "To clear the division you need to know the denominator is non-zero."
+  hint "To clear the division, you need a non-zero denominator."
   hint (hidden := true) "`sub_ne_zero` turns `{hx}` into `x - 1 ≠ 0`."
-  hint (hidden := true) "`have hx' : x - 1 ≠ 0 := sub_ne_zero.mpr {hx}`"
+  hint (hidden := true) "Try `have hx' : x - 1 ≠ 0 := sub_ne_zero.mpr {hx}`."
   have hx' : x - 1 ≠ 0 := sub_ne_zero.mpr hx
   hint "Now clear the denominator in the goal."
-  hint (hidden := true) "`rw [eq_div_iff {hx'}]`"
+  hint (hidden := true) "Try `rw [eq_div_iff {hx'}]`."
   rw [eq_div_iff hx']
-  hint (hidden := true) "The goal is now exactly `{h}`."
+  hint (hidden := true) "The goal is `{h}`. Try `exact {h}`."
   exact h
 
 /-!
 # Conclusion
 
-For $x = \frac12$ this gives $\sum_{k<n} 2^{-k} = 2 - 2\cdot\left(\frac12\right)^n$, which is the
-partial sum you will meet next.
+For $x = \frac12$ this gives $2 - 2\left(\frac12\right)^n$: the partial sums of the geometric
+series.
 -/

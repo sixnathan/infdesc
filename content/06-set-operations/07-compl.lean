@@ -43,44 +43,44 @@ blocked_theorems: compl_compl
 
 # Intro
 
-The *complement* `Aᶜ` (type `\^c`) contains everything (of the ambient type) that is **not** in
-`A`. It is the relative complement `Set.univ \ A`.
+**Definition.** The *complement* `Aᶜ` holds everything of the ambient type not in `A`. It is
+`Set.univ \ A`.
 
-    Set.mem_compl_iff A x : x ∈ Aᶜ ↔ x ∉ A
+```
+Set.mem_compl_iff A x : x ∈ Aᶜ ↔ x ∉ A
+```
 
-The statement says that taking the complement twice gets you back where you started.
+Type `\^c` for ᶜ.
 -/
 
 /-- $(A^c)^c = A$. -/
 theorem setops_compl_compl {α : Type} (A : Set α) : Aᶜᶜ = A := by
   hint "How do you prove two sets are equal?"
-  hint (hidden := true) "`ext x`."
+  hint (hidden := true) "Try `ext x`."
   ext x
   hint "Unfold both complements."
-  hint (hidden := true) "`rw [Set.mem_compl_iff, Set.mem_compl_iff]`."
+  hint (hidden := true) "Try `rw [Set.mem_compl_iff, Set.mem_compl_iff]`."
   rw [Set.mem_compl_iff, Set.mem_compl_iff]
   hint "Two directions."
-  hint (hidden := true) "`constructor`."
+  hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "You will know `¬ (x ∉ A)` and want `x ∈ A`. What can you do when a direct proof
-      seems out of reach?"
+  · hint "From `¬(x ∉ A)` to `x ∈ A`. What if no direct proof works?"
     hint (hidden := true) "Introduce the hypothesis, then assume the opposite of the goal."
-    hint (hidden := true) "`intro h` then `by_contra hn`."
+    hint (hidden := true) "Try `intro h`, then `by_contra hn`."
     intro h
     by_contra hn
     hint "Two hypotheses contradict each other."
-    hint (hidden := true) "`exact h hn`."
+    hint (hidden := true) "Try `exact h hn`."
     exact h hn
   · hint "`x ∉ A` means `x ∈ A → False`. What can you introduce?"
-    hint (hidden := true) "Introduce both hypotheses: `intro h hn`."
+    hint (hidden := true) "Try `intro h hn`."
     intro h hn
     hint "Two hypotheses contradict each other."
-    hint (hidden := true) "`exact hn h`."
+    hint (hidden := true) "Try `exact hn h`."
     exact hn h
 
 /-!
 # Conclusion
 
-Complementing twice is double negation: `¬¬p ↔ p`, which needs the law of excluded middle (or
-proof by contradiction).
+Complementing twice is double negation, `¬¬p ↔ p`, which needs proof by contradiction.
 -/

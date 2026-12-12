@@ -1,4 +1,9 @@
 `Set.mem_image f A y : y ∈ f '' A ↔ ∃ x ∈ A, f x = y`, membership in an image.
 
-To prove `y ∈ f '' A`: give the witness, e.g. `exact ⟨x, hx, rfl⟩` or `use x`. To use it:
-`obtain ⟨x, hx, hxy⟩ := h`, or `rintro ⟨x, hx, rfl⟩` to substitute `y := f x`.
+## Usage
+```
+rw [Set.mem_image]
+exact ⟨x, hx, rfl⟩             -- prove it with a witness
+obtain ⟨x, hx, hxy⟩ := h       -- use it
+rintro ⟨x, hx, rfl⟩            -- use it, replacing y by f x
+```

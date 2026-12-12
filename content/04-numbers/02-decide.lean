@@ -41,26 +41,25 @@ new_definitions: Dvd
 
 # Intro
 
-**Definition (divisibility).** For integers `a` and `b`, we say `a` *divides* `b`, written
-`a ∣ b`, if `b = a * k` for some integer `k`.
+**Definition (divisibility).** For integers `a` and `b`, `a` *divides* `b`, written `a ∣ b`,
+if `b = a * k` for some integer `k`.
 
-Be careful: the symbol is `∣` (type `\|` or `\mid`), not the ordinary bar `|`.
+For specific small numbers this is a finite check, and `decide` runs it.
 
-For specific small numbers, a statement like "3 does not divide 100" can be settled by a
-finite computation. The `decide` tactic runs that computation: it proves any statement for
-which Lean has a checking procedure and which comes out true.
+Type `\|` or `\mid` for ∣.
+
+> `∣` is not the ordinary bar `|`.
 -/
 
 /-- $3$ does not divide $100$. -/
 theorem numbers_decide : ¬ (3 : ℕ) ∣ 100 := by
-  hint "This is a finite check about specific numbers. Which tactic from this level runs such a check?"
+  hint "A finite check about specific numbers. Which tactic runs one?"
   hint (hidden := true) "Try `decide`."
   decide
 
 /-!
 # Conclusion
 
-`decide` works for statements about specific numbers that are small enough to compute with:
-equalities, inequalities, divisibility, and their combinations with ∧, ∨, ¬. It does not
-work when variables are involved, or for real numbers.
+`decide` needs specific, small numbers. It fails with variables, with real numbers, and when
+the computation is large.
 -/

@@ -39,10 +39,10 @@ title: Factorials beat powers
 
 # Intro
 
-Factorials grow faster than powers: $2^n \le (n+1)!$.
+Factorials grow faster than powers.
 
-`nlinarith` is `linarith`'s big brother: it also tries multiplying hypotheses together, so it
-can prove some non-linear inequalities.
+`nlinarith` extends `linarith`: it also multiplies hypotheses together, so it proves some
+non-linear inequalities.
 -/
 
 open Nat
@@ -59,19 +59,17 @@ theorem induction_pow_le_factorial (n : ℕ) : 2 ^ n ≤ (n + 1) ! := by
     rw [factorial_succ, factorial_zero]
     norm_num
   | succ k ih =>
-    hint "Make `(k + 1) !` and `2 ^ k`, the two sides of `ih`, appear in the goal."
+    hint "Make the two sides of `ih` appear in the goal."
     hint (hidden := true) "Rewrite with `factorial_succ` and `pow_succ`."
     hint (hidden := true) "Try `rw [factorial_succ, pow_succ]`."
     rw [factorial_succ, pow_succ]
-    hint "The goal is `2 ^ k * 2 ≤ (k + 1 + 1) * (k + 1) !`. How does it follow from `ih`?"
-    hint (hidden := true) "Informally: `2 ^ k * 2 ≤ (k + 1) ! * 2 ≤ (k + 1) ! * (k + 2)`. That
-      multiplies two inequalities, which is non-linear."
+    hint "How does the goal follow from `ih`?"
+    hint (hidden := true) "Multiply `ih` by `2 ≤ k + 2`. That is non-linear."
     hint (hidden := true) "Try `nlinarith`."
     nlinarith
 
 /-!
 # Conclusion
 
-`nlinarith` found the product of `ih` with `2 ≤ k + 2`. If it ever fails, you can help it by
-listing the product you have in mind, e.g. `nlinarith [mul_le_mul ...]`.
+`nlinarith` found the product of `ih` with `2 ≤ k + 2`. When it fails, give it the product you have in mind: `nlinarith [mul_le_mul ...]`.
 -/

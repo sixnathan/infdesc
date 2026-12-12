@@ -40,27 +40,20 @@ new_theorems: Finset.card_union_add_card_inter
 
 # Intro
 
-Adding $|A|$ and $|B|$ counts every element of $A \cup B$ once, except that elements of
-$A \cap B$ are counted twice. So
+**Inclusion–exclusion.** $|A| + |B|$ counts the elements of $A \cap B$ twice, so
 $$|A \cup B| + |A \cap B| = |A| + |B|.$$
+Lean states this subtraction-free form, with `s` and `t` explicit:
 
-This form, with no subtraction, is the one Lean states:
-
-    Finset.card_union_add_card_inter s t : (s ∪ t).card + (s ∩ t).card = s.card + t.card
-
-Here `s` and `t` are explicit, so `Finset.card_union_add_card_inter A B` is a proof about `A` and
-`B`.
-
-A class has 10 students taking French and 7 taking German; 3 take both. How many take at least
-one of the two languages?
+```
+Finset.card_union_add_card_inter s t : (s ∪ t).card + (s ∩ t).card = s.card + t.card
+```
 -/
 
 /-- If $|A| = 10$, $|B| = 7$ and $|A \cap B| = 3$ then $|A \cup B| = 14$. -/
 theorem alternating_sums_union (A B : Finset ℕ) (hA : A.card = 10) (hB : B.card = 7)
     (hAB : (A ∩ B).card = 3) : (A ∪ B).card = 14 := by
   hint "Inclusion–exclusion relates four sizes, and you know three of them."
-  hint (hidden := true) "Record inclusion–exclusion for `A` and `B` as a hypothesis, using
-  `Finset.card_union_add_card_inter`."
+  hint (hidden := true) "Record it for `A` and `B` with `Finset.card_union_add_card_inter`."
   hint (hidden := true) "Try `have h := Finset.card_union_add_card_inter A B`."
   have h := Finset.card_union_add_card_inter A B
   hint "The rest is arithmetic."
@@ -70,5 +63,5 @@ theorem alternating_sums_union (A B : Finset ℕ) (hA : A.card = 10) (hB : B.car
 /-!
 # Conclusion
 
-$10 + 7 - 3 = 14$. The overlap was counted twice, so we subtracted it once.
+$10 + 7 - 3 = 14$: the overlap was counted twice, so it is subtracted once.
 -/

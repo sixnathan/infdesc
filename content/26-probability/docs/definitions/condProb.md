@@ -1,4 +1,10 @@
-`condProb A B` is the conditional probability of `A` given `B`: `prob (A ∩ B) / prob B`.
+The conditional probability of `A` given `B`.
 
-When `prob B = 0` it is `0`, because Lean defines `x / 0 = 0`. Use `unfold condProb` to see the
-definition.
+## Usage
+```
+condProb A B = prob (A ∩ B) / prob B   -- by definition
+unfold condProb
+```
+
+## Notes
+- If `prob B = 0` it is `0`, because Lean sets `x / 0 = 0`.

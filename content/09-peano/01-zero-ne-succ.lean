@@ -41,14 +41,15 @@ disabled_tactics: omega decide norm_num linarith nlinarith positivity contradict
 
 # Intro
 
-The third Peano axiom says that `0` is not the successor of any natural number. In Lean it
-is the theorem `Nat.succ_ne_zero`:
+The third Peano axiom: `0` is not the successor of any natural number.
 
-    Nat.succ_ne_zero n : n + 1 ≠ 0
+```
+Nat.succ_ne_zero n : n + 1 ≠ 0
+```
 
-(Lean sometimes writes `n + 1` as `n.succ`, "the successor of `n`". They mean the same thing.)
+Lean sometimes writes `n + 1` as `n.succ`. They mean the same thing.
 
-Remember that `a ≠ b` is shorthand for `a = b → False`.
+> `a ≠ b` is shorthand for `a = b → False`.
 -/
 
 /-- For every natural number $n$, $0 \neq n + 1$. -/
@@ -57,17 +58,13 @@ theorem peano_zero_ne_succ (n : ℕ) : 0 ≠ n + 1 := by
   hint (hidden := true) "Assume `0 = n + 1` and derive `False`."
   hint (hidden := true) "Try `intro h`."
   intro h
-  hint "Now `h : 0 = n + 1` and you need `False`. Which axiom produces `False`?"
-  hint (hidden := true) "The axiom `Nat.succ_ne_zero n` turns a proof of `n + 1 = 0` into
-    `False`, and `h.symm` turns `h` around into such a proof."
+  hint "Which axiom produces `False` from `h`?"
+  hint (hidden := true) "Apply `Nat.succ_ne_zero n` to `h.symm`, which turns `h` around."
   hint (hidden := true) "Try `exact Nat.succ_ne_zero n h.symm`."
   exact Nat.succ_ne_zero n h.symm
 
 /-!
 # Conclusion
 
-Applying a proof of `a ≠ b` to a proof of `a = b` gives `False`: that is all `≠` means.
-
-The fact that `0` is not a successor is what stops the natural numbers from looping back
-around, the way the hours on a clock do.
+Because `0` is no successor, the numbers never loop back around the way the hours on a clock do.
 -/

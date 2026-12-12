@@ -43,30 +43,32 @@ blocked_theorems: odd_add_two
 # Intro
 
 **Definition.** An integer `n` is *odd* if `n = 2k + 1` for some integer `k`, and *even* if
-`n = 2k` for some integer `k`.
+`n = 2k`. Lean calls these `Odd n` and `Even n`.
 
-Lean's library has these as `Odd n` and `Even n`. (Lean's `Even n` is phrased as
-`∃ r, n = r + r`, which says the same thing.)
+```
+unfold Even at h'
+```
 
-When a goal or hypothesis mentions a definition, `unfold` replaces the name by what it means:
-`unfold Odd` turns `Odd x` into `∃ m, x = 2 * m + 1`. Use `unfold Odd at h` for a hypothesis,
-or `unfold Odd at h ⊢` for a hypothesis and the goal together (type `⊢` as `\|-`).
+replaces `Even` by its meaning, `∃ r, a = r + r`, in `h'`. Add `⊢` to the list to unfold the goal
+too. `Odd` unfolds the same way.
+
+Type `\|-` for ⊢.
 -/
 
 /-- If $n$ is odd, then $n + 2$ is odd. -/
 theorem numbers_unfold (n : ℤ) (h : Odd n) : Odd (n + 2) := by
-  hint "`Odd` hides what it means. Can you make the definition visible, in `h` and in the goal?"
+  hint "`Odd` hides its meaning. Can you make it visible?"
   hint (hidden := true) "Try `unfold Odd at h ⊢`."
   unfold Odd at h ⊢
-  hint "`h` is an existential statement: name the `k` it provides."
+  hint "`h` is an `∃`. Name the `k` it provides."
   hint (hidden := true) "Try `obtain ⟨k, hk⟩ := h`."
   obtain ⟨k, hk⟩ := h
-  hint "The goal asks for an `m` with `n + 2 = 2 * m + 1`. Write `n + 2` in terms of `k`."
-  hint (hidden := true) "`n + 2 = 2k + 3 = 2(k + 1) + 1`. What is the witness?"
+  hint "Write `n + 2` as `2 * m + 1`. What is `m`?"
+  hint (hidden := true) "`n + 2 = 2k + 3 = 2(k + 1) + 1`."
   hint (hidden := true) "Try `use k + 1`."
   use k + 1
   hint "The goal mentions `n`, and `hk` says what `n` is."
-  hint (hidden := true) "Substitute `hk` and finish with algebra."
+  hint (hidden := true) "Substitute `hk`, then finish with algebra."
   hint (hidden := true) "Try `rw [hk]`, then `ring`."
   rw [hk]
   ring
@@ -74,6 +76,6 @@ theorem numbers_unfold (n : ℤ) (h : Odd n) : Odd (n + 2) := by
 /-!
 # Conclusion
 
-`obtain` and `use` would work even without `unfold`, because Lean unfolds definitions when
-it needs to. But `unfold` makes the hidden `∃` visible, which helps you see what to do.
+`obtain` and `use` work without `unfold`, since Lean unfolds definitions when it needs to.
+`unfold` shows you the hidden `∃`.
 -/

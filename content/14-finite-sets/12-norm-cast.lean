@@ -40,13 +40,14 @@ new_tactics: norm_cast
 
 # Intro
 
-Sizes are natural numbers, but we often want to compute with them in `ℤ`, where subtraction
-behaves (in `ℕ`, `3 - 5 = 0`). Writing `(s.card : ℤ)` turns the natural number into an integer;
-Lean shows this *cast* as `↑s.card`.
+Sizes live in `ℕ`, where `3 - 5 = 0`. To compute in `ℤ`, write `(s.card : ℤ)`. Lean shows this
+*cast* as `↑s.card`. A statement about casts usually means the same as the one without them, and
 
-A statement about casts of natural numbers is usually equivalent to the same statement in `ℕ`.
-The tactic `norm_cast` removes the casts from the goal for you (*normalises casts*), moving it
-back to `ℕ`.
+```
+norm_cast
+```
+
+removes the casts from the goal, moving it back to `ℕ`.
 -/
 
 /-- If $s \subseteq t$ then $|s| \le |t|$, read as integers. -/
@@ -55,12 +56,6 @@ theorem finite_sets_norm_cast (s t : Finset ℕ) (h : s ⊆ t) : (s.card : ℤ) 
   hint (hidden := true) "Remove them with the new tactic."
   hint (hidden := true) "Try `norm_cast`."
   norm_cast
-  hint "The goal is now in `ℕ`. Which theorem compares the sizes of a subset and a superset?"
+  hint "Which theorem compares the sizes of a subset and its superset?"
   hint (hidden := true) "Try `exact Finset.card_le_card h`."
   exact Finset.card_le_card h
-
-/-!
-# Conclusion
-
-`norm_cast` also works on a hypothesis: `norm_cast at h`.
--/

@@ -40,13 +40,11 @@ new_definitions: ConvergesTo
 
 # Intro
 
-The simplest sequence is a constant one: `a n = c` for every `n`. It certainly converges to `c`.
+**Definition.** `ConvergesTo a L` says: for every `ε > 0` there is `N` with $|a_n - L| < ε$ for
+all `n ≥ N`. Unfolding the name shows these quantifiers. The constant sequence is written
+`fun _ => c`.
 
-In Lean, the sequence is written `fun _ => c` ("the function sending anything to `c`").
-`ConvergesTo a L` is a definition: it says that for every `ε > 0` there is `N` such that
-$|a_n - L| < ε$ for all `n ≥ N`. The tactic `unfold ConvergesTo` replaces the name in the goal by
-this definition, so that you can see its quantifiers. Each quantifier is then handled with the
-tactics from the Quantifiers world.
+Type `\e` for ε.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -54,28 +52,28 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
 
 /-- A constant sequence converges to its value. -/
 theorem convergence_constant (c : ℝ) : ConvergesTo (fun _ => c) c := by
-  hint "`ConvergesTo` is a definition. Make its quantifiers visible first."
+  hint "`ConvergesTo` is a definition. Make its quantifiers visible."
   hint (hidden := true) "Try `unfold ConvergesTo`."
   unfold ConvergesTo
   hint "The goal begins *for all ε > 0*."
-  hint (hidden := true) "Introduce `ε` and the hypothesis `0 < ε`: `intro ε hε`."
+  hint (hidden := true) "Try `intro ε hε`."
   intro ε hε
-  hint "Now you must choose `N`. For a constant sequence, does the choice matter?"
-  hint (hidden := true) "Any `N` works here. Try `use 0`."
+  hint "Choose `N`. Does the choice matter for a constant sequence?"
+  hint (hidden := true) "Any `N` works. Try `use 0`."
   use 0
   hint "The goal is a *for all n ≥ 0* statement."
-  hint (hidden := true) "`intro n hn`"
+  hint (hidden := true) "Try `intro n hn`."
   intro n hn
-  hint "The left-hand side is `|c - c|`, which is just a computation."
-  hint (hidden := true) "Try `norm_num`; it reduces the goal to `0 < ε`."
+  hint "`|c - c|` is a computation."
+  hint (hidden := true) "Try `norm_num`."
   norm_num
   hint "What is left is one of your hypotheses."
-  hint (hidden := true) "`exact {hε}`"
+  hint (hidden := true) "Try `exact {hε}`."
   exact hε
 
 /-!
 # Conclusion
 
 That is the skeleton of every convergence proof: `intro ε hε`, `use N`, `intro n hn`, estimate.
-Here the choice of `N` did not matter. Usually it does.
+Usually the choice of `N` is the real work.
 -/

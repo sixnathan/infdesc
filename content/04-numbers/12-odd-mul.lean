@@ -40,7 +40,7 @@ blocked_theorems: Odd.mul Int.odd_mul
 
 # Intro
 
-Now combine everything: the product of two odd integers is odd.
+Everything from the last few levels, combined.
 -/
 
 /-- If $m$ and $n$ are odd, then $mn$ is odd. -/
@@ -50,10 +50,10 @@ theorem numbers_odd_mul (m n : ℤ) (hm : Odd m) (hn : Odd n) : Odd (m * n) := b
   obtain ⟨k, hk⟩ := hm
   obtain ⟨l, hl⟩ := hn
   hint "Expand `(2k + 1)(2l + 1)` on paper to find the witness."
-  hint (hidden := true) "`(2k + 1)(2l + 1) = 4kl + 2k + 2l + 1 = 2(2kl + k + l) + 1`."
+  hint (hidden := true) "`(2k + 1)(2l + 1) = 2(2kl + k + l) + 1`."
   hint (hidden := true) "Try `use 2 * k * l + k + l`."
   use 2 * k * l + k + l
-  hint "Substitute what `m` and `n` are, and check the algebra."
+  hint "Substitute what `m` and `n` are, then check the algebra."
   hint (hidden := true) "Try `rw [hk, hl]`, then `ring`."
   rw [hk, hl]
   ring
@@ -61,5 +61,5 @@ theorem numbers_odd_mul (m n : ℤ) (hm : Odd m) (hn : Odd n) : Odd (m * n) := b
 /-!
 # Conclusion
 
-Finding the witness is the only creative step; `rw` and `ring` check the algebra.
+Finding the witness was the only creative step. `rw` and `ring` checked the rest.
 -/

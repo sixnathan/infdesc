@@ -40,10 +40,8 @@ new_tactics: positivity
 
 # Intro
 
-A square of a real number is never negative, and adding a positive number makes the result
-positive. The tactic `positivity` proves goals of the form `0 < e`, `0 ≤ e` or `e ≠ 0` by
-looking at how the expression `e` is built: squares are non-negative, sums of non-negative
-and positive numbers are positive, and so on.
+`positivity` proves `0 < e`, `0 ≤ e` or `e ≠ 0` from how `e` is built: squares are
+non-negative, a sum of non-negative and positive terms is positive, and so on.
 -/
 
 /-- For every real number $x$: $0 < x^2 + 1$. -/
@@ -55,6 +53,6 @@ theorem numbers_positivity (x : ℝ) : 0 < x ^ 2 + 1 := by
 /-!
 # Conclusion
 
-`positivity` reasons only about the shape of the expression. It would fail on `0 < x - 1`,
-even if a hypothesis says `x > 1`: that is a job for `linarith`.
+`positivity` reads only the shape. It fails on `0 < x - 1` even given `x > 1`. That is a job
+for `linarith`.
 -/

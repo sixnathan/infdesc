@@ -1,10 +1,12 @@
-`n.choose k` (or `Nat.choose n k`): the binomial coefficient $\binom{n}{k}$.
+The binomial coefficient $\binom{n}{k}$: the number of `k`-element subsets of an `n`-element set.
 
-It counts the `k`-element subsets of an `n`-element set. Defined by Pascal's recursion:
+## Usage
+```
+n.choose 0 = 1
+0.choose (k + 1) = 0
+(n + 1).choose (k + 1) = n.choose k + n.choose (k + 1)
+```
+Also written `Nat.choose n k`.
 
-    n.choose 0 = 1
-    0.choose (k + 1) = 0
-    (n + 1).choose (k + 1) = n.choose k + n.choose (k + 1)
-
-Facts: `Nat.choose_zero_right`, `Nat.choose_one_right`, `Nat.choose_self`,
-`Nat.choose_succ_succ`.
+## Notes
+- Facts: `choose_zero_right`, `choose_one_right`, `choose_self`, `choose_succ_succ`.

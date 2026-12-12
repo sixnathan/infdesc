@@ -39,11 +39,10 @@ title: Eventually constant
 
 # Intro
 
-Convergence only cares about what happens *eventually*: changing finitely many terms does not
-affect the limit. For instance, if `a n = 5` for all `n ≥ 10`, whatever the first ten terms are,
-`a` converges to `5`.
+Convergence only cares what happens *eventually*: changing finitely many terms does not change the
+limit.
 
-(`intro` can see through the definition `ConvergesTo` by itself, so `unfold` is optional.)
+> `intro` sees through `ConvergesTo` by itself, so `unfold` is optional.
 -/
 
 def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -52,26 +51,25 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
 /-- A sequence that equals $5$ from the tenth term on converges to $5$. -/
 theorem convergence_eventually_constant (a : ℕ → ℝ) (h : ∀ n ≥ 10, a n = 5) :
     ConvergesTo a 5 := by
-  hint "Same skeleton as the last level: let `ε > 0` be given."
-  hint (hidden := true) "`intro ε hε`"
+  hint "Same skeleton: let `ε > 0` be given."
+  hint (hidden := true) "Try `intro ε hε`."
   intro ε hε
-  hint "Now choose `N`. This time the choice matters: from which index on do you know anything
-  about `a n`?"
-  hint (hidden := true) "With `N = 0` you would know nothing about `a 0`. Take the index from `{h}`."
-  hint (hidden := true) "`use 10`"
+  hint "Choose `N`. From which index on do you know `a n`?"
+  hint (hidden := true) "`N = 0` says nothing about `a 0`. Look at `{h}`."
+  hint (hidden := true) "Try `use 10`."
   use 10
-  hint (hidden := true) "`intro n hn`"
+  hint (hidden := true) "Try `intro n hn`."
   intro n hn
   hint "What does `{h}` tell you about `a n`?"
-  hint (hidden := true) "`{h} n {hn} : a n = 5`. Rewrite with it: `rw [{h} n {hn}]`."
+  hint (hidden := true) "Try `rw [{h} n {hn}]`."
   rw [h n hn]
-  hint "The rest is a computation, as in the last level."
-  hint (hidden := true) "`norm_num` reduces the goal to `0 < ε`; then `exact {hε}`."
+  hint "The rest is a computation, as before."
+  hint (hidden := true) "Try `norm_num`, then `exact {hε}`."
   norm_num
   exact hε
 
 /-!
 # Conclusion
 
-In the book's language: a sequence that is *eventually* constant converges to that constant.
+In the book's words: an *eventually constant* sequence converges to that constant.
 -/

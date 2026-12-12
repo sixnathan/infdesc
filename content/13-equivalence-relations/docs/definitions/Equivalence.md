@@ -1,10 +1,14 @@
-`Equivalence R`: `R` is an equivalence relation, i.e. reflexive, symmetric and transitive.
+`R` is an equivalence relation: reflexive, symmetric and transitive.
 
-It is a structure with three fields:
+## Usage
 
-    refl  : ∀ x, R x x
-    symm  : ∀ {x y}, R x y → R y x
-    trans : ∀ {x y z}, R x y → R y z → R x z
+```
+constructor      -- to prove Equivalence R: three goals
+hR.refl x        -- R x x
+hR.symm h        -- R y x, from h : R x y
+hR.trans h1 h2   -- R x z, from R x y and R y z
+```
 
-To prove it, `constructor` gives the three goals. To use `hR : Equivalence R`, write
-`hR.refl x`, `hR.symm h`, `hR.trans h1 h2`.
+## Notes
+
+- In the fields `symm` and `trans`, `x y z` are implicit: Lean fills them in.

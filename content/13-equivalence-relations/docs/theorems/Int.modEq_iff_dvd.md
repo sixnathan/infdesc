@@ -1,4 +1,9 @@
-`Int.modEq_iff_dvd : a ≡ b [ZMOD n] ↔ n ∣ b - a`.
+Turns a congruence into a divisibility statement.
 
-Use `rw [Int.modEq_iff_dvd]` to turn a congruence goal (or hypothesis, with `at h`) into a
-divisibility statement.
+## Usage
+
+```
+Int.modEq_iff_dvd : a ≡ b [ZMOD n] ↔ n ∣ b - a
+rw [Int.modEq_iff_dvd]        -- in the goal
+rw [Int.modEq_iff_dvd] at h   -- in hypothesis h
+```

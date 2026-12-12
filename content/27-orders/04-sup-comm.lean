@@ -40,20 +40,17 @@ disabled_tactics: simp
 
 # Intro
 
-Now upgrade the last level to an equation.
-
-Recall that a lemma with hypotheses can be applied to proofs of them directly: for instance
-`le_trans h1 h2` is a single term proving `a ≤ c`.
+Upgrade the last level to an equation. A lemma applied to proofs is a single term: `le_trans h1 h2`
+proves `a ≤ c`.
 -/
 
 /-- In a lattice, $a \sqcup b = b \sqcup a$. -/
 theorem orders_sup_comm {α : Type} [Lattice α] (a b : α) : a ⊔ b = b ⊔ a := by
   hint "Combine the last two levels."
-  hint (hidden := true) "Antisymmetry: `apply LE.le.antisymm`."
+  hint (hidden := true) "Try `apply LE.le.antisymm`."
   apply LE.le.antisymm
   · hint "This is the last level."
-    hint (hidden := true) "You can write the proof in one go as the term
-    `sup_le le_sup_right le_sup_left`."
+    hint (hidden := true) "Write the proof in one go, as a term."
     hint (hidden := true) "Try `exact sup_le le_sup_right le_sup_left`."
     exact sup_le le_sup_right le_sup_left
   · hint "The same argument with the roles swapped."
@@ -63,6 +60,5 @@ theorem orders_sup_comm {α : Type} [Lattice α] (a b : α) : a ⊔ b = b ⊔ a 
 /-!
 # Conclusion
 
-Mathlib calls this `sup_comm`. It is in your inventory from the next level on, along with
-`inf_comm` for infima.
+Mathlib calls this `sup_comm`. It joins your inventory next level, with `inf_comm` for infima.
 -/

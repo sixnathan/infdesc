@@ -39,8 +39,8 @@ title: Characteristic function of an intersection
 
 # Intro
 
-`x ∈ A ∩ B` exactly when `x ∈ A` and `x ∈ B`, and `1 · 1 = 1` while anything times `0` is `0`. So
-the characteristic function of an intersection is the *product* of the characteristic functions.
+A product of `0`s and `1`s is `1` only when every factor is `1`, just as `x ∈ A ∩ B` needs
+both memberships.
 -/
 
 open Classical in
@@ -51,36 +51,35 @@ noncomputable def χ {X : Type} (A : Set X) (x : X) : ℕ := if x ∈ A then 1 e
 theorem functions_char_inter {X : Type} (A B : Set X) :
     χ (A ∩ B) = fun x ↦ χ A x * χ B x := by
   hint "Two functions are equal. How do you start, and what is `χ`?"
-  hint (hidden := true) "`funext x`, then unfold the definition."
-  hint (hidden := true) "`funext x` then `unfold χ`."
+  hint (hidden := true) "Compare values, then unfold the definition."
+  hint (hidden := true) "Try `funext x`, then `unfold χ`."
   funext x
   unfold χ
-  hint "The `if`s depend on facts you don't know. What can you split on?"
+  hint "Which unknown fact do the `if`s depend on?"
   hint (hidden := true) "Split on whether `x ∈ A`."
-  hint (hidden := true) "`by_cases ha : x ∈ A`."
+  hint (hidden := true) "Try `by_cases ha : x ∈ A`."
   by_cases ha : x ∈ A
   · hint "Do you know enough yet to decide every `if`?"
     hint (hidden := true) "Split on whether `x ∈ B` too."
-    hint (hidden := true) "`by_cases hb : x ∈ B`."
+    hint (hidden := true) "Try `by_cases hb : x ∈ B`."
     by_cases hb : x ∈ B
     · hint "Which way does each of the three `if`s go?"
-      hint (hidden := true) "All three pick `1`; for `x ∈ A ∩ B` the proof is `⟨ha, hb⟩`."
-      hint (hidden := true) "`rw [ite_eq_left ⟨ha, hb⟩, ite_eq_left ha, ite_eq_left hb]`."
+      hint (hidden := true) "All three pick `1`. `⟨ha, hb⟩` proves `x ∈ A ∩ B`."
+      hint (hidden := true) "Try `rw [ite_eq_left ⟨ha, hb⟩, ite_eq_left ha, ite_eq_left hb]`."
       rw [ite_eq_left ⟨ha, hb⟩, ite_eq_left ha, ite_eq_left hb]
     · hint "Which way does each of the three `if`s go?"
-      hint (hidden := true) "Here `x ∉ A ∩ B`. A proof of that is `fun h ↦ hb h.2`."
-      hint (hidden := true) "`rw [ite_eq_right (fun h ↦ hb h.2), ite_eq_left ha, ite_eq_right hb]`."
+      hint (hidden := true) "`fun h ↦ hb h.2` proves `x ∉ A ∩ B`."
+      hint (hidden := true) "Try `rw [ite_eq_right (fun h ↦ hb h.2), ite_eq_left ha, ite_eq_right hb]`."
       rw [ite_eq_right (fun h ↦ hb h.2), ite_eq_left ha, ite_eq_right hb]
   · hint "Do you need to know about `B` here?"
-    hint (hidden := true) "Here `x ∉ A`, so `x ∉ A ∩ B` too (`fun h ↦ ha h.1`), whatever happens
-      with `B`."
-    hint (hidden := true) "`rw [ite_eq_right (fun h ↦ ha h.1), ite_eq_right ha]`, then `ring`."
+    hint (hidden := true) "No: `fun h ↦ ha h.1` proves `x ∉ A ∩ B`."
+    hint (hidden := true) "Try `rw [ite_eq_right (fun h ↦ ha h.1), ite_eq_right ha]`, then `ring`."
     rw [ite_eq_right (fun h ↦ ha h.1), ite_eq_right ha]
     ring
 
 /-!
 # Conclusion
 
-Similarly, `χ (Aᶜ) = 1 - χ A` (in `ℤ`), and characteristic functions let you count elements by
-adding up values, an idea you'll see again in the counting worlds.
+Likewise `χ (Aᶜ) = 1 - χ A` in `ℤ`. And adding up the values of `χ A` counts the elements of
+`A`.
 -/

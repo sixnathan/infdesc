@@ -40,22 +40,21 @@ new_tactics: linarith
 
 # Intro
 
-The tactic `linarith` proves a goal that follows from the hypotheses by *linear* arithmetic:
-adding inequalities together and multiplying them by positive constants. It works with `<`,
-`≤`, `=`, `≥`, `>` (and proves `False` from contradictory hypotheses).
+`linarith` proves goals that follow from the hypotheses by *linear arithmetic*: adding
+inequalities and multiplying them by positive constants. It handles `<`, `≤`, `=`, `≥`, `>`,
+and proves `False` from contradictory hypotheses.
 -/
 
 /-- If $x < y$ and $2y \le 6$, then $x < 3$. -/
 theorem numbers_linarith (x y : ℚ) (h1 : x < y) (h2 : 2 * y ≤ 6) : x < 3 := by
-  hint "How does the goal follow from `h1` and `h2`? What does `h2` tell you about `y`?"
-  hint (hidden := true) "`h2` gives `y ≤ 3`, and `x < y`, so `x < 3`. Combining inequalities like this is linear arithmetic."
+  hint "What does `h2` tell you about `y`?"
+  hint (hidden := true) "`h2` gives `y ≤ 3`, and `x < y`."
   hint (hidden := true) "Try `linarith`."
   linarith
 
 /-!
 # Conclusion
 
-"Linear" means no products of variables: `linarith` treats something like `x * y` or `x ^ 2`
-as an unknown it knows nothing about. You can feed it extra facts in brackets:
-`linarith [h3, h4]`.
+“Linear” means no products of variables: `linarith` treats `x * y` or `x ^ 2` as unknowns.
+Extra facts go in brackets: `linarith [h3, h4]`.
 -/

@@ -40,17 +40,21 @@ new_tactics: exfalso
 
 # Intro
 
-One of the logical axioms in the book says that a contradiction implies *every* statement:
-from `⊥` we may conclude anything. (This is sometimes called the *principle of explosion*.)
+One of the book's logical axioms: from ⊥, conclude anything. This is the *principle of
+explosion*.
 
-In Lean, `exfalso` changes any goal into `False`. That is useful when your hypotheses
-contradict each other: prove `False` from them, and the original goal follows.
+```
+exfalso
+```
+
+changes any goal into `False`. When your hypotheses contradict each other, prove `False` from
+them and the goal follows.
 -/
 
 /-- If $p$ and $\neg p$ are both true, then any $q$ is true. -/
 theorem propositional_exfalso (p q : Prop) (hp : p) (hnp : ¬p) : q := by
-  hint "Nothing you have mentions `q`. Look at the hypotheses instead: what is odd about them?"
-  hint (hidden := true) "Your hypotheses contradict each other, so it is enough to prove `False`."
+  hint "Nothing mentions `q`. What is odd about the hypotheses?"
+  hint (hidden := true) "They contradict each other, so proving `False` is enough."
   hint (hidden := true) "Try `exfalso`."
   exfalso
   hint "How do `hp` and `hnp` combine to give `False`?"
@@ -60,5 +64,5 @@ theorem propositional_exfalso (p q : Prop) (hp : p) (hnp : ¬p) : q := by
 /-!
 # Conclusion
 
-`exfalso` throws away the goal, so only use it when you can really derive `False`.
+`exfalso` throws the goal away, so use it only when you can really derive `False`.
 -/

@@ -39,19 +39,15 @@ title: "Boss: the square root of two"
 
 # Intro
 
-Time for the namesake of the book. If $\sqrt 2 = a/b$ for natural numbers $a, b$ with
-$b > 0$, then $a^2 = 2b^2$. The statement below says that this is impossible.
+The namesake of the book. If $\sqrt 2 = a/b$ with $b > 0$, then $a^2 = 2b^2$, and no natural
+numbers solve that.
 -/
 
-/-- There are no natural numbers $a, b$ with $b > 0$ and $a^2 = 2b^2$; that is, $\sqrt2$ is
-irrational. -/
+/-- There are no natural numbers $a, b$ with $b > 0$ and $a^2 = 2b^2$, so $\sqrt2$ is irrational. -/
 theorem strong_sqrt_two : ¬ ∃ a b : ℕ, 0 < b ∧ a ^ 2 = 2 * b ^ 2 := by
-  hint "Which result of this world shows that something has no instances at all?"
-  hint (hidden := true) "Infinite descent, with the property
-    `P b := 0 < b ∧ ∃ a, a ^ 2 = 2 * b ^ 2`. Prove first that every solution has a smaller
-    one."
-  hint (hidden := true) "Try
-    `have step : ∀ b, (0 < b ∧ ∃ a, a ^ 2 = 2 * b ^ 2) → ∃ c < b, (0 < c ∧ ∃ a, a ^ 2 = 2 * c ^ 2) := by`"
+  hint "Which result of this world shows that nothing has a property?"
+  hint (hidden := true) "Infinite descent on `P b := 0 < b ∧ ∃ a, a ^ 2 = 2 * b ^ 2`."
+  hint (hidden := true) "Try `have step : ∀ b, (0 < b ∧ ∃ a, a ^ 2 = 2 * b ^ 2) → ∃ c < b, (0 < c ∧ ∃ a, a ^ 2 = 2 * c ^ 2) := by`."
   have step : ∀ b, (0 < b ∧ ∃ a, a ^ 2 = 2 * b ^ 2) →
       ∃ c < b, (0 < c ∧ ∃ a, a ^ 2 = 2 * c ^ 2) := by
     hint "Unpack the hypothesis."
@@ -62,16 +58,16 @@ theorem strong_sqrt_two : ¬ ∃ a b : ℕ, 0 < b ∧ a ^ 2 = 2 * b ^ 2 := by
     hint (hidden := true) "Try `have hsq : Even (a ^ 2) := by`."
     have hsq : Even (a ^ 2) := by
       hint "`Even (a ^ 2)` means `∃ r, a ^ 2 = r + r`."
-      hint (hidden := true) "Try `use b ^ 2`, `rw [hab]`, `ring`."
+      hint (hidden := true) "Try `use b ^ 2`, then `rw [hab]` and `ring`."
       use b ^ 2
       rw [hab]
       ring
     hint "So what about `a`?"
-    hint (hidden := true) "`a` is even, by `even_of_even_sq`. Substitute `a = c + c`."
+    hint (hidden := true) "`a` is even by `even_of_even_sq`. Substitute `a = c + c`."
     hint (hidden := true) "Try `obtain ⟨c, rfl⟩ := even_of_even_sq a hsq`."
     obtain ⟨c, rfl⟩ := even_of_even_sq a hsq
-    hint "Now `hab : (c + c) ^ 2 = 2 * b ^ 2`. What does that say about `b ^ 2`?"
-    hint (hidden := true) "`b ^ 2 = 2 * c ^ 2`, which follows from `hab` by `linarith`."
+    hint "What does `hab` now say about `b ^ 2`?"
+    hint (hidden := true) "`b ^ 2 = 2 * c ^ 2`, by `linarith` from `hab`."
     hint (hidden := true) "Try `have hbc : b ^ 2 = 2 * c ^ 2 := by linarith`."
     have hbc : b ^ 2 = 2 * c ^ 2 := by linarith
     hint "Which number gives the smaller solution?"
@@ -79,8 +75,7 @@ theorem strong_sqrt_two : ¬ ∃ a b : ℕ, 0 < b ∧ a ^ 2 = 2 * b ^ 2 := by
     use c
     constructor
     · hint "Why is `c < b`?"
-      hint (hidden := true) "It follows from `b ^ 2 = 2 * c ^ 2` and `0 < b`, by non-linear
-        reasoning."
+      hint (hidden := true) "Non-linear reasoning, from `hbc` and `0 < b`."
       hint (hidden := true) "Try `nlinarith`."
       nlinarith
     · constructor
@@ -103,10 +98,5 @@ theorem strong_sqrt_two : ¬ ∃ a b : ℕ, 0 < b ∧ a ^ 2 = 2 * b ^ 2 := by
 /-!
 # Conclusion
 
-Every rational number is $a/b$ in lowest terms, and descent is the reason: dividing by common
-factors must stop. Here descent did the dividing for us: from any solution, it kept halving
-until nothing was left.
-
-That completes Chapter 4. Induction will keep coming back, in number theory, counting,
-and inductively defined sets.
+Descent is why every fraction has lowest terms: dividing out common factors must stop. Here it halved every solution until none was left.
 -/

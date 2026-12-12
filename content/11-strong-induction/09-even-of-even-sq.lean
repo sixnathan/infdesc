@@ -42,10 +42,12 @@ blocked_theorems: Nat.even_pow Nat.even_pow' Nat.even_mul
 
 # Intro
 
-One ingredient for the boss: if $a^2$ is even, so is $a$.
+One ingredient for the boss. `Even n` means `∃ r, n = r + r`, and `Odd n` means
+`∃ k, n = 2 * k + 1`. Every number is one or the other:
 
-Recall that `Even n` means `∃ r, n = r + r`, and `Odd n` means `∃ k, n = 2 * k + 1`.
-The new fact `Nat.even_or_odd a : Even a ∨ Odd a` says every natural number is one or the other.
+```
+Nat.even_or_odd a : Even a ∨ Odd a
+```
 -/
 
 /-- If $a^2$ is even then $a$ is even. -/
@@ -56,26 +58,22 @@ theorem even_of_even_sq (a : ℕ) (h : Even (a ^ 2)) : Even a := by
   rcases Nat.even_or_odd a with ha | ha
   · exact ha
   · hint "The odd case should be impossible. Unpack the hypotheses."
-    hint (hidden := true) "Write `a` as `2 * k + 1` with `obtain ⟨k, rfl⟩ := ha`, and unpack `h`
-      too."
-    hint (hidden := true) "Try `obtain ⟨k, rfl⟩ := ha` and then `obtain ⟨m, hm⟩ := h`."
+    hint (hidden := true) "Write `a` as `2 * k + 1`, and unpack `h` too."
+    hint (hidden := true) "Try `obtain ⟨k, rfl⟩ := ha`, then `obtain ⟨m, hm⟩ := h`."
     obtain ⟨k, rfl⟩ := ha
     obtain ⟨m, hm⟩ := h
-    hint "`hm : (2 * k + 1) ^ 2 = m + m`. Why is that impossible?"
-    hint (hidden := true) "Expanded, the square is `4 * (k ^ 2 + k) + 1`, which is odd. State
-      that with `have` and `ring`."
+    hint "Why can't an odd square equal `m + m`?"
+    hint (hidden := true) "The square is `4 * (k ^ 2 + k) + 1`, by `ring`."
     hint (hidden := true) "Try `have e : (2 * k + 1) ^ 2 = 4 * (k ^ 2 + k) + 1 := by ring`."
     have e : (2 * k + 1) ^ 2 = 4 * (k ^ 2 + k) + 1 := by ring
     hint "Use `e` in `hm`."
-    hint (hidden := true) "After `rw [e] at hm`, `omega` can see the contradiction, treating
-      `k ^ 2` as an unknown."
-    hint (hidden := true) "Try `rw [e] at hm` and then `omega`."
+    hint (hidden := true) "Then `omega` sees the contradiction, treating `k ^ 2` as unknown."
+    hint (hidden := true) "Try `rw [e] at hm`, then `omega`."
     rw [e] at hm
     omega
 
 /-!
 # Conclusion
 
-`obtain ⟨k, rfl⟩` replaces `a` by `2 * k + 1` everywhere: the pattern `rfl` substitutes the
-equation away instead of naming it.
+`obtain ⟨k, rfl⟩` replaced `a` by `2 * k + 1` everywhere: the pattern `rfl` substitutes the equation away instead of naming it.
 -/

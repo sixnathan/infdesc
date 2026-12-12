@@ -1,3 +1,7 @@
-`Nat.mul_pos : 0 < m → 0 < n → 0 < m * n`: a product of positive naturals is positive.
+A product of positive naturals is positive.
 
-`apply Nat.mul_pos` leaves the two goals `0 < m` and `0 < n`.
+## Usage
+```
+Nat.mul_pos : 0 < m → 0 < n → 0 < m * n
+apply Nat.mul_pos    -- leaves 0 < m and 0 < n
+```

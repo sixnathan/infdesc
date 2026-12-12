@@ -41,23 +41,21 @@ disabled_tactics: tauto
 
 # Intro
 
-Equivalent statements are interchangeable. If `h : s ↔ t`, then
+Equivalent statements are interchangeable. If `hst : s ↔ t`, then
 
 ```
-rw [h]
+rw [hst]
 ```
 
-*rewrites* the goal, replacing every `s` in it by `t`. To rewrite a hypothesis `h2` instead,
-write `rw [h] at h2`.
-
-After rewriting, `rw` tries to close the goal if it has become something like `t ↔ t`.
+*rewrites* the goal, replacing every `s` by `t`. `rw [hst] at h'` rewrites the hypothesis `h'`
+instead. If the goal becomes `t ↔ t`, `rw` closes it.
 -/
 
 variable (p q r : Prop)
 
 /-- If $p \Leftrightarrow q$ and $q \wedge r$, then $p \wedge r$. -/
 theorem equivalence_rw_iff (h : p ↔ q) (hqr : q ∧ r) : p ∧ r := by
-  hint "The goal mentions `p`, but `hqr` is about `q`. How could `h` help?"
+  hint "The goal has `p`, `hqr` has `q`. How can `h` help?"
   hint (hidden := true) "Replace `p` by `q` in the goal."
   hint (hidden := true) "Try `rw [h]`."
   rw [h]
@@ -68,6 +66,6 @@ theorem equivalence_rw_iff (h : p ↔ q) (hqr : q ∧ r) : p ∧ r := by
 /-!
 # Conclusion
 
-Here `rw` saved you from taking `hqr` apart and reassembling it. Rewriting really pays off
-when the statement being replaced is buried deep inside a large formula.
+`rw` spared you taking `hqr` apart. It pays most when the statement it replaces sits deep
+inside a formula.
 -/

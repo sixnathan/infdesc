@@ -42,12 +42,16 @@ blocked_theorems: and_comm And.comm
 
 # Intro
 
-`p ↔ q` means `(p → q) ∧ (q → p)`: `p` implies `q`, and `q` implies `p`.
+**Strategy (proving a biconditional).** Prove both directions separately: `p ↔ q` means
+`(p → q) ∧ (q → p)`.
 
-**Strategy (proving a biconditional).** Prove both directions separately.
+```
+constructor
+```
 
-In Lean, `constructor` splits a goal `p ↔ q` into the two goals `p → q` and `q → p`.
-Type `↔` as `\iff`.
+splits the goal `p ↔ q` into `p → q` and `q → p`.
+
+Type `\iff` for ↔.
 -/
 
 variable (p q : Prop)
@@ -55,11 +59,11 @@ variable (p q : Prop)
 /-- $p \wedge q$ is logically equivalent to $q \wedge p$. -/
 theorem equivalence_iff_intro : p ∧ q ↔ q ∧ p := by
   hint "How do you prove a biconditional?"
-  hint (hidden := true) "Split the equivalence into its two directions."
+  hint (hidden := true) "Split it into its two directions."
   hint (hidden := true) "Try `constructor`."
   constructor
-  · hint "This direction is an implication whose hypothesis is an `∧`."
-    hint (hidden := true) "Assume `p ∧ q` and take it apart at once."
+  · hint "This direction assumes an `∧`. How do you use one?"
+    hint (hidden := true) "Assume it and take it apart in one step."
     hint (hidden := true) "Try `rintro ⟨hp, hq⟩`."
     rintro ⟨hp, hq⟩
     hint "The goal is an `∧`. How do you prove one?"
@@ -67,7 +71,7 @@ theorem equivalence_iff_intro : p ∧ q ↔ q ∧ p := by
     constructor
     · exact hq
     · exact hp
-  · hint "This direction mirrors the first one."
+  · hint "This direction mirrors the first."
     hint (hidden := true) "Try `rintro ⟨hq, hp⟩`, then `constructor`."
     rintro ⟨hq, hp⟩
     constructor
@@ -77,5 +81,5 @@ theorem equivalence_iff_intro : p ∧ q ↔ q ∧ p := by
 /-!
 # Conclusion
 
-The two directions are often called (⇒) and (⇐), or "only if" and "if".
+The two directions are often called (⇒) and (⇐), or “only if” and “if”.
 -/

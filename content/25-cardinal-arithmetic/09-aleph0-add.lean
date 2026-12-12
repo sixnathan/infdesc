@@ -43,26 +43,28 @@ blocked_theorems: Cardinal.mk_eq_aleph0 Cardinal.mk_denumerable
 
 # Intro
 
-The cardinality of `ℕ` is called **ℵ₀** ("aleph-null"; type `\aleph0` or `ℵ₀`):
+**Definition.** The cardinality of `ℕ` is *ℵ₀* (“aleph-null”).
 
-    Cardinal.mk_nat : #ℕ = ℵ₀
+```
+Cardinal.mk_nat : #ℕ = ℵ₀
+Cardinal.aleph0_add_aleph0 : ℵ₀ + ℵ₀ = ℵ₀
+```
 
-Infinite arithmetic is strange: two copies of `ℕ` are no more than one copy (send the left copy
-to the evens and the right copy to the odds):
+Two copies of `ℕ` fit into one: send the left copy to the evens and the right copy to the odds.
 
-    Cardinal.aleph0_add_aleph0 : ℵ₀ + ℵ₀ = ℵ₀
+Type `\aleph0` for ℵ₀.
 -/
 
 open Cardinal
 
 /-- $|\mathbb{N} \sqcup \mathbb{N}| = \aleph_0$. -/
 theorem cardinal_arithmetic_aleph0_add : #(ℕ ⊕ ℕ) = ℵ₀ := by
-  hint "Write the disjoint union as a sum, then use the two facts above."
-  hint (hidden := true) "`rw [← Cardinal.add_def, Cardinal.mk_nat, Cardinal.aleph0_add_aleph0]`."
+  hint "Write the disjoint union as a sum, then use both facts."
+  hint (hidden := true) "Try `rw [← Cardinal.add_def, Cardinal.mk_nat, Cardinal.aleph0_add_aleph0]`."
   rw [← Cardinal.add_def, Cardinal.mk_nat, Cardinal.aleph0_add_aleph0]
 
 /-!
 # Conclusion
 
-So `ℵ₀ + ℵ₀ = ℵ₀`, and you cannot cancel: `ℵ₀ + ℵ₀ = ℵ₀ + 0` does not imply `ℵ₀ = 0`.
+Cancellation fails: `ℵ₀ + ℵ₀ = ℵ₀ + 0` does not imply `ℵ₀ = 0`.
 -/

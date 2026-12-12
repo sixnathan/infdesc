@@ -43,35 +43,31 @@ blocked_theorems: Set.sdiff_inter_self Set.diff_inter_self
 
 # Intro
 
-The *relative complement* `A \ B` (type `\\` or `\setminus`; read "`A` minus `B`") contains the
-elements of `A` that are **not** in `B`:
+**Definition.** The *relative complement* `A \ B`, read “`A` minus `B`”, holds the elements
+of `A` not in `B`:
 
-    Set.mem_sdiff x : x ∈ A \ B ↔ x ∈ A ∧ x ∉ B
+```
+Set.mem_sdiff x : x ∈ A \ B ↔ x ∈ A ∧ x ∉ B
+```
 
-The statement says that nothing in `A \ B` is in `B`.
+Type `\\` or `\setminus` for `\`.
 -/
 
 /-- $(A \setminus B) \cap B = \varnothing$. -/
 theorem setops_diff_inter {α : Type} (A B : Set α) : (A \ B) ∩ B = ∅ := by
   hint "How did you show a set is empty in the last world?"
   hint (hidden := true) "Rewrite with `Set.eq_empty_iff_forall_notMem`, then take an element."
-  hint (hidden := true) "`rw [Set.eq_empty_iff_forall_notMem]` then `intro x hx`."
+  hint (hidden := true) "Try `rw [Set.eq_empty_iff_forall_notMem]`, then `intro x hx`."
   rw [Set.eq_empty_iff_forall_notMem]
   intro x hx
   hint "What does `hx` say? Unfold the memberships."
   hint (hidden := true) "Rewrite `hx` with `Set.mem_inter_iff` and `Set.mem_sdiff`."
-  hint (hidden := true) "`rw [Set.mem_inter_iff, Set.mem_sdiff] at hx`."
+  hint (hidden := true) "Try `rw [Set.mem_inter_iff, Set.mem_sdiff] at hx`."
   rw [Set.mem_inter_iff, Set.mem_sdiff] at hx
   hint "Now take `hx` apart."
   hint (hidden := true) "Nested brackets work with `obtain`."
-  hint (hidden := true) "`obtain ⟨⟨ha, hnb⟩, hb⟩ := hx`."
+  hint (hidden := true) "Try `obtain ⟨⟨ha, hnb⟩, hb⟩ := hx`."
   obtain ⟨⟨ha, hnb⟩, hb⟩ := hx
   hint "Two of your hypotheses contradict each other. Which?"
-  hint (hidden := true) "`hnb : x ∉ B` and `hb : x ∈ B`. `exact hnb hb`."
+  hint (hidden := true) "Try `exact hnb hb`."
   exact hnb hb
-
-/-!
-# Conclusion
-
-`x ∉ B` is `x ∈ B → False`, so `hnb hb` is a contradiction.
--/

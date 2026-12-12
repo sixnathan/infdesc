@@ -1,1 +1,7 @@
-`mul_inv_cancel₀ h : a * a⁻¹ = 1` for `h : a ≠ 0`, in a field (such as `ZMod p` for a prime `p`).
+In a field such as `ZMod p` for a prime `p`, a nonzero element times its inverse is `1`.
+
+## Usage
+
+```
+mul_inv_cancel₀ h : a * a⁻¹ = 1     -- h : a ≠ 0
+```

@@ -40,31 +40,32 @@ new_definitions: Not False
 
 # Intro
 
-The book writes `⊥` for *contradiction*, a statement that is always false; Lean calls it
-`False`. The *negation* `¬p` (read "not p") is defined to mean `p → False`: "if `p` were true,
-we would get a contradiction".
+Lean calls the book's ⊥, *contradiction*, `False`. The *negation* `¬p` means `p → False`.
 
-**Strategy (proving a negation).** To prove `¬p`, assume `p` and derive a contradiction.
+**Strategy (proving a negation).** To prove $\neg p$, assume $p$ and derive a contradiction.
 
-Since `¬p` is an implication, `intro hp` works on a goal `¬p`: it assumes `hp : p` and leaves
-you to prove `False`. And if `hna : ¬a` and `ha : a`, then `hna ha : False`.
+```
+intro ha
+```
 
-Type `¬` as `\not` or `\n`.
+on a goal `¬a` gives `ha : a` and the goal `False`. And from `hna : ¬a` and `ha : a`,
+`hna ha : False`.
+
+Type `\not` or `\n` for ¬.
 -/
 
 /-- *Modus tollens*: if $p \Rightarrow q$ and $\neg q$, then $\neg p$. -/
 theorem propositional_not_intro (p q : Prop) (hpq : p → q) (hnq : ¬q) : ¬p := by
   hint "How do you prove a negation?"
-  hint (hidden := true) "To prove `¬p`, assume `p`. Try `intro hp`."
+  hint (hidden := true) "Assume `p`. Try `intro hp`."
   intro hp
-  hint "Now you must reach `False`. Which hypothesis can produce `False`?"
-  hint (hidden := true) "`hnq : ¬q` turns a proof of `q` into `False`. Can you produce a proof of `q`?"
-  hint (hidden := true) "`hpq hp` proves `q`, so `hnq (hpq hp)` proves `False`. Try `exact hnq (hpq hp)`."
+  hint "Now you must reach `False`. Which hypothesis can produce it?"
+  hint (hidden := true) "`hnq` turns a proof of `q` into `False`."
+  hint (hidden := true) "`hpq hp` proves `q`. Try `exact hnq (hpq hp)`."
   exact hnq (hpq hp)
 
 /-!
 # Conclusion
 
-This argument is called *modus tollens*. You could also have written `apply hnq` to turn the
-goal `False` into `q`, then `exact hpq hp`.
+`apply hnq` works too. It turns the goal `False` into `q`, and `exact hpq hp` finishes.
 -/

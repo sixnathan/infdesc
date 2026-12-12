@@ -1,4 +1,7 @@
-`s ∩ t = t ∩ s`.
+Intersection is commutative.
 
-Give the arguments to choose which intersection gets flipped, e.g.
-`rw [Finset.inter_comm B A]`.
+## Usage
+```
+Finset.inter_comm : s ∩ t = t ∩ s
+rw [Finset.inter_comm B A]   -- flips B ∩ A only
+```

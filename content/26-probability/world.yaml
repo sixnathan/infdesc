@@ -5,15 +5,9 @@ depends_on: [counting]
 recommends: [{id: countable, reason: "The book allows countably infinite sample spaces; this world stays finite."}, {id: series, reason: "Probabilities and expectations on infinite sample spaces are sums of series."}]
 imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Mathlib.Tactic.Contrapose, Mathlib.Tactic.Tauto, Mathlib.Tactic.ByCases, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.Positivity, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.GCongr, Mathlib.Data.Set.Function, Mathlib.Logic.Function.Basic, Mathlib.Order.Basic, Mathlib.Data.Nat.Factorial.Basic, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Int.GCD, Mathlib.Data.ZMod.Basic, Mathlib.SetTheory.Cardinal.Basic, Mathlib.Data.Set.Countable, Mathlib.Order.Filter.Basic, Mathlib.Analysis.SpecificLimits.Basic, Mathlib.Order.Lattice, Mathlib.Data.Fintype.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Nat.Choose.Dvd, Mathlib.Data.Nat.Totient, Mathlib.Algebra.Field.ZMod]
 intro: |
-  Probability on a finite set of equally likely outcomes is counting with a denominator. This
-  world follows Chapter 11 of the book in that setting: a finite sample space `Ω`, events as
-  finsets of outcomes, and
+  Chapter 11 on a finite sample space `Ω` of equally likely outcomes, where probability is
+  counting with a denominator:
   $$\mathbb{P}[A] = \frac{|A|}{|\Omega|}.$$
 
-  We define this probability ourselves (`prob`) instead of using Mathlib's measure theory, and
-  build the theory one rule at a time: the axioms, the complement rule, inclusion–exclusion and
-  the union bound, conditional probability, Bayes's theorem, independence, and expectation.
-
-  Each result you prove is added to your inventory under a short name such as `prob_compl`, so
-  that later levels can build on it, just as the book does. (The book also treats countably
-  infinite sample spaces. That needs the infinite sums of the series world, so we stay finite.)
+  You build the rules one at a time: the axioms, inclusion–exclusion, Bayes's theorem,
+  independence and expectation. The boss: neither of two independent events happens.

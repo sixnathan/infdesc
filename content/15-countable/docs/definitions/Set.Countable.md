@@ -1,5 +1,14 @@
-`s.Countable` says that the set `s : Set α` is countable (finite or listable).
+The set `s : Set α` is countable: finite or listable.
 
-It means the type of elements of `s` is `Countable`. Closure properties:
-`Set.Countable.mono` (subsets), `Set.Countable.union` (unions), `Set.Countable.image` (images),
-and `Set.Finite.countable` (finite sets are countable).
+## Usage
+
+```
+Set.Countable.mono h ht     -- subsets
+Set.Countable.union hs ht   -- unions
+Set.Countable.image hs f    -- images
+Set.Finite.countable hs     -- finite sets
+```
+
+## Notes
+
+- It means the type of elements of `s` is `Countable`.

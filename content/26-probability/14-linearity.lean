@@ -42,16 +42,15 @@ disabled_tactics: simp field_simp
 
 # Intro
 
-A **random variable** is a function $X : \Omega \to \mathbb{Q}$ that assigns a number to each
-outcome, such as the number of heads in a sequence of coin flips. Its **expectation** is the
-average value:
+**Definition.** A *random variable* is a function $X : \Omega \to \mathbb{Q}$, such as the
+number of heads in some coin flips. Its *expectation* is its average,
 $$\mathbb{E}[X] = \frac{1}{|\Omega|} \sum_{\omega \in \Omega} X(\omega),$$
-defined here as `expect X`. (`∑ ω, X ω` sums over all of `Ω`.)
+written `expect X`, where `∑ ω, X ω` sums over all of `Ω`. Linearity needs no independence.
+A sum of sums splits with
 
-The key property: $\mathbb{E}[X + Y] = \mathbb{E}[X] + \mathbb{E}[Y]$, always, with no
-independence needed.
-
-* `Finset.sum_add_distrib : ∑ i ∈ s, (f i + g i) = ∑ i ∈ s, f i + ∑ i ∈ s, g i`
+```
+Finset.sum_add_distrib : ∑ i ∈ s, (f i + g i) = ∑ i ∈ s, f i + ∑ i ∈ s, g i
+```
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -180,9 +179,9 @@ lemma Indep.compl_right {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] 
 theorem probability_linearity {Ω : Type} [Fintype Ω] (X Y : Ω → ℚ) :
     expect (fun ω => X ω + Y ω) = expect X + expect Y := by
   hint "Look inside `expect`."
-  hint (hidden := true) "`unfold expect`"
+  hint (hidden := true) "Try `unfold expect`."
   unfold expect
-  hint "The left-hand side is one fraction whose numerator is a sum of sums."
+  hint "The left numerator is a sum of sums."
   hint (hidden := true) "Split the sum and then the fraction."
   hint (hidden := true) "Try `rw [Finset.sum_add_distrib, add_div]`."
   rw [Finset.sum_add_distrib, add_div]
@@ -190,6 +189,5 @@ theorem probability_linearity {Ω : Type} [Fintype Ω] (X Y : Ω → ℚ) :
 /-!
 # Conclusion
 
-Linearity of expectation is surprisingly powerful, because it does not care whether $X$ and
-$Y$ are related.
+Linearity is powerful because it does not care whether $X$ and $Y$ are related.
 -/

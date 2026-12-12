@@ -41,12 +41,13 @@ disabled_tactics: simp norm_num field_simp
 
 # Intro
 
-If $A$ and $B$ cannot happen together (they are **disjoint**), then
+Events that cannot happen together are *disjoint*, and for them
 $$\mathbb{P}[A \cup B] = \mathbb{P}[A] + \mathbb{P}[B].$$
-This is the sum principle from the counting world, divided by $|\Omega|$. A new lemma for
-splitting a fraction:
+This is the counting world's sum principle, divided by $|\Omega|$. A fraction splits with
 
-    add_div : (a + b) / c = a / c + b / c
+```
+add_div : (a + b) / c = a / c + b / c
+```
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -83,20 +84,20 @@ lemma prob_le_one {Ω : Type} [Fintype Ω] (A : Finset Ω) : prob A ≤ 1 := by
 theorem probability_disjoint_union {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (h : Disjoint A B) :
     prob (A ∪ B) = prob A + prob B := by
   hint "Look inside `prob`. How many outcomes does `A ∪ B` have?"
-  hint (hidden := true) "Unfold `prob` and use the sum principle `Finset.card_union_of_disjoint {h}`."
-  hint (hidden := true) "Try `unfold prob` then `rw [Finset.card_union_of_disjoint {h}]`."
+  hint (hidden := true) "Unfold `prob`, then use `Finset.card_union_of_disjoint {h}`."
+  hint (hidden := true) "Try `unfold prob`, then `rw [Finset.card_union_of_disjoint {h}]`."
   unfold prob
   rw [Finset.card_union_of_disjoint h]
   hint "The cast `↑(A.card + B.card)` is in the way."
-  hint (hidden := true) "Push the cast inside the sum with `push_cast`."
+  hint (hidden := true) "Try `push_cast`."
   push_cast
-  hint "Now split the fraction."
-  hint (hidden := true) "`rw [add_div]`"
+  hint "Split the fraction."
+  hint (hidden := true) "Try `rw [add_div]`."
   rw [add_div]
 
 /-!
 # Conclusion
 
-This is the additivity axiom of probability. With it, the remaining rules in this world can be
-proved without going back to counting.
+This is the book's additivity axiom. Most rules from here on follow from the axioms, without
+counting.
 -/

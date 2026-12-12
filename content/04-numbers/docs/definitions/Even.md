@@ -1,7 +1,10 @@
-`Even n`: `n = r + r` for some `r` (that is, `n = 2r`).
+`Even n` means `n = r + r` for some `r`: the book's `n = 2k`, written as a sum.
 
-In Lean: `Even n` is defined as `∃ r, n = r + r`. This is the same as the book's definition
-`n = 2k`, written with an addition. For integers, `Even n` is also equivalent to `2 ∣ n`.
+## Usage
+```
+use r                  -- prove Even n, then show n = r + r
+obtain ⟨r, hr⟩ := h    -- from h : Even n, get hr : n = r + r
+```
 
-- **To prove** `Even n`: `use r`, then prove `n = r + r`.
-- **To use** `h : Even n`: `obtain ⟨r, hr⟩ := h`.
+## Notes
+- For integers, `Even n` is equivalent to `2 ∣ n`.

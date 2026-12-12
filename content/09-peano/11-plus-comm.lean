@@ -41,8 +41,7 @@ disabled_tactics: omega decide norm_num linarith nlinarith positivity simp unfol
 
 # Intro
 
-Order doesn't matter when adding: `plus m n = plus n m`. We know this is true, but with our
-home-made `plus` it needs a proof.
+For the home-made `plus`, even the order of addition needs a proof.
 -/
 
 /-- Addition built from the successor function, by recursion on the second argument:
@@ -74,20 +73,18 @@ theorem Peano.plus_comm (m n : ℕ) : plus m n = plus n m := by
   hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with
   | zero =>
-    hint "Goal: `plus m 0 = plus 0 m`. Which facts do you know about adding `0`?"
-    hint (hidden := true) "The left side is handled by the definition, the right side by
-      `zero_plus`."
+    hint "Which facts do you know about adding `0`?"
+    hint (hidden := true) "The definition handles the left side, `zero_plus` the right."
     hint (hidden := true) "Try `rw [plus_zero, zero_plus]`."
     rw [plus_zero, zero_plus]
   | succ k ih =>
-    hint "Goal: `plus m (k + 1) = plus (k + 1) m`. Move the successors out on both sides."
-    hint (hidden := true) "Use `plus_succ` on the left and `succ_plus` on the right, then `ih`."
+    hint "Move the successors out on both sides."
+    hint (hidden := true) "`plus_succ` on the left, `succ_plus` on the right, then `ih`."
     hint (hidden := true) "Try `rw [plus_succ, succ_plus, ih]`."
     rw [plus_succ, succ_plus, ih]
 
 /-!
 # Conclusion
 
-Commutativity of addition, proved from nothing but Peano's axioms and a recursive definition.
-It joins your inventory as `plus_comm` (in the boss level).
+Commutativity, from Peano's axioms and one recursive definition. It joins your inventory as `plus_comm` in the boss level.
 -/

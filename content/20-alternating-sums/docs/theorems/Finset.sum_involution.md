@@ -1,10 +1,14 @@
-The involution principle. To show `∑ x ∈ s, f x = 0`, give a map `g` (taking `x` and a proof of
-`x ∈ s`) and prove:
+The involution principle: a sum vanishes when a map `g` pairs off its terms so that they cancel.
 
-1. `f x + f (g x) = 0` (paired terms cancel);
-2. `f x ≠ 0 → g x ≠ x` (nonzero terms are not fixed);
-3. `g x ∈ s`;
-4. `g (g x) = x`.
+## Usage
+```
+apply Finset.sum_involution (fun x _ => g x)
+```
+leaves four goals, in this order:
+1. `f x + f (g x) = 0`
+2. `f x ≠ 0 → g x = x → False`
+3. `g x ∈ s`
+4. `g (g x) = x`
 
-Usage: `apply Finset.sum_involution (fun x _ => ...)` leaves these four goals in this order. Each
-starts with `∀ x (hx : x ∈ s)`, so begin with `intro x hx`.
+## Notes
+- Each goal starts with `∀ x (hx : x ∈ s)`, so begin with `intro x hx`.

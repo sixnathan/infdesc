@@ -42,9 +42,8 @@ blocked_theorems: IsCoprime.dvd_of_dvd_mul_left IsCoprime.dvd_of_dvd_mul_right
 
 # Intro
 
-If `a` divides `b * c` and `a` shares no factor with `b`, then `a` must divide `c`. By Bézout,
-"shares no factor" can be stated as `u * a + v * b = 1` for some integers `u` and `v`, which is
-the form used here.
+If `a ∣ b * c` and `a` shares no factor with `b`, then `a ∣ c`. By Bézout, "shares no
+factor" means `u * a + v * b = 1` for some integers `u`, `v`, which is the form used here.
 -/
 
 /-- If $ua + vb = 1$ and $a \mid bc$, then $a \mid c$. -/
@@ -53,12 +52,9 @@ theorem division_coprime_cancel (a b c u v : ℤ) (h : u * a + v * b = 1) (hbc :
   hint "What does `hbc` give you?"
   hint (hidden := true) "Try `obtain ⟨k, hk⟩ := hbc`."
   obtain ⟨k, hk⟩ := hbc
-  hint "How can you use `h` to write `c` in terms of `a` and `b * c`?"
-  hint (hidden := true) "Multiply `c` by `1 = u * a + v * b`:
-    `c = a * (c * u) + v * (b * c) = a * (c * u) + v * (a * k)`. So
-    `c = a * (c * u + v * k)`. Write the chain with `calc`."
-  hint (hidden := true) "`use c * u + v * k`, then a `calc` starting
-  `c = c * (u * a + v * b) := by rw [h, mul_one]`."
+  hint "How can `h` write `c` in terms of `a` and `b * c`?"
+  hint (hidden := true) "Multiply `c` by `1 = u * a + v * b`. Chain with `calc`."
+  hint (hidden := true) "Try `use c * u + v * k`, then `calc c = c * (u * a + v * b) := by rw [h, mul_one]`."
   use c * u + v * k
   calc c = c * (u * a + v * b) := by rw [h, mul_one]
     _ = a * (c * u) + v * (b * c) := by ring
@@ -68,6 +64,6 @@ theorem division_coprime_cancel (a b c u v : ℤ) (h : u * a + v * b = 1) (hbc :
 /-!
 # Conclusion
 
-Over ℕ this is `Nat.Coprime.dvd_of_dvd_mul_left : Nat.Coprime k m → k ∣ m * n → k ∣ n`.
-It is the key to Euclid's lemma about primes in the next world.
+Over ℕ this is `Nat.Coprime.dvd_of_dvd_mul_left`, the key step of Euclid's lemma about
+primes.
 -/

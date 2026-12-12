@@ -39,8 +39,7 @@ title: A function that isn't surjective
 
 # Intro
 
-The statement says that doubling, `n ↦ 2n` on `ℤ`, is not surjective: some integer is never an
-output.
+To refute surjectivity, find one element of the codomain that is never an output.
 -/
 
 /-- The function $n \mapsto 2n$ on $\mathbb{Z}$ is not surjective. -/
@@ -49,18 +48,18 @@ theorem injections_not_surjective : ¬ Function.Surjective (fun n : ℤ ↦ 2 * 
   hint (hidden := true) "Try `intro h`."
   intro h
   hint "Which integer is never of the form `2 * n`?"
-  hint (hidden := true) "Doubling never gives an odd number. Ask `h` for a preimage of `1`."
+  hint (hidden := true) "Doubling never gives an odd number. Ask `h` about `1`."
   hint (hidden := true) "Try `obtain ⟨n, hn⟩ := h 1`."
   obtain ⟨n, hn⟩ := h 1
   hint "`hn` still has a `fun` in it."
   hint (hidden := true) "Try `dsimp at hn`."
   dsimp at hn
-  hint "`hn : 2 * n = 1` is impossible for an integer `n`."
+  hint "No integer `n` has `2 * n = 1`."
   hint (hidden := true) "Try `omega`."
   omega
 
 /-!
 # Conclusion
 
-`omega` decides statements about integer arithmetic like "`2 * n = 1` has no solution".
+`omega` decides linear arithmetic over `ℤ` and `ℕ`, such as “`2 * n = 1` has no solution”.
 -/

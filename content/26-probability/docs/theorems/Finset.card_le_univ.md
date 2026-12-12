@@ -1,2 +1,6 @@
-`s.card ≤ Fintype.card α` for every `s : Finset α`: a finset has at most as many elements as its
-type.
+A finset has at most as many elements as its type.
+
+## Usage
+```
+Finset.card_le_univ s : s.card ≤ Fintype.card α
+```

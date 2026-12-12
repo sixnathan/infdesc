@@ -43,27 +43,26 @@ blocked_theorems: left_distrib Distrib.left_distrib LeftDistribClass.left_distri
 
 # Intro
 
-`α × (β ⊕ γ)` and `(α × β) ⊕ (α × γ)` are in bijection: a pair `(a, x)` where `x` is tagged
-"from `β`" or "from `γ`" is the same information as a pair from `α × β` or a pair from `α × γ`.
+A pair `(a, x)`, with `x` tagged “from `β`” or “from `γ`”, is a pair from `α × β` or one from
+`α × γ`:
 
-    Equiv.prodSumDistrib α β γ : α × (β ⊕ γ) ≃ α × β ⊕ α × γ
+```
+Equiv.prodSumDistrib α β γ : α × (β ⊕ γ) ≃ α × β ⊕ α × γ
+```
 
-Remember that `rw` rewrites the first match it finds each time.
+> `rw` rewrites the first match it finds each time.
 -/
 
 open Cardinal
 
 /-- $|\alpha| \cdot (|\beta| + |\gamma|) = |\alpha| \cdot |\beta| + |\alpha| \cdot |\gamma|$. -/
 theorem cardinal_arithmetic_distrib {α β γ : Type} : #α * (#β + #γ) = #α * #β + #α * #γ := by
-  hint "As in the commutativity levels: unfold until both sides are cardinalities of types."
-  hint (hidden := true) "There are several sums and products to unfold. Start with
-    `rw [Cardinal.add_def]` and repeat `Cardinal.add_def` and `Cardinal.mul_def` until no `+` or `*`
-    is left."
-  hint (hidden := true) "`rw [Cardinal.add_def, Cardinal.mul_def, Cardinal.mul_def,
-    Cardinal.mul_def, Cardinal.add_def]`."
+  hint "Unfold until both sides are cardinalities of types."
+  hint (hidden := true) "Repeat `Cardinal.add_def` and `Cardinal.mul_def` until no `+` or `*` remains."
+  hint (hidden := true) "Try `rw [Cardinal.add_def, Cardinal.mul_def, Cardinal.mul_def, Cardinal.mul_def, Cardinal.add_def]`."
   rw [Cardinal.add_def, Cardinal.mul_def, Cardinal.mul_def, Cardinal.mul_def, Cardinal.add_def]
   hint "Now you need a bijection between the two types."
-  hint (hidden := true) "`exact Cardinal.mk_congr (Equiv.prodSumDistrib α β γ)`."
+  hint (hidden := true) "Try `exact Cardinal.mk_congr (Equiv.prodSumDistrib α β γ)`."
   exact Cardinal.mk_congr (Equiv.prodSumDistrib α β γ)
 
 /-!

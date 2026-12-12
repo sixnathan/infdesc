@@ -41,19 +41,16 @@ disabled_tactics: simp norm_num field_simp
 
 # Intro
 
-The event "$A$ does not happen" is the complement $A^c = \Omega \setminus A$, written `Aᶜ`
-(type `\compl` or `\^c`). Since $A^c$ and $A$ together make up $\Omega$,
+The event “$A$ does not happen” is the complement $A^c = \Omega \setminus A$, written `Aᶜ`.
+Since $A$ and $A^c$ fill $\Omega$,
 $$\mathbb{P}[A^c] = 1 - \mathbb{P}[A].$$
-This is often the quickest way to compute a probability: "at least one six in four rolls" is
-$1 - \mathbb{P}[\text{no six}]$.
+A fact `h : m + n = k` in `ℕ` moves to `ℚ` with
 
-New lemmas:
+```
+have h2 : (m : ℚ) + n = k := by exact_mod_cast h
+```
 
-* `Finset.card_compl_add_card A : Aᶜ.card + A.card = Fintype.card Ω`;
-* `sub_div : (a - b) / c = a / c - b / c`.
-
-A fact about natural numbers moves into `ℚ` with `exact_mod_cast`: for `h : m + n = k` in `ℕ`,
-`have h2 : (m : ℚ) + n = k := by exact_mod_cast h`.
+Type `\compl` for ᶜ.
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -97,26 +94,26 @@ lemma prob_union_of_disjoint {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Fi
 /-- For every event $A$, $\mathbb{P}[A^c] = 1 - \mathbb{P}[A]$. -/
 theorem probability_complement {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] (A : Finset Ω) : prob Aᶜ = 1 - prob A := by
   hint "Work with sizes first: how are `Aᶜ.card` and `A.card` related?"
-  hint (hidden := true) "`have h := Finset.card_compl_add_card A`"
+  hint (hidden := true) "Try `have h := Finset.card_compl_add_card A`."
   have h := Finset.card_compl_add_card A
-  hint "Solve `{h}` for `Aᶜ.card`, in `ℚ` (where subtraction behaves)."
-  hint (hidden := true) "Try `have h' : (Aᶜ.card : ℚ) = Fintype.card Ω - A.card := by` and on the
-  next lines `have h2 : (Aᶜ.card : ℚ) + A.card = Fintype.card Ω := by exact_mod_cast {h}` and
+  hint "Solve `{h}` for `Aᶜ.card`, in `ℚ`, where subtraction behaves."
+  hint (hidden := true) "Try `have h' : (Aᶜ.card : ℚ) = Fintype.card Ω - A.card := by`, and inside it
+  `have h2 : (Aᶜ.card : ℚ) + A.card = Fintype.card Ω := by exact_mod_cast {h}` and
   `linarith`."
   have h' : (Aᶜ.card : ℚ) = Fintype.card Ω - A.card := by
     have h2 : (Aᶜ.card : ℚ) + A.card = Fintype.card Ω := by exact_mod_cast h
     linarith
-  hint "Now look inside `prob` and use `{h'}`. Then split the fraction and simplify `a / a`."
-  hint (hidden := true) "`unfold prob` and `rw [{h'}, sub_div, div_self]`."
+  hint "Unfold `prob`, use `{h'}`, split the fraction, cancel `a / a`."
+  hint (hidden := true) "Try `unfold prob`, then `rw [{h'}, sub_div, div_self]`."
   unfold prob
   rw [h', sub_div, div_self]
   hint "Only the side condition of `div_self` is left."
-  hint (hidden := true) "As in the first level: `exact_mod_cast Fintype.card_ne_zero`."
+  hint (hidden := true) "Try `exact_mod_cast Fintype.card_ne_zero`."
   exact_mod_cast Fintype.card_ne_zero
 
 /-!
 # Conclusion
 
-Rewriting with `div_self` left its hypothesis `a ≠ 0` as a new goal at the end. `rw` does
-this whenever a lemma has hypotheses it can't fill in.
+`rw [div_self]` left `a ≠ 0` as a goal for the end. `rw` does that with any hypothesis it
+can't fill in.
 -/

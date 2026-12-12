@@ -1,3 +1,7 @@
-`a ^ (m * n) = (a ^ m) ^ n`.
+Turns a power whose exponent is a product into an iterated power.
 
-Example: `(-1) ^ (2 * n) = ((-1) ^ 2) ^ n`.
+## Usage
+```
+a ^ (m * n) = (a ^ m) ^ n
+rw [pow_mul]    -- (-1) ^ (2 * n) becomes ((-1) ^ 2) ^ n
+```

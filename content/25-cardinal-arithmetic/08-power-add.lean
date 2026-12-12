@@ -42,10 +42,12 @@ disabled_theorems: Cardinal.power_add
 
 # Intro
 
-`a ^ (b + c) = a ^ b · a ^ c`. As a bijection: a function on the disjoint union `β ⊕ γ` is the
-same as a pair of functions, one on `β` and one on `γ`:
+`a ^ (b + c) = a ^ b · a ^ c`. As a bijection: a function on `β ⊕ γ` is a pair of functions, one
+on `β` and one on `γ`.
 
-    Equiv.sumArrowEquivProdArrow β γ α : (β ⊕ γ → α) ≃ (β → α) × (γ → α)
+```
+Equiv.sumArrowEquivProdArrow β γ α : (β ⊕ γ → α) ≃ (β → α) × (γ → α)
+```
 -/
 
 open Cardinal
@@ -53,12 +55,11 @@ open Cardinal
 /-- $|\alpha|^{|\beta| + |\gamma|} = |\alpha|^{|\beta|} \cdot |\alpha|^{|\gamma|}$. -/
 theorem cardinal_arithmetic_power_add {α β γ : Type} :
     #α ^ (#β + #γ) = #α ^ #β * #α ^ #γ := by
-  hint "Unfold the sum in the exponent first, then the three powers, then the product."
-  hint (hidden := true) "`rw [Cardinal.add_def, Cardinal.power_def, Cardinal.power_def,
-    Cardinal.power_def, Cardinal.mul_def]`."
+  hint "Unfold the exponent's sum, then the powers, then the product."
+  hint (hidden := true) "Try `rw [Cardinal.add_def, Cardinal.power_def, Cardinal.power_def, Cardinal.power_def, Cardinal.mul_def]`."
   rw [Cardinal.add_def, Cardinal.power_def, Cardinal.power_def, Cardinal.power_def,
     Cardinal.mul_def]
-  hint (hidden := true) "`exact Cardinal.mk_congr (Equiv.sumArrowEquivProdArrow β γ α)`."
+  hint (hidden := true) "Try `exact Cardinal.mk_congr (Equiv.sumArrowEquivProdArrow β γ α)`."
   exact Cardinal.mk_congr (Equiv.sumArrowEquivProdArrow β γ α)
 
 /-!

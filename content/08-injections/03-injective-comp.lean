@@ -42,8 +42,14 @@ blocked_theorems: Function.Injective.of_comp_iff
 
 # Intro
 
-A hypothesis `hp : Function.Injective p` is a function too: from `h : p u = p v`, it gives
-`hp h : u = v`. And `apply hp` turns a goal `u = v` into `p u = p v`.
+A hypothesis `hp : Function.Injective p` is a function too: from `h : p u = p v` it gives
+`hp h : u = v`.
+
+```
+apply hp
+```
+
+turns a goal `u = v` into `p u = p v`.
 -/
 
 /-- If $f$ and $g$ are injective, so is $g \circ f$. -/
@@ -52,20 +58,18 @@ theorem injections_injective_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
   hint "Unfold what injectivity of `g ∘ f` asks for."
   hint (hidden := true) "Try `intro a b h`."
   intro a b h
-  hint "`h : (g ∘ f) a = (g ∘ f) b`, that is `g (f a) = g (f b)`. Which hypothesis can
-    conclude `a = b`?"
-  hint (hidden := true) "To prove `a = b`, it's enough to prove `f a = f b`, by injectivity of
-    `f`."
+  hint "Which hypothesis concludes `a = b`?"
+  hint (hidden := true) "Proving `f a = f b` is enough, since `f` is injective."
   hint (hidden := true) "Try `apply hf`."
   apply hf
   hint "Do the same again, one function further out."
-  hint (hidden := true) "To prove `f a = f b`, it's enough to prove `g (f a) = g (f b)`."
-  hint (hidden := true) "Try `apply hg` then `exact h`."
+  hint (hidden := true) "Proving `g (f a) = g (f b)` is enough."
+  hint (hidden := true) "Try `apply hg`, then `exact h`."
   apply hg
   exact h
 
 /-!
 # Conclusion
 
-This is `Function.Injective.comp` in the library: `hg.comp hf : Function.Injective (g ∘ f)`.
+With dot notation the library proof is `hg.comp hf`.
 -/

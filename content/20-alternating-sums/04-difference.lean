@@ -40,22 +40,19 @@ new_theorems: Finset.card_sdiff_add_card_inter
 
 # Intro
 
-The elements of $A$ split into those outside $B$ and those inside $B$:
+**Splitting a set.** The elements of $A$ lie either outside $B$ or inside it:
 $$|A \setminus B| + |A \cap B| = |A|.$$
-In Lean this is
 
-    Finset.card_sdiff_add_card_inter s t : (s \ t).card + (s ∩ t).card = s.card
-
-Here we count the students who take French but not German, with the numbers from the first
-level of this world.
+```
+Finset.card_sdiff_add_card_inter s t : (s \ t).card + (s ∩ t).card = s.card
+```
 -/
 
 /-- If $|A| = 10$ and $|A \cap B| = 3$ then $|A \setminus B| = 7$. -/
 theorem alternating_sums_difference (A B : Finset ℕ) (hA : A.card = 10) (hAB : (A ∩ B).card = 3) :
     (A \ B).card = 7 := by
-  hint "The elements of `A` split into those outside `B` and those inside `B`."
-  hint (hidden := true) "Record that splitting as a hypothesis, with
-  `Finset.card_sdiff_add_card_inter`."
+  hint "Split `A` along `B` and count both pieces."
+  hint (hidden := true) "Record the split with `Finset.card_sdiff_add_card_inter`."
   hint (hidden := true) "Try `have h := Finset.card_sdiff_add_card_inter A B`."
   have h := Finset.card_sdiff_add_card_inter A B
   hint "The rest is arithmetic."
@@ -65,6 +62,6 @@ theorem alternating_sums_difference (A B : Finset ℕ) (hA : A.card = 10) (hAB :
 /-!
 # Conclusion
 
-Unlike `Finset.card_sdiff_of_subset` from the counting world, this lemma needs no hypothesis
-$B \subseteq A$: it subtracts the overlap, not all of $B$.
+Unlike `Finset.card_sdiff_of_subset`, this needs no $B \subseteq A$: it subtracts only the
+overlap, not all of $B$.
 -/

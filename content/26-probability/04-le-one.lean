@@ -43,11 +43,12 @@ disabled_tactics: simp norm_num field_simp
 
 An event has at most $|\Omega|$ outcomes, so $\mathbb{P}[A] \le 1$.
 
-* `div_le_one_of_le₀ : a ≤ b → 0 ≤ b → a / b ≤ 1`;
-* `Finset.card_le_univ A : A.card ≤ Fintype.card Ω`.
+```
+div_le_one_of_le₀ : a ≤ b → 0 ≤ b → a / b ≤ 1
+```
 
-After `apply div_le_one_of_le₀` there are two goals: the numerator is at most the denominator,
-and the denominator is nonnegative.
+After `apply div_le_one_of_le₀`, two goals remain: numerator at most denominator, and
+denominator nonnegative.
 -/
 
 /-- The uniform probability of an event `A` in a finite sample space `Ω`: the fraction of
@@ -76,18 +77,12 @@ lemma prob_nonneg {Ω : Type} [Fintype Ω] (A : Finset Ω) : 0 ≤ prob A := by
 /-- For every event $A$, $\mathbb{P}[A] \le 1$. -/
 theorem probability_le_one {Ω : Type} [Fintype Ω] (A : Finset Ω) : prob A ≤ 1 := by
   hint "Look inside `prob`: when is a fraction at most `1`?"
-  hint (hidden := true) "Unfold `prob`, then `apply div_le_one_of_le₀`."
+  hint (hidden := true) "Try `unfold prob`, then `apply div_le_one_of_le₀`."
   unfold prob
   apply div_le_one_of_le₀
   · hint "This is `Finset.card_le_univ A`, with casts to `ℚ`."
     hint (hidden := true) "Try `exact_mod_cast Finset.card_le_univ A`."
     exact_mod_cast Finset.card_le_univ A
   · hint "The denominator is a cast of a natural number."
-    hint (hidden := true) "`positivity`"
+    hint (hidden := true) "Try `positivity`."
     positivity
-
-/-!
-# Conclusion
-
-So every probability lies in $[0, 1]$.
--/
