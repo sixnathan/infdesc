@@ -5,7 +5,7 @@
 // the imports are the same).
 import { h, icon, clear, debounce } from '../dom.js';
 import { t } from '../i18n.js';
-import { settings, setSetting, progress, levelProgress, saveProof, restoreProof, replacedByMerge, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
+import { settings, setSetting, progress, levelProgress, saveProof, restoreProof, replacedByMerge, setNotes, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
 import { game, isSolved, needsRecheck, prevLevel, nextLevel, worldRecommended, missingPrereqs, childWorlds, worldImports } from '../game.js';
 import { href, go } from '../router.js';
 import { renderMarkdown, highlightLean } from '../markdown.js';
@@ -874,11 +874,29 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			h('h1.level-title', level.title, level.boss ? h('span.tag.tag-boss', t('world.boss')) : null),
 			level.intro ? h('div.intro', renderMarkdown(level.intro)) : null,
 			hintsBox,
-			conclusionBox
+			conclusionBox,
+			notesBox()
 		);
 		renderHints();
 		renderGuideConclusion(false);
 	}
+	// The player's notes on this level: saved as they type, kept with the progress (and its backup).
+	function notesBox() {
+		const id = level.id;
+		const area = h('textarea.notes-input', { rows: 2, placeholder: t('notes.placeholder'), 'aria-label': t('notes.label'), spellcheck: true });
+		area.value = levelProgress(id)?.notes ?? '';
+		const fit = () => {
+			area.style.height = 'auto';
+			area.style.height = `${area.scrollHeight + 2}px`;
+		};
+		area.addEventListener('input', () => {
+			setNotes(id, area.value);
+			fit();
+		});
+		requestAnimationFrame(fit);
+		return h('section.notes', h('h2.section-title', icon('note', 16), t('notes.label'), h('a.notes-all', { href: href.notes() }, t('notes.all'))), area);
+	}
+
 	function renderGuideConclusion(show) {
 		conclusionBox.hidden = !show || !level.conclusion;
 		if (show && level.conclusion) clear(conclusionBox, h('h2.section-title', icon('sparkle', 16), t('level.conclusion')), renderMarkdown(level.conclusion));

@@ -2,7 +2,7 @@
 //
 // Progress is keyed by stable level ids, so content updates never lose it:
 //   { schema: 2, levels: { [levelId]: { proof, solved, hash, solvedAt, updatedAt, help, reveal,
-//                                       solvedProof, history: [{ proof, at }] } },
+//                                       solvedProof, history: [{ proof, at }], notes, notesAt } },
 //     worlds: { [worldId]: { readIntro } }, last: levelId }
 // `hash` is the level's content hash the proof was solved against. When the game's hash for that
 // level differs, the level "needs re-check": it still counts as solved for unlocking, and the
@@ -76,7 +76,7 @@ export function applyAppearance() {
 	root.classList.toggle('dark', !!dark);
 	root.classList.toggle('reduce-motion', !!(settings.reduceMotion || motionQuery?.matches));
 	root.style.setProperty('--code-size', `${settings.fontSize}px`);
-	document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#15191b' : '#ffffff');
+	document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#15191b' : '#f8f4ea');
 }
 darkQuery?.addEventListener('change', applyAppearance);
 motionQuery?.addEventListener('change', applyAppearance);
@@ -116,7 +116,9 @@ export function migrate(raw) {
 			help: Number.isInteger(v.help) ? v.help : 0,
 			reveal: cleanReveal(v.reveal),
 			solvedProof: typeof v.solvedProof === 'string' ? v.solvedProof : v.solved && typeof v.proof === 'string' && v.proof ? v.proof : null,
-			history: cleanHistory(v.history)
+			history: cleanHistory(v.history),
+			notes: typeof v.notes === 'string' ? v.notes : '',
+			notesAt: Number.isFinite(v.notesAt) ? v.notesAt : null
 		};
 	}
 	for (const [id, v] of Object.entries(p.worlds ?? {})) if (v && typeof v === 'object') out.worlds[id] = { readIntro: !!v.readIntro, goAhead: !!v.goAhead };
@@ -139,7 +141,7 @@ globalThis.addEventListener?.('pagehide', () => save(true));
 export const levelProgress = (id) => progress.levels[id];
 
 function entry(id) {
-	return (progress.levels[id] ??= { proof: '', solved: false, hash: null, solvedAt: null, updatedAt: null, help: 0, reveal: {}, solvedProof: null, history: [] });
+	return (progress.levels[id] ??= { proof: '', solved: false, hash: null, solvedAt: null, updatedAt: null, help: 0, reveal: {}, solvedProof: null, history: [], notes: '', notesAt: null });
 }
 
 // Earlier versions of a level's proof, newest first: one is kept each time the proof changes after a
@@ -173,6 +175,15 @@ export function saveProof(id, proof) {
 	if (e.proof && (!proof.trim() || now - (e.updatedAt ?? 0) > SNAPSHOT_MS || fromMerge)) remember(e, e.proof, e.updatedAt);
 	e.proof = proof;
 	e.updatedAt = now;
+	save();
+}
+
+/** The player's own notes on a level (plain text). */
+export function setNotes(id, text) {
+	const e = entry(id);
+	if ((e.notes ?? '') === text) return;
+	e.notes = text;
+	e.notesAt = Date.now();
 	save();
 }
 
@@ -313,6 +324,11 @@ export function mergeProgress(incoming, { quiet = false } = {}) {
 		for (const x of [...(v.history ?? [])].reverse()) if (x.proof !== e.proof && !e.history.some((y) => y.proof === x.proof)) e.history.push(x);
 		e.history.sort((a, b) => b.at - a.at);
 		e.history.length = Math.min(e.history.length, HISTORY_MAX);
+		if (v.notes && v.notes !== e.notes && (!e.notes || (v.notesAt ?? 0) > (e.notesAt ?? 0))) {
+			e.notes = v.notes;
+			e.notesAt = v.notesAt;
+			changed = true;
+		}
 		e.help = Math.max(e.help ?? 0, v.help ?? 0);
 		e.reveal ??= {};
 		for (const [k, n] of Object.entries(v.reveal ?? {})) e.reveal[k] = Math.max(e.reveal[k] ?? 0, n);

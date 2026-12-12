@@ -65,6 +65,7 @@ export function createEditor(parent, opts) {
 	const listener = EditorView.updateListener.of((u) => {
 		if (u.docChanged && !silent) opts.onChange?.(u.state.doc.toString());
 		if (u.selectionSet || u.docChanged) {
+			u.view.dom.classList.toggle('has-selection', u.state.selection.ranges.some((r) => !r.empty));
 			const head = u.state.selection.main.head;
 			const line = u.state.doc.lineAt(head);
 			opts.onCursor?.(line.number - 1, head - line.from);

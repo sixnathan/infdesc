@@ -196,7 +196,10 @@ export function inline(text, opts = {}) {
 	for (const m of text.matchAll(INLINE)) {
 		if (m.index > last) out.push(text.slice(last, m.index));
 		last = m.index + m[0].length;
-		if (m[1]) out.push(h('code', m[2].replace(/^ (.*) $/, '$1')));
+		if (m[1]) {
+			const code = m[2].replace(/^ (.*) $/, '$1');
+			out.push(h(/^\\\S+$/.test(code) ? 'code.key' : 'code', code));
+		}
 		else if (m[3] !== undefined) out.push(renderMath(m[3], true));
 		else if (m[4] !== undefined) out.push(renderMath(m[4]));
 		else if (m[5] !== undefined || m[6] !== undefined) out.push(h('strong', ...inline(m[5] ?? m[6], opts)));
@@ -227,7 +230,12 @@ function blocks(lines, parent, opts) {
 	let i = 0;
 	let para = [];
 	const endPara = () => {
-		if (para.length) parent.append(h('p', ...inline(para.join('\n'), opts)));
+		if (para.length) {
+			const text = para.join('\n');
+			// `**Label.** text`: a run-in label; ``Type `\x` for y.``: a key tip (see style.css).
+			const cls = /^\*\*[^*]+[.:]\*\*\s/.test(text) ? 'p.runin' : /^Type `\\[^`]+`/.test(text) && text.length < 90 ? 'p.keytip' : 'p';
+			parent.append(h(cls, ...inline(text, opts)));
+		}
 		para = [];
 	};
 	while (i < lines.length) {

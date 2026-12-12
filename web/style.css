@@ -1,50 +1,54 @@
 /* Lean-docs look (Verso sites, leaninbrowser): Source Sans 3 / Source Code Pro, Lean blue. */
 :root {
-  --lean-blue: #0073a3;
-  --lean-darkblue: #005e7d;
-  --lean-turquoise: #48c6e2;
-  --bg: #ffffff;
-  --bg-soft: #f7f8f9;
-  --side-bg: #fafafa;
-  --card: #ffffff;
-  --fg: #1a1a1a;
-  --strong: #000000;
-  --muted: #5f6669;
-  --border: #d9dcde;
-  --border-strong: #b9bec1;
-  --header-shadow: 0 0 6px #d3d3d3;
+  /* "Paper": cream sheets, blue-black ink, a calm Lean blue for what you can act on. */
+  --lean-blue: #2b6a94;
+  --lean-darkblue: #1f5277;
+  --lean-turquoise: #48c6e2; /* read by .dark */
+  --bg: #f8f4ea;
+  --bg-soft: #efe9db;
+  --side-bg: #f3eee2;
+  --card: #fcfaf4;
+  --fg: #1d2731;
+  --strong: #0c151e;
+  --muted: #5a6570;
+  --border: #ddd5c3;
+  --border-strong: #bfb5a0;
+  --header-shadow: 0 1px 0 #e2dac8;
   --accent: var(--lean-blue);
   --accent-hover: var(--lean-darkblue);
   --accent-fg: #ffffff;
-  --accent-soft: #e6f2f7;
-  --link: var(--lean-blue);
-  --hover: #eef1f2;
-  --sel: #ddeeff;
-  --line-hl: #f5f7f8;
-  --gutter: #9a9a9a;
-  --ok: #1d7f4e;
-  --ok-soft: #e5f4ec;
-  --info: #4777ff;
-  --warning: #b97c00;
-  --warning-line: #e7a71d;
-  --warning-soft: #fff4dc;
-  --error: #d70000;
-  --error-text: #b00000;
-  --error-soft: #fdecec;
-  --gold: #a87400;
-  --gold-soft: #fff3cf;
-  --gold-border: #e8c766;
-  --locked: #8e9599;
-  --comment: #6a737d;
-  --string: #005e7d;
+  --accent-soft: #e1ecf2;
+  --link: #235f88;
+  --hover: #e6eef3;
+  --sel: #c9dfee;
+  --line-hl: #f2ede1;
+  --gutter: #8f948f;
+  --ok: #2c7650;
+  --ok-soft: #e3efe4;
+  --info: #3f63c9;
+  --warning: #8f6200;
+  --warning-line: #d9a23a;
+  --warning-soft: #f6ecd2;
+  --error: #b3261e;
+  --error-text: #a3221b;
+  --error-soft: #f7e3dc;
+  --gold: #8a6200;
+  --gold-soft: #f6ebcc;
+  --gold-border: #d8b765;
+  --locked: #878d8c;
+  --comment: #5f676d;
+  --string: #1f5f7a;
+  --rule: #9cc3dc;
   --code-size: 14px;
   --mono: "Source Code Pro", "Noto Sans Mono", ui-monospace, Menlo, monospace;
   --sans: "Source Sans 3", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
-  --radius: 6px;
-  --shadow: 0 1px 2px #0000000d, 0 2px 8px #0000000a;
+  --serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Iowan Old Style", serif;
+  --radius: 4px;
+  --shadow: 0 1px 2px #3b2f1a0f, 0 2px 8px #3b2f1a0a;
   color-scheme: light;
 }
 .dark {
+  --rule: var(--border-strong);
   --bg: #15191b;
   --bg-soft: #191e20;
   --side-bg: #1b2023;
@@ -385,14 +389,17 @@ body.dragging { user-select: none; }
 .cm-lineNumbers .cm-gutterElement { padding: 0 8px 0 14px !important; }
 .cm-lint-marker { width: .55em !important; height: .55em !important; }
 .cm-activeLineGutter { background: transparent !important; color: var(--fg) !important; }
-.cm-activeLine { background: var(--line-hl) !important; }
+/* The active line's background sits above CodeMirror's selection layer: keep it translucent, and
+   drop it while text is selected, or the selection (and its matches) can't be seen. */
+.cm-activeLine { background: color-mix(in srgb, var(--line-hl) 70%, transparent) !important; }
+.cm-editor.has-selection .cm-activeLine { background: transparent !important; }
 .cm-selectionBackground, .cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground { background: var(--sel) !important; }
 .cm-cursor { border-left: 2px solid var(--fg) !important; }
 .cm-placeholder { color: var(--muted) !important; font-style: italic; }
 .cm-fat-cursor { background: color-mix(in srgb, var(--accent) 55%, transparent) !important; color: inherit !important; }
 .cm-abbrev { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .cm-matchingBracket { background: var(--hover) !important; outline: 1px solid var(--border); }
-.cm-selectionMatch { background: var(--hover) !important; }
+.cm-selectionMatch { background: color-mix(in srgb, var(--sel) 70%, transparent) !important; outline: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 .cm-panels { background: var(--side-bg) !important; color: var(--fg) !important; border-color: var(--border) !important; font-family: var(--mono); font-size: 13px; }
 .cm-vim-panel { padding: 2px 10px; }
 .cm-vim-panel input { background: transparent; border: 0; outline: none; color: var(--fg); font-family: var(--mono); }
@@ -650,3 +657,71 @@ body.dragging { user-select: none; }
 .history-head .solved { color: var(--ok); font-weight: 600; }
 .history-head button { margin-left: auto; }
 .history-item pre { margin: 0; font: 13px/1.45 var(--mono); white-space: pre-wrap; max-height: 12rem; overflow: auto; color: var(--fg); }
+
+/* notes (level) and notebook */
+.notes { margin-top: 1.5rem; }
+.notes .section-title { display: flex; align-items: center; gap: .4rem; }
+.notes-all { margin-left: auto; font: 400 .85rem var(--sans); text-transform: none; letter-spacing: 0; color: var(--muted); }
+.notes-all:hover { color: var(--accent); }
+.notes-input { display: block; width: 100%; min-height: 3.2rem; resize: none; overflow: hidden; padding: .5rem .6rem; border: 1px solid transparent; border-bottom-color: var(--border); border-radius: var(--radius) var(--radius) 0 0; background: var(--bg-soft); color: var(--fg); font: .95rem/1.5 var(--sans); }
+.notes-input:focus { outline: none; border-color: var(--border); border-bottom-color: var(--accent); background: var(--bg); }
+.notes-input::placeholder { color: var(--muted); font-style: italic; }
+.notebook { width: 100%; max-width: 42rem; margin: 0 auto; box-sizing: border-box; overflow: auto; padding: 2.5rem 1.5rem 4rem; }
+.notebook h1 { margin: 0 0 1.5rem; }
+.notebook-world { margin-top: 2rem; }
+.notebook-world h2 { display: flex; gap: .6rem; align-items: baseline; font-size: 1.15rem; margin: 0 0 .75rem; padding-bottom: .35rem; border-bottom: 1px solid var(--border); }
+.notebook-chapter { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.notebook-entry { margin: 0 0 1.1rem; }
+.notebook-level { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; color: var(--fg); text-decoration: none; }
+.notebook-level:hover { color: var(--accent); }
+.notebook-index { color: var(--muted); font-weight: 400; }
+.notebook-text { margin: .25rem 0 0; white-space: pre-wrap; color: var(--fg); line-height: 1.55; }
+
+/* ---- prose: the text reads like a page of a book (serif), the interface stays a tool (sans) ---- */
+.intro, .hint-card, .conclusion .md, .success-conclusion, .inv-doc .md, .world-panel .md, .tw-guidance, .notebook-text {
+  font-family: var(--serif); font-optical-sizing: auto; font-kerning: normal;
+  font-variant-ligatures: common-ligatures; text-wrap: pretty; hanging-punctuation: first;
+}
+.md code { font-size: .84em; background: var(--bg-soft); border: 0; border-radius: 2px; padding: .05em .28em; }
+.md p, .md ul, .md ol { margin: .55em 0; }
+.md ul { padding-left: 1.1em; }
+.md ul > li::marker { content: "–  "; color: var(--muted); }
+.md ol > li::marker { font: 600 .8em var(--sans); color: var(--accent); }
+.md a { text-decoration-thickness: .06em; text-underline-offset: .18em; text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent); }
+
+/* 1 run-in label: `**Strategy (…).** text` */
+.md p.runin > strong:first-child { font: 600 .74em/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); margin-right: .35em; }
+/* 2 syntax line: a fenced block, no box, a blue rule */
+.md pre.code { background: var(--bg-soft); border: 0; border-left: 2px solid var(--accent); border-radius: 0 3px 3px 0; margin: .7rem 0; padding: .45rem .8rem; }
+/* 3 key tip: ``Type `\and` for ∧.`` */
+.md code.key { font-size: .82em; padding: 0 .3em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 3px; background: var(--card); }
+.md p.keytip { font: .86rem/1.4 var(--sans); color: var(--muted); }
+/* 4 aside: `> remark` */
+.md blockquote { position: relative; margin: .8rem 0; padding: 0 0 0 .9rem; border: 0; font-style: italic; font-size: .93em; color: var(--muted); }
+.md blockquote::before { content: "–"; position: absolute; left: 0; color: var(--rule); font-style: normal; }
+.md blockquote p { margin: .3em 0; }
+/* 6 doc sections: `## Usage` in inventory docs */
+.inv-doc .md h2, .inv-doc .md h3, .inv-doc .md h4 { display: flex; align-items: center; gap: .6rem; margin: 1.1rem 0 .4rem; font: 600 .7rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.inv-doc .md h2::after, .inv-doc .md h3::after, .inv-doc .md h4::after { content: ""; flex: 1; border-top: 1px solid var(--border); }
+
+/* level column */
+.level-title { font: 600 1.55rem/1.15 var(--serif); letter-spacing: -.012em; text-wrap: balance; }
+.intro { font-size: 1.03rem; line-height: 1.55; }
+.section-title { font-size: .68rem; letter-spacing: .11em; border-top: 1px solid var(--border); padding-top: .9rem; margin-top: 1.6rem; }
+/* hints: ruled lines, not cards */
+.hint-card { background: none; border: 0; border-left: 2px solid var(--gold-border); border-radius: 0; padding: .05rem 0 .05rem .8rem; margin: 0 0 .7rem; font-size: 1rem; line-height: 1.45; font-style: italic; }
+.hint-card code { font-style: normal; }
+.hint-card.hint-hidden { border-left-color: var(--accent); font-style: normal; }
+/* conclusion: a closing paragraph ending in a tombstone */
+.conclusion { background: none; border-radius: 0; padding: 0; }
+.conclusion .md > p:last-child::after { content: "\a0∎"; color: var(--ok); font-family: var(--sans); }
+/* inventory docs */
+.inv-doc .md { font-size: .97rem; line-height: 1.5; }
+.inv-doc .md > p:first-child { font-size: 1.04em; }
+/* world intro on the map panel */
+.world-panel .md { font-size: 1.05rem; line-height: 1.6; max-width: 34em; }
+.eyebrow { letter-spacing: .12em; font-size: .7rem; }
+.notebook h1, .notebook-world h2 { font-family: var(--serif); font-weight: 600; }
+.panel-title { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
+.page-home h1, .page-home h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; }
+.inv-doc .md pre.code { font-size: 12.5px; line-height: 1.5; white-space: pre; overflow-x: auto; word-break: normal; margin-left: 0; }
