@@ -85,4 +85,9 @@ theorem convergence_ratio : ConvergesTo (fun n => ((n : ℝ) + 2) / ((n : ℝ) +
 
 `rw [key]` worked although the goal shows `(fun n => ...) n - 1`: Lean matches up to unfolding
 such applications. When it does not, `show` restates the goal.
+
+# On paper
+Let $\varepsilon > 0$ and choose $N \in \mathbb{N}$ with $N > \frac1\varepsilon$, by the Archimedean property. Let $n \ge N$. Then
+$$\frac{n+2}{n+1} - 1 = \frac{(n+2) - (n+1)}{n+1} = \frac{1}{n+1},$$
+which is positive, so $\left|\frac{n+2}{n+1} - 1\right| = \frac{1}{n+1} < \varepsilon$, as in the previous levels. Hence $\frac{n+2}{n+1} \to 1$.
 -/

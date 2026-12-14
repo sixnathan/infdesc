@@ -70,3 +70,11 @@ theorem primes_factorial_succ (n p : ℕ) (hp : Nat.Prime p) (h : p ∣ n ! + 1)
   have h3 := Nat.dvd_one.mp h2
   have h4 := hp.two_le
   omega
+
+/-!
+# On paper
+
+Suppose for contradiction that $p \le n$. Since $0 < p \le n$, the previous result gives
+$p \mid n!$. But $p \mid n! + 1$ as well, so $p$ divides the difference $(n! + 1) - n! = 1$. Then
+$p = 1$, contradicting $p \ge 2$. Hence $n < p$.
+-/

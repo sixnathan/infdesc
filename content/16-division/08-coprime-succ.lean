@@ -69,4 +69,10 @@ theorem division_coprime_succ (n : ℕ) : Nat.Coprime n (n + 1) := by
 # Conclusion
 
 The same argument shows that every common divisor of `a` and `b` divides `a - b`.
+
+# On paper
+
+Let $d = \gcd(n, n + 1)$. Then $d \mid n$ and $d \mid n + 1$, so $d$ divides the difference
+$(n + 1) - n = 1$. The only natural number dividing $1$ is $1$, so $d = 1$, that is, $n$ and $n + 1$
+are coprime.
 -/

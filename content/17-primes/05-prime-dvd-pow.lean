@@ -78,4 +78,13 @@ theorem primes_prime_dvd_pow (p a n : ℕ) (hp : Nat.Prime p) (h : p ∣ a ^ n) 
 
 This is `Nat.Prime.dvd_of_dvd_pow`. Since `3` does not divide `2`, no power of `2` is a
 multiple of `3`.
+
+# On paper
+
+We use induction on $n$. If $n = 0$, the hypothesis says $p \mid a^0 = 1$, so $p = 1$, which is
+impossible since $p \ge 2$.
+
+Now suppose the claim holds for $n$, and let $p \mid a^{n+1} = a^n \cdot a$. By Euclid's lemma,
+$p \mid a^n$ or $p \mid a$. In the first case the induction hypothesis gives $p \mid a$; in the
+second we are done.
 -/

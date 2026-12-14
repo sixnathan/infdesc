@@ -79,4 +79,12 @@ theorem units_pow_totient (n : ℕ) [NeZero n] (u : (ZMod n)ˣ) : u ^ Nat.totien
 
 Now in your inventory as `units_pow_totient`. Only the number of units mattered: a first
 glimpse of Lagrange's theorem from group theory.
+
+# On paper
+
+Let $U$ be the set of units modulo $n$, so $|U| = \varphi(n)$, and let $P = \prod_{x \in U} x$.
+By the previous level,
+$$P = \prod_{x \in U} ux = u^{\varphi(n)} P,$$
+pulling out one factor $u$ for each of the $\varphi(n)$ elements of $U$. Since $P$ is a product of
+units, it is a unit, so we may cancel it to get $u^{\varphi(n)} = 1$.
 -/

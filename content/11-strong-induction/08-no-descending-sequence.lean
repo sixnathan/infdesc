@@ -73,4 +73,7 @@ theorem strong_no_descending_sequence : ¬ ∃ f : ℕ → ℕ, ∀ n, f (n + 1)
 # Conclusion
 
 The same fact holds for any *well-founded* order. It is how you prove an algorithm terminates: find a natural number that drops at every step.
+
+# On paper
+Suppose for contradiction that $f : \mathbb{N} \to \mathbb{N}$ satisfies $f(n+1) < f(n)$ for all $n$. Let $P(m)$ say that $m$ is a value of $f$, that is, $m = f(n)$ for some $n$. If $m = f(n)$, then $f(n+1)$ is a value of $f$ smaller than $m$. By infinite descent, no natural number is a value of $f$. But $f(0)$ is one, a contradiction.
 -/

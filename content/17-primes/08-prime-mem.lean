@@ -84,3 +84,15 @@ theorem primes_prime_mem (p : ℕ) (hp : Nat.Prime p) (l : List ℕ) (hl : ∀ q
       hint (hidden := true) "Try `apply List.mem_cons_of_mem`, then `exact ih (fun r hr => hl r (List.mem_cons_of_mem q hr)) hl'`."
       apply List.mem_cons_of_mem
       exact ih (fun r hr => hl r (List.mem_cons_of_mem q hr)) hl'
+
+/-!
+# On paper
+
+We use induction on the length of the list. For the empty list the product is $1$, and $p \mid 1$
+is impossible since $p \ge 2$.
+
+Now let the list be $q, q_1, \ldots, q_r$, with all entries prime, and suppose
+$p \mid q \cdot (q_1 \cdots q_r)$. By Euclid's lemma, $p \mid q$ or $p \mid q_1 \cdots q_r$. If
+$p \mid q$, then since $q$ is prime and $p \ne 1$, $p = q$, which is in the list. Otherwise, by the
+induction hypothesis, $p$ is one of $q_1, \ldots, q_r$. Either way $p$ is in the list.
+-/

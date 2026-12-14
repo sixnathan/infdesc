@@ -66,4 +66,8 @@ theorem series_compute : partialSum (fun k => (k : ℝ)) 4 = 6 := by
 # Conclusion
 
 Lean wrote `4` as `3 + 1` by itself so that the lemma could match: numerals in `ℕ` unfold this way.
+
+# On paper
+Applying $s_{m+1} = a_m + s_m$ four times and then $s_0 = 0$, with $a_k = k$:
+$$s_4 = 3 + s_3 = 3 + 2 + s_2 = 3 + 2 + 1 + s_1 = 3 + 2 + 1 + 0 + s_0 = 6 + 0 = 6.$$
 -/

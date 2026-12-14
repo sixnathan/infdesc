@@ -72,4 +72,8 @@ theorem propositional_have (p q r : Prop) (hp : p) (hpq : p → q) (hqr : q → 
 
 If `h : p → q` and `hp : p`, then `h hp : q`. An implication works like a function: a proof
 goes in, a proof comes out.
+
+# On paper
+
+From $p$ and $p \Rightarrow q$ we obtain $q$ by modus ponens. From $q$ and $q \Rightarrow r$ we obtain $r$ in the same way. Since $q$ and $r$ both hold, so does $q \wedge r$.
 -/

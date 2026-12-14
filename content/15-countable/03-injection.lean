@@ -63,4 +63,7 @@ theorem countable_injection {α β : Type} [Countable β] (f : α → β) (hf : 
 # Conclusion
 
 In particular, a subset of a countable set is countable: the inclusion map is injective.
+
+# On paper
+Since $\beta$ is countable there is an injection $g : \beta \to \mathbb{N}$. The composite $g \circ f : \alpha \to \mathbb{N}$ is injective, being a composite of injections: if $g(f(a)) = g(f(a'))$ then $f(a) = f(a')$, so $a = a'$. Hence $\alpha$ is countable.
 -/

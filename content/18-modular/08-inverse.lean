@@ -63,4 +63,9 @@ theorem modular_inverse (a n u v : ℤ) (h : u * a + v * n = 1) : a * u ≡ 1 [Z
 
 With Bézout's lemma: if `gcd(a, n) = 1`, then `a` has an inverse modulo `n`. Modulo a prime
 `p`, every `a` with `p ∤ a` has one.
+
+# On paper
+
+From $ua + vn = 1$ we get $au - 1 = -vn = n(-v)$. So $n \mid au - 1$, that is,
+$au \equiv 1$ (mod $n$).
 -/

@@ -78,4 +78,9 @@ theorem convergence_sum (a b : ℕ → ℝ) (L M : ℝ) (ha : ConvergesTo a L) (
 # Conclusion
 
 The same proof shows $a_n - b_n \to L - M$: only `key` changes.
+
+# On paper
+Let $\varepsilon > 0$. Since $a_n \to L$ there is $N_1$ with $|a_n - L| < \frac\varepsilon2$ for all $n \ge N_1$; likewise there is $N_2$ with $|b_n - M| < \frac\varepsilon2$ for all $n \ge N_2$. Let $N = \max(N_1, N_2)$ and $n \ge N$. By the triangle inequality,
+$$|(a_n + b_n) - (L + M)| = |(a_n - L) + (b_n - M)| \le |a_n - L| + |b_n - M| < \tfrac\varepsilon2 + \tfrac\varepsilon2 = \varepsilon.$$
+Hence $a_n + b_n \to L + M$.
 -/

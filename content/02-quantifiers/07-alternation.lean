@@ -71,4 +71,8 @@ theorem quantifiers_alternation (h : ∃ x, ∀ y, R x y) : ∀ y, ∃ x, R x y 
 
 Taking `h` apart after `intro y` works too, since its `x` does not depend on `y`. The converse
 fails: each `y` may need a different `x`.
+
+# On paper
+
+Assume there is an $x$ such that $R(x, y)$ holds for every $y$, and fix such an $x$. Now let $y$ be arbitrary. By the choice of $x$, $R(x, y)$ holds, so $x$ witnesses that there exists an $x$ with $R(x, y)$. Since $y$ was arbitrary, $\forall y, \exists x, R(x, y)$. The same witness served for every $y$.
 -/

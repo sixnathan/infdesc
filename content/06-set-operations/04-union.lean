@@ -73,4 +73,7 @@ theorem setops_subset_union_left {α : Type} (A B : Set α) : A ⊆ A ∪ B := b
 
 Likewise `B ⊆ A ∪ B`. The library has both: `Set.subset_union_left` and
 `Set.subset_union_right`.
+
+# On paper
+Let $x \in A$. Then the statement "$x \in A$ or $x \in B$" is true, since its first part is, so $x \in A \cup B$. Hence $A \subseteq A \cup B$.
 -/

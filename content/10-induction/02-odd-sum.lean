@@ -79,4 +79,9 @@ theorem induction_odd_sum (n : ℕ) : sumBelow (fun i => 2 * i + 1) n = n ^ 2 :=
 # Conclusion
 
 The picture: an $n \times n$ square grows into an $(n+1)\times(n+1)$ square by an L-shaped border of $2n + 1$ cells.
+
+# On paper
+By induction on $n$. For $n = 0$ the sum is empty, so it equals $0 = 0^2$. Suppose $\sum_{i=0}^{k-1} (2i+1) = k^2$. Then
+$$\sum_{i=0}^{k} (2i+1) = k^2 + (2k+1) = (k+1)^2,$$
+which is the statement for $k+1$. By induction, the sum of the first $n$ odd numbers is $n^2$ for every $n$.
 -/

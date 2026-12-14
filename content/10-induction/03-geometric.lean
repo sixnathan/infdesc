@@ -83,4 +83,9 @@ theorem induction_geometric (n : ℕ) : sumBelow (fun i => 2 ^ i) n + 1 = 2 ^ n 
 # Conclusion
 
 A doubling argument: the sum so far is one less than $2^k$, and adding $2^k$ gives one less than $2^{k+1}$.
+
+# On paper
+By induction on $n$. For $n = 0$ the sum is empty and $0 + 1 = 1 = 2^0$. Suppose $\sum_{i=0}^{k-1} 2^i + 1 = 2^k$. Then
+$$\sum_{i=0}^{k} 2^i + 1 = \Big(\sum_{i=0}^{k-1} 2^i + 1\Big) + 2^k = 2^k + 2^k = 2^{k+1},$$
+which is the statement for $k+1$. By induction, it holds for every $n$.
 -/

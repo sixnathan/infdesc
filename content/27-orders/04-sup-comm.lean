@@ -61,4 +61,7 @@ theorem orders_sup_comm {α : Type} [Lattice α] (a b : α) : a ⊔ b = b ⊔ a 
 # Conclusion
 
 Mathlib calls this `sup_comm`. It joins your inventory next level, with `inf_comm` for infima.
+
+# On paper
+By antisymmetry we prove two inequalities. The previous result, applied to $a$ and $b$, gives $a ⊔ b \le b ⊔ a$: the element $b ⊔ a$ lies above $a$ and above $b$, so it lies above their least upper bound. The same argument with $a$ and $b$ swapped gives $b ⊔ a \le a ⊔ b$. Hence $a ⊔ b = b ⊔ a$.
 -/

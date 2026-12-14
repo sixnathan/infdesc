@@ -134,4 +134,12 @@ theorem inductive_sets_reverse_append {α : Type} (xs ys : MyList α) :
 # Conclusion
 
 Now in your inventory as `MyList.reverse_append`.
+
+# On paper
+Write $\mathrm{rev}$ for reverse, $⧺$ for append and $[x]$ for $\mathrm{cons}(x, \mathrm{nil})$. We prove $\mathrm{rev}(u ⧺ v) = \mathrm{rev}(v) ⧺ \mathrm{rev}(u)$ by structural induction on $u$.
+
+*Nil.* $\mathrm{rev}(\mathrm{nil} ⧺ v) = \mathrm{rev}(v) = \mathrm{rev}(v) ⧺ \mathrm{nil} = \mathrm{rev}(v) ⧺ \mathrm{rev}(\mathrm{nil})$, using $y ⧺ \mathrm{nil} = y$.
+
+*Cons.* Let $u = \mathrm{cons}(x, w)$ and assume the claim for $w$. Using the definitions, the hypothesis and associativity of $⧺$,
+$$\mathrm{rev}(u ⧺ v) = \mathrm{rev}(\mathrm{cons}(x, w ⧺ v)) = \mathrm{rev}(w ⧺ v) ⧺ [x] = (\mathrm{rev}(v) ⧺ \mathrm{rev}(w)) ⧺ [x] = \mathrm{rev}(v) ⧺ (\mathrm{rev}(w) ⧺ [x]) = \mathrm{rev}(v) ⧺ \mathrm{rev}(u).$$
 -/

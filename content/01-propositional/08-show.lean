@@ -67,4 +67,8 @@ theorem propositional_show (p : Prop) (hp : p) : ¬¬p := by
 # Conclusion
 
 The converse, from `¬¬p` to `p`, is true too. It needs a principle not yet in your inventory.
+
+# On paper
+
+Assume $p$. By definition, $\neg\neg p$ means that $\neg p$ leads to a contradiction. So suppose $\neg p$. Together with $p$ this is a contradiction. Hence $\neg\neg p$.
 -/

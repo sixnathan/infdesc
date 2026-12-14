@@ -44,7 +44,7 @@ blocked_theorems: Nat.odd_of_mod_four_eq_three
 **Division theorem.** For integers `a` and `b > 0` there are unique integers `q`, `r` with
 `a = q * b + r` and `0 ≤ r < b`. Lean writes `a / b` for `q` and `a % b` for `r`.
 
-`omega` proves every true statement about `ℕ` and `ℤ` built from `+`, `-`, comparisons, and
+`omega` proves true goals (no quantifiers inside) about `ℕ` and `ℤ` built from `+`, `-`, comparisons, and
 multiplication, `/` and `%` by constants.
 -/
 
@@ -60,4 +60,9 @@ theorem numbers_omega (n : ℕ) (h : n % 4 = 3) : n % 2 = 1 := by
 
 `omega` treats a product of variables like `x * y` as an unknown, so it does no non-linear
 reasoning. It does understand `a ∣ b` for a specific `a`.
+
+# On paper
+Since $n$ leaves remainder $3$ on division by $4$, we have $n = 4q + 3$ for some natural number $q$. Then
+$$n = 2(2q + 1) + 1,$$
+with $2q + 1$ an integer and $0 \le 1 < 2$. By the uniqueness part of the division theorem, the remainder of $n$ on division by $2$ is $1$.
 -/

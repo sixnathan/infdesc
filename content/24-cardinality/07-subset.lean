@@ -69,4 +69,7 @@ theorem cardinality_subset {α : Type} (s t u : Set α) (h₁ : s ⊆ t) (h₂ :
 # Conclusion
 
 `≤` on cardinals is reflexive and transitive, like `≤` on numbers. Antisymmetry is the hard part.
+
+# On paper
+Since $s \subseteq t$, the inclusion map $s \to t$, $x \mapsto x$, is injective, so $|s| \le |t|$. Combined with $|t| \le |u|$, transitivity gives $|s| \le |u|$: composing the inclusion with an injection $t \to u$ gives an injection $s \to u$, as a composite of injections is injective.
 -/

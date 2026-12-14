@@ -61,3 +61,8 @@ theorem finite_sets_disjoint_union (s t : Finset ℕ) (h : Disjoint s t) (hs : s
   hint "Substitute the sizes you know."
   hint (hidden := true) "Try `rw [hs, ht]`."
   rw [hs, ht]
+
+/-!
+# On paper
+Since $s$ and $t$ are disjoint, no element is counted twice, and the addition principle gives $|s \cup t| = |s| + |t| = 3 + 4 = 7$.
+-/

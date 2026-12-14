@@ -89,7 +89,8 @@ theorem induction_sum_first_n (n : ℕ) : 2 * sumBelow (fun i => i) (n + 1) = n 
     ring
 
 /-!
-# Conclusion
-
-On paper: $2\sum_{i=0}^{k+1} i = k(k+1) + 2(k+1) = (k+1)(k+2)$. The Lean proof takes the same steps.
+# On paper
+We prove $2\sum_{i=0}^{n} i = n(n+1)$ by induction on $n$. For $n = 0$ both sides are $0$. Suppose $2\sum_{i=0}^{k} i = k(k+1)$. Splitting off the last term of the sum,
+$$2\sum_{i=0}^{k+1} i = 2\sum_{i=0}^{k} i + 2(k+1) = k(k+1) + 2(k+1) = (k+1)(k+2),$$
+which is the statement for $k+1$. By induction, it holds for every $n$.
 -/

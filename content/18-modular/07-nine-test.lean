@@ -61,4 +61,11 @@ theorem modular_nine_test (a b c : ℤ) : 100 * a + 10 * b + c ≡ a + b + c [ZM
 
 The same idea gives the test for `3`, and `10 ≡ -1 (mod 11)` gives the alternating digit sum
 test for `11`.
+
+# On paper
+
+We compute the difference:
+$$(100a + 10b + c) - (a + b + c) = 99a + 9b = 9(11a + b).$$
+Since $11a + b$ is an integer, $9$ divides the difference, so
+$100a + 10b + c \equiv a + b + c$ (mod $9$).
 -/

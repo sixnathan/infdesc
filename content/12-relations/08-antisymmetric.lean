@@ -80,4 +80,7 @@ theorem relations_antisymmetric : IsAntisymmetric (fun a b : ℕ => a ∣ b) := 
 # Conclusion
 
 Reflexive, antisymmetric and transitive together make a *partial order*, like `∣` on `ℕ`. The Orders world studies them.
+
+# On paper
+Let $a, b \in \mathbb{N}$ with $a \mid b$ and $b \mid a$. If $b = 0$, then $b \mid a$ gives $a = 0 = b$. Otherwise $b = ak$ for some $k$, and $b \ne 0$ forces $a \ne 0$ and $k \ge 1$, so $a \le b$. Likewise $a = bl$ with $a \ne 0$ forces $l \ge 1$, so $b \le a$. Hence $a = b$.
 -/

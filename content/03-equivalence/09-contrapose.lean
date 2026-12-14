@@ -72,4 +72,8 @@ theorem equivalence_contrapose (h : ¬q → ¬p) : p → q := by
 
 Don't confuse the contrapositive `¬q → ¬p` with the *converse* `q → p`, which may well be
 false.
+
+# On paper
+
+Assume $\neg q \Rightarrow \neg p$, and suppose $p$; we must show $q$. Suppose for contradiction that $\neg q$. Then the hypothesis gives $\neg p$, which contradicts $p$. Hence $q$, and so $p \Rightarrow q$. In other words, an implication follows from its contrapositive.
 -/

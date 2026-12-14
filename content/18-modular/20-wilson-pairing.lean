@@ -122,4 +122,14 @@ have h3 : x * x = 1 := by
 
 Now in your inventory as `prod_pairing_eq_one`. Modulo `7`: `2 * 4 ≡ 1` and `3 * 5 ≡ 1`, so
 `1 * 2 * 3 * 4 * 5 ≡ 1`.
+
+# On paper
+
+Let $S$ be the set of classes modulo $p$ other than $0$ and $-1$, and pair each $x \in S$ with its
+inverse $x^{-1}$. This stays in $S$: $x^{-1} \ne 0$, and $x^{-1} = -1$ would give
+$x = (-1)^{-1} = -1$. Also $(x^{-1})^{-1} = x$, so the pairing is symmetric. If $x = x^{-1}$ then
+$x^2 = 1$, so $x = \pm 1$ by the previous level, and as $x \ne -1$, $x = 1$.
+
+So $S$ splits into $\{1\}$ and pairs $\{x, x^{-1}\}$ of distinct elements, each with product $1$.
+Therefore the product of all elements of $S$ is $1$.
 -/

@@ -62,3 +62,8 @@ theorem finite_sets_bijection {α : Type} [Fintype α] (n : ℕ) (f : Fin n → 
   hint "Compare `h` with the goal."
   hint (hidden := true) "`h` is the goal backwards. Try `exact h.symm`."
   exact h.symm
+
+/-!
+# On paper
+Since $f : [n] \to \alpha$ is a bijection, $\alpha$ and $[n]$ have the same size: $|\alpha| = |[n]|$. And $|[n]| = n$. Hence $|\alpha| = n$.
+-/

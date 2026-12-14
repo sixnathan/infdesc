@@ -73,4 +73,11 @@ calc b * d - a * c = b * (d - c) + c * (b - a) := by ring
 
 So `≡` respects `+` and `*`. Inside a sum or product, any number may be replaced by a
 congruent one: this is what makes modular arithmetic work.
+
+# On paper
+
+By hypothesis $a - b = nk$ and $c - d = nl$ for some integers $k, l$. Adding and subtracting
+$ad$,
+$$ac - bd = a(c - d) + d(a - b) = n(al + dk).$$
+So $n \mid ac - bd$, that is, $ac \equiv bd$ (mod $n$).
 -/

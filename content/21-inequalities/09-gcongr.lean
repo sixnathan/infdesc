@@ -63,4 +63,7 @@ theorem inequalities_gcongr (x y : ℝ) (hx : 0 ≤ x) (h : x ≤ y) : x ^ 2 + 1
 
 `gcongr` reduced the goal to `x ≤ y` and found it among the hypotheses. It checked `0 ≤ x` the
 same way: squaring preserves order only for non-negative numbers.
+
+# On paper
+Since $0 \le x \le y$, multiplying $x \le y$ by $x \ge 0$ gives $x^2 \le xy$, and multiplying it by $y \ge 0$ gives $xy \le y^2$. So $x^2 \le y^2$, and adding $1$ to both sides gives $x^2 + 1 \le y^2 + 1$.
 -/

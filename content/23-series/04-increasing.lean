@@ -66,4 +66,7 @@ theorem series_increasing (a : ℕ → ℝ) (h : ∀ k, 0 ≤ a k) (n : ℕ) :
 # Conclusion
 
 Increasing sequences are special: one that is bounded above always converges.
+
+# On paper
+By the previous level, $s_{n+1} = a_n + s_n$. Since $a_n \ge 0$ by hypothesis, $s_{n+1} = s_n + a_n \ge s_n$.
 -/

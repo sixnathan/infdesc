@@ -58,3 +58,8 @@ theorem countable_nat : Countable ℕ := by
   intro a b h
   hint (hidden := true) "`h` already says `a = b`. Try `exact h`."
   exact h
+
+/-!
+# On paper
+It suffices to give an injection $\mathbb{N} \to \mathbb{N}$. The identity $n \mapsto n$ is one: if $a$ and $b$ have the same image then $a = b$. Hence $\mathbb{N}$ is countable.
+-/

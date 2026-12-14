@@ -42,7 +42,7 @@ new_theorems: abs_of_nonneg abs_of_neg abs_of_pos
 
 **Definition.** The *magnitude* (or absolute value) of a real number is
 
-$$|x| = \begin{cases} x & \text{if } x \ge 0 \\ -x & \text{if } x < 0. \end{cases}$$
+$|x| = x$ if $x \ge 0$, and $|x| = -x$ if $x < 0$.
 
 Lean does not unfold $|x|$ by itself. Pick the case by rewriting with a lemma given a proof of the sign:
 `abs_of_nonneg` (`0 ≤ a`) and `abs_of_pos` (`0 < a`) turn `|a|` into `a`, `abs_of_neg` (`a < 0`) into `-a`.
@@ -72,4 +72,7 @@ theorem inequalities_magnitude (x : ℝ) (hx : x < 5) : |x - 5| = 5 - x := by
 
 Deciding the sign, then rewriting, is the basic move. When the sign is unknown, you work with
 $|x|$ as a whole instead.
+
+# On paper
+Since $x < 5$, we have $x - 5 < 0$, so by the definition of magnitude $|x - 5| = -(x - 5) = 5 - x$.
 -/

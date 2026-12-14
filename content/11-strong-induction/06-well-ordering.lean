@@ -94,4 +94,7 @@ theorem strong_well_ordering (S : Set ℕ) (h : ∃ n, n ∈ S) : ∃ m ∈ S, �
 # Conclusion
 
 Well-ordering and strong induction are two views of one fact. A well-ordering proof takes the *smallest* counterexample and finds a smaller one.
+
+# On paper
+Suppose for contradiction that $S$ has no least element. We show by strong induction that $n \notin S$ for every $n$. Assume no $m < n$ lies in $S$, and suppose $n \in S$. Every $k \in S$ satisfies $n \le k$, since $k < n$ would put an element below $n$ in $S$. So $n$ is a least element of $S$, a contradiction; hence $n \notin S$. Thus $S$ is empty, contradicting the assumption that it has an element.
 -/

@@ -80,6 +80,16 @@ theorem functions_char_inter {X : Type} (A B : Set X) :
 /-!
 # Conclusion
 
-Likewise `χ (Aᶜ) = 1 - χ A` in `ℤ`. And adding up the values of `χ A` counts the elements of
+Likewise `χ (Aᶜ) = 1 - χ A`. And adding up the values of `χ A` counts the elements of
 `A`.
+
+# On paper
+
+By function extensionality, let $x \in X$; we show $\chi_{A \cap B}(x) = \chi_A(x)\chi_B(x)$ by cases.
+
+If $x \in A$ and $x \in B$, then $x \in A \cap B$, so both sides equal $1 = 1 \cdot 1$.
+
+If $x \in A$ and $x \notin B$, then $x \notin A \cap B$, so the left side is $0$ and the right side is $1 \cdot 0 = 0$.
+
+If $x \notin A$, then $x \notin A \cap B$, so the left side is $0$ and the right side is $0 \cdot \chi_B(x) = 0$.
 -/

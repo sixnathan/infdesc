@@ -69,4 +69,7 @@ theorem numbers_boss (key : ∀ x y : ℤ, x ^ 2 = 2 * y ^ 2 → 2 ∣ x) (a b :
 
 Why √2 is irrational: if $\sqrt 2 = a / b$, then $a$ and $b$ are both even, so halve them and
 repeat, forever. Positive integers cannot descend forever. This is *proof by infinite descent*.
+
+# On paper
+Suppose $a^2 = 2b^2$. By the given fact (applied to $x = a$, $y = b$), $a$ is even, say $a = 2c$. Substituting, $4c^2 = 2b^2$, so $b^2 = 2c^2$. Applying the given fact again, now to $x = b$ and $y = c$, we find that $b$ is even. Hence both $a$ and $b$ are even.
 -/

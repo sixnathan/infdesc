@@ -75,4 +75,10 @@ theorem functions_comp :
 
 `dsimp` never changes what the goal means, since every step holds by definition. `dsimp at h`
 works on a hypothesis.
+
+# On paper
+
+Write $f(x) = x + 3$ and $g(x) = 2x$. Let $x \in \mathbb{Z}$. By the definition of composition,
+$$(g \circ f)(x) = g(f(x)) = g(x + 3) = 2(x + 3) = 2x + 6.$$
+Since this holds for every $x \in \mathbb{Z}$, function extensionality gives $g \circ f = (x \mapsto 2x + 6)$.
 -/

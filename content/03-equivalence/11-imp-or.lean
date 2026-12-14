@@ -81,4 +81,10 @@ theorem equivalence_imp_or : (p → q) ↔ (¬p ∨ q) := by
 # Conclusion
 
 The library calls this `imp_iff_not_or`. Only the forward direction needed excluded middle.
+
+# On paper
+
+($\Rightarrow$) Assume $p \Rightarrow q$. By the law of excluded middle, $p$ or $\neg p$. If $p$, then $q$ by modus ponens, so $\neg p \vee q$. If $\neg p$, then $\neg p \vee q$ directly.
+
+($\Leftarrow$) Assume $\neg p \vee q$, and suppose $p$; we show $q$. If $\neg p$, this contradicts $p$, and $q$ follows by explosion. If $q$, we are done. Hence $p \Rightarrow q$.
 -/

@@ -62,3 +62,10 @@ theorem alternating_sums_row (n : ℕ) :
   hint "Is the condition `n + 1 = 0` true?"
   hint (hidden := true) "It is false, and `norm_num` sees that. Try `norm_num`."
   norm_num
+
+/-!
+# On paper
+Let $N = n + 1$, so $N \ge 1$. By the binomial theorem,
+$$\sum_{m=0}^{N} (-1)^m \binom{N}{m} = (1 + (-1))^N = 0^N = 0,$$
+since $N \ne 0$. Equivalently, toggling a fixed element pairs the even-size subsets of an $N$-element set with the odd-size ones.
+-/

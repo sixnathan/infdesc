@@ -84,4 +84,8 @@ theorem series_telescoping_example (n : ℕ) :
 # Conclusion
 
 Since $\frac{1}{n+1} \to 0$, the series sums to exactly $1$.
+
+# On paper
+For each $k$, $\frac{1}{k+1} - \frac{1}{k+2} = \frac{(k+2) - (k+1)}{(k+1)(k+2)} = \frac{1}{(k+1)(k+2)}$. So with $f(k) = \frac{1}{k+1}$, every term is $f(k) - f(k+1)$, and the sum telescopes:
+$$\sum_{k=0}^{n-1} \frac{1}{(k+1)(k+2)} = f(0) - f(n) = 1 - \frac{1}{n+1}.$$
 -/

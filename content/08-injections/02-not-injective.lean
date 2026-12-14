@@ -60,4 +60,8 @@ theorem injections_not_injective : ¬ Function.Injective (fun x : ℤ ↦ x ^ 2)
 # Conclusion
 
 A single counterexample refutes a “for all” statement.
+
+# On paper
+
+Suppose for contradiction that $f(x) = x^2$ is injective. Since $f(1) = 1 = f(-1)$, injectivity gives $1 = -1$, which is false. Hence $f$ is not injective.
 -/

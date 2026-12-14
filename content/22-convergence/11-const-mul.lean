@@ -90,4 +90,9 @@ theorem convergence_const_mul (a : ℕ → ℝ) (L c : ℝ) (ha : ConvergesTo a 
 
 Dividing by `|c| + 1` rather than `|c|` sidestepped the case `c = 0`. With the sum law, limits
 respect linear combinations.
+
+# On paper
+Let $\varepsilon > 0$. Since $|c| + 1 > 0$, the number $\frac{\varepsilon}{|c|+1}$ is positive, so there is $N$ with $|a_n - L| < \frac{\varepsilon}{|c|+1}$ for all $n \ge N$. For such $n$,
+$$|c\,a_n - cL| = |c|\,|a_n - L| \le (|c| + 1)\,|a_n - L| < \varepsilon.$$
+Hence $c\,a_n \to cL$.
 -/

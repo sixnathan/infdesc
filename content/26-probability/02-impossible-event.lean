@@ -79,4 +79,7 @@ theorem probability_impossible_event {Ω : Type} [Fintype Ω] : prob (∅ : Fins
 # Conclusion
 
 This needs no `[Nonempty Ω]`: in Lean, $0 / 0 = 0$.
+
+# On paper
+The empty event has no outcomes, so $|\varnothing| = 0$ and $\mathbb{P}[\varnothing] = 0 / |\Omega| = 0$.
 -/

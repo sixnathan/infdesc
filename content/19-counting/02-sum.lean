@@ -66,4 +66,7 @@ theorem counting_sum (A B : Finset ℕ) (h : Disjoint A B) (hA : A.card = 3) (hB
 
 `rw` closed `3 + 4 = 7` with `rfl`. Without disjointness the elements of $A \cap B$ count twice;
 the next world corrects that with inclusion–exclusion.
+
+# On paper
+Since $A$ and $B$ are disjoint, the sum principle gives $|A \cup B| = |A| + |B| = 3 + 4 = 7$.
 -/

@@ -76,4 +76,7 @@ theorem sets_simp_only {α : Type} (P Q : α → Prop) (h : {x | P x} ⊆ {x | Q
 
 This is the converse of “Subsets from implications”: containment of set-builder sets is
 implication between their properties.
+
+# On paper
+Suppose $\{x \mid P(x)\} \subseteq \{x \mid Q(x)\}$, and let $x$ be such that $P(x)$ holds. Then $x \in \{x \mid P(x)\}$ by definition of the set, so by the containment $x \in \{x \mid Q(x)\}$, which means $Q(x)$ holds. Hence $P(x) \Rightarrow Q(x)$ for all $x$.
 -/

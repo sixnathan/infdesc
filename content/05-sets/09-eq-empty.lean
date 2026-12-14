@@ -68,3 +68,8 @@ theorem sets_eq_empty {α : Type} (P : α → Prop) : {x | P x ∧ ¬P x} = ∅ 
   hint "Which two hypotheses contradict each other?"
   hint (hidden := true) "Try `exact hnP hP`."
   exact hnP hP
+
+/-!
+# On paper
+To show the set is empty, suppose $x$ is an element of it and derive a contradiction. By definition of the set, $P(x)$ and $\neg P(x)$ both hold. These contradict each other. Hence the set has no elements, so it equals $\varnothing$.
+-/

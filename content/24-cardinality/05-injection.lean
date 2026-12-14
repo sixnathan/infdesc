@@ -70,4 +70,7 @@ theorem cardinality_injection : #ℕ ≤ #ℤ := by
 # Conclusion
 
 `dsimp` evaluated `(fun n => ↑n) a` to `↑a`, so the cast tactic could see it.
+
+# On paper
+Let $f : \mathbb{N} \to \mathbb{Z}$ send each natural number $n$ to $n$ regarded as an integer. If $f(a) = f(b)$ then $a = b$ as integers, hence as natural numbers, so $f$ is injective. Therefore $|\mathbb{N}| \le |\mathbb{Z}|$.
 -/

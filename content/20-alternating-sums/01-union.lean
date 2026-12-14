@@ -64,4 +64,7 @@ theorem alternating_sums_union (A B : Finset ℕ) (hA : A.card = 10) (hB : B.car
 # Conclusion
 
 $10 + 7 - 3 = 14$: the overlap was counted twice, so it is subtracted once.
+
+# On paper
+By inclusion–exclusion, $|A \cup B| + |A \cap B| = |A| + |B|$. Substituting the known sizes, $|A \cup B| + 3 = 10 + 7 = 17$, so $|A \cup B| = 14$.
 -/

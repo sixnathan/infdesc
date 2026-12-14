@@ -80,4 +80,17 @@ theorem modular_modeq_equivalence (n : ℤ) : Equivalence (fun a b : ℤ => a �
 
 The equivalence classes are the *congruence classes* `[a] = {a, a ± n, a ± 2n, …}`, `n` of them
 for `n > 0`. They become the elements of `ZMod n`.
+
+# On paper
+
+Recall that $a \equiv b$ (mod $n$) means $n \mid a - b$. We check the three properties.
+
+Reflexive: $a - a = 0 = n \cdot 0$, so $a \equiv a$.
+
+Symmetric: if $a \equiv b$, write $a - b = nk$. Then $b - a = n(-k)$, so $b \equiv a$.
+
+Transitive: if $a \equiv b$ and $b \equiv c$, write $a - b = nk$ and $b - c = nl$. Adding,
+$a - c = n(k + l)$, so $a \equiv c$.
+
+Hence congruence modulo $n$ is an equivalence relation.
 -/

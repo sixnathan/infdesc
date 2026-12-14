@@ -116,4 +116,7 @@ theorem probability_mono {Ω : Type} [Fintype Ω] {A B : Finset Ω} (h : A ⊆ B
 
 Monotonicity alone gives $\mathbb{P}[\varnothing] \le \mathbb{P}[A] \le \mathbb{P}[\Omega]$,
 the bounds of the earlier levels.
+
+# On paper
+Suppose $A \subseteq B$. Then $|A| \le |B|$, since a subset of a finite set has no more elements than the set. Dividing both sides by $|\Omega| > 0$ gives $\mathbb{P}[A] = |A| / |\Omega| \le |B| / |\Omega| = \mathbb{P}[B]$.
 -/

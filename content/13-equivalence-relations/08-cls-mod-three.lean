@@ -83,4 +83,7 @@ theorem eqrel_cls_mod_three :
 
 Writing `[a]` for the class of `a`, the classes mod `3` are `[0]`, `[1]` and `[2]`, with
 `[7] = [1]`. Mathlib calls this set `ZMod 3`.
+
+# On paper
+Let $a \sim b$ mean $3 \mid a - b$. This is an equivalence relation on $\mathbb{Z}$ (congruence modulo $3$). By the previous result, related elements have equal classes, so it suffices to show $7 \sim 1$. Indeed $7 - 1 = 6 = 3 \cdot 2$, so $3 \mid 7 - 1$. Hence $[7] = [1]$.
 -/

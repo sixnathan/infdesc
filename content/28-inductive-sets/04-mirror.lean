@@ -91,4 +91,12 @@ theorem inductive_sets_mirror (t : BTree) : t.mirror.mirror = t := by
 # Conclusion
 
 So `mirror` is an involution, and hence a bijection from trees to trees.
+
+# On paper
+By structural induction on $t$.
+
+*Leaf.* $\mathrm{mirror}(\mathrm{mirror}(\mathrm{leaf})) = \mathrm{mirror}(\mathrm{leaf}) = \mathrm{leaf}$.
+
+*Node.* Let $t = \mathrm{node}(l, r)$ and assume $\mathrm{mirror}(\mathrm{mirror}(l)) = l$ and $\mathrm{mirror}(\mathrm{mirror}(r)) = r$. Applying the node equation twice and then the hypotheses,
+$$\mathrm{mirror}(\mathrm{mirror}(t)) = \mathrm{mirror}(\mathrm{node}(\mathrm{mirror}(r), \mathrm{mirror}(l))) = \mathrm{node}(\mathrm{mirror}(\mathrm{mirror}(l)), \mathrm{mirror}(\mathrm{mirror}(r))) = \mathrm{node}(l, r).$$
 -/

@@ -70,4 +70,7 @@ theorem relations_symm_antisymm {X : Type*} (R : X → X → Prop) (hs : IsSymme
 # Conclusion
 
 So the relations that are both are exactly those contained in equality.
+
+# On paper
+Suppose $x \,R\, y$. By symmetry, $y \,R\, x$. By antisymmetry, $x \,R\, y$ and $y \,R\, x$ give $x = y$.
 -/

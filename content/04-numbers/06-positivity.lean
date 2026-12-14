@@ -55,4 +55,7 @@ theorem numbers_positivity (x : ℝ) : 0 < x ^ 2 + 1 := by
 
 `positivity` reads only the shape. It fails on `0 < x - 1` even given `x > 1`. That is a job
 for `linarith`.
+
+# On paper
+Let $x$ be a real number. A square is non-negative, so $x^2 \ge 0$. Adding $1$ to both sides gives $x^2 + 1 \ge 1 > 0$.
 -/

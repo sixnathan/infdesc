@@ -67,4 +67,7 @@ theorem counting_binomial (s : Finset ℕ) (h : s.card = 5) : (Finset.powersetCa
 
 From 5 people there are $\binom{5}{2} = 10$ committees of 2: $\binom{n}{k}$ counts choices in
 which order does not matter.
+
+# On paper
+By definition, an $n$-element set has $\binom{n}{k}$ subsets with $k$ elements. Since $|s| = 5$, the number of two-element subsets of $s$ is $\binom{5}{2} = \frac{5 \cdot 4}{2} = 10$.
 -/

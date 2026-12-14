@@ -90,4 +90,9 @@ theorem convergence_unique (a : ℕ → ℝ) (L M : ℝ) (hL : ConvergesTo a L) 
 
 The choice $ε = \frac{|L-M|}{2}$ is typical: a tolerance so small that the two eventual
 statements cannot both hold.
+
+# On paper
+Suppose for contradiction that $L \ne M$. Then $\varepsilon = \frac{|L - M|}{2} > 0$. Since $a_n \to L$ there is $N_1$ with $|a_n - L| < \varepsilon$ for $n \ge N_1$, and since $a_n \to M$ there is $N_2$ with $|a_n - M| < \varepsilon$ for $n \ge N_2$. Let $n = \max(N_1, N_2)$. By the triangle inequality,
+$$|L - M| \le |L - a_n| + |a_n - M| < \varepsilon + \varepsilon = |L - M|,$$
+which is impossible. Hence $L = M$.
 -/

@@ -70,4 +70,9 @@ theorem primes_not_prime : ¬ Nat.Prime 91 := by
 
 A number `n ≥ 2` that is not prime is *composite*: it has a divisor strictly between `1`
 and `n`.
+
+# On paper
+
+Suppose for contradiction that $91$ is prime. Since $91 = 7 \cdot 13$, we have $7 \mid 91$, so
+primality gives $7 = 1$ or $7 = 91$. Both are false, a contradiction. Hence $91$ is not prime.
 -/

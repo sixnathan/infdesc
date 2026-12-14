@@ -65,4 +65,7 @@ theorem orders_transitivity {α : Type} [PartialOrder α] (a b c d : α) (h1 : a
 # Conclusion
 
 Backwards works too: `apply le_trans h1` leaves `b ≤ d`.
+
+# On paper
+From $a \le b$ and $b \le c$, transitivity gives $a \le c$. Applying transitivity again to $a \le c$ and $c \le d$ gives $a \le d$.
 -/

@@ -69,4 +69,9 @@ theorem inequalities_plus_reciprocal (x : ℝ) (hx : 0 < x) : x + 1 / x ≥ 2 :=
 
 AM–GM again in disguise: the geometric mean of $x$ and $\frac{1}{x}$ is $1$, so their arithmetic
 mean is at least $1$.
+
+# On paper
+Since $x > 0$, $x \ne 0$, and over the common denominator $x$,
+$$x + \frac{1}{x} - 2 = \frac{x^2 - 2x + 1}{x} = \frac{(x - 1)^2}{x}.$$
+The numerator is a square, hence non-negative, and the denominator is positive, so this fraction is non-negative. Therefore $x + \frac{1}{x} \ge 2$.
 -/

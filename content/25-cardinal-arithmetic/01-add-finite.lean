@@ -72,4 +72,7 @@ theorem cardinal_arithmetic_add_finite : #(Fin 2 ⊕ Fin 3) = 5 := by
 # Conclusion
 
 The natural numbers sit inside the cardinals, and cardinal addition extends theirs.
+
+# On paper
+By the definition of cardinal addition, $|[2] ⊔ [3]| = |[2]| + |[3]| = 2 + 3$, and on finite sets cardinal addition agrees with addition of natural numbers, so this is $5$. Concretely, sending $i$ in the copy of $[2]$ to $i$ and $j$ in the copy of $[3]$ to $2 + j$ is a bijection $[2] ⊔ [3] \to [5]$: the first copy fills $\{1, 2\}$ and the second fills $\{3, 4, 5\}$.
 -/

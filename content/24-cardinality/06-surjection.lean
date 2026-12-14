@@ -70,4 +70,7 @@ theorem cardinality_surjection {α β : Type} (b : β) : #α ≤ #(α × β) := 
 # Conclusion
 
 The injection `a ↦ (a, b)` leads to the same inequality.
+
+# On paper
+The projection $p : \alpha \times \beta \to \alpha$, $p(a, y) = a$, is surjective: given $a \in \alpha$, the pair $(a, b)$ satisfies $p(a, b) = a$, using the given element $b \in \beta$. A surjection $\alpha \times \beta \to \alpha$ shows $|\alpha| \le |\alpha \times \beta|$.
 -/

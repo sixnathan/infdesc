@@ -70,4 +70,9 @@ theorem induction_sum_squares (n : ℕ) : 6 * sumBelow (fun i => i ^ 2) (n + 1) 
 # Conclusion
 
 The hard part of such formulas is *finding* them. Induction only checks them.
+
+# On paper
+By induction on $n$. For $n = 0$ both sides are $0$. Suppose $6\sum_{i=0}^{k} i^2 = k(k+1)(2k+1)$. Then
+$$6\sum_{i=0}^{k+1} i^2 = k(k+1)(2k+1) + 6(k+1)^2 = (k+1)(2k^2 + 7k + 6) = (k+1)(k+2)(2k+3),$$
+and since $2(k+1) + 1 = 2k + 3$, this is the statement for $k+1$. By induction, it holds for every $n$.
 -/

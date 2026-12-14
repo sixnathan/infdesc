@@ -65,4 +65,8 @@ theorem functions_mem_image {X Y : Type} (f : X → Y) (A : Set X) (a : X) (ha :
 # Conclusion
 
 The term `⟨a, ha, rfl⟩` proves `f a ∈ f '' A` in one step.
+
+# On paper
+
+By definition, $f[A] = \{ f(x) \mid x \in A \}$, so to show $f(a) \in f[A]$ we need some $x \in A$ with $f(x) = f(a)$. Take $x = a$: we have $a \in A$ by hypothesis, and $f(a) = f(a)$. Hence $f(a) \in f[A]$.
 -/

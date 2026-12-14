@@ -79,4 +79,7 @@ theorem countable_pairs : Countable (ℕ × ℕ) := by
 
 `rfl` as a pattern in `obtain` substitutes the equation everywhere. From now on Lean knows by
 itself that `ℕ × ℕ` is countable.
+
+# On paper
+It suffices to find an injection $\mathbb{N} \times \mathbb{N} \to \mathbb{N}$. Take $\pi(a, b) = 2^a 3^b$ (any pairing function, such as numbering the grid along its diagonals, works the same way). Suppose $\pi(a, b) = \pi(c, d)$, that is, $2^a 3^b = 2^c 3^d$. By uniqueness of prime factorisation the exponents agree: $a = c$ and $b = d$. So $(a, b) = (c, d)$, and $\pi$ is injective. Hence $\mathbb{N} \times \mathbb{N}$ is countable.
 -/

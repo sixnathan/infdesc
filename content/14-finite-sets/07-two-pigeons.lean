@@ -67,4 +67,7 @@ theorem finite_sets_two_pigeons (f : Fin 10 → Fin 3) : ∃ i j, i ≠ j ∧ f 
 
 The proof never says which two inputs collide. Pigeonhole arguments prove existence without a
 witness.
+
+# On paper
+The domain $[10]$ has $10$ elements and the codomain $[3]$ has $3$. Since $3 < 10$, the pigeonhole principle says $f$ is not injective: there are $i \ne j$ with $f(i) = f(j)$.
 -/

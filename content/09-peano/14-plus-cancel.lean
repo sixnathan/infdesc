@@ -116,4 +116,12 @@ theorem peano_plus_cancel (m n k : ℕ) : plus m n = plus m k → n = k := by
 # Conclusion
 
 Arithmetic from the ground up: the axioms gave the base and the cancellation step, recursion gave `plus`, and induction proved its laws.
+
+# On paper
+
+Write $s(n)$ for the successor of $n$. Fix $n$ and $k$, and prove by induction on $m$ that $m + n = m + k$ implies $n = k$.
+
+Base case: if $0 + n = 0 + k$, then $n = k$, since $0 + x = x$ for every $x$.
+
+Induction step: suppose the implication holds for $j$, and that $s(j) + n = s(j) + k$. Since $s(j) + x = s(j + x)$ for every $x$, this says $s(j + n) = s(j + k)$. By injectivity of the successor function, $j + n = j + k$, so $n = k$ by the induction hypothesis.
 -/

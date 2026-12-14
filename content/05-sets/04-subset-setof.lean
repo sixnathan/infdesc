@@ -65,3 +65,8 @@ theorem sets_subset_setOf {α : Type} (P Q : α → Prop) : {x | P x ∧ Q x} �
   hint "The goal is one of your hypotheses."
   hint (hidden := true) "Try `exact hP`."
   exact hP
+
+/-!
+# On paper
+Let $x \in \{x \mid P(x) \wedge Q(x)\}$. By definition of the set, $P(x)$ and $Q(x)$ both hold. In particular $P(x)$ holds, so $x \in \{x \mid P(x)\}$. Hence $\{x \mid P(x) \wedge Q(x)\} \subseteq \{x \mid P(x)\}$.
+-/

@@ -212,4 +212,10 @@ theorem probability_neither {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty 
 # Conclusion
 
 Mathlib's `MeasureTheory` proves all of this for general measures, from the same ideas.
+
+# On paper
+Suppose $A$ and $B$ are independent. Then $A$ and $B^c$ are independent, so $\mathbb{P}[A \cap B^c] = \mathbb{P}[A]\,\mathbb{P}[B^c] = \mathbb{P}[A](1 - \mathbb{P}[B])$. Splitting $B^c$ along $A$,
+$$\mathbb{P}[B^c] = \mathbb{P}[A \cap B^c] + \mathbb{P}[A^c \cap B^c].$$
+By the complement rule $\mathbb{P}[B^c] = 1 - \mathbb{P}[B]$, so
+$$\mathbb{P}[A^c \cap B^c] = (1 - \mathbb{P}[B]) - \mathbb{P}[A](1 - \mathbb{P}[B]) = (1 - \mathbb{P}[A])(1 - \mathbb{P}[B]).$$
 -/

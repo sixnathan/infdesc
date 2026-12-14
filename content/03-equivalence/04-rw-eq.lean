@@ -68,4 +68,8 @@ theorem equivalence_rw_eq (a b c : α) (hab : a = b) (hcb : c = b) (ha : P a) : 
 # Conclusion
 
 Rewriting the hypothesis works too: `rw [hab, ← hcb] at ha` turns `ha` into `P c`.
+
+# On paper
+
+From $c = b$ and $a = b$ we get $c = b = a$, so $c = a$. Hence the statement $P(c)$ is the statement $P(a)$, which holds by hypothesis. Therefore $P(c)$.
 -/

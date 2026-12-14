@@ -65,4 +65,9 @@ theorem inequalities_boss (a b c x y z : ℝ) :
 
 The general inequality $|u \cdot v| \le \|u\|\,\|v\|$ holds in every dimension, with the same
 proof: Lagrange's identity, or a quadratic in $t$.
+
+# On paper
+Expanding both sides and cancelling $a^2x^2$, $b^2y^2$ and $c^2z^2$ gives Lagrange's identity
+$$(a^2 + b^2 + c^2)(x^2 + y^2 + z^2) - (ax + by + cz)^2 = (ay - bx)^2 + (az - cx)^2 + (bz - cy)^2.$$
+The right side is a sum of squares, so it is non-negative, and the inequality follows.
 -/

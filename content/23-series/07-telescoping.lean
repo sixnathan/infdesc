@@ -68,4 +68,8 @@ theorem series_telescoping (f : ℕ → ℝ) (n : ℕ) :
 
 Telescoping gives exact closed forms. The trick is to spot each term as a difference
 $f(k+1) - f(k)$.
+
+# On paper
+By induction on $n$. For $n = 0$ the sum is empty, and $f(0) - f(0) = 0$. If the identity holds for $n$, then adding the term with $k = n$ gives
+$$\sum_{k=0}^{n} (f(k+1) - f(k)) = (f(n) - f(0)) + (f(n+1) - f(n)) = f(n+1) - f(0).$$
 -/

@@ -67,4 +67,7 @@ theorem counting_powerset (s : Finset ℕ) (h : s.card = 3) : s.powerset.card = 
 
 `rfl` closes an equation whose two sides compute to the same value, as small concrete numbers
 like `2 ^ 3` do.
+
+# On paper
+A subset of $s$ is determined by deciding, independently for each element of $s$, whether it is in or out. By the product principle a set with $n$ elements has $2^n$ subsets. Since $|s| = 3$, $s$ has $2^3 = 8$ subsets.
 -/

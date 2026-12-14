@@ -62,4 +62,7 @@ theorem rel_of_cls_eq {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a
 # Conclusion
 
 So `cls R a = cls R b ↔ R a b`. That is what lets a class stand in for each of its elements.
+
+# On paper
+Suppose $[a] = [b]$. By reflexivity $a \sim a$, so $a \in [a]$. Since $[a] = [b]$, also $a \in [b]$, which by definition of the class of $b$ means $a \sim b$.
 -/

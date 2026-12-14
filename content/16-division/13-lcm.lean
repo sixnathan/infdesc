@@ -68,5 +68,11 @@ theorem division_lcm (a b : ℕ) : Nat.lcm a b ∣ a * b := by
 # Conclusion
 
 Since `Nat.gcd a b * Nat.lcm a b = a * b` (`Nat.gcd_mul_lcm`), the lcm is `a * b` exactly
-when `a` and `b` are coprime.
+when `a` and `b` are coprime (for positive `a`, `b`).
+
+# On paper
+
+The number $ab$ is a multiple of $a$ (as $ab = a \cdot b$) and of $b$ (as $ab = b \cdot a$), so it
+is a common multiple of $a$ and $b$. The least common multiple divides every common multiple, so
+$\operatorname{lcm}(a, b) \mid ab$.
 -/

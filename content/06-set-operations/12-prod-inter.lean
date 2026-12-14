@@ -56,3 +56,8 @@ theorem setops_prod_inter {α β : Type} (A : Set α) (B C : Set β) :
   hint "Is what's left pure logic?"
   hint (hidden := true) "Try `tauto`."
   tauto
+
+/-!
+# On paper
+Let $p = (a, b)$ be an ordered pair. Then $p \in A \times (B \cap C)$ means $a \in A$ and ($b \in B$ and $b \in C$). And $p \in (A \times B) \cap (A \times C)$ means ($a \in A$ and $b \in B$) and ($a \in A$ and $b \in C$). These two conditions are logically equivalent. So the two sets have the same elements, and are equal.
+-/

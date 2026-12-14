@@ -101,4 +101,14 @@ theorem modular_totient (p : ℕ) (hp : Nat.Prime p) : φ p = p - 1 := by
 
 The book's Example 7.3.27: `φ(7) = 6`, `φ(13) = 12`. Composite numbers have smaller totients,
 such as `φ(6) = 2` and `φ(100) = 40`.
+
+# On paper
+
+By definition $\varphi(p)$ counts the $k$ with $0 \le k < p$ and $\gcd(p, k) = 1$. We show these
+are exactly $1, 2, \ldots, p - 1$, so that $\varphi(p) = p - 1$.
+
+The number $k = 0$ is excluded, since $\gcd(p, 0) = p \ne 1$. If $0 < k < p$, then $p \nmid k$,
+since a positive multiple of $p$ is at least $p$. As $p$ is prime, its only positive divisors are
+$1$ and $p$, so $\gcd(p, k) = 1$. Hence exactly the $p - 1$ numbers $1, \ldots, p - 1$ are
+counted.
 -/

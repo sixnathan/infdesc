@@ -76,4 +76,9 @@ theorem orders_inf {α : Type} [Lattice α] (a b c : α) : a ⊓ (b ⊓ c) ≤ (
 # Conclusion
 
 The other half is symmetric, so $\sqcap$ is associative. So is $\sqcup$.
+
+# On paper
+Write $m = a ⊓ (b ⊓ c)$. Since $(a ⊓ b) ⊓ c$ is the greatest lower bound of $a ⊓ b$ and $c$, it suffices to show $m \le a ⊓ b$ and $m \le c$. For $m \le a ⊓ b$ it suffices, for the same reason, to show $m \le a$ and $m \le b$.
+
+Now $m \le a$ because $m$ is a lower bound of $a$ and $b ⊓ c$. Also $m \le b ⊓ c$, and $b ⊓ c \le b$ and $b ⊓ c \le c$, so $m \le b$ and $m \le c$ by transitivity.
 -/

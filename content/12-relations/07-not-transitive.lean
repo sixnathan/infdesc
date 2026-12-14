@@ -66,4 +66,7 @@ theorem relations_not_transitive : ¬ IsTransitive (fun a b : ℤ => a ≠ b) :=
 # Conclusion
 
 The counterexample went out and came back, `x = z = 0`. The same out-and-back move will prove things too.
+
+# On paper
+Suppose $\ne$ were transitive. Since $0 \ne 1$ and $1 \ne 0$, we would get $0 \ne 0$, which is false. So $\ne$ on $\mathbb{Z}$ is not transitive.
 -/

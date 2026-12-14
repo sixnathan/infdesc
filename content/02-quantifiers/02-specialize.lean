@@ -68,4 +68,8 @@ theorem quantifiers_specialize (h : ∀ x, P x → Q x) (a : α) (ha : P a) : Q 
 
 `specialize` replaces `h`. To keep the general statement, write `have ha' := h a` instead. And
 `exact h a ha` does everything in one step.
+
+# On paper
+
+Assume $P(x) \Rightarrow Q(x)$ for every $x$, and $P(a)$. Taking $x = a$ in the hypothesis gives $P(a) \Rightarrow Q(a)$. Since $P(a)$ holds, $Q(a)$ follows by modus ponens.
 -/

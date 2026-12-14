@@ -71,4 +71,8 @@ theorem propositional_and_intro (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
 
 The shortcut `exact ⟨hp, hq⟩` builds the pair in one step. The `·` in the sample solution
 (type `\.`) marks each goal of the split.
+
+# On paper
+
+We are given $p$ and $q$. A conjunction holds when both of its conjuncts hold, and here both are hypotheses. Hence $p \wedge q$.
 -/

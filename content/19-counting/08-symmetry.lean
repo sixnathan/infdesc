@@ -71,4 +71,7 @@ theorem counting_symmetry (n k : ℕ) : (n + k).choose n = (n + k).choose k := b
 
 `show P by tac` proves a small fact on the spot. It is the usual way to feed side conditions to
 `rw` and to lemmas.
+
+# On paper
+Let $N = n + k$. Since $k \le N$, the symmetry of binomial coefficients gives $\binom{N}{N - k} = \binom{N}{k}$. But $N - k = n$, so $\binom{n+k}{n} = \binom{n+k}{k}$. (Combinatorially: taking complements is a bijection between the $n$-element and the $k$-element subsets of an $(n+k)$-element set.)
 -/

@@ -73,4 +73,9 @@ theorem numbers_sq_even (a b : ℤ) (h : a ^ 2 = 2 * b ^ 2) : 2 ∣ a := by
 # Conclusion
 
 In the first case `use k` closed the goal by itself: what remained was exactly `hk`.
+
+# On paper
+Suppose $a^2 = 2b^2$. By the division theorem, $a = 2k$ or $a = 2k + 1$ for some integer $k$. If $a = 2k$, then $2 \mid a$ and we are done. Suppose instead $a = 2k + 1$. Then $a^2 = 4k^2 + 4k + 1$, so $4k^2 + 4k + 1 = 2b^2$, which rearranges to
+$$2(2k^2 + 2k - b^2) = -1.$$
+This says $-1$ is even. But $-1 = 2 \cdot (-1) + 1$ leaves remainder $1$ on division by $2$, so it is not even, a contradiction. Hence $2 \mid a$.
 -/

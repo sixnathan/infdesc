@@ -78,4 +78,7 @@ theorem numbers_irrational (x : ℝ) (q : ℚ) (hx : IsIrrational x) : IsIrratio
 
 Shifting an irrational number by a rational gives another, so irrationals are plentiful once
 one exists. Nothing so far shows that one does.
+
+# On paper
+Let $x$ be irrational and $q$ rational. To show $x + q$ is irrational, let $r$ be rational and suppose for contradiction that $x + q = r$. Then $x = r - q$. But $r - q$ is rational, since the rationals are closed under subtraction, so $x$ equals a rational number, contradicting the irrationality of $x$. Hence $x + q \ne r$ for every rational $r$, that is, $x + q$ is irrational.
 -/

@@ -63,4 +63,9 @@ theorem numbers_nlinarith (x y : ℝ) : 2 * x * y ≤ x ^ 2 + y ^ 2 := by
 # Conclusion
 
 This is the simplest case of the inequality of arithmetic and geometric means.
+
+# On paper
+Let $x, y$ be real numbers. Since a square is non-negative,
+$$0 \le (x - y)^2 = x^2 - 2xy + y^2.$$
+Adding $2xy$ to both sides gives $2xy \le x^2 + y^2$, with equality exactly when $x = y$.
 -/

@@ -77,4 +77,11 @@ theorem modular_wilson_converse (n : ℕ) (hn : 2 ≤ n) (h : n ∣ (n - 1)! + 1
 A perfect primality test in principle, and hopeless in practice: factorials grow far too fast.
 
 > The book uses Exercise 7.3.37 instead: for composite `n > 4`, even `n ∣ (n - 1)!`.
+
+# On paper
+
+Since $n \ge 2$, it suffices to show that every divisor $m$ of $n$ with $m < n$ equals $1$. As
+$m \mid n$ and $n \mid (n - 1)! + 1$, we get $m \mid (n - 1)! + 1$. Also $m \ne 0$, since $0$
+divides only $0$ and $n \ne 0$. So $0 < m \le n - 1$, and therefore $m \mid (n - 1)!$. Then $m$
+divides the difference $((n - 1)! + 1) - (n - 1)! = 1$, so $m = 1$. Hence $n$ is prime.
 -/

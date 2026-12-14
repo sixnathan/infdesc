@@ -62,4 +62,7 @@ theorem inequalities_le_abs_self (x : ℝ) (h : |x| < 3) : x < 3 := by
 
 `linarith` treats `|x|` as just another variable. The lemma tells it how that variable relates
 to `x`.
+
+# On paper
+Every real number satisfies $x \le |x|$: if $x \ge 0$ then $|x| = x$, and if $x < 0$ then $x < 0 < -x = |x|$. Hence $x \le |x| < 3$.
 -/

@@ -75,4 +75,9 @@ theorem induction_later_base (n : ℕ) (hn : 3 ≤ n) : 2 * n + 1 < 2 ^ n := by
 # Conclusion
 
 The step needs $2(k+1) + 1 \le 2(2k + 1)$, which uses $k \ge 1$. From base $0$ there is nothing to start from: the statement is false there.
+
+# On paper
+By induction on $n$, starting at $n = 3$. For $n = 3$, $2 \cdot 3 + 1 = 7 < 8 = 2^3$. Let $k \ge 3$ and suppose $2k + 1 < 2^k$. Then
+$$2^{k+1} = 2 \cdot 2^k > 2(2k+1) = 4k + 2 \ge 2k + 3 = 2(k+1) + 1,$$
+where the last inequality uses $k \ge 1$. So the statement holds for $k+1$, and by induction for every $n \ge 3$.
 -/

@@ -63,4 +63,7 @@ theorem counting_pascal (n : ℕ) : (n + 1).choose 2 = n.choose 2 + n := by
 # Conclusion
 
 Unwinding further gives $\binom{n+1}{2} = 0 + 1 + \cdots + n$, the triangular numbers.
+
+# On paper
+By Pascal's rule with $k = 1$, $\binom{n+1}{2} = \binom{n}{1} + \binom{n}{2}$. An $n$-element set has exactly $n$ one-element subsets, so $\binom{n}{1} = n$. Hence $\binom{n+1}{2} = \binom{n}{2} + n$.
 -/

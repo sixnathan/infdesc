@@ -65,3 +65,10 @@ theorem alternating_sums_telescoping (f : ℕ → ℤ) (n : ℕ) :
     hint (hidden := true) "Try `rw [Finset.sum_range_succ, {ih}]`, then `ring`."
     rw [Finset.sum_range_succ, ih]
     ring
+
+/-!
+# On paper
+By induction on $n$. For $n = 0$ the sum is empty, so both sides are $0$. Suppose $\sum_{i=0}^{n-1} (f(i+1) - f(i)) = f(n) - f(0)$. Splitting off the last term,
+$$\sum_{i=0}^{n} (f(i+1) - f(i)) = f(n) - f(0) + f(n+1) - f(n) = f(n+1) - f(0),$$
+which is the claim for $n + 1$.
+-/

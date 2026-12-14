@@ -74,3 +74,8 @@ theorem relations_transitive : IsTransitive (fun a b : ℤ => a ∣ b) := by
   hint (hidden := true) "Try `rw [hl, hk]`, then `ring`."
   rw [hl, hk]
   ring
+
+/-!
+# On paper
+Let $a, b, c \in \mathbb{Z}$ with $a \mid b$ and $b \mid c$, say $b = ak$ and $c = bl$ with $k, l \in \mathbb{Z}$. Then $c = (ak)l = a(kl)$, and $kl \in \mathbb{Z}$, so $a \mid c$. Hence divisibility is transitive.
+-/

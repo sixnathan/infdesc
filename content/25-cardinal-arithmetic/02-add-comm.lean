@@ -68,4 +68,7 @@ theorem cardinal_arithmetic_add_comm {α β : Type} : #α + #β = #β + #α := b
 # Conclusion
 
 Every law of cardinal arithmetic has this shape: a natural bijection between two constructions.
+
+# On paper
+Let $\alpha$ and $\beta$ be sets. By definition $|\alpha| + |\beta| = |\alpha ⊔ \beta|$ and $|\beta| + |\alpha| = |\beta ⊔ \alpha|$, so it suffices to find a bijection $\alpha ⊔ \beta \to \beta ⊔ \alpha$. Send the left copy of each $a \in \alpha$ to the right copy of $a$, and the right copy of each $b \in \beta$ to the left copy of $b$. Swapping the tags back is an inverse, so this map is a bijection, and the two cardinals are equal.
 -/

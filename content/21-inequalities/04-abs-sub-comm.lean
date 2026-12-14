@@ -58,3 +58,8 @@ theorem inequalities_abs_sub_comm (x y : ℝ) (h : |x - y| < 1) : |y - x| < 1 :=
   rw [abs_sub_comm y x]
   hint (hidden := true) "Try `exact {h}`."
   exact h
+
+/-!
+# On paper
+Since $y - x = -(x - y)$ and $|-a| = |a|$ for every real $a$, we get $|y - x| = |x - y| < 1$.
+-/

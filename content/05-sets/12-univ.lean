@@ -67,4 +67,7 @@ theorem sets_univ {α : Type} (P : α → Prop) : {x | P x ∨ ¬P x} = Set.univ
 
 `simp` turned `x ∈ Set.univ` into `True`. Tidy with `simp`, finish with logic: a pattern worth
 keeping.
+
+# On paper
+By extensionality, it suffices to show that every $x$ lies in both sets or in neither. Every $x$ lies in the universal set. And every $x$ lies in $\{x \mid P(x) \vee \neg P(x)\}$, because $P(x) \vee \neg P(x)$ holds by the law of excluded middle. So the two sets have the same elements, and are equal.
 -/

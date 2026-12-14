@@ -57,3 +57,8 @@ theorem finite_sets_fin (n : ℕ) : Fintype.card (Fin n) = n := by
   hint (hidden := true) "It's `Fintype.card_fin`, applied to `n`."
   hint (hidden := true) "Try `exact Fintype.card_fin n`."
   exact Fintype.card_fin n
+
+/-!
+# On paper
+The identity function $[n] \to [n]$ is a bijection, so by definition $[n]$ has size $n$.
+-/

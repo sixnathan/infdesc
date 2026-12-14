@@ -60,3 +60,9 @@ theorem injections_right_inverse {X Y : Type} (f : X → Y) (g : Y → X)
   hint (hidden := true) "Try `use g y`, then `exact hg y`."
   use g y
   exact hg y
+
+/-!
+# On paper
+
+Let $y \in Y$ and put $x = g(y) \in X$. Since $g$ is a right inverse of $f$, $f(x) = f(g(y)) = y$. Hence every element of $Y$ is an output of $f$, so $f$ is surjective.
+-/

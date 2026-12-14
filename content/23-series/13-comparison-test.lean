@@ -125,4 +125,7 @@ theorem series_comparison_test (a b : ℕ → ℝ) (M : ℝ) (ha : ∀ k, 0 ≤ 
 
 Over $\mathbb{Q}$, increasing bounded sequences need not converge. The comparison test rests on
 the completeness of the reals.
+
+# On paper
+Write $s_n$ and $t_n$ for the partial sums of $\sum a_k$ and $\sum b_k$. Since $s_{n+1} = s_n + a_n$ and $a_n \ge 0$, the sequence $(s_n)$ is increasing. We show it is bounded above by $M$. Since $b_k \ge a_k \ge 0$, the sequence $(t_n)$ is also increasing, and it converges to $M$, so $t_n \le M$ for all $n$ by the previous level. Comparing term by term, $s_n \le t_n \le M$. By the monotone convergence theorem, $(s_n)$ converges, so $\sum a_k$ converges.
 -/

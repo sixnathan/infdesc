@@ -69,4 +69,7 @@ theorem inequalities_triangle (x y : ℝ) : |x + y| ≤ |x| + |y| := by
 
 Mathlib calls it `abs_add_le`. In the plane, no side of a triangle is longer than the other two
 together; on the line the triangle is squashed flat.
+
+# On paper
+Since $|a| \le b$ is equivalent to $-b \le a \le b$, it suffices to show $-(|x| + |y|) \le x + y \le |x| + |y|$. Every real satisfies $-|x| \le x \le |x|$, and likewise $-|y| \le y \le |y|$. Adding these two pairs of inequalities gives both bounds.
 -/

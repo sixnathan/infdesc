@@ -78,4 +78,7 @@ theorem relations_reflexive_from_others {X : Type*} (R : X → X → Prop) (hs :
 # Conclusion
 
 The empty relation on a nonempty set is symmetric and transitive but not reflexive, so the extra hypothesis is needed.
+
+# On paper
+Let $x \in X$. By hypothesis there is some $y$ with $x \,R\, y$. By symmetry, $y \,R\, x$. By transitivity, from $x \,R\, y$ and $y \,R\, x$ we get $x \,R\, x$. Hence $R$ is reflexive.
 -/

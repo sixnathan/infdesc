@@ -57,4 +57,9 @@ theorem numbers_norm_num : (2 : ℚ) / 3 + 1 / 6 = 5 / 6 ∧ (5 : ℚ) / 6 < 1 :
 
 When `rfl` or `decide` fail on a numerical goal, try `norm_num`. It also knows facts about `∣`
 and primes.
+
+# On paper
+Writing both fractions over the common denominator $6$,
+$$\frac{2}{3} + \frac{1}{6} = \frac{4}{6} + \frac{1}{6} = \frac{5}{6}.$$
+For the inequality, $1 - \frac{5}{6} = \frac{1}{6} > 0$, so $\frac{5}{6} < 1$.
 -/

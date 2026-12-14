@@ -86,4 +86,7 @@ theorem convergence_one_over_n : ConvergesTo (fun n => 1 / ((n : ℝ) + 1)) 0 :=
 
 The proof is written *forwards* but found *backwards*: the scratch work chose `N`. Almost every
 limit computed by hand reduces to this one.
+
+# On paper
+Let $\varepsilon > 0$. By the Archimedean property choose $N \in \mathbb{N}$ with $N > \frac1\varepsilon$, and let $n \ge N$. Since $\frac{1}{n+1} > 0$, we have $\left|\frac{1}{n+1} - 0\right| = \frac{1}{n+1}$, and by the previous level $\frac{1}{n+1} < \varepsilon$ because $\frac1\varepsilon < N \le n$. Hence $\frac{1}{n+1} \to 0$.
 -/

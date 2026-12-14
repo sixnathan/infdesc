@@ -65,3 +65,8 @@ theorem convergence_eventually_both (P Q : ℕ → Prop) (N₁ N₂ : ℕ) (h1 :
   hint "Each half of the goal comes from `{h1}` or `{h2}`."
   hint (hidden := true) "Try `exact ⟨{h1} n {hn}.1, {h2} n {hn}.2⟩`."
   exact ⟨h1 n hn.1, h2 n hn.2⟩
+
+/-!
+# On paper
+Let $N = \max(N_1, N_2)$ and let $n \ge N$. Then $n \ge N \ge N_1$, so $P(n)$ holds, and $n \ge N \ge N_2$, so $Q(n)$ holds. Hence $P(n)$ and $Q(n)$ both hold for all $n \ge N$.
+-/

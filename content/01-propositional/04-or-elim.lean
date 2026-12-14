@@ -70,4 +70,8 @@ theorem propositional_or_elim (p q : Prop) (h : p ∨ q) : q ∨ p := by
 
 `rcases` and `obtain` read the same patterns: `⟨hp, hq⟩` for ∧, `hp | hq` for ∨. In fact
 `obtain pat := h` is `rcases h with pat`.
+
+# On paper
+
+Suppose $p \vee q$. We do not know which disjunct holds, so we argue by cases. If $p$ holds, then $q \vee p$ holds because its right disjunct is true. If $q$ holds, then $q \vee p$ holds because its left disjunct is true. In either case $q \vee p$.
 -/

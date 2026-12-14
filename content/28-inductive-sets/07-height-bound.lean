@@ -117,4 +117,12 @@ theorem inductive_sets_height_bound (t : BTree) : t.nodes + 1 ≤ 2 ^ t.height :
 # Conclusion
 
 This bound is why balanced trees are efficient: $n$ items fit in a tree of height about $\log_2 n$.
+
+# On paper
+We prove $\mathrm{nodes}(t) + 1 \le 2^{\mathrm{height}(t)}$ by structural induction on $t$.
+
+*Leaf.* $0 + 1 = 1 = 2^0$.
+
+*Node.* Let $t = \mathrm{node}(l, r)$, assume the claim for $l$ and $r$, and let $m = \max(\mathrm{height}(l), \mathrm{height}(r))$. Since $k \mapsto 2^k$ is increasing, $2^{\mathrm{height}(l)} \le 2^m$ and $2^{\mathrm{height}(r)} \le 2^m$. Therefore
+$$\mathrm{nodes}(t) + 1 = (\mathrm{nodes}(l) + 1) + (\mathrm{nodes}(r) + 1) \le 2^{\mathrm{height}(l)} + 2^{\mathrm{height}(r)} \le 2^m + 2^m = 2^{m+1} = 2^{\mathrm{height}(t)}.$$
 -/

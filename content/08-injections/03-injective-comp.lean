@@ -72,4 +72,8 @@ theorem injections_injective_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
 # Conclusion
 
 With dot notation the library proof is `hg.comp hf`.
+
+# On paper
+
+Let $a, b \in X$ and suppose $(g \circ f)(a) = (g \circ f)(b)$, that is, $g(f(a)) = g(f(b))$. Since $g$ is injective, $f(a) = f(b)$. Since $f$ is injective, $a = b$. Hence $g \circ f$ is injective.
 -/

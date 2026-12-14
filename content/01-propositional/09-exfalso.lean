@@ -65,4 +65,8 @@ theorem propositional_exfalso (p q : Prop) (hp : p) (hnp : ¬p) : q := by
 # Conclusion
 
 `exfalso` throws the goal away, so use it only when you can really derive `False`.
+
+# On paper
+
+Assume $p$ and $\neg p$. These two hypotheses contradict each other, and from a contradiction any proposition follows, by the principle of explosion. In particular $q$ holds.
 -/

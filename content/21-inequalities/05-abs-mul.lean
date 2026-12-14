@@ -64,4 +64,7 @@ theorem inequalities_abs_mul (x : ℝ) : |-3 * x| = 3 * |x| := by
 
 Sums have no such rule: `|a + b|` can be smaller than `|a| + |b|`. The triangle inequality is
 the best you can say.
+
+# On paper
+The magnitude of a product is the product of the magnitudes, so $|-3x| = |-3| \cdot |x| = 3|x|$.
 -/

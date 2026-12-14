@@ -69,4 +69,8 @@ theorem quantifiers_refine (a : α) (ha : P a) (h : ∀ x, P x → Q x) : ∃ x,
 
 `constructor` is like `refine ⟨?_, ?_⟩`, and `use a` is like `refine ⟨a, ?_⟩` followed by an
 attempt to close the goal.
+
+# On paper
+
+Assume $P(a)$, and $P(x) \Rightarrow Q(x)$ for every $x$. We take $a$ as the witness. We already know $P(a)$. Applying the second hypothesis to $a$ gives $P(a) \Rightarrow Q(a)$, so $Q(a)$ holds by modus ponens. Thus $P(a) \wedge Q(a)$, and there exists $x$ with $P(x) \wedge Q(x)$.
 -/

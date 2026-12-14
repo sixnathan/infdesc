@@ -145,4 +145,7 @@ theorem probability_union_bound {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B :
 # Conclusion
 
 Two lines, because earlier lemmas did the work. That is how a theory grows.
+
+# On paper
+By inclusion–exclusion, $\mathbb{P}[A \cup B] = \mathbb{P}[A] + \mathbb{P}[B] - \mathbb{P}[A \cap B]$. Since probabilities are nonnegative, $\mathbb{P}[A \cap B] \ge 0$, and so $\mathbb{P}[A \cup B] \le \mathbb{P}[A] + \mathbb{P}[B]$.
 -/

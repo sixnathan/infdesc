@@ -60,4 +60,12 @@ theorem functions_comp_assoc {W X Y Z : Type} (f : W → X) (g : X → Y) (h : Y
 # Conclusion
 
 So Lean writes `h ∘ g ∘ f` without brackets, meaning `h ∘ (g ∘ f)`.
+
+# On paper
+
+Both sides are functions $W \to Z$, so it suffices to show they agree at every $x \in W$. Applying the definition of composition twice on each side,
+$$((h \circ g) \circ f)(x) = (h \circ g)(f(x)) = h(g(f(x)))$$
+and
+$$(h \circ (g \circ f))(x) = h((g \circ f)(x)) = h(g(f(x))).$$
+The two values agree, so $(h \circ g) \circ f = h \circ (g \circ f)$.
 -/

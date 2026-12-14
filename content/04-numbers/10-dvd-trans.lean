@@ -64,4 +64,9 @@ theorem numbers_dvd_trans (a b c : ℤ) (h1 : a ∣ b) (h2 : b ∣ c) : a ∣ c 
 
 Order matters in `rw [hl, hk]`: replacing `c` by `b * l` creates the `b` that `hk` then
 replaces.
+
+# On paper
+Suppose $a \mid b$ and $b \mid c$. Then $b = ak$ and $c = bl$ for some integers $k$ and $l$. Substituting the first equation into the second,
+$$c = (ak)l = a(kl),$$
+and $kl$ is an integer, so $a \mid c$.
 -/

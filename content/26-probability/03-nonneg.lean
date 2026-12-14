@@ -81,4 +81,7 @@ theorem probability_nonneg {Ω : Type} [Fintype Ω] (A : Finset Ω) : 0 ≤ prob
 
 This is the first of the book's probability axioms. The second, $\mathbb{P}[\Omega] = 1$, you
 proved two levels ago.
+
+# On paper
+Let $A$ be an event. Then $\mathbb{P}[A] = |A| / |\Omega|$ is a quotient of two natural numbers, each of which is nonnegative, so $\mathbb{P}[A] \ge 0$.
 -/

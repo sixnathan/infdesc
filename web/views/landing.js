@@ -35,7 +35,7 @@ export function renderLanding(main, { setCrumbs }) {
 					'section.hero',
 					h('p.eyebrow', t('app.subtitle')),
 					h('h1', t('app.title')),
-					h('div.cta', primary, h('a.btn.btn-lg', { href: href.map() }, icon('map', 18), t('app.map'))),
+					h('div.cta', primary, h('a.btn.btn-lg', { href: href.map() }, icon('map', 18), t('app.map')), game.gym.length ? h('a.btn.btn-lg', { href: href.gym() }, icon('gym', 18), t('nav.gym')) : null),
 					started && target ? h('p.continue-at', t('app.continueAt', { level: `${target.worldObj.title} · ${target.title}` })) : null,
 					h(
 						'p.stats',

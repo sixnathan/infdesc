@@ -139,4 +139,13 @@ theorem inductive_sets_reverse_reverse {α : Type} (xs : MyList α) : xs.reverse
 # Conclusion
 
 Lean's own `ℕ` and `List`, and the structures of Mathlib, are inductive types like these. Their facts are proved by the same structural induction.
+
+# On paper
+Write $\mathrm{rev}$ for reverse, $⧺$ for append and $[x]$ for $\mathrm{cons}(x, \mathrm{nil})$. By structural induction on $u$.
+
+*Nil.* $\mathrm{rev}(\mathrm{rev}(\mathrm{nil})) = \mathrm{rev}(\mathrm{nil}) = \mathrm{nil}$.
+
+*Cons.* Let $u = \mathrm{cons}(x, w)$ and assume $\mathrm{rev}(\mathrm{rev}(w)) = w$. By the previous result, $\mathrm{rev}(a ⧺ b) = \mathrm{rev}(b) ⧺ \mathrm{rev}(a)$, so
+$$\mathrm{rev}(\mathrm{rev}(u)) = \mathrm{rev}(\mathrm{rev}(w) ⧺ [x]) = \mathrm{rev}([x]) ⧺ \mathrm{rev}(\mathrm{rev}(w)) = [x] ⧺ w = \mathrm{cons}(x, w).$$
+Here $\mathrm{rev}([x]) = \mathrm{nil} ⧺ [x] = [x]$ and $[x] ⧺ w = \mathrm{cons}(x, \mathrm{nil} ⧺ w) = \mathrm{cons}(x, w)$.
 -/

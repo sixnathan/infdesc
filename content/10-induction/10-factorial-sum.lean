@@ -77,4 +77,9 @@ theorem induction_factorial_sum (n : ℕ) : sumBelow (fun i => i * i !) n + 1 = 
 # Conclusion
 
 Why *telescoping*? Since $i \cdot i! = (i+1)! - i!$, the sum $(1! - 0!) + (2! - 1!) + \dots + (n! - (n-1)!)$ collapses to $n! - 0!$.
+
+# On paper
+By induction on $n$. For $n = 0$ the sum is empty and $0 + 1 = 1 = 0!$. Suppose $\sum_{i=0}^{k-1} i \cdot i! + 1 = k!$. Then
+$$\sum_{i=0}^{k} i \cdot i! + 1 = \Big(\sum_{i=0}^{k-1} i \cdot i! + 1\Big) + k \cdot k! = k! + k \cdot k! = (k+1) \cdot k! = (k+1)!,$$
+which is the statement for $k+1$. By induction, it holds for every $n$.
 -/

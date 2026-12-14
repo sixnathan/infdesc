@@ -67,4 +67,11 @@ theorem modular_modeq_pow (n a b : ℤ) (h : a ≡ b [ZMOD n]) (k : ℕ) :
 # Conclusion
 
 In the base case `rw` closed `1 ≡ 1 [ZMOD n]` by itself: after rewriting, it tries `rfl`.
+
+# On paper
+
+We use induction on $k$. For $k = 0$ both sides are $1$, and $1 \equiv 1$ by reflexivity.
+
+Suppose $a^k \equiv b^k$ (mod $n$). Multiplying this congruence by $a \equiv b$ (mod $n$), which
+is allowed by the previous level, gives $a^{k+1} = a^k a \equiv b^k b = b^{k+1}$ (mod $n$).
 -/

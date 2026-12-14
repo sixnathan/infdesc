@@ -60,4 +60,7 @@ theorem sets_subset_trans {α : Type} (A B C : Set α) (hAB : A ⊆ B) (hBC : B 
 # Conclusion
 
 The library calls this `Set.Subset.trans`: `Set.Subset.trans hAB hBC` proves `A ⊆ C`.
+
+# On paper
+Suppose $A \subseteq B$ and $B \subseteq C$, and let $x \in A$. Since $A \subseteq B$, we have $x \in B$; since $B \subseteq C$, we have $x \in C$. As $x \in A$ was arbitrary, $A \subseteq C$.
 -/

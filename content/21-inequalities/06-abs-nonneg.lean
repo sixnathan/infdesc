@@ -66,4 +66,7 @@ theorem inequalities_abs_nonneg (x y : ℝ) (h : |x| + |y| = 0) : x = 0 := by
 # Conclusion
 
 `positivity` knows `abs_nonneg` too, so it proves goals such as `0 < |c| + 1` outright.
+
+# On paper
+Magnitudes are non-negative, so $|x| \ge 0$ and $|y| \ge 0$. From $|x| + |y| = 0$ we get $|x| = -|y| \le 0$, and together with $|x| \ge 0$ this gives $|x| = 0$. The only real number with magnitude $0$ is $0$ (if $x \ne 0$, then $|x|$ is $x$ or $-x$, neither of which is $0$). Hence $x = 0$.
 -/

@@ -72,4 +72,9 @@ theorem orders_le_iff_sup {α : Type} [Lattice α] (a b : α) : a ≤ b ↔ a �
 # Conclusion
 
 `rw [← h]` replaced every `b` in the goal, turning `a ≤ b` into `a ≤ a ⊔ b`.
+
+# On paper
+($\Rightarrow$) Suppose $a \le b$. Since also $b \le b$, the element $b$ is an upper bound of $a$ and $b$, so $a ⊔ b \le b$. On the other hand $b \le a ⊔ b$ always. By antisymmetry, $a ⊔ b = b$.
+
+($\Leftarrow$) Suppose $a ⊔ b = b$. Since $a \le a ⊔ b$, substituting gives $a \le b$.
 -/

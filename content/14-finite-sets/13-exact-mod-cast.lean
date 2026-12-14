@@ -62,4 +62,7 @@ theorem finite_sets_exact_mod_cast (s t : Finset ℕ) (h : s.card + 1 < t.card) 
 # Conclusion
 
 The `1` became `(1 : ℤ)` by itself: `exact_mod_cast` knows that `↑(a + 1) = ↑a + 1`.
+
+# On paper
+The inclusion $\mathbb{N} \subseteq \mathbb{Z}$ respects addition and order: the integer $|s| + 1$ is the same number as the natural number $|s| + 1$, and the order on $\mathbb{Z}$ extends that on $\mathbb{N}$. So the hypothesis $|s| + 1 < |t|$ in $\mathbb{N}$ is the required inequality in $\mathbb{Z}$.
 -/

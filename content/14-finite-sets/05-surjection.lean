@@ -66,4 +66,7 @@ theorem finite_sets_surjection (m n : ℕ) (f : Fin m → Fin n) (hf : Function.
 # Conclusion
 
 Injection: `|X| ≤ |Y|`. Surjection: `|X| ≥ |Y|`. So a bijection gives `|X| = |Y|`.
+
+# On paper
+A surjection between finite sets cannot have a bigger codomain than domain: choosing for each element of $[n]$ one preimage under $f$ gives an injection $[n] \to [m]$. Hence $|[n]| \le |[m]|$, and since $|[m]| = m$ and $|[n]| = n$, this says $n \le m$.
 -/

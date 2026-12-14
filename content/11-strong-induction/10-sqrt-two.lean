@@ -99,4 +99,7 @@ theorem strong_sqrt_two : ¬ ∃ a b : ℕ, 0 < b ∧ a ^ 2 = 2 * b ^ 2 := by
 # Conclusion
 
 Descent is why every fraction has lowest terms: dividing out common factors must stop. Here it halved every solution until none was left.
+
+# On paper
+We use infinite descent on $b$, with the property "$b > 0$ and $a^2 = 2b^2$ for some $a$". Suppose $b$ has it. Then $a^2$ is even, so $a$ is even by the previous level: $a = 2c$. From $4c^2 = 2b^2$ we get $b^2 = 2c^2$. If $c = 0$ then $b = 0$, so $c > 0$; and $b^2 = 2c^2 > c^2$ gives $c < b$. So $c$ is a smaller number with the property (witnessed by $b$). By infinite descent, no $b$ has it, so there are no $a, b$ with $b > 0$ and $a^2 = 2b^2$.
 -/

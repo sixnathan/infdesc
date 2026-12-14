@@ -75,4 +75,14 @@ theorem peano_zero_or_succ (n : ℕ) : n = 0 ∨ ∃ m, n = m + 1 := by
 # Conclusion
 
 `cases` works on other types too: on `h : P ∨ Q` it splits into the two possibilities, much like `rcases`.
+
+# On paper
+
+We use induction on $n$, with the statement "$n = 0$ or $n = m + 1$ for some $m$".
+
+Base case: if $n = 0$, the first alternative holds.
+
+Induction step: the number $k + 1$ satisfies the second alternative with $m = k$. (The induction hypothesis is not needed.)
+
+Hence every natural number is $0$ or a successor.
 -/

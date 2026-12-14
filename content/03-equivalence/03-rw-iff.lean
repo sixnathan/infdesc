@@ -68,4 +68,8 @@ theorem equivalence_rw_iff (h : p ↔ q) (hqr : q ∧ r) : p ∧ r := by
 
 `rw` spared you taking `hqr` apart. It pays most when the statement it replaces sits deep
 inside a formula.
+
+# On paper
+
+Since $p \Leftrightarrow q$, replacing $p$ by $q$ in a statement gives an equivalent statement. So $p \wedge r$ is equivalent to $q \wedge r$, which holds by hypothesis. Hence $p \wedge r$.
 -/

@@ -85,4 +85,13 @@ calc ((a : ℤ) + 1) ^ p ≡ (a : ℤ) ^ p + 1 ^ p [ZMOD p] := freshmans_dream p
 
 The book's Theorem 7.3.22, now in your inventory as `fermat_little`. For example
 `2 ^ 7 = 128 = 18 * 7 + 2 ≡ 2 (mod 7)`.
+
+# On paper
+
+We use induction on $a \in \mathbb{N}$; all congruences are modulo $p$. For $a = 0$, $0^p = 0$
+since $p \ge 1$.
+
+Suppose $a^p \equiv a$. By the freshman's dream and then the induction hypothesis,
+$$(a + 1)^p \equiv a^p + 1^p = a^p + 1 \equiv a + 1.$$
+This completes the induction.
 -/

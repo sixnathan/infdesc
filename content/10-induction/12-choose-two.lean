@@ -71,4 +71,9 @@ theorem induction_choose_two (n : ℕ) : 2 * (n + 2).choose 2 = (n + 2) * (n + 1
 # Conclusion
 
 Directly: pick a first element ($m$ ways), then a second ($m - 1$ ways), and halve, since each pair was counted twice.
+
+# On paper
+By induction on $n$. For $n = 0$, $2\binom{2}{2} = 2 = 2 \cdot 1$. Suppose $2\binom{k+2}{2} = (k+2)(k+1)$. By Pascal's rule and the previous level, $\binom{k+3}{2} = \binom{k+2}{1} + \binom{k+2}{2} = (k+2) + \binom{k+2}{2}$, so
+$$2\binom{k+3}{2} = 2(k+2) + (k+2)(k+1) = (k+3)(k+2),$$
+which is the statement for $k+1$. By induction, it holds for every $n$.
 -/

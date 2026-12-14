@@ -62,3 +62,17 @@
   on `rev`. Everything else goes to the static assets (run_worker_first only for /api/*).
 - web/sync.js merges with the cloud copy (store.mergeProgress) on start/focus, pushes after changes.
 - Each level keeps solvedProof + up to 12 earlier versions (store.js); toolbar "Earlier versions".
+
+## Lessons, On paper, Gym (Dec 2026)
+- `content/<world>/lesson.md`: the world's mathematics as a reading (#/lesson/<id>; linked from the
+  map panel and each level's eyebrow). Rendered with headingOffset 0, so `##` is an h2.
+- `# On paper` inside a level's trailing `/-! … -/` block (after `# Conclusion`): the informal proof,
+  shown after solving (level.paper).
+- Gym sets: worlds with `kind: gym` in world.yaml (content/9x-gym-*), optional `courses:`; levels may
+  set `difficulty: 1-3` and `tags:`. extract.mjs gives them a `useful` edge to every story world
+  (so every tactic/theorem is allowed) and leaves them out of graph/order; game.js puts them in
+  `game.gym`, not `game.worlds`/`game.order`. Page: #/gym[/<set>] (web/views/gym.js).
+- 90–94 are original problems in the style of 21-127/15-151, 21-128, 15-251 (deliberately not the
+  courses' actual psets/exams). 95-gym-drills is generated: `node tools/gen-gym-drills.mjs`.
+  96–99 adapt exercises from Newstead's book (CC BY-SA 4.0; attribution in each world.yaml intro).
+- Hint strings are Lean strings: double TeX backslashes or use Unicode.

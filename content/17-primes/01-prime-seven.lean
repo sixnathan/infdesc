@@ -75,4 +75,11 @@ theorem primes_prime_seven : Nat.Prime 7 := by
 
 For `m = 1` the goal `1 = 1` is trivial. For every other `m` the hypothesis, such as
 `2 ∣ 7`, is false, so the implication holds.
+
+# On paper
+
+Certainly $7 \ge 2$. Let $m < 7$ be a divisor of $7$; we show $m = 1$. We check each possibility.
+$m = 0$ is impossible, since $0$ divides only $0$. For $m = 2, 3, 4, 5, 6$, dividing $7$ by $m$
+leaves remainder $1, 1, 3, 2, 1$ respectively, which is not $0$, so $m \nmid 7$. The only case left
+is $m = 1$. Hence the only divisor of $7$ below $7$ is $1$, and $7$ is prime.
 -/

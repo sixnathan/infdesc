@@ -60,4 +60,8 @@ theorem division_dvd_intro : (6 : ℤ) ∣ 42 := by
 # Conclusion
 
 Proving `a ∣ b` means `use`. Using `h : a ∣ b` means `obtain ⟨k, hk⟩ := h`.
+
+# On paper
+
+We have $42 = 6 \cdot 7$ and $7$ is an integer, so $6 \mid 42$ by the definition of divisibility.
 -/

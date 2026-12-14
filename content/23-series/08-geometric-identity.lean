@@ -76,4 +76,9 @@ theorem series_geometric_identity (x : ℝ) (n : ℕ) :
 # Conclusion
 
 No induction was needed: the telescoping lemma did the bookkeeping.
+
+# On paper
+Multiplying each term by $x - 1$,
+$$(\sum_{k=0}^{n-1} x^k)(x - 1) = \sum_{k=0}^{n-1} x^k(x - 1) = \sum_{k=0}^{n-1} (x^{k+1} - x^k).$$
+This sum telescopes, so it equals $x^n - x^0 = x^n - 1$.
 -/

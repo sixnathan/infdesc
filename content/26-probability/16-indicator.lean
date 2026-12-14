@@ -201,4 +201,8 @@ theorem probability_indicator {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A : Fin
 
 With linearity, indicators give expected counts: of the events $A_1, \ldots, A_n$, on average
 $\sum_i \mathbb{P}[A_i]$ happen.
+
+# On paper
+Let $\mathbf{1}_A$ be the indicator of $A$. In the sum $\sum_{\omega \in \Omega} \mathbf{1}_A(\omega)$, each outcome in $A$ contributes $1$ and every other outcome contributes $0$, so the sum is $|A|$. Therefore
+$$\mathbb{E}[\mathbf{1}_A] = \frac{|A|}{|\Omega|} = \mathbb{P}[A].$$
 -/

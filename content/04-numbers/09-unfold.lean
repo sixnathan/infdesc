@@ -78,4 +78,9 @@ theorem numbers_unfold (n : ℤ) (h : Odd n) : Odd (n + 2) := by
 
 `obtain` and `use` work without `unfold`, since Lean unfolds definitions when it needs to.
 `unfold` shows you the hidden `∃`.
+
+# On paper
+Since $n$ is odd, $n = 2k + 1$ for some integer $k$. Then
+$$n + 2 = 2k + 3 = 2(k + 1) + 1,$$
+and $k + 1$ is an integer, so $n + 2$ is odd.
 -/

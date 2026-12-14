@@ -65,4 +65,7 @@ theorem cardinality_mk_congr {α β : Type} (e : α ≃ β) : #α = #β := by
 # Conclusion
 
 Equality of cardinals is an honest equality, so `rw` can use it like any other equation.
+
+# On paper
+The equivalence $e$ is a bijection $\alpha \to \beta$, so by definition $\alpha$ and $\beta$ have the same cardinality.
 -/

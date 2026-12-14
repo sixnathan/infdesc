@@ -98,4 +98,14 @@ theorem functions_char {X : Type} (A : Set X) (x : X) : χ A x = 1 ↔ x ∈ A :
 # Conclusion
 
 Characteristic functions turn questions about sets into arithmetic.
+
+# On paper
+
+We split into cases according to whether $x \in A$.
+
+If $x \in A$, then $\chi_A(x) = 1$ by definition, so both sides of the equivalence are true.
+
+If $x \notin A$, then $\chi_A(x) = 0 \ne 1$, so both sides are false.
+
+In either case the two statements have the same truth value, so $\chi_A(x) = 1 \iff x \in A$.
 -/

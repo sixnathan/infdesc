@@ -63,4 +63,7 @@ theorem finite_sets_pigeonhole (f : Fin 5 → Fin 4) : ¬ Function.Injective f :
 # Conclusion
 
 The proof never looked at `f`. Counting alone rules out injectivity.
+
+# On paper
+Suppose for contradiction that $f : [5] \to [4]$ is injective. An injection between finite sets satisfies $|\text{domain}| \le |\text{codomain}|$, so $5 \le 4$, which is false. Hence $f$ is not injective.
 -/

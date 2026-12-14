@@ -65,4 +65,7 @@ theorem alternating_sums_in_integers (A B : Finset ℕ) :
 
 Prove it in `ℕ`, move it to `ℤ` with a cast tactic, then do algebra. The pattern returns
 whenever counting meets subtraction.
+
+# On paper
+By inclusion–exclusion, $|A \cup B| + |A \cap B| = |A| + |B|$. This is an equation between natural numbers, so it also holds when the same numbers are regarded as integers. In $\mathbb{Z}$ we may subtract $|A \cap B|$ from both sides, which gives $|A \cup B| = |A| + |B| - |A \cap B|$.
 -/

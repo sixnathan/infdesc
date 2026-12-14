@@ -68,4 +68,7 @@ theorem sets_mem_ofPred {α : Type} (P : α → Prop) (a : α) (h : P a) : a ∈
 
 Lean sees through the definition, so `exact h` works without the rewrite. The `rw` makes
 the step visible, which helps in longer proofs.
+
+# On paper
+By definition of set-builder notation, $a \in \{x \mid P(x)\}$ means exactly that $P(a)$ holds, which is our hypothesis.
 -/

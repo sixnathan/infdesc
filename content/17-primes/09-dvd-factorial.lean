@@ -77,3 +77,14 @@ theorem primes_dvd_factorial (m n : ℕ) (hm : 0 < m) (h : m ≤ n) : m ∣ n ! 
       hint (hidden := true) "Try `have hmn' : m ≤ n := by omega`, then `exact (ih hmn').mul_left (n + 1)`."
       have hmn' : m ≤ n := by omega
       exact (ih hmn').mul_left (n + 1)
+
+/-!
+# On paper
+
+We use induction on $n$. If $n = 0$ there is no $m$ with $0 < m \le 0$, so there is nothing to
+prove.
+
+Suppose the claim holds for $n$, and let $0 < m \le n + 1$. Recall $(n + 1)! = (n + 1) \cdot n!$.
+If $m = n + 1$, then $m$ is a factor of this product, so $m \mid (n + 1)!$. Otherwise $m \le n$,
+so $m \mid n!$ by the induction hypothesis, and then $m$ divides the multiple $(n + 1) \cdot n!$.
+-/

@@ -63,3 +63,8 @@ theorem counting_row_sum (n : ℕ) : ∑ m ∈ Finset.range (n + 1), 3 * n.choos
   hint "Now the sum is a row of Pascal's triangle."
   hint (hidden := true) "Try `rw [Nat.sum_range_choose]`."
   rw [Nat.sum_range_choose]
+
+/-!
+# On paper
+Every term has a factor $3$, so $\sum_{m=0}^{n} 3\binom{n}{m} = 3 \sum_{m=0}^{n} \binom{n}{m}$. The remaining sum counts all subsets of an $n$-element set, sorted by size, so it equals $2^n$. Hence the sum is $3 \cdot 2^n$.
+-/

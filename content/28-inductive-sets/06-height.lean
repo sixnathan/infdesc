@@ -102,4 +102,12 @@ theorem inductive_sets_height (t : BTree) : t.height ≤ t.nodes := by
 # Conclusion
 
 `rfl` proved `0 ≤ 0`: for natural numbers, `≤` is itself defined so that this computes.
+
+# On paper
+By structural induction on $t$.
+
+*Leaf.* $\mathrm{height}(\mathrm{leaf}) = 0 \le 0 = \mathrm{nodes}(\mathrm{leaf})$.
+
+*Node.* Let $t = \mathrm{node}(l, r)$ and assume $\mathrm{height}(l) \le \mathrm{nodes}(l)$ and $\mathrm{height}(r) \le \mathrm{nodes}(r)$. Both heights are then at most $\mathrm{nodes}(l) + \mathrm{nodes}(r)$, so their maximum is too. Hence
+$$\mathrm{height}(t) = \max(\mathrm{height}(l), \mathrm{height}(r)) + 1 \le \mathrm{nodes}(l) + \mathrm{nodes}(r) + 1 = \mathrm{nodes}(t).$$
 -/

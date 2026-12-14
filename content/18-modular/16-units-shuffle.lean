@@ -89,4 +89,11 @@ theorem prod_units_mul_left (n : ℕ) [NeZero n] (u : (ZMod n)ˣ) :
 
 Now in your inventory as `prod_units_mul_left`. Modulo `8` the units are `1, 3, 5, 7`; times
 `3` they become `3, 1, 7, 5`.
+
+# On paper
+
+Let $U$ be the set of units modulo $n$, and define $f : U \to U$ by $f(x) = ux$. It is injective:
+if $ux = uy$, multiplying by $u^{-1}$ gives $x = y$. It is surjective: any $y \in U$ equals
+$f(u^{-1}y)$. So $f$ is a bijection, and the factors $ux$ for $x \in U$ are the elements of $U$
+in another order. Since multiplication is commutative, $\prod_{x \in U} ux = \prod_{x \in U} x$.
 -/

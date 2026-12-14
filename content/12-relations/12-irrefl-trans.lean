@@ -77,4 +77,7 @@ theorem relations_irrefl_trans {X : Type*} (R : X → X → Prop) (hi : IsIrrefl
 # Conclusion
 
 If `R x y` and `R y x` never both hold, `R` is *asymmetric*. Asymmetric relations are antisymmetric vacuously.
+
+# On paper
+Let $x, y \in X$ with $x \,R\, y$ and $y \,R\, x$. By transitivity, $x \,R\, x$, which contradicts irreflexivity. So this case cannot occur, and the conclusion $x = y$ holds vacuously. Hence $R$ is antisymmetric.
 -/

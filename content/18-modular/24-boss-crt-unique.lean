@@ -76,4 +76,11 @@ calc y - x = (y - x) * (u * m + v * n) := by rw [h, mul_one]
 
 With the previous level: modulo coprime `m` and `n`, the system has exactly one solution modulo
 `m * n`. So `ZMod (m * n)` behaves like pairs in `ZMod m × ZMod n`.
+
+# On paper
+
+By hypothesis $y - x = mk$ and $y - x = nl$ for some integers $k, l$. Multiplying $y - x$ by
+$1 = um + vn$,
+$$y - x = um(y - x) + vn(y - x) = um \cdot nl + vn \cdot mk = mn(ul + vk).$$
+So $mn \mid y - x$, that is, $x \equiv y$ (mod $mn$).
 -/

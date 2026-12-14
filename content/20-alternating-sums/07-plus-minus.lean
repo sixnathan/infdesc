@@ -69,4 +69,7 @@ theorem alternating_sums_plus_minus (n : ℕ) : ∑ i ∈ Finset.range (2 * n), 
 
 Each new pair, $(-1)^{2n}$ and $(-1)^{2n} \cdot (-1)$, cancels: a small involution principle,
 with the involution swapping $2k$ and $2k+1$.
+
+# On paper
+By induction on $n$. For $n = 0$ the sum is empty, so it is $0$. Suppose the first $2n$ terms sum to $0$. The first $2n + 2$ terms are those plus $(-1)^{2n}$ and $(-1)^{2n+1} = -(-1)^{2n}$, so their sum is $0 + (-1)^{2n} - (-1)^{2n} = 0$.
 -/

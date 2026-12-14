@@ -76,4 +76,9 @@ theorem induction_divisibility (n : ℕ) : 3 ∣ n ^ 3 + 2 * n := by
 # Conclusion
 
 `linarith` treats each monomial, like `k ^ 3` or `k * c`, as a separate unknown, so it can use hypotheses with powers and products.
+
+# On paper
+By induction on $n$. For $n = 0$, $0^3 + 2 \cdot 0 = 0 = 3 \cdot 0$. Suppose $3 \mid k^3 + 2k$, say $k^3 + 2k = 3c$. Expanding,
+$$(k+1)^3 + 2(k+1) = (k^3 + 2k) + 3(k^2 + k + 1) = 3(c + k^2 + k + 1),$$
+so $3 \mid (k+1)^3 + 2(k+1)$. By induction, $3 \mid n^3 + 2n$ for every $n$.
 -/

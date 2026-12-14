@@ -57,3 +57,8 @@ theorem cardinality_of_bijective {α β : Type} (f : α → β) (hf : Function.B
   hint (hidden := true) "Build the `Equiv` with `Equiv.ofBijective`."
   hint (hidden := true) "Try `exact Cardinal.mk_congr (Equiv.ofBijective f hf)`."
   exact Cardinal.mk_congr (Equiv.ofBijective f hf)
+
+/-!
+# On paper
+A bijection $f$ has an inverse $f^{-1} : \beta \to \alpha$, sending each $b$ to the unique $a$ with $f(a) = b$. So $f$ is a bijection between $\alpha$ and $\beta$, and by definition $|\alpha| = |\beta|$.
+-/

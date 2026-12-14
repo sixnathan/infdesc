@@ -103,4 +103,13 @@ theorem Peano.times_eq_mul (m n : ℕ) : times m n = m * n := by
 # Conclusion
 
 Addition and multiplication are both rebuilt from the successor. You can trust `ring` because Mathlib proves the ring laws for `ℕ` in much this way.
+
+# On paper
+
+Write $\mathrm{times}$ for the recursively defined multiplication, so $\mathrm{times}(m, 0) = 0$ and $\mathrm{times}(m, n + 1) = \mathrm{times}(m, n) + m$, using the previous result that recursive addition is the usual $+$. Fix $m$ and use induction on $n$.
+
+Base case: $\mathrm{times}(m, 0) = 0 = m \cdot 0$.
+
+Induction step: suppose $\mathrm{times}(m, k) = m \cdot k$. Then
+$$\mathrm{times}(m, k + 1) = \mathrm{times}(m, k) + m = m k + m = m(k + 1).$$
 -/

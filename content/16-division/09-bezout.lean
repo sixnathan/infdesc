@@ -94,4 +94,17 @@ theorem division_bezout (a b : ℕ) : ∃ x y : ℤ, (Nat.gcd a b : ℤ) = a * x
 
 So a number divides both `a` and `b` exactly when it divides `gcd(a, b)`, and `gcd(a, b)`
 is the smallest positive value of `a * x + b * y`.
+
+# On paper
+
+We prove, by strong induction on $a$, that for every $b$ there are integers $x, y$ with
+$\gcd(a, b) = ax + by$.
+
+If $a = 0$, then $\gcd(0, b) = b = a \cdot 0 + b \cdot 1$.
+
+If $a > 0$, divide $b$ by $a$: $b = aq + r$ with $0 \le r < a$. Since $r < a$, the induction
+hypothesis applied to the pair $r, a$ gives integers $x, y$ with $\gcd(r, a) = rx + ay$. By the
+Euclidean step, $\gcd(a, b) = \gcd(r, a)$. Substituting $r = b - aq$,
+$$\gcd(a, b) = (b - aq)x + ay = a(y - qx) + bx,$$
+so $y - qx$ and $x$ are the required coefficients.
 -/

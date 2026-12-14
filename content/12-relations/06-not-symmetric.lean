@@ -67,3 +67,8 @@ theorem relations_not_symmetric : ¬ IsSymmetric (fun a b : ℤ => a ≤ b) := b
   hint "`h1` is false."
   hint (hidden := true) "Try `norm_num at h1`."
   norm_num at h1
+
+/-!
+# On paper
+Suppose $\le$ were symmetric. Since $0 \le 1$, we would get $1 \le 0$, which is false. So $\le$ on $\mathbb{Z}$ is not symmetric.
+-/

@@ -71,4 +71,8 @@ theorem quantifiers_rintro : (∀ x, P x → Q x) → (∃ x, P x) → ∃ x, Q 
 # Conclusion
 
 `rintro` is to `intro` what `obtain` is to `have`: the same move, plus a pattern.
+
+# On paper
+
+Assume that $P(x) \Rightarrow Q(x)$ for every $x$, and that some $x$ satisfies $P(x)$; fix such an $x$. Applying the first assumption to this $x$ gives $P(x) \Rightarrow Q(x)$, so $Q(x)$ holds by modus ponens. Hence the same $x$ shows that there exists $x$ with $Q(x)$.
 -/

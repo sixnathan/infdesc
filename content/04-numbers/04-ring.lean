@@ -57,4 +57,8 @@ theorem numbers_ring (a b : ℤ) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by
 # Conclusion
 
 `ring` ignores hypotheses. If an equation needs one, `rw` with it first, then call `ring`.
+
+# On paper
+Let $a, b$ be integers. Using distributivity twice, then commutativity of multiplication to identify $ba$ with $ab$,
+$$(a + b)^2 = (a + b)(a + b) = a^2 + ab + ba + b^2 = a^2 + 2ab + b^2.$$
 -/

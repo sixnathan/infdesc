@@ -100,4 +100,8 @@ theorem probability_disjoint_union {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A 
 
 This is the book's additivity axiom. Most rules from here on follow from the axioms, without
 counting.
+
+# On paper
+Suppose $A$ and $B$ are disjoint. By the addition principle, $|A \cup B| = |A| + |B|$. Dividing by $|\Omega|$,
+$$\mathbb{P}[A \cup B] = \frac{|A| + |B|}{|\Omega|} = \frac{|A|}{|\Omega|} + \frac{|B|}{|\Omega|} = \mathbb{P}[A] + \mathbb{P}[B].$$
 -/

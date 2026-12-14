@@ -74,4 +74,10 @@ calc (7 : ℤ) ^ 100 = (7 ^ 4) ^ 25 := by ring
 
 A small power congruent to `1` is the standard trick for huge powers. Modulo a prime, Fermat's
 little theorem guarantees one.
+
+# On paper
+
+First, $7^4 = 2401 = 1 + 240 \cdot 10$, so $7^4 \equiv 1$ (mod $10$). Raising this congruence to
+the power $25$,
+$$7^{100} = (7^4)^{25} \equiv 1^{25} = 1 \quad (\text{mod } 10).$$
 -/

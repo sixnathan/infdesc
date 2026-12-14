@@ -61,3 +61,9 @@ theorem injections_injective_of_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
   hint (hidden := true) "Try `dsimp`, then `rw [hab]`."
   dsimp
   rw [hab]
+
+/-!
+# On paper
+
+Let $a, b \in X$ and suppose $f(a) = f(b)$. Applying $g$ to both sides gives $g(f(a)) = g(f(b))$, that is, $(g \circ f)(a) = (g \circ f)(b)$. Since $g \circ f$ is injective, $a = b$. Hence $f$ is injective.
+-/

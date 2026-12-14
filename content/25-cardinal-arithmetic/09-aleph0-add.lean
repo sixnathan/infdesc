@@ -67,4 +67,7 @@ theorem cardinal_arithmetic_aleph0_add : #(ℕ ⊕ ℕ) = ℵ₀ := by
 # Conclusion
 
 Cancellation fails: `ℵ₀ + ℵ₀ = ℵ₀ + 0` does not imply `ℵ₀ = 0`.
+
+# On paper
+By definition $|\mathbb{N} ⊔ \mathbb{N}| = |\mathbb{N}| + |\mathbb{N}| = \aleph_0 + \aleph_0$, so we must show $\aleph_0 + \aleph_0 = \aleph_0$, that is, find a bijection $\mathbb{N} ⊔ \mathbb{N} \to \mathbb{N}$. Send the left copy of $k$ to $2k$ and the right copy of $k$ to $2k + 1$. Every natural number is either even or odd but not both, and is $2k$ or $2k + 1$ for exactly one $k$, so this map is a bijection.
 -/

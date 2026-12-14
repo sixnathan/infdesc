@@ -67,4 +67,7 @@ theorem relations_graph {X Y : Type*} (f : X → Y) (x : X) : ∃! y, f x = y :=
 # Conclusion
 
 Conversely, a relation in which each `x` has exactly one partner defines a function. In the book, a function *is* such a relation.
+
+# On paper
+Let $y = f(x)$; certainly $f(x) = y$, so such a $y$ exists. For uniqueness, if $f(x) = y'$ then $y' = f(x)$. So $f(x)$ is the only $y$ with $f(x) = y$.
 -/

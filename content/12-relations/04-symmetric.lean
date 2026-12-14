@@ -75,4 +75,7 @@ theorem relations_symmetric : IsSymmetric (fun a b : ℤ => 2 ∣ a + b) := by
 # Conclusion
 
 Drawn as points `(x, y)`, a symmetric relation is a mirror image of itself in the line `y = x`.
+
+# On paper
+Let $a, b \in \mathbb{Z}$ with $2 \mid a + b$. Since $a + b = b + a$, also $2 \mid b + a$. Hence the relation is symmetric.
 -/

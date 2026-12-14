@@ -52,3 +52,8 @@ theorem cardinality_chain {α β γ : Type} (e₁ : α ≃ β) (e₂ : γ ≃ β
   rw [Cardinal.mk_congr e₁]
   hint (hidden := true) "Try `rw [Cardinal.mk_congr e₂]`."
   rw [Cardinal.mk_congr e₂]
+
+/-!
+# On paper
+Let $e_1 : \alpha \to \beta$ and $e_2 : \gamma \to \beta$ be bijections. Then $e_2^{-1} : \beta \to \gamma$ is a bijection, and a composite of bijections is a bijection, so $e_2^{-1} \circ e_1 : \alpha \to \gamma$ is a bijection. Hence $|\alpha| = |\gamma|$. Equivalently: $|\alpha| = |\beta| = |\gamma|$.
+-/

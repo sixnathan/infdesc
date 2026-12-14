@@ -80,4 +80,7 @@ theorem counting_pigeonhole (s : Finset ℕ) (h : s.card = 6) :
 # Conclusion
 
 The principle never says *which* two numbers collide, only that some two must.
+
+# On paper
+Send each $x \in s$ to its remainder on division by $5$. Remainders on division by $5$ are less than $5$, so this is a function from $s$ to $\{0, 1, 2, 3, 4\}$. The target has $5$ elements and $|s| = 6 > 5$, so by the pigeonhole principle there are distinct $x, y \in s$ with the same image, that is, $x \equiv y$ (mod $5$).
 -/

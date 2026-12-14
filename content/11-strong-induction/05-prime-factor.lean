@@ -84,4 +84,7 @@ theorem strong_prime_factor (n : ℕ) (hn : 2 ≤ n) : ∃ p, Nat.Prime p ∧ p 
 # Conclusion
 
 Repeating the argument on `n / p` shows that every `n ≥ 2` is a product of primes. The Primes world proves it.
+
+# On paper
+By strong induction on $n \ge 2$. If $n$ is prime, then $n$ is a prime dividing $n$. If not, then, since $n \ge 2$, it has a divisor $m$ with $2 \le m < n$. By the induction hypothesis some prime $p$ divides $m$. Since $p \mid m$ and $m \mid n$, divisibility is transitive and $p \mid n$.
 -/

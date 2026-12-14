@@ -64,4 +64,7 @@ theorem sets_antisymm {α : Type} (A B C : Set α) (h1 : A ⊆ B) (h2 : B ⊆ C)
 # Conclusion
 
 Double containment trades one equation for two containments, each proved element by element.
+
+# On paper
+We prove $A = B$ by double containment. ($\subseteq$) This is the hypothesis $A \subseteq B$. ($\supseteq$) Since $B \subseteq C$ and $C \subseteq A$, transitivity of $\subseteq$ gives $B \subseteq A$. Hence $A = B$.
 -/

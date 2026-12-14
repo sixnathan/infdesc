@@ -68,4 +68,8 @@ theorem equivalence_push_goal (h : ∀ x, P x → Q x) (a : α) (hqa : ¬ Q a) :
 
 One example disproves a universal statement. Proving one takes an argument that covers every
 case.
+
+# On paper
+
+Assume $P(x) \Rightarrow Q(x)$ for every $x$, and $\neg Q(a)$. To show that not every $x$ satisfies $P(x)$, it suffices to exhibit a counterexample, and we claim $a$ is one: that is, $\neg P(a)$. Suppose $P(a)$. Then the hypothesis applied to $a$ gives $Q(a)$, contradicting $\neg Q(a)$. Hence $\neg P(a)$, so $\neg \forall x, P(x)$.
 -/

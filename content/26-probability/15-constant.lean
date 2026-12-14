@@ -196,4 +196,8 @@ theorem probability_constant {Ω : Type} [Fintype Ω] [Nonempty Ω] (c : ℚ) : 
 # Conclusion
 
 With linearity this gives $\mathbb{E}[X + c] = \mathbb{E}[X] + c$.
+
+# On paper
+Let $X$ be the random variable with $X(\omega) = c$ for every $\omega$. The sum $\sum_{\omega \in \Omega} c$ has $|\Omega|$ terms, each equal to $c$, so it equals $|\Omega| \cdot c$. Since $\Omega$ is nonempty, $|\Omega| \ne 0$, and
+$$\mathbb{E}[X] = \frac{|\Omega| \cdot c}{|\Omega|} = c.$$
 -/

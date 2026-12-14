@@ -82,4 +82,12 @@ theorem equivalence_iff_intro : p ∧ q ↔ q ∧ p := by
 # Conclusion
 
 The two directions are often called (⇒) and (⇐), or “only if” and “if”.
+
+# On paper
+
+($\Rightarrow$) Suppose $p \wedge q$. Then $p$ and $q$ both hold, so $q \wedge p$.
+
+($\Leftarrow$) Suppose $q \wedge p$. Then $q$ and $p$ both hold, so $p \wedge q$.
+
+Since each side implies the other, $p \wedge q \Leftrightarrow q \wedge p$.
 -/

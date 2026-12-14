@@ -8,7 +8,7 @@ import { href } from '../router.js';
 export function renderNotes(main, { setCrumbs }) {
 	setCrumbs([{ label: t('notes.title') }]);
 	const render = () => {
-		const worlds = game.worlds
+		const worlds = [...game.worlds, ...game.gym]
 			.map((w) => ({ w, levels: w.levels.filter((l) => progress.levels[l.id]?.notes?.trim()) }))
 			.filter((x) => x.levels.length);
 		clear(

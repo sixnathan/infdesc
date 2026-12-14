@@ -67,4 +67,8 @@ theorem propositional_by_contra (p : Prop) (h : ¬¬p) : p := by
 # Conclusion
 
 With the earlier `¬¬p` level, this shows that `p` and `¬¬p` always have the same truth value.
+
+# On paper
+
+Assume $\neg\neg p$, and suppose for contradiction that $\neg p$. The hypothesis $\neg\neg p$ says precisely that $\neg p$ leads to a contradiction, so we have reached one. Hence $p$.
 -/

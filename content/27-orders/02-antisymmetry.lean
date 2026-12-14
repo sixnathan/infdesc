@@ -69,4 +69,7 @@ theorem orders_antisymmetry {α : Type} [PartialOrder α] (a b c : α) (h1 : a �
 # Conclusion
 
 Antisymmetry is the order version of proving two sets equal by double containment.
+
+# On paper
+By antisymmetry it suffices to show $a \le b$ and $b \le a$. The first is a hypothesis. For the second, $b \le c$ and $c \le a$ give $b \le a$ by transitivity. Hence $a = b$.
 -/

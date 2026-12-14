@@ -111,4 +111,11 @@ theorem inductive_sets_append_nil {α : Type} (xs : MyList α) : xs.append MyLis
 # Conclusion
 
 Now in your inventory as `MyList.append_nil`.
+
+# On paper
+By structural induction on $u$ we show $u ⧺ \mathrm{nil} = u$, where $⧺$ is append.
+
+*Nil.* $\mathrm{nil} ⧺ \mathrm{nil} = \mathrm{nil}$ by the first defining equation.
+
+*Cons.* Let $u = \mathrm{cons}(x, w)$ and assume $w ⧺ \mathrm{nil} = w$. Then $\mathrm{cons}(x, w) ⧺ \mathrm{nil} = \mathrm{cons}(x, w ⧺ \mathrm{nil}) = \mathrm{cons}(x, w)$.
 -/

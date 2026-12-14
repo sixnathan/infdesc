@@ -71,4 +71,8 @@ theorem quantifiers_exists_elim (h : ∃ x, P x ∧ Q x) : ∃ x, Q x ∨ R x :=
 
 The object from `obtain` is new. It need not equal any object you already had. All you know
 about it is what `h` said.
+
+# On paper
+
+Assume there is some $x$ with $P(x) \wedge Q(x)$, and fix such an $x$. Then $Q(x)$ holds, so $Q(x) \vee R(x)$ holds. Thus this same $x$ is a witness, and there exists $x$ with $Q(x) \vee R(x)$.
 -/

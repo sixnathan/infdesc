@@ -104,4 +104,12 @@ theorem primes_factorisation (n : ℕ) (hn : 1 ≤ n) :
 
 Up to order, the factorisation is also unique. This is the *Fundamental Theorem of
 Arithmetic*, and the next level proves its key step.
+
+# On paper
+
+We use strong induction on $n \ge 1$. If $n = 1$, it is the empty product of primes.
+
+If $n > 1$, then $n$ has a prime divisor $p$; write $n = pk$. Here $k \ge 1$, since $k = 0$ would
+give $n = 0$, and $k < pk = n$ because $p \ge 2$. By the induction hypothesis $k = q_1 \cdots q_r$
+for some primes $q_1, \ldots, q_r$. Then $n = p q_1 \cdots q_r$ is a product of primes.
 -/

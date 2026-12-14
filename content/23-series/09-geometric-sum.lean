@@ -76,4 +76,7 @@ theorem series_geometric_sum (x : ℝ) (hx : x ≠ 1) (n : ℕ)
 
 For $x = \frac12$ this gives $2 - 2\left(\frac12\right)^n$: the partial sums of the geometric
 series.
+
+# On paper
+Since $x \ne 1$, we have $x - 1 \ne 0$, so we may divide by $x - 1$. Dividing both sides of the identity $\left(\sum_{k<n} x^k\right)(x - 1) = x^n - 1$ by $x - 1$ gives $\sum_{k<n} x^k = \frac{x^n - 1}{x - 1}$.
 -/

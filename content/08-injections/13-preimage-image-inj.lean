@@ -73,4 +73,12 @@ theorem injections_preimage_image {X Y : Type} (f : X → Y) (hf : Function.Inje
 # Conclusion
 
 Dually, if `f` is surjective then `f '' (f ⁻¹' B) = B`.
+
+# On paper
+
+We prove both containments.
+
+($\subseteq$) Let $x \in f^{-1}[f[A]]$. Then $f(x) \in f[A]$, so $f(a) = f(x)$ for some $a \in A$. Since $f$ is injective, $a = x$, and so $x \in A$.
+
+($\supseteq$) If $x \in A$, then $f(x) \in f[A]$, so $x \in f^{-1}[f[A]]$. This containment holds for every function.
 -/

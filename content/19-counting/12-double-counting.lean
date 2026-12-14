@@ -101,4 +101,7 @@ calc 2 * ∑ i ∈ Finset.range (n + 1), i
 
 Each column was $i + (n - i) = n$. A grid totalled by columns and by rows gives the same number:
 that is double counting.
+
+# On paper
+Let $S = \sum_{i=0}^{n} i$. As $i$ runs over $0, \ldots, n$ so does $n - i$, so also $S = \sum_{i=0}^{n} (n - i)$. Adding the two expressions term by term, $2S = \sum_{i=0}^{n} (i + (n - i)) = \sum_{i=0}^{n} n$. This is $n + 1$ copies of $n$, so $2S = n(n+1)$.
 -/

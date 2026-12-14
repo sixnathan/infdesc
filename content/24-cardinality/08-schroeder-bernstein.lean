@@ -40,8 +40,8 @@ new_theorems: Function.Embedding.schroeder_bernstein
 
 # Intro
 
-Injections `f : α → β` and `g : β → α` give a bijection `α → β`. For infinite sets this is the
-*Cantor–Schröder–Bernstein theorem*. Its proof traces each element back along `g` and `f`, and
+Injections `f : α → β` and `g : β → α` give a bijection `α → β`: the
+*Cantor–Schröder–Bernstein theorem*, interesting for infinite sets. Its proof traces each element back along `g` and `f`, and
 sends it according to where that chain starts.
 
 ```
@@ -65,4 +65,7 @@ theorem cardinality_schroeder_bernstein {α β : Type} (f : α → β) (g : β �
 
 The bijection is not built from `f` and `g` in any simple way. That is the theorem's value:
 injections are much easier to find.
+
+# On paper
+This is the Cantor–Schröder–Bernstein theorem, applied to the injections $f : \alpha \to \beta$ and $g : \beta \to \alpha$.
 -/

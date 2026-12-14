@@ -77,4 +77,7 @@ theorem convergence_archimedes (ε : ℝ) : ∃ N : ℕ, ∀ n ≥ N, 1 / ε < n
 
 `ε` did not need to be positive here: in Lean, `1 / 0 = 0`. Positivity matters next, when
 $\frac1ε < n$ becomes $\frac1n < ε$.
+
+# On paper
+By the Archimedean property there is a natural number $N$ with $N > \frac1\varepsilon$. Then for every natural number $n \ge N$ we have $\frac1\varepsilon < N \le n$, so $\frac1\varepsilon < n$, as required.
 -/

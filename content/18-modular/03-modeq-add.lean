@@ -59,3 +59,11 @@ theorem modular_modeq_add (n a b c d : ℤ) (h1 : a ≡ b [ZMOD n]) (h2 : c ≡ 
   hint (hidden := true) "Try `use k + l`, then `linarith`."
   use k + l
   linarith
+
+/-!
+# On paper
+
+By hypothesis $a - b = nk$ and $c - d = nl$ for some integers $k, l$. Then
+$$(a + c) - (b + d) = (a - b) + (c - d) = n(k + l),$$
+so $n \mid (a + c) - (b + d)$, that is, $a + c \equiv b + d$ (mod $n$).
+-/

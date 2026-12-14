@@ -119,4 +119,13 @@ theorem modular_wilson (p : ℕ) [Fact (Nat.Prime p)] : ((p - 1)! : ℤ) ≡ -1 
 
 For example `6! = 720 = 103 * 7 - 1 ≡ -1 (mod 7)`. With Fermat, the book's Example 7.3.40
 finds `3 ^ 45 * 44! ≡ 16 * 23 ≡ 39 (mod 47)`.
+
+# On paper
+
+Work modulo $p$. The factors $1, 2, \ldots, p - 1$ of $(p - 1)!$ are distinct and nonzero modulo
+$p$, so they are exactly the nonzero classes, each once. The class $-1$ is nonzero, so we may
+pull it out of the product:
+$$(p - 1)! \equiv (-1) \cdot \prod_{x \in S} x \equiv (-1) \cdot 1 = -1,$$
+where $S$ is the set of classes other than $0$ and $-1$, whose product is $1$ by the previous
+level.
 -/

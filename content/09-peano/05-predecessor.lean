@@ -64,4 +64,8 @@ theorem peano_predecessor (n : ℕ) (h : n ≠ 0) : ∃ m, m + 1 = n := by
 # Conclusion
 
 `m` is the *predecessor* of `n`. Only `0` lacks one.
+
+# On paper
+
+By the previous result, either $n = 0$ or $n = m + 1$ for some natural number $m$. The first case is impossible, since $n \ne 0$ by hypothesis. So $n = m + 1$ for some $m$, as required.
 -/

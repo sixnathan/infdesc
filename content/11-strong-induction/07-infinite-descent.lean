@@ -70,4 +70,7 @@ theorem infinite_descent (P : ℕ → Prop) (h : ∀ n, P n → ∃ m < n, P m) 
 # Conclusion
 
 Fermat used descent to show that $x^4 + y^4 = z^2$ has no positive solutions: every solution gives a smaller one.
+
+# On paper
+Fix $n$; we show $\neg P(n)$ by strong induction on $n$. Assume $\neg P(m)$ for every $m < n$, and suppose $P(n)$. By hypothesis there is some $m < n$ with $P(m)$, contradicting the induction hypothesis. Hence $\neg P(n)$.
 -/

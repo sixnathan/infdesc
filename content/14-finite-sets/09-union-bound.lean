@@ -62,4 +62,7 @@ theorem finite_sets_union_bound (s t : Finset ℕ) (hs : s.card = 3) (ht : t.car
 # Conclusion
 
 Equality can fail: `{1, 2} ∪ {2, 3}` has `3` elements, not `4`.
+
+# On paper
+For any finite sets, $|s \cup t| \le |s| + |t|$: listing the elements of $s$ followed by those of $t$ covers $s \cup t$, possibly with repeats. Substituting $|s| = 3$ and $|t| = 4$ gives $|s \cup t| \le 7$.
 -/

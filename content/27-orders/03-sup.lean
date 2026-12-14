@@ -70,4 +70,7 @@ theorem orders_sup {α : Type} [Lattice α] (a b : α) : a ⊔ b ≤ b ⊔ a := 
 # Conclusion
 
 The typical lattice argument: to bound a supremum from above, bound each piece.
+
+# On paper
+Since $a ⊔ b$ is the *least* upper bound of $a$ and $b$, it is below every upper bound of $a$ and $b$. So it suffices to show that $b ⊔ a$ is an upper bound of $a$ and $b$, that is, $a \le b ⊔ a$ and $b \le b ⊔ a$. Both hold because $b ⊔ a$ is an upper bound of $b$ and $a$. Hence $a ⊔ b \le b ⊔ a$.
 -/

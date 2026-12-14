@@ -87,4 +87,14 @@ theorem Peano.plus_comm (m n : ℕ) : plus m n = plus n m := by
 # Conclusion
 
 Commutativity, from Peano's axioms and one recursive definition. It joins your inventory as `plus_comm` in the boss level.
+
+# On paper
+
+Write $s(n)$ for the successor of $n$. Fix $m$ and use induction on $n$.
+
+Base case: $m + 0 = m = 0 + m$, by the definition of addition and the result $0 + n = n$.
+
+Induction step: suppose $m + k = k + m$. Then
+$$m + s(k) = s(m + k) = s(k + m) = s(k) + m,$$
+by the definition of addition, the induction hypothesis, and the result $s(k) + n = s(k + n)$ with $n = m$.
 -/

@@ -80,4 +80,9 @@ theorem setops_union_eq_right {α : Type} (A B : Set α) : A ⊆ B ↔ A ∪ B =
 # Conclusion
 
 Likewise `A ⊆ B ↔ A ∩ B = A`. Facts like these turn subset questions into equations.
+
+# On paper
+($\Rightarrow$) Suppose $A \subseteq B$; we prove $A \cup B = B$ by double containment. Let $x \in A \cup B$. If $x \in A$, then $x \in B$ since $A \subseteq B$; if $x \in B$, there is nothing to do. Conversely, $B \subseteq A \cup B$ always holds.
+
+($\Leftarrow$) Suppose $A \cup B = B$ and let $x \in A$. Then $x \in A \cup B = B$. Hence $A \subseteq B$.
 -/

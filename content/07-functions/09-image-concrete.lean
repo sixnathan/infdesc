@@ -85,4 +85,12 @@ theorem functions_image_concrete :
 
 Computing an image takes two containments: every output lands in the set, and every element of
 the set is an output.
+
+# On paper
+
+Let $f(n) = n + 1$, $S = \{ n \in \mathbb{Z} \mid n \ge 0 \}$ and $T = \{ n \in \mathbb{Z} \mid n \ge 1 \}$. We show $f[S] = T$ by double containment.
+
+($\subseteq$) Let $y \in f[S]$, so $y = m + 1$ for some integer $m \ge 0$. Then $y \ge 1$, so $y \in T$.
+
+($\supseteq$) Let $n \in T$, so $n \ge 1$. Put $m = n - 1$. Then $m \ge 0$, so $m \in S$, and $f(m) = (n - 1) + 1 = n$. Hence $n \in f[S]$.
 -/

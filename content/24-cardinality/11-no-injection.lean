@@ -71,4 +71,7 @@ theorem cardinality_no_injection {α : Type} (f : Set α → α) : ¬ Function.I
 # Conclusion
 
 `¬ P` is a function from proofs of `P` to `False`, so `not_le_of_gt h₂ h₁` is the contradiction.
+
+# On paper
+Suppose for contradiction that $f : \mathcal{P}(\alpha) \to \alpha$ is injective. Then $|\mathcal{P}(\alpha)| \le |\alpha|$. But by Cantor's theorem $|\alpha| < |\mathcal{P}(\alpha)|$, and the two inequalities cannot both hold. Hence $f$ is not injective.
 -/

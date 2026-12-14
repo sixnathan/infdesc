@@ -69,4 +69,12 @@ theorem peano_succ_ne_self (n : ℕ) : n + 1 ≠ n := by
 # Conclusion
 
 The base case used "zero is not a successor", the step "successor is injective", and induction glued them: all three axioms in one proof.
+
+# On paper
+
+We use induction on $n$.
+
+Base case: $0 + 1 \ne 0$, because $0$ is not a successor.
+
+Induction step: suppose $k + 1 \ne k$, and suppose for contradiction that $(k + 1) + 1 = k + 1$. These are the successors of $k + 1$ and of $k$, so by injectivity of the successor function, $k + 1 = k$, contradicting the induction hypothesis. Hence $(k + 1) + 1 \ne k + 1$.
 -/

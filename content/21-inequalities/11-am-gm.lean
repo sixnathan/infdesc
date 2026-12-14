@@ -70,5 +70,8 @@ theorem inequalities_am_gm (x y u v : ℝ) (hx : x = u ^ 2) (hy : y = v ^ 2) :
 /-!
 # Conclusion
 
-Equality holds exactly when $(u - v)^2 = 0$, that is, when $x = y$.
+Equality holds exactly when $(u - v)^2 = 0$, that is, when $u = v$.
+
+# On paper
+Substituting $x = u^2$ and $y = v^2$, we must show $uv \le \frac{u^2 + v^2}{2}$. Squares are non-negative, so $0 \le (u - v)^2 = u^2 - 2uv + v^2$, that is, $2uv \le u^2 + v^2$. Dividing by $2$ gives the claim.
 -/

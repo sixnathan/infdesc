@@ -73,4 +73,14 @@ theorem propositional_boss (p q : Prop) (h : ¬(p ∧ q)) : ¬p ∨ ¬q := by
 
 This direction of De Morgan's law needs excluded middle, through `by_cases`. The converse,
 from `¬p ∨ ¬q` to `¬(p ∧ q)`, needs only `rcases` and `intro`.
+
+# On paper
+
+Assume $\neg(p \wedge q)$. By the law of excluded middle, either $p$ or $\neg p$.
+
+Suppose $p$. We show $\neg q$: suppose $q$. Then $p \wedge q$ holds, contradicting the hypothesis. Hence $\neg q$, so the right disjunct of $\neg p \vee \neg q$ is true.
+
+Suppose $\neg p$. Then the left disjunct of $\neg p \vee \neg q$ is true.
+
+In both cases $\neg p \vee \neg q$.
 -/

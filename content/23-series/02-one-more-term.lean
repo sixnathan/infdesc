@@ -63,4 +63,8 @@ theorem series_one_more_term (a : ℕ → ℝ) (n : ℕ) : partialSum a (n + 1) 
 # Conclusion
 
 With the empty sum, this describes partial sums recursively, the way induction likes them.
+
+# On paper
+The indices $k < n + 1$ are the indices $k < n$ together with $k = n$. Splitting off the term with $k = n$,
+$$s_{n+1} = \sum_{k=0}^{n} a_k = a_n + \sum_{k=0}^{n-1} a_k = a_n + s_n.$$
 -/

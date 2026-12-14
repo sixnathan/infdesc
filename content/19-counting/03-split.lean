@@ -73,4 +73,7 @@ theorem counting_split (s : Finset ℕ) (hs : s.card = 10) (he : {x ∈ s | x % 
 
 Counting proofs often go like this: one lemma gives an equation between sizes, and arithmetic
 does the rest.
+
+# On paper
+Every element of $s$ is either even or not even, and not both, so $s$ is the disjoint union of $E = \{x \in s : x \text{ even}\}$ and $O = \{x \in s : x \text{ not even}\}$. By the sum principle $|E| + |O| = |s| = 10$. Since $|E| = 4$, it follows that $|O| = 10 - 4 = 6$.
 -/

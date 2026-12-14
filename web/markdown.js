@@ -11,7 +11,7 @@ import { h } from './dom.js';
 const TEX = {
 	to: '→', rightarrow: '→', Rightarrow: '⇒', implies: '⇒', leftarrow: '←', gets: '←', Leftarrow: '⇐', iff: '⟺', Leftrightarrow: '⇔', leftrightarrow: '↔',
 	mapsto: '↦', land: '∧', wedge: '∧', lor: '∨', vee: '∨', neg: '¬', lnot: '¬', forall: '∀', exists: '∃', nexists: '∄', in: '∈', notin: '∉', ni: '∋',
-	subseteq: '⊆', subset: '⊂', supseteq: '⊇', supset: '⊃', subsetneq: '⊊', cup: '∪', cap: '∩', bigcup: '⋃', bigcap: '⋂', setminus: '∖', emptyset: '∅', varnothing: '∅',
+	subseteq: '⊆', subset: '⊂', supseteq: '⊇', supset: '⊃', subsetneq: '⊊', cup: '∪', sqcup: '⊔', sqcap: '⊓', perp: '⊥', uparrow: '↑', downarrow: '↓', '!': '', ':': ' ', '>': ' ', bigsqcup: '⨆', uplus: '⊎', oplus: '⊕', otimes: '⊗', triangleq: '≜', coloneqq: '≔', lt: '<', gt: '>', cap: '∩', bigcup: '⋃', bigcap: '⋂', setminus: '∖', emptyset: '∅', varnothing: '∅',
 	le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', approx: '≈', equiv: '≡', cong: '≅', sim: '∼', simeq: '≃', mid: '∣', nmid: '∤', divides: '∣',
 	times: '×', cdot: '·', circ: '∘', pm: '±', mp: '∓', div: '÷', infty: '∞', sum: '∑', prod: '∏', int: '∫', partial: '∂', nabla: '∇', sqrt: '√',
 	ldots: '…', cdots: '⋯', dots: '…', vdots: '⋮', langle: '⟨', rangle: '⟩', lfloor: '⌊', rfloor: '⌋', lceil: '⌈', rceil: '⌉', top: '⊤', bot: '⊥', vdash: '⊢', models: '⊨',
@@ -20,14 +20,14 @@ const TEX = {
 	aleph: 'ℵ', ell: 'ℓ', quad: ' ', qquad: '  ', ',': ' ', ';': ' ', ' ': ' ', '{': '{', '}': '}', '|': '‖', lvert: '|', rvert: '|', vert: '|', lVert: '‖', rVert: '‖',
 	colon: ':', dagger: '†', star: '⋆', ast: '∗', triangle: '△', square: '□', checkmark: '✓', mod: 'mod', bmod: 'mod', gcd: 'gcd', lcm: 'lcm', max: 'max', min: 'min', sup: 'sup', inf: 'inf',
 	lim: 'lim', limsup: 'lim sup', liminf: 'lim inf', log: 'log', ln: 'ln', exp: 'exp', sin: 'sin', cos: 'cos', tan: 'tan', det: 'det', dim: 'dim', ker: 'ker', deg: 'deg',
-	left: '', right: '', big: '', Big: '', bigg: '', displaystyle: '', textstyle: '', limits: '', nolimits: ''
+	left: '', right: '', big: '', Big: '', bigg: '', Bigg: '', bigl: '', bigr: '', Bigl: '', Bigr: '', biggl: '', biggr: '', middle: '', displaystyle: '', textstyle: '', limits: '', nolimits: ''
 };
 const BB = { N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', C: 'ℂ', P: 'ℙ', F: '𝔽' };
 const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻', '=': '⁼', '(': '⁽', ')': '⁾', n: 'ⁿ', i: 'ⁱ', k: 'ᵏ', m: 'ᵐ', '∗': '*', c: 'ᶜ', T: 'ᵀ' };
 const SUB = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉', '+': '₊', '-': '₋', '=': '₌', '(': '₍', ')': '₎', n: 'ₙ', i: 'ᵢ', j: 'ⱼ', k: 'ₖ', m: 'ₘ', a: 'ₐ', e: 'ₑ', o: 'ₒ', x: 'ₓ', r: 'ᵣ', t: 'ₜ', s: 'ₛ', p: 'ₚ', l: 'ₗ' };
 
 // TeX ignores spaces in math and spaces relations and binary operators itself.
-const REL = new Set('→⇒←⇐⟺⇔↔↦∈∉∋⊆⊂⊇⊃⊊≤≥≠≈≡≅∼≃∣∤=<>⊢⊨:'.split(''));
+const REL = new Set('→⇒←⇐⟺⇔↔↦∈∉∋⊆⊂⊇⊃⊊≤≥≠≈≡≢≅∼≃∣∤=<>⊢⊨:'.split(''));
 const BIN = new Set('∧∨×·∘±∓÷∪∩∖+−'.split(''));
 const spaced = (v) => (REL.has(v) ? `\u2004${v}\u2004` : BIN.has(v) ? `\u2005${v}\u2005` : v);
 
@@ -51,6 +51,10 @@ function arg(src, i) {
 	return [src[i] ?? '', i + 1];
 }
 
+const WORDS = new Set('if and or then for all is so So true false divide divides mod gcd lcm min max'.split(' '));
+// What a minus sign follows when it is a sign (-1) and not a subtraction.
+const UNARY = /(?:^|[(\[{,=<>+*|:^_]|\\(?:le|leq|ge|geq|ne|neq|lt|gt|equiv|approx|cdot|times|to|mapsto|implies|iff|in|mid|quad|left\(|ldots,))\s*$/;
+
 /** TeX → nodes: Unicode symbols, italic letters, sub/superscripts, fractions. */
 function texNodes(src) {
 	const out = [];
@@ -66,10 +70,13 @@ function texNodes(src) {
 			const m = /^\\([a-zA-Z]+|.)/.exec(src.slice(i));
 			const name = m[1];
 			i += m[0].length;
-			if (name === 'mathbb' || name === 'mathbf' || name === 'mathcal' || name === 'mathrm' || name === 'text' || name === 'textrm' || name === 'operatorname' || name === 'mathit' || name === 'mathsf' || name === 'textbf' || name === 'emph') {
+			if (name === 'mathbin' || name === 'mathrel' || name === 'mathop' || name === 'mathbb' || name === 'mathbf' || name === 'mathcal' || name === 'mathrm' || name === 'text' || name === 'textrm' || name === 'operatorname' || name === 'mathit' || name === 'mathsf' || name === 'textbf' || name === 'emph') {
 				const [a, j] = arg(src, i);
 				i = j;
-				if (name === 'mathbb') text += [...a].map((ch) => BB[ch] ?? ch).join('');
+				if (name === 'mathbin' || name === 'mathrel' || name === 'mathop') {
+					flush();
+					out.push(h('span', ' ', ...texNodes(a), ' '));
+				} else if (name === 'mathbb') text += [...a].map((ch) => BB[ch] ?? ch).join('');
 				else if (name === 'text' || name === 'textrm' || name === 'operatorname' || name === 'mathrm') {
 					flush();
 					out.push(h('span.m-up', a));
@@ -85,8 +92,13 @@ function texNodes(src) {
 				const [b, k] = arg(src, j);
 				i = k;
 				flush();
-				if (name === 'binom') out.push(h('span.m-binom', '(', h('span.m-frac', h('span.m-num', ...texNodes(a)), h('span.m-den', ...texNodes(b))), ')'));
+				if (name === 'binom') out.push(h('span.m-binom', h('span.m-paren', '('), h('span.m-frac', h('span.m-num', ...texNodes(a)), h('span.m-den', ...texNodes(b))), h('span.m-paren', ')')));
 				else out.push(h('span.m-frac', h('span.m-num', ...texNodes(a)), h('span.m-den', ...texNodes(b))));
+			} else if (name === 'pmod') {
+				const [a, j] = arg(src, i);
+				i = j;
+				flush();
+				out.push(h('span.m-up', ' (mod '), ...texNodes(a), h('span.m-up', ')'));
 			} else if (name === 'sqrt') {
 				const [a, j] = arg(src, i);
 				i = j;
@@ -101,7 +113,7 @@ function texNodes(src) {
 				const [a, j] = arg(src, i);
 				i = j;
 				const sym = a.startsWith('\\') ? (TEX[a.slice(1)] ?? a) : a;
-				text += sym === '∈' ? '∉' : sym === '=' ? '≠' : sym === '⊆' ? '⊈' : sym + '̸';
+				text += sym === '∈' ? '∉' : sym === '≡' ? spaced('≢') : sym === '=' ? '≠' : sym === '⊆' ? '⊈' : sym + '̸';
 			} else if (name in TEX) {
 				const v = TEX[name];
 				// Operator names stay upright, with a thin space after.
@@ -133,14 +145,17 @@ function texNodes(src) {
 			flush();
 			let j = i;
 			while (j < src.length && /[a-zA-Z]/.test(src[j])) j++;
-			// Single letters are variables (italic); longer runs (e.g. "if") stay upright.
+			// Letters are variables, also side by side (a product such as `ax`); only words stay upright.
 			const word = src.slice(i, j);
-			out.push(word.length === 1 ? h('i', word) : h('span.m-up', word));
+			out.push(WORDS.has(word) ? h('span.m-up', word) : h('i', word));
 			i = j;
 		} else if (c === ' ' || c === '\n' || c === '\t') {
 			i++;
 		} else if (c === ',') {
 			text += ',\u2006';
+			i++;
+		} else if (c === '-' && UNARY.test(src.slice(0, i))) {
+			text += '−';
 			i++;
 		} else if (REL.has(c) || BIN.has(c) || c === '-') {
 			text += spaced(c === '-' ? '−' : c);

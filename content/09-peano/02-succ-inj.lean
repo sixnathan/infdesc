@@ -60,4 +60,8 @@ theorem peano_succ_inj (m n : ℕ) (h : m + 1 = n + 1) : m = n := by
 # Conclusion
 
 Injectivity rules out shortcuts, such as two different numbers whose successors are both `5`. No two chains of successors ever merge.
+
+# On paper
+
+The hypothesis says that $m$ and $n$ have the same successor. By Peano's axioms the successor function is injective, so $m = n$.
 -/

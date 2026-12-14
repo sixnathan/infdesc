@@ -77,4 +77,7 @@ theorem setops_inter_comm {α : Type} (A B : Set α) : A ∩ B = B ∩ A := by
 # Conclusion
 
 `A ∩ B = B ∩ A` because `p ∧ q ↔ q ∧ p`. The library calls it `Set.inter_comm`.
+
+# On paper
+We prove double containment. Let $x \in A \cap B$. Then $x \in A$ and $x \in B$, that is, $x \in B$ and $x \in A$, so $x \in B \cap A$. This shows $A \cap B \subseteq B \cap A$; the reverse containment is the same argument with $A$ and $B$ swapped. Hence $A \cap B = B \cap A$.
 -/

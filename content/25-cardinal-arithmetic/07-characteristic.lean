@@ -69,4 +69,7 @@ theorem cardinal_arithmetic_characteristic {α : Type} : #(Set α) = #(α → Bo
 # Conclusion
 
 This is why the cardinality of the power set is written `2 ^ #α`.
+
+# On paper
+Let $B = \{\mathrm{true}, \mathrm{false}\}$. Send a subset $S \subseteq \alpha$ to its characteristic function $\chi_S : \alpha \to B$, where $\chi_S(a) = \mathrm{true}$ if $a \in S$ and $\mathrm{false}$ otherwise. The map sending $f : \alpha \to B$ to $\{a \in \alpha : f(a) = \mathrm{true}\}$ is an inverse: the subset recovered from $\chi_S$ is $S$, and the characteristic function of $\{a : f(a) = \mathrm{true}\}$ is $f$. Hence $|\mathcal{P}(\alpha)| = |B^\alpha|$, which also equals $2^{|\alpha|}$ since $|B| = 2$.
 -/

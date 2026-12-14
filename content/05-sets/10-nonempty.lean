@@ -70,4 +70,7 @@ theorem sets_nonempty {α : Type} (A B : Set α) (hA : A.Nonempty) (h : A ⊆ B)
 
 Inhabited (`A.Nonempty`) and not empty (`A ≠ ∅`) are different statements in Lean,
 equivalent only by classical logic.
+
+# On paper
+Since $A$ is inhabited, there is some $x \in A$. Since $A \subseteq B$, this gives $x \in B$. So $x$ witnesses that $B$ is inhabited.
 -/

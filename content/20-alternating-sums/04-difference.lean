@@ -64,4 +64,7 @@ theorem alternating_sums_difference (A B : Finset ℕ) (hA : A.card = 10) (hAB :
 
 Unlike `Finset.card_sdiff_of_subset`, this needs no $B \subseteq A$: it subtracts only the
 overlap, not all of $B$.
+
+# On paper
+Each element of $A$ is either not in $B$ or in $B$, so $A$ is the disjoint union of $A \setminus B$ and $A \cap B$. By the sum principle $|A \setminus B| + |A \cap B| = |A|$, so $|A \setminus B| = 10 - 3 = 7$.
 -/

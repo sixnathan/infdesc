@@ -72,4 +72,7 @@ theorem relations_reflexive : IsReflexive (fun a b : ℤ => a ∣ b) := by
 # Conclusion
 
 After `intro a` the goal was `a ∣ a`, not `(fun a b => a ∣ b) a a`: Lean applied the function for you.
+
+# On paper
+Let $a \in \mathbb{Z}$. Then $a = a \cdot 1$ with $1 \in \mathbb{Z}$, so $a \mid a$. Hence divisibility is reflexive.
 -/

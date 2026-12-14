@@ -80,4 +80,7 @@ theorem relations_irreflexive : IsIrreflexive (fun a b : ℤ => a < b) := by
 # Conclusion
 
 A relation on a nonempty set can be neither: `x * y = 1` on `ℤ` relates `1` to itself but not `2`.
+
+# On paper
+Let $a \in \mathbb{Z}$. No number is less than itself, so $a < a$ is false. Hence $<$ is irreflexive.
 -/

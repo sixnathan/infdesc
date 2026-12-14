@@ -66,4 +66,8 @@ theorem quantifiers_not_forall (h : ∃ x, ¬ P x) : ¬ ∀ x, P x := by
 
 The converse, from `¬ ∀ x, P x` to `∃ x, ¬ P x`, is true too, but needs proof by
 contradiction. It is this world's boss.
+
+# On paper
+
+Assume there is some $x$ with $\neg P(x)$. To prove $\neg \forall x, P(x)$, suppose that $P(x)$ holds for all $x$. Fix an $x$ with $\neg P(x)$. The assumption, applied to this $x$, gives $P(x)$, a contradiction. Hence not every $x$ satisfies $P(x)$: the $x$ we fixed is a counterexample.
 -/

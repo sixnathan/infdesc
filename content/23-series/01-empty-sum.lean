@@ -60,3 +60,8 @@ theorem series_empty_sum (a : ℕ → ℝ) : partialSum a 0 = 0 := by
   hint (hidden := true) "Rewrite with the two new lemmas, in turn."
   hint (hidden := true) "Try `rw [Finset.range_zero, Finset.sum_empty]`."
   rw [Finset.range_zero, Finset.sum_empty]
+
+/-!
+# On paper
+The partial sum $s_0$ is a sum over the index set $\{k : k < 0\} = \emptyset$. A sum with no terms is $0$, so $s_0 = 0$.
+-/

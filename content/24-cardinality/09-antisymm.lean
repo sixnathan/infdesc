@@ -62,4 +62,7 @@ theorem cardinality_antisymm {α β : Type} (f : α → β) (g : β → α) (hf 
 # Conclusion
 
 Mathlib proves that `≤` on cardinals is antisymmetric with exactly this argument.
+
+# On paper
+By the Cantor–Schröder–Bernstein theorem, the injections $f : \alpha \to \beta$ and $g : \beta \to \alpha$ give a bijection $h : \alpha \to \beta$. Hence $|\alpha| = |\beta|$ by definition.
 -/

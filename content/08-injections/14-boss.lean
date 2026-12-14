@@ -80,4 +80,10 @@ theorem injections_boss {X Y : Type} (f : X → Y) :
 
 A bijection `f` has a unique inverse, written `f⁻¹`. Bijections are how mathematicians say two
 sets have the same size.
+
+# On paper
+
+($\Rightarrow$) Suppose $f$ is bijective. Since $f$ is surjective, for each $y \in Y$ we may choose $g(y) \in X$ with $f(g(y)) = y$; so $g$ is a right inverse of $f$. For the left inverse, let $x \in X$. Applying the right-inverse property at $f(x)$ gives $f(g(f(x))) = f(x)$, and since $f$ is injective, $g(f(x)) = x$.
+
+($\Leftarrow$) Suppose $g$ is both a left and a right inverse of $f$. A function with a left inverse is injective, and a function with a right inverse is surjective, so $f$ is bijective.
 -/

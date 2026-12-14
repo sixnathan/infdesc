@@ -61,3 +61,8 @@ theorem series_constant_factor (a : ℕ → ℝ) (c : ℝ) (n : ℕ) :
   hint "The sides differ in where `c` sits. Which way does `Finset.sum_mul` go?"
   hint (hidden := true) "Try `rw [Finset.sum_mul]`."
   rw [Finset.sum_mul]
+
+/-!
+# On paper
+By the distributive law, $(a_0 + a_1 + \cdots + a_{n-1})c = a_0 c + a_1 c + \cdots + a_{n-1} c$. Formally, by induction on $n$: both sides are $0$ when $n = 0$, and if the identity holds for $n$, then $s_{n+1}c = (a_n + s_n)c = a_n c + s_n c$, which is $a_n c$ plus the sum of the first $n$ terms $a_k c$.
+-/

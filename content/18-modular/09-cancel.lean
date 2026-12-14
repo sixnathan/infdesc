@@ -71,4 +71,11 @@ calc x = 1 * x := by ring
 
 Modulo a prime `p`, any factor not divisible by `p` cancels. Arithmetic modulo a prime behaves
 much like arithmetic with fractions.
+
+# On paper
+
+All congruences are modulo $n$. A congruence may be multiplied by any fixed integer, so
+$$x = 1 \cdot x \equiv (ua)x = u(ax) \equiv u(ay) = (ua)y \equiv 1 \cdot y = y,$$
+where the first and last steps use $ua \equiv 1$ and the middle step uses $ax \equiv ay$. Hence
+$x \equiv y$ (mod $n$).
 -/

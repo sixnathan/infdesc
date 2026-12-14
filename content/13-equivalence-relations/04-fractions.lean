@@ -70,4 +70,9 @@ theorem eqrel_fractions (a b c d e f : ℤ) (hd : d ≠ 0) (h1 : a * d = b * c)
 # Conclusion
 
 This is how `ℚ` can be built: pairs `(a, b)` with `b ≠ 0`, cut into classes by this relation.
+
+# On paper
+Since $d \ne 0$, it suffices to prove $d(af) = d(be)$ and cancel $d$. Using $ad = bc$ and then $cf = de$,
+$$d(af) = (ad)f = (bc)f = b(cf) = b(de) = d(be).$$
+Cancelling the nonzero factor $d$ gives $af = be$.
 -/

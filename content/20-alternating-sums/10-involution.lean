@@ -100,4 +100,7 @@ theorem alternating_sums_involution (n : ℕ) : ∑ i ∈ Finset.range (n + 1), 
 
 The only possible fixed point, $i = n/2$, has term $0$: exactly what the second condition
 allows.
+
+# On paper
+Let $X = \{0, \ldots, n\}$, $f(i) = n - 2i$ and $g(i) = n - i$. For $i \in X$ we have $g(i) \in X$ and $g(g(i)) = i$, so $g$ is an involution of $X$. Paired terms cancel: $f(i) + f(n - i) = (n - 2i) + (n - 2(n - i)) = 0$. If $g(i) = i$ then $n = 2i$, so $f(i) = 0$; hence no nonzero term is a fixed point. By the involution principle, $\sum_{i=0}^{n} (n - 2i) = 0$.
 -/

@@ -71,4 +71,8 @@ theorem propositional_and_elim (p q : Prop) (h : p ∧ q) : q ∧ p := by
 
 Proving a conjunction and using one are mirror images. `constructor` builds a pair, and
 `obtain` takes one apart.
+
+# On paper
+
+Suppose $p \wedge q$. Then in particular $p$ holds and $q$ holds. Having both conjuncts, in the order $q$ then $p$, we conclude $q \wedge p$.
 -/

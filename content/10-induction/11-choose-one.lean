@@ -77,4 +77,9 @@ theorem induction_choose_one (n : ℕ) : n.choose 1 = n := by
 # Conclusion
 
 Lean read `1` as `0 + 1` so that Pascal's rule applied, just as it read numerals as successors in the Peano world.
+
+# On paper
+By induction on $n$. For $n = 0$, $\binom{0}{1} = 0$ by definition. Suppose $\binom{k}{1} = k$. By Pascal's rule,
+$$\binom{k+1}{1} = \binom{k}{0} + \binom{k}{1} = 1 + k.$$
+By induction, $\binom{n}{1} = n$ for every $n$.
 -/

@@ -67,4 +67,9 @@ theorem induction_lt_two_pow (n : ℕ) : n < 2 ^ n := by
 # Conclusion
 
 `linarith` never needed $2^k \ge 1$ separately: `k < 2 ^ k` already implies it. Inequality steps often need a little slack like this.
+
+# On paper
+By induction on $n$. For $n = 0$, $0 < 1 = 2^0$. Suppose $k < 2^k$. Then $1 \le 2^k$ (as $0 \le k < 2^k$), so
+$$k + 1 < 2^k + 1 \le 2^k + 2^k = 2^{k+1}.$$
+By induction, $n < 2^n$ for every $n$.
 -/

@@ -119,4 +119,12 @@ theorem inductive_sets_append_assoc {α : Type} (xs ys zs : MyList α) :
 # Conclusion
 
 Now in your inventory as `MyList.append_assoc`.
+
+# On paper
+By structural induction on $u$ we show $(u ⧺ v) ⧺ w = u ⧺ (v ⧺ w)$ for all lists $v, w$.
+
+*Nil.* Both sides equal $v ⧺ w$, since $\mathrm{nil} ⧺ y = y$ for every $y$.
+
+*Cons.* Let $u = \mathrm{cons}(x, u')$ and assume the claim for $u'$. Then
+$$(\mathrm{cons}(x, u') ⧺ v) ⧺ w = \mathrm{cons}(x, u' ⧺ v) ⧺ w = \mathrm{cons}(x, (u' ⧺ v) ⧺ w) = \mathrm{cons}(x, u' ⧺ (v ⧺ w)) = \mathrm{cons}(x, u') ⧺ (v ⧺ w).$$
 -/

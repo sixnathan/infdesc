@@ -72,4 +72,8 @@ theorem equivalence_rw_lemma (h : ¬(p ∨ ¬q)) : q ∧ ¬p := by
 # Conclusion
 
 Order matters: `not_not` applies only once `not_or` has exposed the `¬¬q`.
+
+# On paper
+
+By De Morgan's law, $\neg(p \vee \neg q)$ is equivalent to $\neg p \wedge \neg\neg q$, and by double negation $\neg\neg q$ is equivalent to $q$. So the hypothesis says $\neg p \wedge q$. Thus $q$ holds and $\neg p$ holds, and therefore $q \wedge \neg p$.
 -/

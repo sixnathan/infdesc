@@ -88,4 +88,9 @@ theorem orders_complement_unique {α : Type} [BooleanAlgebra α] (a b : α) (h1 
 
 To show an element is the complement of `a`, check two equations. Your inventory now has this as
 `eq_compl_of_inf_sup`.
+
+# On paper
+Using $⊤ = a ⊔ a^c$, distributivity, and $b ⊓ a = a ⊓ b = ⊥ = a ⊓ a^c$, we compute
+$$b = b ⊓ ⊤ = b ⊓ (a ⊔ a^c) = (b ⊓ a) ⊔ (b ⊓ a^c) = (a^c ⊓ a) ⊔ (a^c ⊓ b) = a^c ⊓ (a ⊔ b) = a^c ⊓ ⊤ = a^c.$$
+The fourth step replaces $b ⊓ a$ by the equal element $a^c ⊓ a$ (both are $⊥$) and swaps $b ⊓ a^c$; the fifth is distributivity read backwards; the sixth uses $a ⊔ b = ⊤$.
 -/

@@ -66,3 +66,11 @@ theorem primes_prime_odd (p : ℕ) (hp : Nat.Prime p) (h2 : p ≠ 2) : p % 2 = 1
       exact absurd h'.symm h2
   · hint (hidden := true) "This is `h`. Try `exact h`."
     exact h
+
+/-!
+# On paper
+
+The remainder of $p$ on division by $2$ is $0$ or $1$; we rule out $0$. If it were $0$, then
+$2 \mid p$, and since $p$ is prime, $2 = 1$ or $2 = p$. The first is false and the second
+contradicts $p \ne 2$. So the remainder is $1$, that is, $p$ is odd.
+-/

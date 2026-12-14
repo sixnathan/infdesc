@@ -73,4 +73,7 @@ theorem eqrel_quotient_eq {X : Type*} (s : Setoid X) (a b : X) :
 # Conclusion
 
 In the quotient, equivalent elements have become equal. That is how `7 = 1` holds in `ZMod 3`.
+
+# On paper
+Let $\approx$ be an equivalence relation on $X$ and $[a]$ the class of $a$ in the quotient. If $[a] = [b]$, then $a \in [a] = [b]$ by reflexivity, so $a \approx b$. Conversely, if $a \approx b$, then every $x$ with $x \approx a$ satisfies $x \approx b$ by transitivity, and every $x$ with $x \approx b$ satisfies $x \approx a$ by symmetry and transitivity; so $[a] = [b]$. Hence $[a] = [b]$ if and only if $a \approx b$.
 -/

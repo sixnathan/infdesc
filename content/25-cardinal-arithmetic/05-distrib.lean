@@ -69,4 +69,7 @@ theorem cardinal_arithmetic_distrib {α β γ : Type} : #α * (#β + #γ) = #α 
 # Conclusion
 
 Cardinal arithmetic satisfies the familiar laws of a commutative semiring.
+
+# On paper
+Unfolding the definitions, the left side is $|\alpha \times (\beta ⊔ \gamma)|$ and the right side is $|(\alpha \times \beta) ⊔ (\alpha \times \gamma)|$. Define a map between these sets by sending $(a, x)$ to the left copy of $(a, x)$ if $x$ comes from $\beta$, and to the right copy of $(a, x)$ if $x$ comes from $\gamma$. Its inverse sends the left copy of $(a, b)$ to $(a, b)$ with $b$ tagged as coming from $\beta$, and similarly on the right. So the map is a bijection, and the cardinals are equal.
 -/

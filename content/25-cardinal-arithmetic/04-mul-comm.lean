@@ -58,3 +58,8 @@ theorem cardinal_arithmetic_mul_comm {α β : Type} : #α * #β = #β * #α := b
   hint (hidden := true) "Try `rw [Cardinal.mul_def, Cardinal.mul_def]`, then `exact Cardinal.mk_congr (Equiv.prodComm α β)`."
   rw [Cardinal.mul_def, Cardinal.mul_def]
   exact Cardinal.mk_congr (Equiv.prodComm α β)
+
+/-!
+# On paper
+Let $\alpha$ and $\beta$ be sets. By definition $|\alpha| \cdot |\beta| = |\alpha \times \beta|$ and $|\beta| \cdot |\alpha| = |\beta \times \alpha|$. The map $\alpha \times \beta \to \beta \times \alpha$ given by $(a, b) \mapsto (b, a)$ has as inverse the map $(b, a) \mapsto (a, b)$, so it is a bijection. Hence the two sets have the same cardinality, and $|\alpha| \cdot |\beta| = |\beta| \cdot |\alpha|$.
+-/

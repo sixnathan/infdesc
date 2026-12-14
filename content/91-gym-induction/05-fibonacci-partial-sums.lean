@@ -1,0 +1,73 @@
+import GameKit
+import Mathlib.Tactic.Use
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Contrapose
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Set.Function
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.ZMod.Basic
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Lattice
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Field.ZMod
+
+/-!
+---
+id: gym-induction.fibonacci-partial-sums
+title: Adding up Fibonacci numbers
+difficulty: 1
+tags: fibonacci sums
+---
+
+# Intro
+
+The Fibonacci numbers: $F_0 = 0$, $F_1 = 1$, $F_{n+2} = F_n + F_{n+1}$. In Lean they are `fib`, with `fib_zero`, `fib_one` and `fib_add_two`.
+-/
+
+/-- The Fibonacci numbers: `fib 0 = 0`, `fib 1 = 1`, `fib (n + 2) = fib n + fib (n + 1)`. -/
+def fib : ℕ → ℕ
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => fib n + fib (n + 1)
+
+lemma fib_zero : fib 0 = 0 := rfl
+
+lemma fib_one : fib 1 = 1 := rfl
+
+lemma fib_add_two (n : ℕ) : fib (n + 2) = fib n + fib (n + 1) := rfl
+
+/-- For every $n$, $\sum_{i=0}^{n-1} F_i + 1 = F_{n+1}$. -/
+theorem gym_induction_fibonacci_partial_sums (n : ℕ) : ∑ i ∈ Finset.range n, fib i + 1 = fib (n + 1) := by
+  hint (hidden := true) "Induct on $n$; in the step use $F_{k+2} = F_k + F_{k+1}$."
+  hint (hidden := true) "Try `induction n with | zero => rfl | succ k ih => ...`."
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    rw [Finset.sum_range_succ, fib_add_two]
+    omega
+
+/-!
+# On paper
+By induction on $n$. For $n = 0$: $0 + 1 = F_1$. Suppose $\sum_{i<k} F_i + 1 = F_{k+1}$. Then
+$$\sum_{i<k+1} F_i + 1 = \Big(\sum_{i<k} F_i + 1\Big) + F_k = F_{k+1} + F_k = F_{k+2}.$$
+-/

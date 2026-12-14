@@ -82,4 +82,7 @@ theorem cardinality_boss : #ℤ = #ℕ := by
 # Conclusion
 
 `ℤ` and `ℕ` have the same size although `ℕ ⊊ ℤ`, and neither injection you built is a bijection.
+
+# On paper
+We find injections in both directions and apply the Cantor–Schröder–Bernstein theorem. For $z \in \mathbb{Z}$ let $z^+ = \max(z, 0)$ and $z^- = \max(-z, 0)$, natural numbers with $z = z^+ - z^-$. Fix an injection $\pi : \mathbb{N} \times \mathbb{N} \to \mathbb{N}$ (a pairing function) and define $f(z) = \pi(z^+, z^-)$. If $f(a) = f(b)$, then $a^+ = b^+$ and $a^- = b^-$, so $a = a^+ - a^- = b^+ - b^- = b$; thus $f : \mathbb{Z} \to \mathbb{N}$ is injective. The inclusion $g : \mathbb{N} \to \mathbb{Z}$ is injective. By Schröder–Bernstein there is a bijection $\mathbb{Z} \to \mathbb{N}$, so $|\mathbb{Z}| = |\mathbb{N}|$.
 -/

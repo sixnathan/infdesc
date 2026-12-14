@@ -77,4 +77,7 @@ theorem cong_equivalence (n : ℤ) : Equivalence (fun a b : ℤ => n ∣ a - b) 
 # Conclusion
 
 This result is now in your inventory as `cong_equivalence`.
+
+# On paper
+Write $a \sim b$ for $n \mid a - b$. Reflexive: $a - a = 0 = n \cdot 0$, so $a \sim a$. Symmetric: suppose $a \sim b$, say $a - b = nk$. Then $b - a = n(-k)$, so $b \sim a$. Transitive: suppose $a \sim b$ and $b \sim c$, say $a - b = nk$ and $b - c = n\ell$. Adding, $a - c = (a - b) + (b - c) = n(k + \ell)$, so $a \sim c$. Hence $\sim$ is an equivalence relation on $\mathbb{Z}$.
 -/

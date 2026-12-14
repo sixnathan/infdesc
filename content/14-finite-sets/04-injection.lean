@@ -60,3 +60,8 @@ theorem finite_sets_injection (m n : ℕ) (f : Fin m → Fin n) (hf : Function.I
   hint (hidden := true) "Try `rw [Fintype.card_fin, Fintype.card_fin] at h`, then `exact h`."
   rw [Fintype.card_fin, Fintype.card_fin] at h
   exact h
+
+/-!
+# On paper
+An injection between finite sets cannot have a bigger domain than codomain: from the injection $f$ we get $|[m]| \le |[n]|$. Since $|[m]| = m$ and $|[n]| = n$, this says $m \le n$.
+-/

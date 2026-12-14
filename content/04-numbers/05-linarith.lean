@@ -57,4 +57,7 @@ theorem numbers_linarith (x y : ℚ) (h1 : x < y) (h2 : 2 * y ≤ 6) : x < 3 := 
 
 “Linear” means no products of variables: `linarith` treats `x * y` or `x ^ 2` as unknowns.
 Extra facts go in brackets: `linarith [h3, h4]`.
+
+# On paper
+Multiplying $2y \le 6$ by the positive number $\frac{1}{2}$ gives $y \le 3$. Combined with $x < y$, we get $x < y \le 3$, so $x < 3$.
 -/

@@ -86,4 +86,10 @@ theorem equivalence_de_morgan : ¬(p ∨ q) ↔ ¬p ∧ ¬q := by
 # Conclusion
 
 Lean's library has this law as `not_or`, ready for `rw`.
+
+# On paper
+
+($\Rightarrow$) Assume $\neg(p \vee q)$. To prove $\neg p$, suppose $p$. Then $p \vee q$ holds, a contradiction; so $\neg p$. In the same way, supposing $q$ gives $p \vee q$, a contradiction; so $\neg q$. Hence $\neg p \wedge \neg q$.
+
+($\Leftarrow$) Assume $\neg p$ and $\neg q$. To prove $\neg(p \vee q)$, suppose $p \vee q$. If $p$, this contradicts $\neg p$; if $q$, it contradicts $\neg q$. Either way we have a contradiction, so $\neg(p \vee q)$.
 -/

@@ -70,4 +70,7 @@ theorem counting_product (n m : ℕ) : (Finset.range n ×ˢ Finset.range m).card
 
 On paper: $n$ choices of first coordinate, then $m$ of the second. The Lean proof is that
 sentence, with each step replaced by its lemma.
+
+# On paper
+The grid $\{0, \ldots, n-1\} \times \{0, \ldots, m-1\}$ is the Cartesian product of two finite sets. By the product principle its size is the product of their sizes. The first set has $n$ elements and the second has $m$, so the grid has $n \cdot m$ points.
 -/

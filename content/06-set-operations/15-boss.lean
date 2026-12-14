@@ -81,4 +81,7 @@ theorem setops_boss {α I : Type} (A : I → Set α) (B : Set α) :
 # Conclusion
 
 The distributive law for a family: `∩` distributes over `⋃` as `∧` distributes over `∃`.
+
+# On paper
+We prove double containment. ($\subseteq$) Let $x \in B \cap \bigcup_i A_i$. Then $x \in B$, and $x \in A_i$ for some index $i$. For that $i$, $x \in B \cap A_i$, so $x \in \bigcup_i (B \cap A_i)$. ($\supseteq$) Let $x \in \bigcup_i (B \cap A_i)$. Then for some index $i$, $x \in B$ and $x \in A_i$. The latter gives $x \in \bigcup_i A_i$, so $x \in B \cap \bigcup_i A_i$. Hence the two sets are equal.
 -/

@@ -68,4 +68,8 @@ theorem modular_modeq_intro : (38 : ℤ) ≡ 3 [ZMOD 7] := by
 
 The book writes `38 ≡ 3 (mod 7)`. Lean's `[ZMOD n]` is for integers; `[MOD n]` is the version
 for natural numbers.
+
+# On paper
+
+We have $38 - 3 = 35 = 7 \cdot 5$, so $7 \mid 38 - 3$, which means $38 \equiv 3$ (mod $7$).
 -/

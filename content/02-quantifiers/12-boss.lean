@@ -75,4 +75,12 @@ theorem quantifiers_boss (h : ¬ ∀ x, P x) : ∃ x, ¬ P x := by
 
 You now have both rules for negating quantifiers. `¬ ∀ x, P x` is equivalent to
 `∃ x, ¬ P x`, and `¬ ∃ x, P x` to `∀ x, ¬ P x`.
+
+# On paper
+
+Assume $\neg \forall x, P(x)$. Suppose for contradiction that there is no $x$ with $\neg P(x)$. We show that $P(x)$ holds for all $x$, contradicting the hypothesis.
+
+Let $x$ be arbitrary, and suppose for contradiction that $\neg P(x)$. Then $x$ is an object with $\neg P(x)$, contrary to our assumption that none exists. Hence $P(x)$.
+
+Since $x$ was arbitrary, $\forall x, P(x)$, which contradicts $\neg \forall x, P(x)$. Therefore some $x$ satisfies $\neg P(x)$.
 -/

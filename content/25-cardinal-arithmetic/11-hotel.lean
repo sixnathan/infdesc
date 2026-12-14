@@ -56,3 +56,8 @@ theorem cardinal_arithmetic_hotel (n : ℕ) : #(Fin n ⊕ ℕ) = ℵ₀ := by
   hint "Rewrite as a sum, compute both parts, then use `Cardinal.nat_add_aleph0`."
   hint (hidden := true) "Try `rw [← Cardinal.add_def, Cardinal.mk_fin, Cardinal.mk_nat, Cardinal.nat_add_aleph0]`."
   rw [← Cardinal.add_def, Cardinal.mk_fin, Cardinal.mk_nat, Cardinal.nat_add_aleph0]
+
+/-!
+# On paper
+Let $n \in \mathbb{N}$. By definition $|[n] ⊔ \mathbb{N}| = n + \aleph_0$, so we need a bijection $[n] ⊔ \mathbb{N} \to \mathbb{N}$. Send $i \in [n]$ to $i - 1$ and $k \in \mathbb{N}$ to $n + k$. The first part maps bijectively onto $\{0, 1, \ldots, n - 1\}$ and the second onto $\{n, n + 1, \ldots\}$, and these two sets partition $\mathbb{N}$. So the map is a bijection, and $|[n] ⊔ \mathbb{N}| = \aleph_0$.
+-/

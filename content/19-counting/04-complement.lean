@@ -63,4 +63,7 @@ theorem counting_complement (A B : Finset ℕ) (hAB : A ⊆ B) (hB : B.card = 10
 # Conclusion
 
 Subtraction in `ℕ` is truncated (`3 - 5 = 0`), so without `A ⊆ B` the formula would be false.
+
+# On paper
+Since $A \subseteq B$, every element of $B$ lies in exactly one of $A$ and $B \setminus A$, so $B$ is their disjoint union. By the sum principle $|B| = |A| + |B \setminus A|$, hence $|B \setminus A| = |B| - |A| = 10 - 3 = 7$.
 -/

@@ -63,4 +63,8 @@ theorem injections_surjective : Function.Surjective (fun x : ℤ ↦ x - 7) := b
 # Conclusion
 
 The scrap-paper work doesn't appear in the proof: only the answer and the check.
+
+# On paper
+
+Let $y \in \mathbb{Z}$. Put $x = y + 7$, which is an integer. Then $x - 7 = (y + 7) - 7 = y$. So every integer is an output, and the function $x \mapsto x - 7$ is surjective.
 -/

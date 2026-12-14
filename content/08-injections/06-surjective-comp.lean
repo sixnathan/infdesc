@@ -68,3 +68,11 @@ theorem injections_surjective_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
   hint (hidden := true) "Try `dsimp`, then `rw [hx, hy]`."
   dsimp
   rw [hx, hy]
+
+/-!
+# On paper
+
+Let $z \in Z$. Since $g$ is surjective, there is $y \in Y$ with $g(y) = z$. Since $f$ is surjective, there is $x \in X$ with $f(x) = y$. Then
+$$(g \circ f)(x) = g(f(x)) = g(y) = z.$$
+Hence $g \circ f$ is surjective.
+-/

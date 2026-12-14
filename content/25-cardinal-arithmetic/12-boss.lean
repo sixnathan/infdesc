@@ -73,4 +73,9 @@ theorem cardinal_arithmetic_boss : #(Set ℕ × Set ℕ) = #(Set ℕ) := by
 
 Infinite cardinals absorb: `2^ℵ₀ · 2^ℵ₀ = 2^ℵ₀`. In the same way `ℝ × ℝ` has the cardinality of
 `ℝ`: the plane has no more points than the line.
+
+# On paper
+Since $|\mathcal{P}(\mathbb{N})| = 2^{\aleph_0}$, the laws of cardinal arithmetic give
+$$|\mathcal{P}(\mathbb{N}) \times \mathcal{P}(\mathbb{N})| = 2^{\aleph_0} \cdot 2^{\aleph_0} = 2^{\aleph_0 + \aleph_0} = 2^{\aleph_0} = |\mathcal{P}(\mathbb{N})|,$$
+using the law of exponents and then $\aleph_0 + \aleph_0 = \aleph_0$. The bijection behind this computation sends $(S, T)$ to $\{2s : s \in S\} \cup \{2t + 1 : t \in T\}$; its inverse sends $U$ to $(\{k : 2k \in U\}, \{k : 2k + 1 \in U\})$.
 -/

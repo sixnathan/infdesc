@@ -74,4 +74,7 @@ theorem eqrel_classes_overlap {X : Type*} (R : X → X → Prop) (hR : Equivalen
 
 Every element lies in its own class, and different classes don't overlap. So the classes form a
 *partition*: nonempty pieces that cover the set without overlapping.
+
+# On paper
+Suppose $x \in [a] \cap [b]$, so $x \sim a$ and $x \sim b$. Since related elements have equal classes, it is enough to show $a \sim b$. By symmetry $a \sim x$, and together with $x \sim b$, transitivity gives $a \sim b$. Therefore $[a] = [b]$.
 -/

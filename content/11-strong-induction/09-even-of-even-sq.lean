@@ -76,4 +76,7 @@ theorem even_of_even_sq (a : ℕ) (h : Even (a ^ 2)) : Even a := by
 # Conclusion
 
 `obtain ⟨k, rfl⟩` replaced `a` by `2 * k + 1` everywhere: the pattern `rfl` substitutes the equation away instead of naming it.
+
+# On paper
+Every natural number is even or odd. If $a$ is even we are done, so suppose $a$ is odd, say $a = 2k + 1$. Then $a^2 = 4(k^2 + k) + 1$. But $a^2$ is even, say $a^2 = 2m$, so $2m = 4(k^2 + k) + 1$: an even number equal to an odd one, which is impossible. Hence $a$ is even.
 -/

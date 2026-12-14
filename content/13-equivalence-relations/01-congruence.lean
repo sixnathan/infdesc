@@ -61,3 +61,8 @@ theorem eqrel_congruence : (7 : ℤ) ≡ 1 [ZMOD 3] := by
   hint "Check the arithmetic."
   hint (hidden := true) "`norm_num`, from the Numbers world, does arithmetic. Try `norm_num`."
   norm_num
+
+/-!
+# On paper
+By definition, $7 \equiv 1$ (mod $3$) means $3 \mid 1 - 7$, that is, $1 - 7 = 3k$ for some integer $k$. Take $k = -2$: indeed $3 \cdot (-2) = -6 = 1 - 7$.
+-/

@@ -77,4 +77,7 @@ theorem probability_sure_event {Ω : Type} [Fintype Ω] [Nonempty Ω] : prob (Fi
 # Conclusion
 
 From now on each result joins your inventory as a lemma. This one is `prob_univ`.
+
+# On paper
+Every outcome lies in $\Omega$, so $\mathbb{P}[\Omega] = |\Omega| / |\Omega|$. Since $\Omega$ is nonempty, $|\Omega| \ne 0$, and so this fraction equals $1$.
 -/

@@ -71,3 +71,8 @@ theorem setops_diff_inter {α : Type} (A B : Set α) : (A \ B) ∩ B = ∅ := by
   hint "Two of your hypotheses contradict each other. Which?"
   hint (hidden := true) "Try `exact hnb hb`."
   exact hnb hb
+
+/-!
+# On paper
+Suppose for contradiction that $(A \setminus B) \cap B$ has an element $x$. Then $x \in A \setminus B$ and $x \in B$. By definition of the relative complement, $x \in A$ and $x \notin B$. So $x \in B$ and $x \notin B$, a contradiction. Hence $(A \setminus B) \cap B = \varnothing$.
+-/

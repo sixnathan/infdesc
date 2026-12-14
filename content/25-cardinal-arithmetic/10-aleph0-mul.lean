@@ -61,4 +61,7 @@ theorem cardinal_arithmetic_aleph0_mul : #(ℕ × ℕ) = #ℕ := by
 # Conclusion
 
 `rw [Cardinal.mk_nat]` rewrote every `#ℕ`, the one on the right included.
+
+# On paper
+By definition $|\mathbb{N} \times \mathbb{N}| = \aleph_0 \cdot \aleph_0$ and $|\mathbb{N}| = \aleph_0$, so we must show $\aleph_0 \cdot \aleph_0 = \aleph_0$. The map $\mathbb{N} \times \mathbb{N} \to \mathbb{N}$ given by $(m, n) \mapsto 2^m(2n + 1) - 1$ is a bijection: every positive integer can be written as $2^m$ times an odd number $2n + 1$, and by the fundamental theorem of arithmetic $m$ and $n$ are unique. Hence $|\mathbb{N} \times \mathbb{N}| = |\mathbb{N}|$.
 -/

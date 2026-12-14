@@ -68,4 +68,10 @@ theorem injections_left_inverse {X Y : Type} (f : X → Y) (g : Y → X)
 # Conclusion
 
 `hg a : g (f a) = a`, and `.symm` flips an equation.
+
+# On paper
+
+Let $a, b \in X$ and suppose $f(a) = f(b)$. Since $g(f(x)) = x$ for every $x \in X$,
+$$a = g(f(a)) = g(f(b)) = b.$$
+Hence $f$ is injective.
 -/

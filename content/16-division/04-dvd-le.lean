@@ -67,4 +67,9 @@ theorem division_dvd_le (a b : ℕ) (h : a ∣ b) (hb : 0 < b) : a ≤ b := by
 
 This is `Nat.le_of_dvd`. Its cousin `dvd_antisymm` says two natural numbers that divide
 each other are equal. On ℤ they agree only up to sign.
+
+# On paper
+
+Since $a \mid b$, write $b = ak$ with $k \in \mathbb{N}$. If $k = 0$ then $b = 0$, contradicting
+$b > 0$. So $k \ge 1$, and since $a \ge 0$ we get $a = a \cdot 1 \le a \cdot k = b$.
 -/

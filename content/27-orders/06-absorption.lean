@@ -66,4 +66,7 @@ theorem orders_absorption {α : Type} [Lattice α] (a b : α) : a ⊔ (a ⊓ b) 
 # Conclusion
 
 Mathlib calls the absorption laws `sup_inf_self` and `inf_sup_self`. They join your inventory now.
+
+# On paper
+By antisymmetry we prove both inequalities. Since $a \le a$ and $a ⊓ b \le a$, the element $a$ is an upper bound of $a$ and $a ⊓ b$; as $a ⊔ (a ⊓ b)$ is their least upper bound, $a ⊔ (a ⊓ b) \le a$. Conversely, $a \le a ⊔ (a ⊓ b)$ because a supremum is an upper bound of each of its arguments. Hence $a ⊔ (a ⊓ b) = a$.
 -/

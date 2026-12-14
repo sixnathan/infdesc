@@ -161,12 +161,15 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		}
 		const w = level.worldObj;
 		document.title = `${level.title} · ${w.title} · ${t('app.title')}`;
-		setLast(level.id);
-		setCrumbs([
-			{ label: t('map.title'), href: href.map() },
-			{ label: w.title, href: href.world(w.id) },
-			{ label: `${level.index}. ${level.title}` }
-		]);
+		if (w.kind === 'gym') setCrumbs([{ label: t('gym.title'), href: href.gym() }, { label: w.title, href: href.gym(w.id) }, { label: `${level.index}. ${level.title}` }]);
+		else {
+			setLast(level.id);
+			setCrumbs([
+				{ label: t('map.title'), href: href.map() },
+				{ label: w.title, href: href.world(w.id) },
+				{ label: `${level.index}. ${level.title}` }
+			]);
+		}
 		renderPageTools();
 		renderGuide();
 		renderStatement();
@@ -253,7 +256,8 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 
 	const currentProof = () => (mode === 'editor' ? (editor?.text ?? '') : joinSteps(steps.map((s) => s.text)));
 	// A `\…` abbreviation still being typed is not Lean: blank it (same length, so columns match).
-	const forLean = (proofText) => proofText.replace(/\\[^\s]*/g, (m) => ' '.repeat(m.length));
+	// A `\` followed by a space is set difference (`A \ B`) and stays.
+	const forLean = (proofText) => proofText.replace(/\\(?:\S+|$)/gm, (m) => ' '.repeat(m.length));
 	const buildDoc = (proofText) => levelDocument(level, forLean(proofText), { rules: settings.rules });
 
 	/** Sends the current proof to Lean (whole document) and applies the result. */
@@ -870,8 +874,13 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		const w = level.worldObj;
 		clear(
 			guideBody,
-			h('p.eyebrow', `${w.title} · ${t('level.of', { n: level.index, total: w.levels.length })}`),
-			h('h1.level-title', level.title, level.boss ? h('span.tag.tag-boss', t('world.boss')) : null),
+			h(
+				'p.eyebrow',
+				`${w.title} · ${t('level.of', { n: level.index, total: w.levels.length })}`,
+				level.difficulty ? h('span.difficulty', { title: t('gym.difficulty') }, '★'.repeat(level.difficulty) + '☆'.repeat(Math.max(0, 3 - level.difficulty))) : null,
+				w.lesson ? h('a.lesson-link', { href: href.lesson(w.id) }, icon('book', 13), t('lesson.short')) : null
+			),
+			h('h1.level-title', level.title, level.boss && w.kind !== 'gym' ? h('span.tag.tag-boss', t('world.boss')) : null),
 			level.intro ? h('div.intro', renderMarkdown(level.intro)) : null,
 			hintsBox,
 			conclusionBox,
@@ -898,8 +907,10 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	}
 
 	function renderGuideConclusion(show) {
-		conclusionBox.hidden = !show || !level.conclusion;
-		if (show && level.conclusion) clear(conclusionBox, h('h2.section-title', icon('sparkle', 16), t('level.conclusion')), renderMarkdown(level.conclusion));
+		// After solving: the conclusion, and the same proof written as a mathematician would.
+		const paper = level.paper ? h('details.on-paper', { open: true }, h('summary', icon('edit', 14), t('level.onPaper')), renderMarkdown(level.paper)) : null;
+		conclusionBox.hidden = !show || (!level.conclusion && !paper);
+		if (show) clear(conclusionBox, level.conclusion ? [h('h2.section-title', icon('sparkle', 16), t('level.conclusion')), renderMarkdown(level.conclusion)] : null, paper);
 	}
 
 	function renderStatement() {

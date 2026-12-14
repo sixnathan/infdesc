@@ -315,7 +315,8 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 				panel,
 				h('h1.panel-title', game.title),
 				h('p.muted', t('world.select')),
-				h('p.muted.small', t('map.help'))
+				h('p.muted.small', t('map.help')),
+				game.gym.length ? h('div.panel-actions', h('a.btn', { href: href.gym() }, icon('gym', 16), t('map.gym'))) : null
 			);
 			return;
 		}
@@ -347,7 +348,7 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 			rec.length ? h('p.also-useful', worldLinks('world.recommends', rec)) : null,
 			use.length ? h('p.also-useful', worldLinks('world.alsoUseful', use)) : null,
 			missing.length ? h('p.notice', icon('info', 16), h('span', t('world.requires', { worlds: names(missing) }))) : null,
-			action ? h('div.panel-actions', action) : null,
+			action || w.lesson ? h('div.panel-actions', action, w.lesson ? h('a.btn', { href: href.lesson(w.id) }, icon('book', 16), t('lesson.read')) : null) : null,
 			w.intro ? renderMarkdown(w.intro) : null,
 			h('h2.list-title', t('world.levels')),
 			levelList(w)

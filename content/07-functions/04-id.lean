@@ -61,3 +61,9 @@ theorem functions_id {X Y : Type} (f : X → Y) : f ∘ id = f ∧ id ∘ f = f 
     hint (hidden := true) "Try `funext x`, then `rfl`."
     funext x
     rfl
+
+/-!
+# On paper
+
+We prove each equation by function extensionality. Let $x \in X$. Then $(f \circ \mathrm{id}_X)(x) = f(\mathrm{id}_X(x)) = f(x)$, so $f \circ \mathrm{id}_X = f$. Similarly $(\mathrm{id}_Y \circ f)(x) = \mathrm{id}_Y(f(x)) = f(x)$ for every $x \in X$, so $\mathrm{id}_Y \circ f = f$.
+-/

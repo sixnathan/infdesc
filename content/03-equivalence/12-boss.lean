@@ -77,4 +77,14 @@ theorem equivalence_boss (a : α) : ∃ x, P x → ∀ y, P y := by
 
 The paradox dissolves once the witness is a non-drinker: “if they drink, everyone drinks” is
 then true for free. This completes Chapter 1.
+
+# On paper
+
+Let $a$ be the given person. By the law of excluded middle, either everyone drinks or not.
+
+If $P(y)$ holds for every $y$, take $x = a$. The implication $P(a) \Rightarrow \forall y, P(y)$ holds because its conclusion is true.
+
+Otherwise, negating, there is some $b$ with $\neg P(b)$. Take $x = b$. If $P(b)$, this contradicts $\neg P(b)$, so anything follows, in particular $\forall y, P(y)$. So the implication holds for $b$.
+
+In both cases a suitable $x$ exists. The non-emptiness of the pub was needed in the first case.
 -/

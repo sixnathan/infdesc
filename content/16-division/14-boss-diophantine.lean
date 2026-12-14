@@ -81,4 +81,14 @@ theorem division_boss_diophantine (a b : ℕ) (c : ℤ) :
 # Conclusion
 
 For instance `6 * x + 9 * y = c` is solvable exactly when `3 ∣ c`.
+
+# On paper
+
+Let $d = \gcd(a, b)$.
+
+Suppose first that $ax + by = c$ for some integers $x, y$. Since $d \mid a$ and $d \mid b$, $d$
+divides the combination $ax + by = c$.
+
+Conversely, suppose $d \mid c$, say $c = dk$. By Bézout's lemma there are integers $s, t$ with
+$d = as + bt$. Multiplying by $k$ gives $c = a(sk) + b(tk)$, so $x = sk$, $y = tk$ is a solution.
 -/

@@ -65,4 +65,8 @@ theorem quantifiers_not_exists (h : ¬ ∃ x, P x) : ∀ x, ¬ P x := by
 # Conclusion
 
 `use x` closed the goal by itself. The remaining goal `P x` was exactly `hx`.
+
+# On paper
+
+Assume there is no $x$ with $P(x)$. Let $x$ be arbitrary; to prove $\neg P(x)$, suppose $P(x)$. Then $x$ is an object satisfying $P$, so there exists $x$ with $P(x)$, contradicting the hypothesis. Hence $\neg P(x)$, and since $x$ was arbitrary, $\forall x, \neg P(x)$.
 -/

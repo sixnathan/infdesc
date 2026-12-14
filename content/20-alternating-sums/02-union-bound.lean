@@ -61,4 +61,7 @@ theorem alternating_sums_union_bound (A B : Finset ℕ) : (A ∪ B).card ≤ A.c
 
 `omega` knows that a natural number such as `(A ∩ B).card` is never negative. That is the whole
 proof.
+
+# On paper
+By inclusion–exclusion, $|A \cup B| + |A \cap B| = |A| + |B|$. Since $|A \cap B| \ge 0$, it follows that $|A \cup B| \le |A \cup B| + |A \cap B| = |A| + |B|$.
 -/

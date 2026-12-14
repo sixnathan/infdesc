@@ -68,4 +68,9 @@ theorem inequalities_cauchy_schwarz (a b c d : ℝ) :
 
 The identity used is the two-dimensional case of *Lagrange's identity*. Equality holds exactly
 when $ad = bc$, that is, when the vectors are parallel.
+
+# On paper
+Expanding both sides,
+$$(a^2 + b^2)(c^2 + d^2) - (ac + bd)^2 = a^2d^2 - 2abcd + b^2c^2 = (ad - bc)^2,$$
+since the terms $a^2c^2$ and $b^2d^2$ cancel. A square is non-negative, so the difference is non-negative, which is the inequality.
 -/

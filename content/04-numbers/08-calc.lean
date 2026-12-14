@@ -59,3 +59,9 @@ theorem numbers_calc (a b : ℤ) (h : a - b = 3) : a ^ 2 - b ^ 2 = 3 * (a + b) :
   hint (hidden := true) "Try `calc a ^ 2 - b ^ 2 = (a - b) * (a + b) := by ring`, then on a new line `_ = 3 * (a + b) := by rw [h]`."
   calc a ^ 2 - b ^ 2 = (a - b) * (a + b) := by ring
     _ = 3 * (a + b) := by rw [h]
+
+/-!
+# On paper
+Suppose $a - b = 3$. Factorising a difference of squares and then substituting,
+$$a^2 - b^2 = (a - b)(a + b) = 3(a + b).$$
+-/

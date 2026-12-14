@@ -64,4 +64,8 @@ theorem functions_funext : (fun x : ℤ ↦ (x + 1) ^ 2) = (fun x ↦ x ^ 2 + 2 
 # Conclusion
 
 A function is its values, not the formula that describes it.
+
+# On paper
+
+Both functions have domain and codomain $\mathbb{Z}$, so by function extensionality it suffices to show that they agree at every input. Let $x \in \mathbb{Z}$. Expanding the square, $(x+1)^2 = x^2 + 2x + 1$. Hence the two functions are equal.
 -/

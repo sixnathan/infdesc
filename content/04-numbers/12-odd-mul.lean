@@ -62,4 +62,9 @@ theorem numbers_odd_mul (m n : ℤ) (hm : Odd m) (hn : Odd n) : Odd (m * n) := b
 # Conclusion
 
 Finding the witness was the only creative step. `rw` and `ring` checked the rest.
+
+# On paper
+Suppose $m$ and $n$ are odd, say $m = 2k + 1$ and $n = 2l + 1$ for integers $k, l$. Then
+$$mn = (2k + 1)(2l + 1) = 4kl + 2k + 2l + 1 = 2(2kl + k + l) + 1.$$
+Since $2kl + k + l$ is an integer, $mn$ is odd.
 -/

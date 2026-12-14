@@ -67,4 +67,9 @@ theorem orders_distributive {α : Type} [DistribLattice α] (a b c d : α) :
 
 `rw` rewrote the first match, the outer `a ⊓ ((b ⊔ c) ⊔ d)`. The second rewrite then split
 `a ⊓ (b ⊔ c)`.
+
+# On paper
+We expand the right-hand side using the distributive law $a ⊓ (y ⊔ z) = (a ⊓ y) ⊔ (a ⊓ z)$, first with $y = b ⊔ c$ and $z = d$, then with $y = b$ and $z = c$:
+$$a ⊓ ((b ⊔ c) ⊔ d) = (a ⊓ (b ⊔ c)) ⊔ (a ⊓ d) = (a ⊓ b) ⊔ (a ⊓ c) ⊔ (a ⊓ d).$$
+This is the left-hand side.
 -/

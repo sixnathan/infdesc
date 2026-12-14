@@ -38,6 +38,9 @@ export function normalize(raw) {
 		imports: list(w.imports),
 		intro: w.intro ?? '',
 		conclusion: w.conclusion ?? '',
+		kind: w.kind === 'gym' ? 'gym' : 'story',
+		courses: list(w.courses),
+		lesson: w.lesson ?? '',
 		levelIds: list(w.levels).map((l) => (typeof l === 'string' ? l : l.id)),
 		mapIndex: i,
 		levels: []
@@ -56,6 +59,9 @@ export function normalize(raw) {
 			title: l.title ?? l.id,
 			intro: l.intro ?? '',
 			conclusion: l.conclusion ?? '',
+			paper: l.paper ?? '',
+			difficulty: Number.isFinite(l.difficulty) ? l.difficulty : null,
+			tags: list(l.tags),
 			name: l.name ?? thm.name ?? (typeof l.theorem === 'string' ? l.theorem : null) ?? l.id.replace(/\W/g, '_'),
 			signature: l.signature ?? thm.signature ?? (thm.statement !== undefined ? `${thm.binders ? thm.binders + ' ' : ''}: ${thm.statement}` : (l.statement ?? '')),
 			description: l.description ?? thm.description ?? l.docstring ?? '',
@@ -105,10 +111,14 @@ export function normalize(raw) {
 		sorted.push(w);
 	};
 	worlds.forEach((w) => visit(w));
-	const order = sorted.flatMap((w) => w.levels);
+	// Gym sets are practice, not part of the story: not on the map, not in the game's order.
+	const gym = sorted.filter((w) => w.kind === 'gym');
+	const story = sorted.filter((w) => w.kind !== 'gym');
+	const order = story.flatMap((w) => w.levels);
 	order.forEach((l, i) => (l.order = i));
+	gym.flatMap((w) => w.levels).forEach((l, i) => (l.order = order.length + i));
 
-	const edges = normalizeEdges(raw, worlds, worldById);
+	const edges = normalizeEdges(raw, worlds, worldById).filter((e) => worldById.get(e.to)?.kind !== 'gym' && worldById.get(e.from)?.kind !== 'gym');
 
 	// Ancestor worlds of each world, through edges of every kind: their items count as known.
 	for (const w of worlds) {
@@ -159,7 +169,9 @@ export function normalize(raw) {
 
 	for (const kind of Object.keys(inventory)) for (const item of inventory[kind].values()) item.levelObj = levels.get(item.level) ?? null;
 
-	return { title: raw.title ?? 'An Infinite Descent', hash: raw.hash ?? raw.version ?? null, worlds, worldById, levels, order, inventory, edges, raw };
+	// Gym sets may use everything the story teaches.
+	for (const w of gym) w.ancestors = new Set(story.map((x) => x.id));
+	return { title: raw.title ?? 'An Infinite Descent', hash: raw.hash ?? raw.version ?? null, worlds: worlds.filter((w) => w.kind !== 'gym'), gym, worldById, levels, order, inventory, edges, raw };
 }
 
 // World edges: { from (prerequisite), to, kind, items: [names it supplies], reason, display }.

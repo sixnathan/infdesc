@@ -74,4 +74,10 @@ theorem functions_preimage_inter {X Y : Type} (f : X → Y) (B C : Set Y) :
 # Conclusion
 
 Preimages preserve `∩`, `∪` and complements. Images preserve only `∪`.
+
+# On paper
+
+Let $x \in X$. Unfolding the definitions of preimage and intersection,
+$$x \in f^{-1}[B \cap C] \iff f(x) \in B \cap C \iff f(x) \in B \wedge f(x) \in C,$$
+and the last statement says exactly that $x \in f^{-1}[B]$ and $x \in f^{-1}[C]$, that is, $x \in f^{-1}[B] \cap f^{-1}[C]$. The two sets have the same elements, so they are equal.
 -/

@@ -66,4 +66,11 @@ theorem division_coprime_cancel (a b c u v : ℤ) (h : u * a + v * b = 1) (hbc :
 
 Over ℕ this is `Nat.Coprime.dvd_of_dvd_mul_left`, the key step of Euclid's lemma about
 primes.
+
+# On paper
+
+Since $a \mid bc$, write $bc = ak$ with $k$ an integer. Multiplying the equation $ua + vb = 1$ by
+$c$,
+$$c = c(ua + vb) = a(cu) + v(bc) = a(cu) + v(ak) = a(cu + vk).$$
+Since $cu + vk$ is an integer, $a \mid c$.
 -/

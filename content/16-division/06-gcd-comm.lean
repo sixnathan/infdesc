@@ -74,4 +74,10 @@ theorem division_gcd_comm (a b : ℕ) : Nat.gcd a b = Nat.gcd b a := by
 
 "Each divides the other" proves most gcd identities. The library calls this one
 `Nat.gcd_comm`.
+
+# On paper
+
+Let $d = \gcd(a, b)$ and $e = \gcd(b, a)$. Since $d$ divides both $b$ and $a$, it is a common
+divisor of $b$ and $a$, so $d \mid e$ by the defining property of $e$. By the same argument with
+the roles exchanged, $e \mid d$. Two natural numbers that divide each other are equal, so $d = e$.
 -/

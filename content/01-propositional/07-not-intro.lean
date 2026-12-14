@@ -68,4 +68,8 @@ theorem propositional_not_intro (p q : Prop) (hpq : p → q) (hnq : ¬q) : ¬p :
 # Conclusion
 
 `apply hnq` works too. It turns the goal `False` into `q`, and `exact hpq hp` finishes.
+
+# On paper
+
+Assume $p \Rightarrow q$ and $\neg q$. To prove $\neg p$, suppose $p$. Then $q$ holds by modus ponens, which contradicts $\neg q$. So the assumption $p$ leads to a contradiction, and hence $\neg p$.
 -/

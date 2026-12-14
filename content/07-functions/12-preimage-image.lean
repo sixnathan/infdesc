@@ -63,5 +63,9 @@ theorem functions_preimage_image {X Y : Type} (f : X → Y) (A : Set X) : A ⊆ 
 /-!
 # Conclusion
 
-Equality holds here exactly when `f` is *injective*.
+Equality holds for every $A$ exactly when `f` is *injective*.
+
+# On paper
+
+Let $x \in A$. To show $x \in f^{-1}[f[A]]$ we must show $f(x) \in f[A]$. This holds because $x$ itself is an element of $A$ that $f$ sends to $f(x)$. Hence $A \subseteq f^{-1}[f[A]]$.
 -/

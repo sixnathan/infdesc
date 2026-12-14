@@ -85,4 +85,11 @@ have h2 : (x - 1) * (x + 1) = 0 := by
 
 Now in your inventory as `self_inverse_mod_prime`. Primality matters: modulo `8`, all of
 `1, 3, 5, 7` square to `1`.
+
+# On paper
+
+Since $x^2 = 1$, we have $(x - 1)(x + 1) = x^2 - 1 = 0$ in $\mathbb{Z}/p\mathbb{Z}$. Because $p$
+is prime, a product of two classes is zero only if one of them is: this is Euclid's lemma, as
+$p \mid rs$ implies $p \mid r$ or $p \mid s$. So $x - 1 = 0$, giving $x = 1$, or $x + 1 = 0$,
+giving $x = -1$.
 -/

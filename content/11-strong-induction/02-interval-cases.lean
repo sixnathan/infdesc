@@ -62,4 +62,7 @@ theorem strong_interval_cases (n : ℕ) (h : n < 4) (h2 : n * n = 9) : n = 3 := 
 # Conclusion
 
 `interval_cases` reads the bounds from hypotheses like `h : n < 4`. In `ℕ`, `0 ≤ n` comes for free. If a bound is missing, add it with `have`.
+
+# On paper
+Since $n$ is a natural number with $n < 4$, it is one of $0, 1, 2, 3$, whose squares are $0, 1, 4, 9$. Only $n = 3$ has $n^2 = 9$, so $n = 3$.
 -/

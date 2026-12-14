@@ -73,4 +73,14 @@ theorem quantifiers_exists_unique (h : ∀ x y, P x → P y → x = y) (a : α) 
 
 Most uniqueness proofs look like this. Take a second object with the same property and show it
 equals the first.
+
+# On paper
+
+Assume that any two objects satisfying $P$ are equal, and that $P(a)$.
+
+Existence: $a$ satisfies $P$.
+
+Uniqueness: let $y$ be arbitrary with $P(y)$. Since $P(y)$ and $P(a)$, the hypothesis gives $y = a$.
+
+Hence $a$ is the unique $x$ with $P(x)$.
 -/

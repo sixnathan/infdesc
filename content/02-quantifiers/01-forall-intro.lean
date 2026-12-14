@@ -77,4 +77,8 @@ theorem quantifiers_forall_intro (h : ∀ x, P x ∧ Q x) : ∀ x, Q x := by
 
 `x` is a *bound* variable: `∀ x, Q x` and `∀ y, Q y` say the same thing. So the name after
 `intro` is yours.
+
+# On paper
+
+Assume that $P(x) \wedge Q(x)$ holds for every $x$. Let $x$ be arbitrary. Applying the hypothesis to this $x$ gives $P(x) \wedge Q(x)$, and in particular $Q(x)$. Since $x$ was arbitrary, $Q(x)$ holds for all $x$.
 -/

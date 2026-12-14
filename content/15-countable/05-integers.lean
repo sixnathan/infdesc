@@ -75,4 +75,7 @@ theorem countable_integers : Countable ℤ := by
 
 The book lists `ℤ` as `0, 1, -1, 2, -2, …`. A surjection gets the same result with less
 bookkeeping.
+
+# On paper
+Since $\mathbb{N} \times \mathbb{N}$ is countable, it suffices to find a surjection $\mathbb{N} \times \mathbb{N} \to \mathbb{Z}$, because the image of a countable set is countable. Let $g(a, b) = a - b$. Given $z \in \mathbb{Z}$: if $z \ge 0$ then $g(z, 0) = z$, and if $z < 0$ then $g(0, -z) = z$. So $g$ is surjective, and $\mathbb{Z}$ is countable.
 -/

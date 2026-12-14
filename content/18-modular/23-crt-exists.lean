@@ -76,4 +76,12 @@ theorem modular_crt_exists (m n a b u v : ℤ) (h : u * m + v * n = 1) :
 
 With `m = 3`, `n = 5`, `u = 2`, `v = -1`: the solution of `x ≡ 2 (mod 3)`, `x ≡ 3 (mod 5)` is
 `2 * (-1) * 5 + 3 * 2 * 3 = 8`.
+
+# On paper
+
+Let $x = avn + bum$. From $um + vn = 1$ we get $vn = 1 - um$, so
+$$x = a(1 - um) + bum = a + m(bu - au),$$
+and therefore $x \equiv a$ (mod $m$). Symmetrically $um = 1 - vn$ gives
+$$x = avn + b(1 - vn) = b + n(av - bv),$$
+so $x \equiv b$ (mod $n$).
 -/

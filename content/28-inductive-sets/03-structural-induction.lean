@@ -90,4 +90,12 @@ theorem inductive_sets_structural_induction (t : BTree) : t.leaves = t.nodes + 1
 # Conclusion
 
 On paper: a leaf has $1 = 0 + 1$, and a node has $(\mathrm{nodes}(l) + 1) + (\mathrm{nodes}(r) + 1)$ leaves, one more than its nodes. The Lean proof is the same.
+
+# On paper
+By structural induction on $t$.
+
+*Leaf.* $\mathrm{leaves}(\mathrm{leaf}) = 1 = 0 + 1 = \mathrm{nodes}(\mathrm{leaf}) + 1$.
+
+*Node.* Let $t = \mathrm{node}(l, r)$ and assume the claim for $l$ and for $r$. Then
+$$\mathrm{leaves}(t) = \mathrm{leaves}(l) + \mathrm{leaves}(r) = (\mathrm{nodes}(l) + 1) + (\mathrm{nodes}(r) + 1) = (\mathrm{nodes}(l) + \mathrm{nodes}(r) + 1) + 1 = \mathrm{nodes}(t) + 1.$$
 -/

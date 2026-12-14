@@ -66,4 +66,7 @@ theorem eqrel_mem_cls {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a
 # Conclusion
 
 So no class is empty, and every element lies in some class.
+
+# On paper
+By definition, $a \in [a]$ means $a \sim a$, which holds because $\sim$ is reflexive.
 -/

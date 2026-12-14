@@ -76,4 +76,7 @@ theorem sets_ext {α : Type} (P Q : α → Prop) : {x | P x ∧ Q x} = {x | Q x 
 # Conclusion
 
 The theorem behind `ext` is `Set.ext`.
+
+# On paper
+By extensionality it suffices to show, for an arbitrary $x$, that $x$ is in the left-hand set if and only if it is in the right-hand set, that is, $P(x) \wedge Q(x) \Leftrightarrow Q(x) \wedge P(x)$. If $P(x) \wedge Q(x)$, then we have $Q(x)$ and $P(x)$, so $Q(x) \wedge P(x)$. The converse is the same argument with the roles of $P$ and $Q$ swapped.
 -/

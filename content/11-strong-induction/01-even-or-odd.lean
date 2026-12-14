@@ -81,4 +81,7 @@ theorem strong_even_or_odd (n : ℕ) : ∃ k, n = 2 * k ∨ n = 2 * k + 1 := by
 # Conclusion
 
 The claim for `n - 1` tells you only the *other* parity. Strong induction let you jump back two steps instead.
+
+# On paper
+By strong induction on $n$. If $n < 2$, then $n = 2 \cdot 0$ or $n = 2 \cdot 0 + 1$. If $n \ge 2$, then $n - 2$ is a natural number smaller than $n$, so by the induction hypothesis $n - 2 = 2k$ or $n - 2 = 2k + 1$ for some $k$. Then $n = 2(k+1)$ or $n = 2(k+1) + 1$, as required.
 -/

@@ -89,4 +89,7 @@ theorem eqrel_partition {X : Type*} (P : Set (Set X)) (hcover : ∀ x, ∃ A ∈
 
 Relations and partitions are two descriptions of one thing: classes one way, “same block” the
 other. Going round the loop returns what you started with.
+
+# On paper
+Write $x \sim y$ if some $A \in P$ contains both $x$ and $y$. Reflexive: given $x$, the covering property gives $A \in P$ with $x \in A$, and this $A$ contains both $x$ and $x$. Symmetric: if $x, y \in A \in P$, the same $A$ shows $y \sim x$. Transitive: suppose $x, y \in A$ and $y, z \in B$ with $A, B \in P$. Then $A$ and $B$ have the common element $y$, so $A = B$ by hypothesis. Thus $x, z \in A$, and $x \sim z$.
 -/

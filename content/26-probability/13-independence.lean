@@ -182,4 +182,11 @@ theorem probability_independence {Ω : Type} [Fintype Ω] [DecidableEq Ω] [None
 # Conclusion
 
 By symmetry the same holds for $A^c$ and $B$, and then for $A^c$ and $B^c$.
+
+# On paper
+Suppose $A$ and $B$ are independent, so $\mathbb{P}[A \cap B] = \mathbb{P}[A]\,\mathbb{P}[B]$. Splitting $A$ along $B$,
+$$\mathbb{P}[A] = \mathbb{P}[A \cap B] + \mathbb{P}[A \cap B^c] = \mathbb{P}[A]\,\mathbb{P}[B] + \mathbb{P}[A \cap B^c].$$
+Hence, using the complement rule,
+$$\mathbb{P}[A \cap B^c] = \mathbb{P}[A](1 - \mathbb{P}[B]) = \mathbb{P}[A]\,\mathbb{P}[B^c],$$
+so $A$ and $B^c$ are independent.
 -/

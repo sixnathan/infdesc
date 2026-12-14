@@ -67,4 +67,8 @@ theorem propositional_contradiction (p q : Prop) (h : p ∧ ¬p) : q := by
 
 `contradiction` only looks. If reaching `False` takes work, use `exfalso` or `apply` a
 negation instead.
+
+# On paper
+
+Suppose $p \wedge \neg p$. Then $p$ holds and $\neg p$ holds, which is a contradiction. By the principle of explosion, $q$ follows.
 -/

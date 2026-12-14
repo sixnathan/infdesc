@@ -97,4 +97,13 @@ theorem orders_de_morgan {α : Type} [BooleanAlgebra α] (a b : α) : (a ⊔ b)�
 
 One proof gives De Morgan's law for sets, propositions, finsets and every other Boolean algebra.
 The dual law has the mirror-image proof.
+
+# On paper
+By uniqueness of complements it suffices to show that $a^c ⊓ b^c$ is a complement of $a ⊔ b$.
+
+Meet: distributing and regrouping,
+$$(a ⊔ b) ⊓ (a^c ⊓ b^c) = ((a ⊓ a^c) ⊓ b^c) ⊔ (a^c ⊓ (b ⊓ b^c)) = (⊥ ⊓ b^c) ⊔ (a^c ⊓ ⊥) = ⊥.$$
+Join: distributing $⊔$ over $⊓$ and regrouping,
+$$(a ⊔ b) ⊔ (a^c ⊓ b^c) = (b ⊔ (a ⊔ a^c)) ⊓ (a ⊔ (b ⊔ b^c)) = (b ⊔ ⊤) ⊓ (a ⊔ ⊤) = ⊤ ⊓ ⊤ = ⊤.$$
+Hence $(a ⊔ b)^c = a^c ⊓ b^c$.
 -/

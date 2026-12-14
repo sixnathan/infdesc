@@ -72,4 +72,7 @@ theorem convergence_eventually_constant (a : ℕ → ℝ) (h : ∀ n ≥ 10, a n
 # Conclusion
 
 In the book's words: an *eventually constant* sequence converges to that constant.
+
+# On paper
+Let $\varepsilon > 0$ and take $N = 10$. For every $n \ge 10$ we have $a_n = 5$ by hypothesis, so $|a_n - 5| = 0 < \varepsilon$. Hence $a_n \to 5$.
 -/

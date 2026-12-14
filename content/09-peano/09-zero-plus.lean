@@ -82,4 +82,14 @@ theorem Peano.zero_plus (n : ℕ) : plus 0 n = n := by
 # Conclusion
 
 The base case was free, and the step was "unwind once, then use the induction hypothesis". Most proofs about `plus` look like this.
+
+# On paper
+
+Write $s(n)$ for the successor of $n$; addition satisfies $m + 0 = m$ and $m + s(n) = s(m + n)$. We use induction on $n$.
+
+Base case: $0 + 0 = 0$ by the first equation.
+
+Induction step: suppose $0 + k = k$. Then
+$$0 + s(k) = s(0 + k) = s(k),$$
+by the second equation and then the induction hypothesis.
 -/

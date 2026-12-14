@@ -90,4 +90,7 @@ theorem strong_postage (n : ℕ) (hn : 12 ≤ n) : ∃ a b, n = 4 * a + 5 * b :=
 # Conclusion
 
 The step jumps back four, so 12, 13, 14 and 15 each need their own check. There are as many base cases as the step reaches back.
+
+# On paper
+By strong induction on $n$. If $12 \le n \le 15$, we check directly: $12 = 4 \cdot 3$, $13 = 4 \cdot 2 + 5 \cdot 1$, $14 = 4 \cdot 1 + 5 \cdot 2$, $15 = 5 \cdot 3$. If $n \ge 16$, then $12 \le n - 4 < n$, so by the induction hypothesis $n - 4 = 4a + 5b$ for some $a, b \in \mathbb{N}$. Then $n = 4(a+1) + 5b$.
 -/

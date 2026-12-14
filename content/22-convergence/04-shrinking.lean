@@ -75,4 +75,7 @@ theorem convergence_shrinking (ε : ℝ) (N n : ℕ) (hε : 0 < ε) (hN : 1 / ε
 # Conclusion
 
 This fact is now in your inventory as `one_div_add_one_lt`.
+
+# On paper
+Since $\varepsilon > 0$, multiplying $\frac1\varepsilon < N$ by $\varepsilon$ gives $1 < N\varepsilon$. Since $N \le n$ and $\varepsilon > 0$, also $N\varepsilon \le n\varepsilon$. Hence $1 < n\varepsilon < n\varepsilon + \varepsilon = (n+1)\varepsilon$. Dividing by the positive number $n + 1$ gives $\frac{1}{n+1} < \varepsilon$.
 -/

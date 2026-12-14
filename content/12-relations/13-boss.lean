@@ -96,4 +96,7 @@ theorem relations_boss :
 # Conclusion
 
 Closeness is the typical non-transitive relation: small differences add up.
+
+# On paper
+Write $a \sim b$ for $a \le b + 1$. It is reflexive: $a \le a + 1$ for every $a$. It is not symmetric: $0 \le 5 + 1$, so $0 \sim 5$, but $5 \le 0 + 1$ is false, so $5 \not\sim 0$. It is not transitive: $2 \le 1 + 1$ and $1 \le 0 + 1$ give $2 \sim 1$ and $1 \sim 0$, but $2 \le 0 + 1$ is false, so $2 \not\sim 0$.
 -/

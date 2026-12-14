@@ -162,4 +162,9 @@ theorem probability_bayes {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finse
 # Conclusion
 
 No hypothesis $\mathbb{P}[B] \ne 0$ was needed: if it is $0$, both sides are $0$.
+
+# On paper
+Suppose $\mathbb{P}[A] \ne 0$. By the definition of $\mathbb{P}[B \mid A]$ and cancellation of $\mathbb{P}[A]$,
+$$\mathbb{P}[B \mid A]\,\mathbb{P}[A] = \frac{\mathbb{P}[B \cap A]}{\mathbb{P}[A]} \cdot \mathbb{P}[A] = \mathbb{P}[B \cap A] = \mathbb{P}[A \cap B].$$
+Dividing by $\mathbb{P}[B]$, the right-hand side of Bayes's formula is $\mathbb{P}[A \cap B] / \mathbb{P}[B]$, which is $\mathbb{P}[A \mid B]$ by definition.
 -/

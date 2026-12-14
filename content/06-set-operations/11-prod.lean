@@ -74,4 +74,7 @@ theorem setops_prod_mono {α β : Type} (A : Set α) (B C : Set β) (h : B ⊆ C
 # Conclusion
 
 To name the components, `rintro ⟨a, b⟩ hp` introduces the pair already split as `(a, b)`.
+
+# On paper
+Suppose $B \subseteq C$, and let $p \in A \times B$, say $p = (a, b)$ with $a \in A$ and $b \in B$. Since $B \subseteq C$, we have $b \in C$. So $p = (a, b)$ with $a \in A$ and $b \in C$, that is, $p \in A \times C$. Hence $A \times B \subseteq A \times C$.
 -/

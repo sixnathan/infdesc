@@ -70,4 +70,7 @@ theorem countable_rationals : Countable ℚ := by
 # Conclusion
 
 Many pairs hit the same rational, `1/2 = 2/4`, but a surjection may repeat itself.
+
+# On paper
+Since $\mathbb{Z} \times \mathbb{N}$ is countable, it suffices to find a surjection $\mathbb{Z} \times \mathbb{N} \to \mathbb{Q}$. Let $g(p, q) = p/q$ (with $p/0 = 0$, say). Every rational $r$ can be written in lowest terms as $r = p/q$ with $p \in \mathbb{Z}$ and $q \ge 1$; then $g(p, q) = r$. So $g$ is surjective, and $\mathbb{Q}$ is countable.
 -/

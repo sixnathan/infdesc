@@ -95,3 +95,10 @@ theorem induction_hockey_stick (n k : ℕ) :
     hint "The two sides are the same sum in a different order."
     hint (hidden := true) "Try `ring`."
     ring
+
+/-!
+# On paper
+Fix $k$; we use induction on $n$. For $n = 0$ the sum has the single term $\binom{k}{k} = 1$, and $\binom{k+1}{k+1} = 1$. Suppose $\sum_{i=0}^{m} \binom{i+k}{k} = \binom{m+k+1}{k+1}$. Then, by Pascal's rule,
+$$\sum_{i=0}^{m+1} \binom{i+k}{k} = \binom{m+k+1}{k+1} + \binom{m+k+1}{k} = \binom{m+k+2}{k+1},$$
+which is the statement for $m+1$. By induction, the identity holds for every $n$.
+-/

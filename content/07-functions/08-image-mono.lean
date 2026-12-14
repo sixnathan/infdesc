@@ -68,4 +68,8 @@ theorem functions_image_mono {X Y : Type} (f : X → Y) (A B : Set X) (h : A ⊆
 # Conclusion
 
 `rintro … rfl` is Lean for “write $y = f(x)$ for some $x \in A$”.
+
+# On paper
+
+Let $y \in f[A]$. Then $y = f(x)$ for some $x \in A$. Since $A \subseteq B$, also $x \in B$, so $y = f(x)$ is the image of an element of $B$, that is, $y \in f[B]$. Since $y$ was arbitrary, $f[A] \subseteq f[B]$.
 -/

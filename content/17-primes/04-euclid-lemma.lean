@@ -74,4 +74,13 @@ theorem primes_euclid_lemma (p a b : ℕ) (hp : Nat.Prime p) (h : p ∣ a * b) :
 
 `6` divides `2 * 3` but neither factor. A prime never does that, and this is what makes
 primes special.
+
+# On paper
+
+If $p \mid a$ we are done, so suppose $p \nmid a$; we show $p \mid b$. The positive divisors of
+$p$ are $1$ and $p$, and $p$ does not divide $a$, so $\gcd(p, a) = 1$. By Bézout's lemma there are
+integers $x, y$ with $px + ay = 1$. Multiplying by $b$,
+$$b = p(bx) + (ab)y.$$
+Here $p$ divides $p(bx)$, and $p$ divides $ab$ by hypothesis, so $p$ divides the right-hand side.
+Hence $p \mid b$.
 -/

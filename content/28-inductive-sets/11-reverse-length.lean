@@ -139,4 +139,12 @@ theorem inductive_sets_reverse_length {α : Type} (xs : MyList α) : xs.reverse.
 # Conclusion
 
 Reusing `MyList.length_append` saved a nested induction. Choosing good lemmas is most of the work in structural induction.
+
+# On paper
+Write $[x]$ for $\mathrm{cons}(x, \mathrm{nil})$ and $⧺$ for append. By structural induction on $u$.
+
+*Nil.* $\mathrm{reverse}(\mathrm{nil}) = \mathrm{nil}$, so both lengths are $0$.
+
+*Cons.* Let $u = \mathrm{cons}(x, w)$ and assume $\mathrm{length}(\mathrm{reverse}(w)) = \mathrm{length}(w)$. By the definition of reverse and the length of an append (proved earlier),
+$$\mathrm{length}(\mathrm{reverse}(u)) = \mathrm{length}(\mathrm{reverse}(w) ⧺ [x]) = \mathrm{length}(\mathrm{reverse}(w)) + 1 = \mathrm{length}(w) + 1 = \mathrm{length}(u).$$
 -/

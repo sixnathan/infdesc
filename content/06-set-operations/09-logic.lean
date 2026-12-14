@@ -64,4 +64,7 @@ theorem setops_inter_union_distrib {α : Type} (A B C : Set α) :
 
 `∩`, `∪`, `ᶜ` mirror `∧`, `∨`, `¬`, and `⊆`, `=` mirror `→`, `↔`. That is the book's
 comparison of set operations with logical operators.
+
+# On paper
+Let $x$ be arbitrary, and write $p$, $q$, $r$ for $x \in A$, $x \in B$, $x \in C$. Then $x \in A \cap (B \cup C)$ means $p \wedge (q \vee r)$, and $x \in (A \cap B) \cup (A \cap C)$ means $(p \wedge q) \vee (p \wedge r)$. These are logically equivalent by the distributive law of $\wedge$ over $\vee$, which a truth table confirms. So the two sets have the same elements, and are equal by extensionality.
 -/

@@ -62,4 +62,8 @@ theorem injections_not_surjective : ¬ Function.Surjective (fun n : ℤ ↦ 2 * 
 # Conclusion
 
 `omega` decides linear arithmetic over `ℤ` and `ℕ`, such as “`2 * n = 1` has no solution”.
+
+# On paper
+
+Suppose for contradiction that $n \mapsto 2n$ is surjective. Then $1 = 2n$ for some $n \in \mathbb{Z}$. If $n \le 0$ then $2n \le 0 < 1$, and if $n \ge 1$ then $2n \ge 2 > 1$; either way $2n \ne 1$, a contradiction. Hence the function is not surjective.
 -/

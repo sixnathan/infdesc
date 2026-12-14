@@ -132,4 +132,13 @@ theorem inductive_sets_lists {α : Type} (xs ys : MyList α) : (xs.append ys).le
 # Conclusion
 
 Now in your inventory as `MyList.length_append`.
+
+# On paper
+Write $u ⧺ v$ for $\mathrm{append}(u, v)$. We prove $\mathrm{length}(u ⧺ v) = \mathrm{length}(u) + \mathrm{length}(v)$ by structural induction on $u$, since $⧺$ is defined by recursion on its first argument.
+
+*Nil.* $\mathrm{length}(\mathrm{nil} ⧺ v) = \mathrm{length}(v) = 0 + \mathrm{length}(v)$.
+
+*Cons.* Let $u = \mathrm{cons}(x, w)$ and assume the claim for $w$. Then
+$$\mathrm{length}(\mathrm{cons}(x, w) ⧺ v) = \mathrm{length}(\mathrm{cons}(x, w ⧺ v)) = \mathrm{length}(w ⧺ v) + 1 = \mathrm{length}(w) + \mathrm{length}(v) + 1,$$
+which is $\mathrm{length}(u) + \mathrm{length}(v)$, as $\mathrm{length}(u) = \mathrm{length}(w) + 1$.
 -/

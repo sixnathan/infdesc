@@ -68,3 +68,13 @@ theorem functions_boss {X Y Z : Type} (f : X → Y) (g : Y → Z) (A : Set X) :
     hint "Which witness? What is `(g ∘ f) x` by definition?"
     hint (hidden := true) "Try `exact ⟨x, hx, rfl⟩`."
     exact ⟨x, hx, rfl⟩
+
+/-!
+# On paper
+
+We prove both containments.
+
+($\subseteq$) Let $z \in (g \circ f)[A]$, so $z = (g \circ f)(x) = g(f(x))$ for some $x \in A$. Then $f(x) \in f[A]$, so $z$ is the image under $g$ of an element of $f[A]$, that is, $z \in g[f[A]]$.
+
+($\supseteq$) Let $z \in g[f[A]]$. Then $z = g(y)$ for some $y \in f[A]$, and $y = f(x)$ for some $x \in A$. So $z = g(f(x)) = (g \circ f)(x)$ with $x \in A$, and $z \in (g \circ f)[A]$.
+-/

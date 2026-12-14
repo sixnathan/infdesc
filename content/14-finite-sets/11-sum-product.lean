@@ -75,4 +75,7 @@ theorem finite_sets_sum_product : Fintype.card ((Fin 3 × Bool) ⊕ Fin 2) = 8 :
 
 Counting arguments work like this: break a set into sums and products of sets whose sizes you
 know.
+
+# On paper
+By the addition principle for disjoint unions, the size is $|[3] \times \{\mathrm{true}, \mathrm{false}\}| + |[2]|$. By the multiplication principle the first term is $|[3]| \cdot 2 = 3 \cdot 2 = 6$. So the size is $6 + 2 = 8$.
 -/

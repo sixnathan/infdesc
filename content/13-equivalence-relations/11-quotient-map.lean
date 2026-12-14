@@ -67,4 +67,7 @@ theorem eqrel_quotient_map {X : Type*} (s : Setoid X) : Function.Surjective (Quo
 
 `use a` closed `⟦a⟧ = q` by spotting `ha`. The quotient map is surjective and identifies exactly
 the equivalent elements, so `≈` is its kernel.
+
+# On paper
+Let $q : X \to X/{\approx}$ be the quotient map, $q(a) = [a]$. Take any element $Q$ of the quotient. Every equivalence class is the class of some element, so $Q = [a]$ for some $a \in X$. Then $q(a) = [a] = Q$. Since $Q$ was arbitrary, $q$ is surjective.
 -/

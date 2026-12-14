@@ -76,4 +76,7 @@ theorem convergence_constant (c : ℝ) : ConvergesTo (fun _ => c) c := by
 
 That is the skeleton of every convergence proof: `intro ε hε`, `use N`, `intro n hn`, estimate.
 Usually the choice of `N` is the real work.
+
+# On paper
+Let $\varepsilon > 0$ and take $N = 0$. For every $n \ge 0$ the $n$-th term is $c$, so $|a_n - c| = |c - c| = 0 < \varepsilon$. Hence the constant sequence converges to $c$.
 -/

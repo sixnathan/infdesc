@@ -83,4 +83,13 @@ theorem inductive_sets_mirror_leaves (t : BTree) : t.mirror.leaves = t.leaves :=
 # Conclusion
 
 The same proof works for `nodes`, or for any count whose node equation is symmetric in `l` and `r`.
+
+# On paper
+By structural induction on $t$.
+
+*Leaf.* $\mathrm{mirror}(\mathrm{leaf}) = \mathrm{leaf}$, so both sides are $1$.
+
+*Node.* Let $t = \mathrm{node}(l, r)$ and assume the claim for $l$ and $r$. Then
+$$\mathrm{leaves}(\mathrm{mirror}(t)) = \mathrm{leaves}(\mathrm{node}(\mathrm{mirror}(r), \mathrm{mirror}(l))) = \mathrm{leaves}(\mathrm{mirror}(r)) + \mathrm{leaves}(\mathrm{mirror}(l)) = \mathrm{leaves}(r) + \mathrm{leaves}(l),$$
+which equals $\mathrm{leaves}(l) + \mathrm{leaves}(r) = \mathrm{leaves}(t)$ by commutativity of addition.
 -/

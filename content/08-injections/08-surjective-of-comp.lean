@@ -60,3 +60,9 @@ theorem injections_surjective_of_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
   hint (hidden := true) "Try `use f x`, then `exact hx`."
   use f x
   exact hx
+
+/-!
+# On paper
+
+Let $z \in Z$. Since $g \circ f$ is surjective, there is $x \in X$ with $g(f(x)) = z$. Then $y = f(x)$ is an element of $Y$ with $g(y) = z$. Hence $g$ is surjective.
+-/

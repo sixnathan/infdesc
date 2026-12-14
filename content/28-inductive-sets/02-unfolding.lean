@@ -79,3 +79,9 @@ theorem inductive_sets_unfolding (t : BTree) : (node t leaf).nodes = t.nodes + 1
   hint "Now `leaf.nodes` appears. Unfold once more."
   hint (hidden := true) "Try `rw [BTree.nodes]`."
   rw [BTree.nodes]
+
+/-!
+# On paper
+No induction is needed: the tree $\mathrm{node}(t, \mathrm{leaf})$ is built by a constructor, so the defining equations apply directly. By the node equation and then the leaf equation $\mathrm{nodes}(\mathrm{leaf}) = 0$,
+$$\mathrm{nodes}(\mathrm{node}(t, \mathrm{leaf})) = \mathrm{nodes}(t) + \mathrm{nodes}(\mathrm{leaf}) + 1 = \mathrm{nodes}(t) + 0 + 1 = \mathrm{nodes}(t) + 1.$$
+-/

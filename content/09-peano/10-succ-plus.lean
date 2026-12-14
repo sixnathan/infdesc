@@ -81,4 +81,14 @@ theorem Peano.succ_plus (m n : ℕ) : plus (m + 1) n = plus m n + 1 := by
 # Conclusion
 
 With `zero_plus` and `succ_plus` you know how `plus` treats its *first* argument, which is what swapping the arguments needs.
+
+# On paper
+
+Write $s(n)$ for the successor of $n$; addition satisfies $m + 0 = m$ and $m + s(n) = s(m + n)$. Fix $m$ and use induction on $n$ to prove $s(m) + n = s(m + n)$.
+
+Base case: $s(m) + 0 = s(m) = s(m + 0)$, using the first equation twice.
+
+Induction step: suppose $s(m) + k = s(m + k)$. Then
+$$s(m) + s(k) = s(s(m) + k) = s(s(m + k)) = s(m + s(k)),$$
+using the second equation, the induction hypothesis, and the second equation again.
 -/

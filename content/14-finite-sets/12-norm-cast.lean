@@ -59,3 +59,8 @@ theorem finite_sets_norm_cast (s t : Finset ℕ) (h : s ⊆ t) : (s.card : ℤ) 
   hint "Which theorem compares the sizes of a subset and its superset?"
   hint (hidden := true) "Try `exact Finset.card_le_card h`."
   exact Finset.card_le_card h
+
+/-!
+# On paper
+Since $s \subseteq t$, the inclusion is an injection, so $|s| \le |t|$ as natural numbers. Inequalities between natural numbers remain true when they are regarded as integers, so $|s| \le |t|$ in $\mathbb{Z}$ too.
+-/

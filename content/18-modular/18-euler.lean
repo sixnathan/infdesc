@@ -81,4 +81,11 @@ theorem modular_euler (n a : ℕ) [NeZero n] (h : Nat.Coprime a n) :
 
 The book's Theorem 7.3.32. For a prime `p`, `φ(p) = p - 1` gives Fermat back. And `φ(100) = 40`
 makes `3 ^ 79` the inverse of `3` modulo `100`, so it ends in `67`.
+
+# On paper
+
+Since $\gcd(a, n) = 1$, the class $[a]$ has an inverse modulo $n$, so it is a unit. By the
+previous level, $[a]^{\varphi(n)} = [1]$ in $\mathbb{Z}/n\mathbb{Z}$. Since classes multiply
+through representatives, $[a]^{\varphi(n)} = [a^{\varphi(n)}]$, so $[a^{\varphi(n)}] = [1]$, that
+is, $a^{\varphi(n)} \equiv 1$ (mod $n$).
 -/

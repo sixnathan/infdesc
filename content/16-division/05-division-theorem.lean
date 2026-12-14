@@ -93,4 +93,13 @@ theorem division_theorem (a b : ℕ) (hb : 0 < b) : ∃ q r, a = q * b + r ∧ r
 
 Lean names the quotient and remainder `a / b` and `a % b`. Divisibility is then
 remainder zero: `Nat.dvd_iff_mod_eq_zero : k ∣ n ↔ n % k = 0`.
+
+# On paper
+
+We use induction on $a$. For $a = 0$, take $q = r = 0$: then $0 = 0 \cdot b + 0$ and $0 < b$.
+
+Now suppose $a = qb + r$ with $r < b$; we find a quotient and remainder for $a + 1$. Note
+$a + 1 = qb + (r + 1)$. If $r + 1 < b$, then $q$ and $r + 1$ work. Otherwise $r + 1 \ge b$, and
+since $r < b$ this forces $r + 1 = b$. Then $a + 1 = qb + b = (q + 1)b + 0$ with $0 < b$, so
+$q + 1$ and $0$ work. This completes the induction.
 -/

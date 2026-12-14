@@ -73,4 +73,7 @@ theorem cls_eq_of_rel {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a
 # Conclusion
 
 This result joins your inventory as `cls_eq_of_rel`.
+
+# On paper
+Suppose $a \sim b$. We show $[a] = [b]$ by proving each set contains the other. Let $x \in [a]$, so $x \sim a$. Since $a \sim b$, transitivity gives $x \sim b$, so $x \in [b]$. Conversely let $x \in [b]$, so $x \sim b$. By symmetry $b \sim a$, and transitivity gives $x \sim a$, so $x \in [a]$. Hence $[a] = [b]$.
 -/

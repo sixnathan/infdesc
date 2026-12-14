@@ -70,4 +70,7 @@ theorem counting_no_injection (f : Fin 5 → Fin 4) : ¬ Function.Injective f :=
 
 The contrapositive is the previous level: when $|A| > |B|$, every function $A \to B$ has a
 collision.
+
+# On paper
+Suppose for contradiction that $f : \{0, \ldots, 4\} \to \{0, \ldots, 3\}$ is injective. An injection between finite sets cannot go from a larger set to a smaller one: if $f : A \to B$ is injective then $|A| \le |B|$. Here that says $5 \le 4$, which is false. Hence $f$ is not injective.
 -/

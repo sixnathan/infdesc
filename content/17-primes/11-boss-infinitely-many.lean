@@ -72,4 +72,11 @@ theorem primes_boss_infinitely_many (n : ℕ) : ∃ p, n < p ∧ Nat.Prime p := 
 
 The primes never run out, but they thin out. The Prime Number Theorem says that about
 `n / ln n` of the numbers up to `n` are prime.
+
+# On paper
+
+Since $n! \ge 1$, the number $n! + 1$ is at least $2$, so it has a prime divisor $p$. We show
+$p > n$. Suppose for contradiction that $p \le n$. Then $p$ is one of the factors of $n!$, so
+$p \mid n!$. As $p$ also divides $n! + 1$, it divides their difference $1$, which is impossible
+for a prime. Hence $p > n$, and $p$ is the required prime.
 -/

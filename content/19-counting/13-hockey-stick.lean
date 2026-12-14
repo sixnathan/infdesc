@@ -86,4 +86,9 @@ theorem counting_hockey_stick (n k : ℕ) :
 
 The induction step is the counting argument in disguise: the new term $\binom{n+1}{k}$ counts
 the subsets whose largest element is $n+1$.
+
+# On paper
+Fix $k$ and induct on $n$. For $n = 0$ the left side is $\binom{0}{k}$ and the right side is $\binom{1}{k+1}$; both are $1$ if $k = 0$ and $0$ if $k \ge 1$. Now suppose $\sum_{i=0}^{n} \binom{i}{k} = \binom{n+1}{k+1}$. Splitting off the last term and using this,
+$$\sum_{i=0}^{n+1} \binom{i}{k} = \binom{n+1}{k+1} + \binom{n+1}{k} = \binom{n+2}{k+1}$$
+by Pascal's rule, which is the identity for $n + 1$.
 -/

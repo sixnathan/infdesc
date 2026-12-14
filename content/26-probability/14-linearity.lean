@@ -190,4 +190,8 @@ theorem probability_linearity {Ω : Type} [Fintype Ω] (X Y : Ω → ℚ) :
 # Conclusion
 
 Linearity is powerful because it does not care whether $X$ and $Y$ are related.
+
+# On paper
+By the definition of expectation and by splitting the sum,
+$$\mathbb{E}[X + Y] = \frac{1}{|\Omega|} \sum_{\omega \in \Omega} (X(\omega) + Y(\omega)) = \frac{1}{|\Omega|} \sum_{\omega \in \Omega} X(\omega) + \frac{1}{|\Omega|} \sum_{\omega \in \Omega} Y(\omega) = \mathbb{E}[X] + \mathbb{E}[Y].$$
 -/

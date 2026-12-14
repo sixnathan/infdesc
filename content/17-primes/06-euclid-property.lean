@@ -88,4 +88,16 @@ theorem primes_euclid_property (p : ℕ) (hp : 2 ≤ p)
 
 On ℕ the two words agree, and Mathlib records it as `Nat.prime_iff`. In other number
 systems they can differ, which is why the book keeps both.
+
+# On paper
+
+Since $p \ge 2$, it remains to show that every divisor $m$ of $p$ is $1$ or $p$. Write $p = mk$.
+Then $p \mid mk$, so by hypothesis $p \mid m$ or $p \mid k$.
+
+If $p \mid m$: also $m \mid p$, and natural numbers dividing each other are equal, so $m = p$.
+
+If $p \mid k$: also $k \mid p$ (as $p = mk$), so $k = p$. Then $p = mp$, and since $p > 0$ we may
+cancel to get $m = 1$.
+
+So the only divisors of $p$ are $1$ and $p$, and $p$ is prime.
 -/

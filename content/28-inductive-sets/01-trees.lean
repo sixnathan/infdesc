@@ -83,4 +83,8 @@ theorem inductive_sets_trees : (node leaf (node leaf leaf)).leaves = 3 := by
 # Conclusion
 
 `t.leaves` is dot notation for `BTree.leaves t`. Lean unfolded the recursion: $1 + (1 + 1) = 3$.
+
+# On paper
+Applying the recursive definition of $\mathrm{leaves}$ at each node,
+$$\mathrm{leaves}(\mathrm{node}(\mathrm{leaf}, \mathrm{node}(\mathrm{leaf}, \mathrm{leaf}))) = \mathrm{leaves}(\mathrm{leaf}) + (\mathrm{leaves}(\mathrm{leaf}) + \mathrm{leaves}(\mathrm{leaf})) = 1 + (1 + 1) = 3.$$
 -/

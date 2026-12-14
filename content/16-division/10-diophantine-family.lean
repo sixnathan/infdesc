@@ -58,3 +58,11 @@ theorem division_diophantine_family (a b c x₀ y₀ : ℤ) (h : a * x₀ + b * 
   hint (hidden := true) "Try `rw [← h]`, then `ring`."
   rw [← h]
   ring
+
+/-!
+# On paper
+
+Let $t$ be an integer. Expanding,
+$$a(x_0 + bt) + b(y_0 - at) = ax_0 + by_0 + abt - abt = ax_0 + by_0 = c.$$
+So $(x_0 + bt, y_0 - at)$ is a solution for every $t$.
+-/

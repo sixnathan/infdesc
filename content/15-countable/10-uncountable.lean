@@ -69,4 +69,7 @@ theorem countable_uncountable : ¬ Countable (Set ℕ) := by
 # Conclusion
 
 Infinity comes in sizes: `ℕ` is countable, but `Set ℕ` is strictly bigger.
+
+# On paper
+Suppose for contradiction that $\mathcal{P}(\mathbb{N})$ is countable. It is nonempty, so there is a surjection $f : \mathbb{N} \to \mathcal{P}(\mathbb{N})$. But by Cantor's theorem no set maps onto its power set. This contradiction shows that $\mathcal{P}(\mathbb{N})$ is uncountable.
 -/

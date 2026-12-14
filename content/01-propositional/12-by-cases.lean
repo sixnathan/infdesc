@@ -68,4 +68,8 @@ theorem propositional_by_cases (p q : Prop) (h1 : p → q) (h2 : ¬p → q) : q 
 
 `rcases` splits an `∨` you already have. `by_cases` splits on any proposition, with no
 hypothesis needed.
+
+# On paper
+
+Assume $p \Rightarrow q$ and $\neg p \Rightarrow q$. By the law of excluded middle, either $p$ or $\neg p$ holds. If $p$, then $q$ follows from the first hypothesis. If $\neg p$, then $q$ follows from the second. In either case $q$.
 -/

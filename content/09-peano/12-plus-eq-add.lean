@@ -80,4 +80,14 @@ theorem Peano.plus_eq_add (m n : ℕ) : plus m n = m + n := by
 # Conclusion
 
 So Lean's `+` is Peano's addition. From the next world on, `+`, `*` and `ring` are yours: their laws rest on proofs like these.
+
+# On paper
+
+Write $\mathrm{plus}$ for the recursively defined addition, so $\mathrm{plus}(m, 0) = m$ and $\mathrm{plus}(m, n + 1) = \mathrm{plus}(m, n) + 1$. Fix $m$ and use induction on $n$ to show $\mathrm{plus}(m, n) = m + n$.
+
+Base case: $\mathrm{plus}(m, 0) = m = m + 0$.
+
+Induction step: suppose $\mathrm{plus}(m, k) = m + k$. Then
+$$\mathrm{plus}(m, k + 1) = \mathrm{plus}(m, k) + 1 = (m + k) + 1 = m + (k + 1),$$
+the last step by associativity of the usual addition.
 -/

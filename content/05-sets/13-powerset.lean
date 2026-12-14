@@ -63,3 +63,8 @@ theorem sets_powerset_mono {α : Type} (A B : Set α) (h : A ⊆ B) : 𝒫 A ⊆
   hint "You have `X ⊆ A` and `A ⊆ B`. Seen this before?"
   hint (hidden := true) "Try `exact Set.Subset.trans hX h`."
   exact Set.Subset.trans hX h
+
+/-!
+# On paper
+Suppose $A \subseteq B$, and let $X \in \mathcal{P}(A)$. By definition of the power set, $X \subseteq A$. Since also $A \subseteq B$, transitivity gives $X \subseteq B$, that is, $X \in \mathcal{P}(B)$. Hence $\mathcal{P}(A) \subseteq \mathcal{P}(B)$.
+-/

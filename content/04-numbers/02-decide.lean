@@ -62,4 +62,7 @@ theorem numbers_decide : ¬ (3 : ℕ) ∣ 100 := by
 
 `decide` needs specific, small numbers. It fails with variables, with real numbers, and when
 the computation is large.
+
+# On paper
+Suppose for contradiction that $3 \mid 100$, so $100 = 3k$ for some natural number $k$. Since $3 \cdot 33 = 99 < 100$, we have $k > 33$, so $k \ge 34$ and $3k \ge 102 > 100$, a contradiction. Hence $3 \nmid 100$. (Equivalently, $100 = 33 \cdot 3 + 1$, so by the uniqueness part of the division theorem the remainder of $100$ on division by $3$ is $1$, not $0$.)
 -/

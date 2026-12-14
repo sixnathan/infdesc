@@ -137,4 +137,8 @@ theorem probability_split {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finse
 
 In `prob_union_of_disjoint _ _ d` the underscores stand for the two events. Lean reads them off
 the type of `d`.
+
+# On paper
+Every outcome in $A$ is either in $B$ or not in $B$, so $A = (A \cap B) \cup (A \cap B^c)$. These two events are disjoint, since no outcome lies in both $B$ and $B^c$. By additivity,
+$$\mathbb{P}[A] = \mathbb{P}[(A \cap B) \cup (A \cap B^c)] = \mathbb{P}[A \cap B] + \mathbb{P}[A \cap B^c].$$
 -/

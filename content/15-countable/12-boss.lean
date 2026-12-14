@@ -75,4 +75,7 @@ theorem countable_boss {α : Type} (f : α → Set α) : ¬ Function.Surjective 
 
 Every set is strictly smaller than its power set. Applied again and again, this gives an endless
 ascent of ever bigger infinities.
+
+# On paper
+Suppose for contradiction that $f : \alpha \to \mathcal{P}(\alpha)$ is surjective. Let $D = \{x \in \alpha : x \notin f(x)\}$. Then $D = f(a)$ for some $a \in \alpha$. Consider whether $a \in f(a)$. If $a \in f(a)$, then $a \in D$ since $f(a) = D$, so $a \notin f(a)$ by definition of $D$: a contradiction. If $a \notin f(a)$, then $a \in D$ by definition of $D$, that is, $a \in f(a)$: again a contradiction. Hence $f$ is not surjective.
 -/

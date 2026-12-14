@@ -72,4 +72,8 @@ theorem quantifiers_no_largest : ∀ n : Nat, ∃ m : Nat, n < m := by
 
 The order of quantifiers matters: `m` may depend on `n`. Swapped, `∃ m, ∀ n, n < m` says some
 number exceeds every number, which is false.
+
+# On paper
+
+Let $n \in \mathbb{N}$ be arbitrary, and take $m = n + 1$. Then $m \in \mathbb{N}$ and $n < n + 1 = m$. So for this $n$ a larger natural number exists, and since $n$ was arbitrary, every natural number has a larger one. Note that the witness $m$ was chosen after $n$ and depends on it.
 -/

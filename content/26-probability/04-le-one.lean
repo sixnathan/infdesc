@@ -86,3 +86,8 @@ theorem probability_le_one {Ω : Type} [Fintype Ω] (A : Finset Ω) : prob A ≤
   · hint "The denominator is a cast of a natural number."
     hint (hidden := true) "Try `positivity`."
     positivity
+
+/-!
+# On paper
+Let $A$ be an event. Since $A \subseteq \Omega$, we have $|A| \le |\Omega|$. Dividing both sides by the positive number $|\Omega|$ gives $\mathbb{P}[A] = |A| / |\Omega| \le 1$.
+-/

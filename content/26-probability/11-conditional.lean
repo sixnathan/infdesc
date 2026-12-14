@@ -163,4 +163,9 @@ theorem probability_conditional {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B :
 
 Applied step by step, the rule handles sequences of events: two aces in a row has probability
 $\frac{4}{52} \cdot \frac{3}{51}$.
+
+# On paper
+Suppose $\mathbb{P}[B] \ne 0$. By definition of conditional probability,
+$$\mathbb{P}[A \mid B]\,\mathbb{P}[B] = \frac{\mathbb{P}[A \cap B]}{\mathbb{P}[B]} \cdot \mathbb{P}[B] = \mathbb{P}[A \cap B],$$
+where the cancellation is valid because $\mathbb{P}[B] \ne 0$.
 -/

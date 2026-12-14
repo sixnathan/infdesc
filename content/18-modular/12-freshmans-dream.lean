@@ -117,4 +117,12 @@ theorem freshmans_dream (p : ℕ) (hp : Nat.Prime p) (a b : ℤ) :
 
 The book's Lemma 7.3.21, now in your inventory as `freshmans_dream`. Primality matters:
 `(1 + 1) ^ 4 = 16 ≡ 0 (mod 4)`, not `2`.
+
+# On paper
+
+By the binomial theorem,
+$$(a + b)^p = a^p + b^p + \sum_{k=1}^{p-1} \binom{p}{k} a^k b^{p-k}.$$
+For $0 < k < p$ the prime $p$ divides $\binom{p}{k}$, by the previous level, so it divides every
+term of the sum, and hence the sum itself. So $(a + b)^p - (a^p + b^p)$ is a multiple of $p$,
+that is, $(a + b)^p \equiv a^p + b^p$ (mod $p$).
 -/

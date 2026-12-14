@@ -71,4 +71,8 @@ theorem equivalence_push_hyp (h : ¬ ∀ x, ∃ y, R x y) : ∃ x, ∀ y, ¬ R x
 
 Each `¬` that passed a quantifier flipped it, `∀` to `∃` and `∃` to `∀`. You proved both rules
 by hand in the previous world.
+
+# On paper
+
+Move the negation inwards one quantifier at a time. The statement $\neg \forall x, \exists y, R(x, y)$ is equivalent to $\exists x, \neg \exists y, R(x, y)$, by the rule for negating a universal statement. That is equivalent to $\exists x, \forall y, \neg R(x, y)$, by the rule for negating an existential statement. So the hypothesis is equivalent to the conclusion, and the conclusion holds.
 -/

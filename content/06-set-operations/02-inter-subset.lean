@@ -62,4 +62,7 @@ theorem setops_inter_subset_left {α : Type} (A B : Set α) : A ∩ B ⊆ A := b
 # Conclusion
 
 The library has this as `Set.inter_subset_left`, and `Set.inter_subset_right : A ∩ B ⊆ B`.
+
+# On paper
+Let $x \in A \cap B$. By definition of intersection, $x \in A$ and $x \in B$; in particular $x \in A$. Hence $A \cap B \subseteq A$.
 -/

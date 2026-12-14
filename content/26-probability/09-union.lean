@@ -149,4 +149,8 @@ theorem probability_union {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finse
 
 The alternating-sums world proved the counting version by counting. This proof used only the
 axioms.
+
+# On paper
+An outcome of $A \cup B$ is either in $A$, or in $B$ but not in $A$, so $A \cup B = A \cup (B \cap A^c)$, and $A$ and $B \cap A^c$ are disjoint. By additivity, $\mathbb{P}[A \cup B] = \mathbb{P}[A] + \mathbb{P}[B \cap A^c]$. Splitting $B$ along $A$ gives $\mathbb{P}[B] = \mathbb{P}[B \cap A] + \mathbb{P}[B \cap A^c]$, so $\mathbb{P}[B \cap A^c] = \mathbb{P}[B] - \mathbb{P}[A \cap B]$. Substituting,
+$$\mathbb{P}[A \cup B] = \mathbb{P}[A] + \mathbb{P}[B] - \mathbb{P}[A \cap B].$$
 -/

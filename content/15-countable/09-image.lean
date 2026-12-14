@@ -65,4 +65,7 @@ theorem countable_image {α β : Type} (f : α → β) (s : Set α) (t : Set β)
 # Conclusion
 
 Subsets, images and finite unions of countable sets stay countable.
+
+# On paper
+First, $f[s]$ is countable: if $s$ is empty so is $f[s]$, and otherwise a listing $a_0, a_1, a_2, \ldots$ of $s$ gives the listing $f(a_0), f(a_1), f(a_2), \ldots$ of $f[s]$, possibly with repeats. Since $t$ is countable and a union of two countable sets is countable, $f[s] \cup t$ is countable.
 -/

@@ -69,4 +69,8 @@ theorem injections_choose {X Y : Type} (f : X → Y) (hf : Function.Surjective f
 Mathematicians use choice freely, and so does Lean's library.
 
 > The book's interlude on the axiom of choice asks why it is an axiom at all.
+
+# On paper
+
+Since $f$ is surjective, for each $y \in Y$ the set $\{ x \in X \mid f(x) = y \}$ is nonempty. By the axiom of choice, we may choose one element $g(y)$ of this set for every $y \in Y$ simultaneously. This defines a function $g \colon Y \to X$ with $f(g(y)) = y$ for all $y \in Y$, so $g$ is a right inverse of $f$.
 -/

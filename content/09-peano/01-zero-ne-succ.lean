@@ -67,4 +67,8 @@ theorem peano_zero_ne_succ (n : ℕ) : 0 ≠ n + 1 := by
 # Conclusion
 
 Because `0` is no successor, the numbers never loop back around the way the hours on a clock do.
+
+# On paper
+
+Suppose for contradiction that $0 = n + 1$. Then $0$ is the successor of $n$. But by Peano's axioms $0$ is not the successor of any natural number, a contradiction. Hence $0 \ne n + 1$.
 -/

@@ -84,4 +84,7 @@ theorem alternating_sums_three_sets (A B C : Finset ℕ) :
 
 For $n$ sets the pattern continues, ending with sign $(-1)^{n+1}$ on the intersection of all
 $n$. The involution principle gives one proof.
+
+# On paper
+Apply two-set inclusion–exclusion to $A \cup B$ and $C$: $|A \cup B \cup C| = |A \cup B| + |C| - |(A \cup B) \cap C|$. Again by the two-set formula, $|A \cup B| = |A| + |B| - |A \cap B|$. By distributivity $(A \cup B) \cap C = (A \cap C) \cup (B \cap C)$, and $(A \cap C) \cap (B \cap C) = A \cap B \cap C$, so a third use of the formula gives $|(A \cup B) \cap C| = |A \cap C| + |B \cap C| - |A \cap B \cap C|$. Substituting both into the first equation gives the result.
 -/

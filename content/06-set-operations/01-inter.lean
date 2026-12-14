@@ -69,4 +69,7 @@ theorem setops_mem_inter {α : Type} (A B : Set α) (x : α) (ha : x ∈ A) (hb 
 
 `x ∈ A ∩ B` is *by definition* `x ∈ A ∧ x ∈ B`, so `obtain` and `⟨ha, hb⟩` work without
 rewriting first.
+
+# On paper
+Since $x \in A$ and $x \in B$, the definition of intersection gives $x \in A \cap B$.
 -/

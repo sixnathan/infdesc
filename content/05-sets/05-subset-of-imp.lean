@@ -60,4 +60,7 @@ theorem sets_subset_of_imp {α : Type} (P Q : α → Prop) (h : ∀ x, P x → Q
 # Conclusion
 
 The converse holds too: containment gives back the implication.
+
+# On paper
+Suppose $P(x) \Rightarrow Q(x)$ for all $x$. Let $x \in \{x \mid P(x)\}$, so $P(x)$ holds. By the hypothesis applied to this $x$, $Q(x)$ holds, so $x \in \{x \mid Q(x)\}$. Hence $\{x \mid P(x)\} \subseteq \{x \mid Q(x)\}$.
 -/

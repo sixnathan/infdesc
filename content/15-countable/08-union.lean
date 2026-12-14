@@ -64,4 +64,7 @@ theorem countable_union {α : Type} (s t : Set α) (hs : s.Finite) (ht : t.Count
 # Conclusion
 
 In one go: `hs.countable.union ht`.
+
+# On paper
+Every finite set is countable, so $s$ is countable. The union of two countable sets is countable: if both are nonempty, list $s$ as $a_0, a_1, \ldots$ and $t$ as $b_0, b_1, \ldots$, and then $a_0, b_0, a_1, b_1, \ldots$ lists $s \cup t$ (if one is empty, the union is the other). Hence $s \cup t$ is countable.
 -/

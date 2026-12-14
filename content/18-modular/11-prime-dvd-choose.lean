@@ -95,4 +95,13 @@ theorem prime_dvd_choose (p k : ℕ) (hp : Nat.Prime p) (hk : 0 < k) (hkp : k < 
 
 Now in your inventory as `prime_dvd_choose`. Primality matters: `C(4, 2) = 6` is not a
 multiple of `4`.
+
+# On paper
+
+Since $k \le p$, we have $p! = \binom{p}{k} \cdot k! \cdot (p - k)!$, and $p \mid p!$. By Euclid's
+lemma, $p$ divides $\binom{p}{k}$, $k!$ or $(p - k)!$.
+
+A prime dividing $m!$ divides one of the factors $1, \ldots, m$, hence is at most $m$. Since
+$k < p$, $p \nmid k!$; and since $k > 0$, $p - k < p$, so $p \nmid (p - k)!$. The only possibility
+left is $p \mid \binom{p}{k}$.
 -/

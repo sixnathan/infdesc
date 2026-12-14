@@ -66,4 +66,10 @@ With the library's `dvd_add` and `Dvd.dvd.mul_right` this level takes one line:
 ```
 exact dvd_add (hb.mul_right x) (hc.mul_right y)
 ```
+
+# On paper
+
+Since $a \mid b$ and $a \mid c$, there are integers $k$ and $l$ with $b = ak$ and $c = al$. Then
+$$bx + cy = akx + aly = a(kx + ly),$$
+and $kx + ly$ is an integer. Hence $a \mid bx + cy$.
 -/

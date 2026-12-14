@@ -67,4 +67,7 @@ theorem cardinality_cantor {α : Type} : #α < #(Set α) := by
 # Conclusion
 
 `a ↦ {a}` injects `α` into `Set α`, but no bijection exists. That is what `<` means here.
+
+# On paper
+The power set of $\alpha$ has cardinality $2^{|\alpha|}$, since a subset amounts to a choice of in or out for each element. By Cantor's theorem, $|\alpha| < 2^{|\alpha|}$. Hence $|\alpha| < |\mathcal{P}(\alpha)|$. (Cantor's diagonal argument: for any $f : \alpha \to \mathcal{P}(\alpha)$, the set $\{x : x \notin f(x)\}$ is not of the form $f(d)$.)
 -/

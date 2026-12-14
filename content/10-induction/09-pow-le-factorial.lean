@@ -72,4 +72,9 @@ theorem induction_pow_le_factorial (n : ℕ) : 2 ^ n ≤ (n + 1) ! := by
 # Conclusion
 
 `nlinarith` found the product of `ih` with `2 ≤ k + 2`. When it fails, give it the product you have in mind: `nlinarith [mul_le_mul ...]`.
+
+# On paper
+By induction on $n$. For $n = 0$, $2^0 = 1 = 1!$. Suppose $2^k \le (k+1)!$. Since $2 \le k + 2$,
+$$2^{k+1} = 2 \cdot 2^k \le 2 \cdot (k+1)! \le (k+2) \cdot (k+1)! = (k+2)!,$$
+which is the statement for $k+1$. By induction, $2^n \le (n+1)!$ for every $n$.
 -/

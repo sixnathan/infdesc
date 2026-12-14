@@ -60,4 +60,7 @@ theorem relations_divides : (3 : ℤ) ∣ 12 := by
 # Conclusion
 
 To use `h : a ∣ b` instead, `obtain ⟨k, hk⟩ := h` gives `hk : b = a * k`.
+
+# On paper
+Since $12 = 3 \cdot 4$ with $4 \in \mathbb{Z}$, we have $3 \mid 12$.
 -/

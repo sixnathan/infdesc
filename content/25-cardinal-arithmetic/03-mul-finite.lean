@@ -57,3 +57,8 @@ theorem cardinal_arithmetic_mul_finite : #(Fin 2 × Fin 3) = 6 := by
   hint (hidden := true) "Try `rw [← Cardinal.mul_def, Cardinal.mk_fin, Cardinal.mk_fin]`, then `norm_cast`."
   rw [← Cardinal.mul_def, Cardinal.mk_fin, Cardinal.mk_fin]
   norm_cast
+
+/-!
+# On paper
+By the definition of cardinal multiplication, $|[2] \times [3]| = |[2]| \cdot |[3]| = 2 \cdot 3$, and on finite sets this agrees with multiplication of natural numbers, so it is $6$. Concretely, $(i, j) \mapsto 3(i - 1) + j$ is a bijection $[2] \times [3] \to [6]$: the pairs with $i = 1$ fill $\{1, 2, 3\}$ and those with $i = 2$ fill $\{4, 5, 6\}$.
+-/

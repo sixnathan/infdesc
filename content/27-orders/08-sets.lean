@@ -62,4 +62,7 @@ theorem orders_sets {α : Type} (s t : Set α) : s ⊓ t ≤ s ⊔ t := by
 
 The abstract proof works too: `le_trans inf_le_left le_sup_left`. It proves the fact for sets,
 divisibility and propositions at once.
+
+# On paper
+In the lattice of subsets of $\alpha$, the order is $\subseteq$, the infimum is $\cap$ and the supremum is $\cup$. So we must show $s \cap t \subseteq s \cup t$. Let $x \in s \cap t$. Then in particular $x \in s$, so $x \in s \cup t$.
 -/

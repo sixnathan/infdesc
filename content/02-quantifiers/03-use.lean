@@ -75,4 +75,8 @@ theorem quantifiers_use (h : ∀ x, P x) (a : α) : ∃ x, P x ∨ Q x := by
 
 The hypothesis `a : α` mattered. With no object to offer, no existential statement can be
 proved. The type `α` might be empty.
+
+# On paper
+
+Assume $P(x)$ holds for every $x$, and let $a$ be the given object. We show that $a$ is a witness. By hypothesis $P(a)$ holds, so the disjunction $P(a) \vee Q(a)$ holds. Hence there exists $x$ with $P(x) \vee Q(x)$, namely $x = a$.
 -/

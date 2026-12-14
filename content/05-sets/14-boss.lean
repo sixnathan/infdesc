@@ -81,4 +81,9 @@ theorem sets_boss {α : Type} (A B : Set α) : 𝒫 A = 𝒫 B ↔ A = B := by
 # Conclusion
 
 The power set operation is *injective*: different sets have different power sets.
+
+# On paper
+($\Rightarrow$) Suppose $\mathcal{P}(A) = \mathcal{P}(B)$. We prove $A = B$ by double containment. Since $A \subseteq A$, we have $A \in \mathcal{P}(A) = \mathcal{P}(B)$, so $A \subseteq B$. Symmetrically, $B \in \mathcal{P}(B) = \mathcal{P}(A)$, so $B \subseteq A$. Hence $A = B$.
+
+($\Leftarrow$) If $A = B$, then $\mathcal{P}(A) = \mathcal{P}(B)$, since they are the power set of the same set.
 -/

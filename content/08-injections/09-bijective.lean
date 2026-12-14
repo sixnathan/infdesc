@@ -70,4 +70,14 @@ theorem injections_bijective : Function.Bijective (fun x : ℤ ↦ 3 - x) := by
 # Conclusion
 
 A bijection pairs up domain and codomain exactly. That is how sizes of sets get compared.
+
+# On paper
+
+Let $f(x) = 3 - x$. We show that $f$ is injective and surjective.
+
+Injective: if $3 - a = 3 - b$, then adding $a + b - 3$ to both sides gives $b = a$.
+
+Surjective: let $y \in \mathbb{Z}$ and put $x = 3 - y$. Then $f(x) = 3 - (3 - y) = y$.
+
+Hence $f$ is a bijection.
 -/

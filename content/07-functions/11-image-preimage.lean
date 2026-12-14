@@ -63,4 +63,8 @@ theorem functions_image_preimage {X Y : Type} (f : X → Y) (B : Set Y) : f '' (
 
 `exact hx` works because Lean sees through definitions. `change f x ∈ B at hx` would only make
 that visible.
+
+# On paper
+
+Let $y \in f[f^{-1}[B]]$. Then $y = f(x)$ for some $x \in f^{-1}[B]$. By the definition of preimage, $x \in f^{-1}[B]$ means $f(x) \in B$, that is, $y \in B$. Hence $f[f^{-1}[B]] \subseteq B$.
 -/

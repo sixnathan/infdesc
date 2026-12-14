@@ -74,4 +74,8 @@ theorem peano_induction_axiom (P : ℕ → Prop) (h0 : P 0) (hs : ∀ k, P k →
 # Conclusion
 
 Lean does not assume induction as an axiom. It comes with the way `ℕ` is defined, and the `induction` tactic uses it.
+
+# On paper
+
+Let $A = \{ n \in \mathbb{N} \mid P(n) \}$. By hypothesis $0 \in A$, and whenever $k \in A$ we have $P(k)$, hence $P(k + 1)$, so $k + 1 \in A$. By the induction axiom, $A = \mathbb{N}$. So $P(n)$ holds for every natural number $n$.
 -/

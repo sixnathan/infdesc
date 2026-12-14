@@ -31,37 +31,31 @@ import Mathlib.Data.Nat.Choose.Dvd
 import Mathlib.Data.Nat.Totient
 import Mathlib.Algebra.Field.ZMod
 
+
 /-!
 ---
-id: tutorial.intro
-title: Assume, then show
-new_tactics: intro
+id: gym-251.eventually-square
+title: Eventually larger
+difficulty: 2
+tags: asymptotics induction
 ---
-
-# Intro
-
-`P → Q` reads "if `P` then `Q`". To prove it, assume `P` and show `Q`.
-
-```
-intro h
-```
-
-moves `P` above the line as `h : P` and leaves `Q` as the goal. The name is yours to choose.
 -/
 
-
-/-- If `Q` holds, then `P` implies `Q`, whatever `P` is. -/
-theorem tutorial_intro (P Q : Prop) (hq : Q) : P → Q := by
-  hint "The goal is an implication. How do you start proving one?"
-  hint (hidden := true) "Assume `P`. Try `intro hp`."
-  intro hp
-  hint "The goal `Q` does not need `{hp}`. Which hypothesis proves it?"
-  hint (hidden := true) "Try `exact hq`."
-  exact hq
+/-- There is $N$ such that $n^2 \le 2^n$ for all $n \ge N$. -/
+theorem gym_251_eventually_square : ∃ N, ∀ n ≥ N, n ^ 2 ≤ 2 ^ n := by
+  hint (hidden := true) "Pick `N = 4` ($3^2 > 2^3$ but $4^2 = 2^4$), then induct from `4`: the step needs $2k + 1 ≤ k^2$."
+  hint (hidden := true) "After `intro n hn`, use `Nat.le_induction` on `hn`."
+  hint (hidden := true) "Try `use 4`."
+  use 4
+  intro n hn
+  induction n, hn using Nat.le_induction with
+  | base => norm_num
+  | succ k hk ih =>
+    have h1 : 2 * k + 1 ≤ k ^ 2 := by nlinarith
+    rw [pow_succ 2 k]
+    nlinarith
 
 /-!
-# Conclusion
-
-`intro` is the "suppose that…" of a written proof. Here the assumption went unused. A hypothesis
-you may use is not one you must use.
+# On paper
+Take $N = 4$ and induct on $n \ge 4$. For $n = 4$: $16 \le 16$. Suppose $k \ge 4$ and $k^2 \le 2^k$. Since $k \ge 3$, $k^2 \ge 3k \ge 2k + 1$, so $(k+1)^2 = k^2 + 2k + 1 \le 2k^2 \le 2 \cdot 2^k = 2^{k+1}$.
 -/

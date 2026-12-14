@@ -65,4 +65,11 @@ theorem division_diophantine_none : ¬ ∃ x y : ℤ, 6 * x + 9 * y = 4 := by
 # Conclusion
 
 In general a solution needs `gcd(a, b) ∣ c`. The boss shows that this is also enough.
+
+# On paper
+
+Suppose for contradiction that $6x + 9y = 4$ for some integers $x$ and $y$. Then
+$4 = 3(2x + 3y)$, and $2x + 3y$ is an integer, so $3 \mid 4$. But $4 = 1 \cdot 3 + 1$ leaves
+remainder $1$ on division by $3$, so $3 \nmid 4$, a contradiction. Hence the equation has no
+integer solutions.
 -/

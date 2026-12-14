@@ -61,4 +61,7 @@ theorem finite_sets_subset (s t : Finset ℕ) (h : s ⊆ t) (ht : t.card ≤ 5) 
 # Conclusion
 
 `omega` treats `s.card` and `t.card` as unknown natural numbers and does the arithmetic.
+
+# On paper
+Since $s \subseteq t$, the inclusion map $s \to t$ is injective, so $|s| \le |t|$. Combined with $|t| \le 5$, this gives $|s| \le 5$.
 -/

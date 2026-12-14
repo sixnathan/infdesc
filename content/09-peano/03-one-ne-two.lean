@@ -62,4 +62,8 @@ theorem peano_one_ne_two : (1 : ℕ) ≠ 2 := by
 # Conclusion
 
 Any two different numerals differ the same way: peel off successors until one side is `0`. `decide` and `norm_num` do it for you, and later levels allow them.
+
+# On paper
+
+Recall $1 = 0 + 1$ and $2 = 1 + 1$. Suppose for contradiction that $1 = 2$. Then $0$ and $1$ have the same successor, so by injectivity of the successor function, $0 = 1 = 0 + 1$. Then $0$ is a successor, contradicting the axiom that $0$ is not a successor. Hence $1 \ne 2$.
 -/

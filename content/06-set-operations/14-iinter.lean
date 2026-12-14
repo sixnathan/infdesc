@@ -83,4 +83,9 @@ theorem setops_iUnion_iInter {α I : Type} (A : I → Set α) (B : Set α) (h : 
 
 Using a union means taking out an index (`obtain`). Using an intersection means specialising
 to one (`hx j`).
+
+# On paper
+For the first part, let $x \in \bigcup_i A_i$. Then $x \in A_i$ for some index $i$. By hypothesis $A_i \subseteq B$, so $x \in B$. Hence $\bigcup_i A_i \subseteq B$.
+
+For the second part, let $x \in \bigcap_i A_i$. Then $x \in A_i$ for every index $i$, and in particular for $i = j$. So $x \in A_j$, and hence $\bigcap_i A_i \subseteq A_j$.
 -/

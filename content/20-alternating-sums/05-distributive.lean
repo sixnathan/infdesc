@@ -69,4 +69,7 @@ theorem alternating_sums_distributive (A B C : Finset ℕ) : (A ∪ B) ∩ C = (
 
 Mathlib calls this `Finset.union_inter_distrib_right`. The elementwise proof shows where it comes
 from: $\wedge$ distributes over $\vee$.
+
+# On paper
+We show the two sets have the same elements. For any $x$, $x \in (A \cup B) \cap C$ means $(x \in A \vee x \in B) \wedge x \in C$. Since $\wedge$ distributes over $\vee$, this is equivalent to $(x \in A \wedge x \in C) \vee (x \in B \wedge x \in C)$, which means $x \in (A \cap C) \cup (B \cap C)$. By extensionality the two sets are equal.
 -/

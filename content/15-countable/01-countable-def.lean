@@ -69,4 +69,7 @@ theorem countable_countable_def {α : Type} (f : α → ℕ) (hf : Function.Inje
 # Conclusion
 
 `use f` supplied the function, then noticed that `hf` proves the rest.
+
+# On paper
+A set is countable exactly when it admits an injection into $\mathbb{N}$. The given function $f : \alpha \to \mathbb{N}$ is such an injection, so $\alpha$ is countable.
 -/

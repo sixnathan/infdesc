@@ -94,4 +94,7 @@ theorem convergence_divergence : ¬ ∃ L, ConvergesTo (fun n => (-1 : ℝ) ^ n)
 # Conclusion
 
 The idea generalises: two subsequences with different limits force a sequence to diverge.
+
+# On paper
+Suppose for contradiction that $(-1)^n \to L$ for some real $L$. Taking $\varepsilon = 1$, there is $N$ with $|(-1)^n - L| < 1$ for all $n \ge N$. Apply this to $n = N$ and $n = N + 1$, and note $(-1)^{N+1} = -(-1)^N$. Now $(-1)^N$ is $1$ or $-1$. In either case, one of the two terms is $1$ and the other is $-1$, so $|1 - L| < 1$ and $|-1 - L| < 1$. The first gives $L > 0$ and the second gives $L < 0$, a contradiction. Hence the sequence diverges.
 -/

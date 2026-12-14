@@ -83,4 +83,9 @@ theorem peano_plus_compute : plus 2 2 = 4 := by
 # Conclusion
 
 The `+ 1` in the definition is only "take the successor", so `plus` is built from the axioms alone. `rw` closed the goal itself: it tries `rfl` when it finishes.
+
+# On paper
+
+Write $s(n)$ for the successor of $n$, so $1 = s(0)$, $2 = s(1)$, $3 = s(2)$ and $4 = s(3)$. Addition is defined by $m + 0 = m$ and $m + s(n) = s(m + n)$. Using the second equation twice and then the first,
+$$2 + 2 = 2 + s(1) = s(2 + 1) = s(2 + s(0)) = s(s(2 + 0)) = s(s(2)) = s(3) = 4.$$
 -/

@@ -17,6 +17,10 @@
 //     imports: [Mathlib.Tactic.Use, ...]    beyond GameKit; every level imports exactly these
 //     intro: |
 //       Markdown.
+//     kind: gym                         optional: a practice set (not on the map; may use every
+//                                       tactic and theorem of the story worlds)
+//     courses: [21-127, 15-151]         optional (gym): the courses whose material it practises
+// content/<NN>-<world-slug>/lesson.md: optional, the world's mathematics as a reading (markdown).
 // content/<NN>-<world-slug>/<NN>-<level-slug>.lean, levels in NN order, each a Lean file:
 //     import GameKit
 //     import ...                        exactly the world's imports
@@ -33,6 +37,8 @@
 //                                       level; locked but never shown (unknown names are ignored)
 //     provides: true                    the level's theorem becomes an inventory theorem
 //     boss: true                        solving this level completes the world (default: last level)
+//     difficulty: 2                     optional, 1-3 (gym problems)
+//     tags: induction divisibility      optional, space-separated (gym problems)
 //     ---
 //     # Intro                           (this heading is dropped)
 //     Markdown.
@@ -43,6 +49,8 @@
 //       <sample solution, with `hint` steps>
 //     /-!
 //     # Conclusion                      (this heading is dropped)
+//     Markdown.
+//     # On paper                        optional: the same proof as a mathematician writes it
 //     Markdown.
 //     -/
 // content/<world>/docs/{tactics,theorems,definitions}/<name>.md: one per inventory item in the
@@ -80,8 +88,8 @@ import { buildLevelDocument, signature } from './level-doc.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const LIST_FIELDS = ['new_tactics', 'new_theorems', 'new_definitions', 'disabled_tactics', 'disabled_theorems', 'blocked_theorems'];
-const LEVEL_FIELDS = new Set(['id', 'title', 'provides', 'boss', 'theorem_tab', ...LIST_FIELDS]);
-const WORLD_FIELDS = new Set(['id', 'title', 'chapter', 'depends_on', 'recommends', 'useful', 'imports', 'intro']);
+const LEVEL_FIELDS = new Set(['id', 'title', 'provides', 'boss', 'theorem_tab', 'difficulty', 'tags', ...LIST_FIELDS]);
+const WORLD_FIELDS = new Set(['id', 'title', 'chapter', 'depends_on', 'recommends', 'useful', 'imports', 'intro', 'kind', 'courses']);
 // world.yaml field -> edge kind, strongest first.
 const EDGE_FIELDS = [
 	['depends_on', 'essential'],
@@ -232,9 +240,15 @@ export function parseLevel(src, file) {
 	const concAt = concMatch ? thmAt + concMatch.index : -1;
 	const thmText = after.slice(thmAt + 'theorem'.length, concAt < 0 ? after.length : concAt);
 	let conclusion = '';
+	let paper = '';
 	if (concAt >= 0) {
 		const concEnd = after.indexOf('-/', concAt + 3);
 		conclusion = stripHeading(after.slice(concAt + 3, concEnd < 0 ? after.length : concEnd), 'Conclusion');
+		const paperAt = conclusion.search(/^# On paper[ \t]*$/m);
+		if (paperAt >= 0) {
+			paper = conclusion.slice(paperAt).replace(/^# On paper[ \t]*\n?/, '').trim();
+			conclusion = conclusion.slice(0, paperAt).trim();
+		}
 		if (after.slice(concEnd + 2).trim()) errors.push(`${file}: unexpected text after the conclusion`);
 	}
 	const parts = splitTheorem(thmText);
@@ -256,6 +270,9 @@ export function parseLevel(src, file) {
 		title: meta.title ?? '',
 		intro,
 		conclusion,
+		paper,
+		difficulty: meta.difficulty == null ? null : Number(meta.difficulty),
+		tags: typeof meta.tags === 'string' ? meta.tags.split(/\s+/).filter(Boolean) : Array.isArray(meta.tags) ? meta.tags.map(String) : [],
 		description,
 		preamble,
 		imports,
@@ -380,8 +397,12 @@ export function extract(root = ROOT) {
 			useful: parseEdges(y.useful ?? [], 'useful', rel, errors),
 			imports: Array.isArray(y.imports) ? y.imports.map(String) : (errors.push(`${rel}: imports must be a list`), []),
 			intro: String(y.intro ?? '').trim(),
+			kind: y.kind === 'gym' ? 'gym' : 'story',
+			courses: Array.isArray(y.courses) ? y.courses.map(String) : [],
+			lesson: existsSync(join(wdir, 'lesson.md')) ? readFileSync(join(wdir, 'lesson.md'), 'utf8').trim() : '',
 			levels: []
 		};
+		if (y.kind != null && y.kind !== 'gym') errors.push(`${rel}: kind must be gym`);
 		worlds.push(world);
 
 		const files = readdirSync(wdir).filter((f) => /^\d+-.*\.lean$/.test(f)).sort();
@@ -436,6 +457,15 @@ export function extract(root = ROOT) {
 	dup(worlds.map((w) => [w.id, w.dir]), 'world id');
 	dup(levels.map((l) => [l.id, l.file]), 'level id');
 	dup(levels.map((l) => [l.theorem.name, l.file]), 'theorem name');
+	// A gym set may use everything the story teaches: it reaches every story world.
+	for (const w of worlds)
+		if (w.kind === 'gym') {
+			const listed = new Set(ALL_EDGE_FIELDS.flatMap((f) => w[f].map((e) => e.id)));
+			for (const o of worlds) if (o.kind !== 'gym' && !listed.has(o.id)) w.useful.push({ id: o.id, reason: 'gym: everything from the story' });
+		}
+	for (const w of worlds)
+		for (const f of ALL_EDGE_FIELDS)
+			for (const e of w[f]) if (worlds.find((o) => o.id === e.id)?.kind === 'gym') errors.push(`${w.dir}/world.yaml: ${f} ${e.id}: nothing may depend on a gym set`);
 	const worldById = new Map(worlds.map((w) => [w.id, w]));
 	const levelById = new Map(levels.map((l) => [l.id, l]));
 
@@ -708,6 +738,9 @@ export function extract(root = ROOT) {
 				useful: w.useful.map((e) => e.id),
 				imports: w.imports,
 				intro: w.intro,
+				kind: w.kind,
+				courses: w.courses,
+				lesson: w.lesson,
 				levels: w.levels,
 				completed_by: w.completed_by
 			};
@@ -720,6 +753,9 @@ export function extract(root = ROOT) {
 			title: l.title,
 			intro: l.intro,
 			conclusion: l.conclusion,
+			paper: l.paper,
+			difficulty: l.difficulty,
+			tags: l.tags,
 			description: l.description,
 			preamble: l.preamble,
 			theorem: l.theorem,
@@ -740,7 +776,8 @@ export function extract(root = ROOT) {
 			hash: l.hash
 		})),
 		inventory,
-		graph: { order, edges, reduced }
+		// The map draws the story only: edges into gym sets are left out.
+		graph: { order: order.filter((id) => worldById.get(id)?.kind !== 'gym'), edges: edges.filter((e) => worldById.get(e.to)?.kind !== 'gym'), reduced: reduced.filter((e) => worldById.get(e.to)?.kind !== 'gym') }
 	};
 	game.version = sha(JSON.stringify(game)).slice(0, 16);
 	Object.defineProperty(game, 'signatureJobs', { value: signatureJobs, enumerable: false });

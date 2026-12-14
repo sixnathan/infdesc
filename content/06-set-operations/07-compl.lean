@@ -83,4 +83,7 @@ theorem setops_compl_compl {α : Type} (A : Set α) : Aᶜᶜ = A := by
 # Conclusion
 
 Complementing twice is double negation, `¬¬p ↔ p`, which needs proof by contradiction.
+
+# On paper
+We show that $x \in (A^c)^c \Leftrightarrow x \in A$ for every $x$. By definition, $x \in (A^c)^c$ means $\neg(x \notin A)$. ($\Leftarrow$) If $x \in A$, then $x \notin A$ is false, so $\neg(x \notin A)$. ($\Rightarrow$) Suppose $\neg(x \notin A)$, and suppose for contradiction that $x \notin A$. That contradicts the assumption, so $x \in A$. Hence $(A^c)^c = A$.
 -/

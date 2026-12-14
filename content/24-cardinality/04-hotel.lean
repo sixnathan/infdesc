@@ -83,4 +83,7 @@ theorem cardinality_hotel : #ℕ = #{n : ℕ // 0 < n} := by
 
 An infinite set can be the same size as a proper subset of itself. No finite set can, which is one
 way to characterise infinity.
+
+# On paper
+Define $f : \mathbb{N} \to \{n \in \mathbb{N} : n > 0\}$ by $f(n) = n + 1$; this is well defined since $n + 1 > 0$. It is injective: if $a + 1 = b + 1$ then $a = b$. It is surjective: given $m > 0$, the number $m - 1$ is a natural number and $f(m - 1) = (m - 1) + 1 = m$. So $f$ is a bijection, and the two sets have the same cardinality.
 -/

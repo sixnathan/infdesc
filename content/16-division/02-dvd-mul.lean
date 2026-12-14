@@ -69,4 +69,9 @@ theorem division_dvd_mul (a b c : ℤ) (h : a ∣ b) : a ∣ b * c := by
 
 Unpack, `use` a witness, let `ring` check: nearly every divisibility proof runs this way.
 The library versions, `dvd_mul_right` and `h.mul_right c`, are now in your inventory.
+
+# On paper
+
+Suppose $a \mid b$, so $b = ak$ for some integer $k$. Then $bc = (ak)c = a(kc)$, and $kc$ is an
+integer. Hence $a \mid bc$.
 -/

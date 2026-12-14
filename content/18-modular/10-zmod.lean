@@ -69,4 +69,10 @@ theorem modular_zmod (a : ℤ) (n : ℕ) : ((a + n : ℤ) : ZMod n) = (a : ZMod 
 
 In `ZMod n` congruences are equations, so `ring` and rewriting work directly. In `ZMod 7`,
 `3 * 5 = 1`, so `3⁻¹ = 5`.
+
+# On paper
+
+Two integers have the same class modulo $n$ exactly when they are congruent modulo $n$. Since
+$(a + n) - a = n = n \cdot 1$, we have $a + n \equiv a$ (mod $n$), so $a + n$ and $a$ have the
+same class.
 -/

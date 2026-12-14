@@ -80,4 +80,9 @@ theorem convergence_squeeze (a b c : ℕ → ℝ) (L : ℝ) (hab : ∀ n, a n �
 # Conclusion
 
 Many famous limits are computed this way: trap the sequence between two simpler ones.
+
+# On paper
+Let $\varepsilon > 0$. Since $a_n \to L$ there is $N_1$ with $|a_n - L| < \varepsilon$ for $n \ge N_1$, and since $c_n \to L$ there is $N_2$ with $|c_n - L| < \varepsilon$ for $n \ge N_2$. Let $N = \max(N_1, N_2)$ and $n \ge N$. Then
+$$L - \varepsilon < a_n \le b_n \le c_n < L + \varepsilon,$$
+so $-\varepsilon < b_n - L < \varepsilon$, that is, $|b_n - L| < \varepsilon$. Hence $b_n \to L$.
 -/

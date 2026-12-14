@@ -68,4 +68,7 @@ theorem series_compare (a b : ℕ → ℝ) (h : ∀ k, a k ≤ b k) (n : ℕ) :
 # Conclusion
 
 This is the finite heart of the comparison test, the boss of this world.
+
+# On paper
+Each term satisfies $a_k \le b_k$, and a sum of inequalities is an inequality between the sums. Formally, by induction on $n$: for $n = 0$ both sums are $0$; and if $\sum_{k<n} a_k \le \sum_{k<n} b_k$, then adding $a_n \le b_n$ gives $\sum_{k<n+1} a_k \le \sum_{k<n+1} b_k$.
 -/

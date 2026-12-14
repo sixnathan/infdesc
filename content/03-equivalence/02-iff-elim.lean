@@ -68,4 +68,8 @@ theorem equivalence_iff_elim (h : p ↔ q) (hnq : ¬q) : ¬p := by
 # Conclusion
 
 `mp` stands for *modus ponens*, `mpr` for its reverse. Both names are everywhere in Lean.
+
+# On paper
+
+Assume $p \Leftrightarrow q$ and $\neg q$. To prove $\neg p$, suppose $p$. The forward direction of the equivalence, $p \Rightarrow q$, gives $q$, which contradicts $\neg q$. Hence $\neg p$.
 -/

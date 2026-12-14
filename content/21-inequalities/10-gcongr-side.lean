@@ -60,4 +60,7 @@ theorem inequalities_gcongr_side (a b c d : ℝ) (ha : 0 ≤ a) (hc : 0 ≤ c) (
 # Conclusion
 
 Behind the scenes, $ac \le bc \le bd$. The first step needs $c \ge 0$, the second $b \ge 0$.
+
+# On paper
+Since $0 \le a \le b$, also $b \ge 0$. Multiplying $a \le b$ by $c \ge 0$ gives $ac \le bc$, and multiplying $c \le d$ by $b \ge 0$ gives $bc \le bd$. Hence $ac \le bd$.
 -/

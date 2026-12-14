@@ -69,4 +69,9 @@ theorem inequalities_reverse_triangle (x y : ℝ) : |x| - |y| ≤ |x - y| := by
 # Conclusion
 
 Adding and subtracting the same quantity, here `y`, is a trick you will meet all over analysis.
+
+# On paper
+Write $x = (x - y) + y$. By the triangle inequality,
+$$|x| = |(x - y) + y| \le |x - y| + |y|.$$
+Subtracting $|y|$ from both sides gives $|x| - |y| \le |x - y|$.
 -/

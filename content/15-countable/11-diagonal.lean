@@ -64,3 +64,8 @@ theorem countable_diagonal (f : ℕ → (ℕ → Bool)) : ¬ Function.Surjective
   have h := congrFun hn n
   hint (hidden := true) "`h` is impossible for a boolean. Try `simp at h`."
   simp at h
+
+/-!
+# On paper
+Suppose for contradiction that $f$ is surjective, where $f(n)$ is a binary sequence for each $n$. Define the sequence $t$ by $t(k) = 1 - f(k)(k)$, flipping the diagonal. By surjectivity $t = f(n)$ for some $n$. Evaluating at position $n$ gives $f(n)(n) = t(n) = 1 - f(n)(n)$, which is impossible for a bit. Hence $f$ is not surjective.
+-/

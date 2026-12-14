@@ -33,42 +33,22 @@ import Mathlib.Algebra.Field.ZMod
 
 /-!
 ---
-id: tutorial.apply
-title: Working backwards
-new_tactics: apply
-boss: true
+id: gym-drills.only-solution-21x-4-mod-31
+title: The only solution of 21x = 4 modulo 31
+difficulty: 2
+tags: number-theory congruences
 ---
-
-# Intro
-
-Given `h : Q → R`, to prove `R` it is enough to prove `Q`.
-
-```
-apply h
-```
-
-turns the goal `R` into `Q`. Working backwards from the goal is often easier than working
-forwards from the hypotheses.
 -/
 
-
-/-- Implication is transitive: `P → Q` and `Q → R` give `P → R`. -/
-theorem tutorial_apply (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R := by
-  hint "What does the shape of the goal suggest you do first?"
-  hint (hidden := true) "The goal is an implication. Try `intro hp`."
-  intro hp
-  hint "Which hypothesis has `R` as its conclusion?"
-  hint (hidden := true) "`hqr` reduces `R` to `Q`. Try `apply hqr`."
-  apply hqr
-  hint "Now `Q` is the goal. Which hypothesis ends in `Q`?"
-  hint (hidden := true) "Try `apply hpq`, then `exact {hp}`."
-  apply hpq
-  hint (hidden := true) "`{hp}` proves `P`. Try `exact {hp}`."
-  exact hp
+/-- If $21x \equiv 4 \pmod{31}$ then $x \equiv 12 \pmod{31}$. -/
+theorem drill_only_solution_21x_4_mod_31 (x : ℕ) (h : 21 * x ≡ 4 [MOD 31]) : x ≡ 12 [MOD 31] := by
+  hint (hidden := true) "Multiply the hypothesis by an inverse of 21 modulo 31."
+  hint (hidden := true) "A congruence is an equation of remainders; `omega` handles remainders by constants."
+  hint (hidden := true) "Try `unfold Nat.ModEq at *`."
+  unfold Nat.ModEq at *
+  omega
 
 /-!
-# Conclusion
-
-With `exact`, `intro` and `apply` you can already prove any statement built from implications
-alone.
+# On paper
+Since $21 \cdot 3 = 63 \equiv 1 \pmod{31}$, $3$ is an inverse of $21$ modulo $31$. Multiplying $21x \equiv 4$ by $3$ gives $x \equiv 63x \equiv 3 \cdot 4 = 12 \equiv 12 \pmod{31}$, using $63 \equiv 1$.
 -/

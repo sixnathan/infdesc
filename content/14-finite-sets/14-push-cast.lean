@@ -71,4 +71,7 @@ theorem finite_sets_push_cast (s : Finset ℕ) (a : ℕ) (ha : a ∉ s) :
 
 Three cast tactics: `norm_cast` moves back to `ℕ`, `exact_mod_cast h` closes a goal up to casts,
 and `push_cast` pushes casts inwards so `ring` can work in `ℤ`.
+
+# On paper
+Since $a \notin s$, the sets $\{a\}$ and $s$ are disjoint, so by the addition principle $|\{a\} \cup s| = |s| + 1$. Computing in $\mathbb{Z}$, $|\{a\} \cup s| - 1 = (|s| + 1) - 1 = |s|$.
 -/

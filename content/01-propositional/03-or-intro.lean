@@ -77,4 +77,8 @@ theorem propositional_or_intro (p q r : Prop) (hp : p) : (q ∨ p) ∧ (p ∨ r)
 
 After `left` you must prove the left side, even if it is false. If you get stuck, delete the
 line and choose again.
+
+# On paper
+
+Assume $p$. We prove each conjunct of $(q \vee p) \wedge (p \vee r)$. The disjunction $q \vee p$ holds because its right disjunct $p$ is true. The disjunction $p \vee r$ holds because its left disjunct $p$ is true. Having proved both conjuncts, we conclude $(q \vee p) \wedge (p \vee r)$.
 -/

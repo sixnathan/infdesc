@@ -89,4 +89,9 @@ theorem orders_cancellation {α : Type} [DistribLattice α] (a b c : α) (h1 : a
 # Conclusion
 
 Each `calc` step is its own small goal, so long equational arguments stay readable.
+
+# On paper
+We compute
+$$b = b ⊓ (a ⊔ b) = b ⊓ (a ⊔ c) = (b ⊓ a) ⊔ (b ⊓ c) = (a ⊓ c) ⊔ (b ⊓ c) = (a ⊔ b) ⊓ c = (a ⊔ c) ⊓ c = c.$$
+The steps are: absorption (with commutativity of $⊔$); the hypothesis $a ⊔ b = a ⊔ c$; distributivity; $b ⊓ a = a ⊓ b = a ⊓ c$ by commutativity and the other hypothesis; distributivity in the form $(x ⊔ y) ⊓ z = (x ⊓ z) ⊔ (y ⊓ z)$; the hypothesis $a ⊔ b = a ⊔ c$ again; and absorption.
 -/

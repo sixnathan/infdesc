@@ -91,4 +91,11 @@ calc (a : ℤ) ^ (p - 1) = (a : ℤ) ^ (p - 1) * 1 := by ring
 
 The book's Corollary 7.3.23. It tames huge powers: `2 ^ 1000 = (2 ^ 6) ^ 166 * 2 ^ 4 ≡ 16 ≡ 2 (mod 7)`.
 For composite moduli it fails: `5 ^ 5 ≡ 5 (mod 6)`.
+
+# On paper
+
+All congruences are modulo $p$. Since $p$ is prime and $p \nmid a$, $\gcd(p, a) = 1$, so by
+Bézout's lemma $px + ay = 1$ for some integers $x, y$. Hence $ay \equiv 1$. Using this and
+Fermat's little theorem $a^p \equiv a$ (note $(p - 1) + 1 = p$ as $p \ge 1$),
+$$a^{p-1} \equiv a^{p-1} \cdot ay = a^p y \equiv ay \equiv 1.$$
 -/

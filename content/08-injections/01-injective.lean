@@ -56,3 +56,9 @@ theorem injections_injective : Function.Injective (fun x : ℤ ↦ 2 * x + 3) :=
   hint "`h` is now a linear equation."
   hint (hidden := true) "Try `linarith`."
   linarith
+
+/-!
+# On paper
+
+Let $a, b \in \mathbb{Z}$ and suppose $2a + 3 = 2b + 3$. Subtracting $3$ from both sides gives $2a = 2b$, and dividing by $2$ gives $a = b$. Hence the function $x \mapsto 2x + 3$ is injective.
+-/

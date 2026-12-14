@@ -72,4 +72,7 @@ theorem setops_union_subset {α : Type} (A B C : Set α) (hA : A ⊆ C) (hB : B 
 
 `A ∪ B` is the *smallest* set containing `A` and `B`. The library calls this
 `Set.union_subset`.
+
+# On paper
+Suppose $A \subseteq C$ and $B \subseteq C$, and let $x \in A \cup B$. Then $x \in A$ or $x \in B$, and we consider the two cases. If $x \in A$, then $x \in C$ since $A \subseteq C$. If $x \in B$, then $x \in C$ since $B \subseteq C$. In either case $x \in C$, so $A \cup B \subseteq C$.
 -/

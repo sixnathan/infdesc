@@ -74,3 +74,8 @@ theorem series_below_limit (s : ℕ → ℝ) (L : ℝ) (hmono : ∀ m n, m ≤ n
   hint (hidden := true) "Try `rw [abs_lt] at h1`, then `linarith`."
   rw [abs_lt] at h1
   linarith
+
+/-!
+# On paper
+Suppose for contradiction that $s_n > L$. Then $\varepsilon = s_n - L > 0$, so there is $N$ with $|s_m - L| < s_n - L$ for all $m \ge N$. Let $m = \max(N, n)$. Then $s_m - L < s_n - L$, so $s_m < s_n$. But $m \ge n$ and the sequence is increasing, so $s_m \ge s_n$. This contradiction shows $s_n \le L$.
+-/

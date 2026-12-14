@@ -64,4 +64,7 @@ theorem cardinal_arithmetic_power_finite : #(Fin 3 → Fin 2) = 8 := by
 # Conclusion
 
 `ℕ` embeds in the cardinals respecting `+`, `·` and powers.
+
+# On paper
+By the definition of cardinal exponentiation, the set of functions $[3] \to [2]$ has cardinality $|[2]|^{|[3]|} = 2^3$, and on finite sets this agrees with the power of natural numbers, so it is $8$. Directly: a function $[3] \to [2]$ is determined by choosing one of $2$ values at each of the $3$ inputs, independently, so by the multiplication principle there are $2 \cdot 2 \cdot 2 = 8$ of them.
 -/

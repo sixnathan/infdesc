@@ -66,4 +66,7 @@ theorem cardinal_arithmetic_power_add {α β γ : Type} :
 # Conclusion
 
 Mathlib's name for this law is `Cardinal.power_add`. It is unlocked from now on.
+
+# On paper
+Unfolding the definitions, the left side is the cardinality of the set of functions $\beta ⊔ \gamma \to \alpha$ and the right side that of the set of pairs $(f, g)$ with $f : \beta \to \alpha$ and $g : \gamma \to \alpha$. Send $h : \beta ⊔ \gamma \to \alpha$ to the pair of its restrictions to the two copies. Conversely, a pair $(f, g)$ glues into the function that applies $f$ on the copy of $\beta$ and $g$ on the copy of $\gamma$. These maps are mutually inverse, so they are bijections and the cardinals are equal.
 -/

@@ -89,6 +89,11 @@ theorem series_geometric_series
 /-!
 # Conclusion
 
-The same argument gives $\sum x^k = \frac{1}{1-x}$ for $|x| < 1$. For $|x| \ge 1$ the terms do not
+The same identity, with $|x|^n \to 0$, gives $\sum x^k = \frac{1}{1-x}$ for every $|x| < 1$. For $|x| \ge 1$ the terms do not
 tend to $0$, and the series diverges.
+
+# On paper
+Let $\varepsilon > 0$. Since $0 < \frac12 < 1$, the powers $\left(\frac12\right)^N$ become arbitrarily small, so there is $N$ with $\left(\frac12\right)^N < \frac\varepsilon2$. Let $n \ge N$. Then $0 < \left(\frac12\right)^n \le \left(\frac12\right)^N$, and $s_n = 2 - 2\left(\frac12\right)^n$, so
+$$|s_n - 2| = 2\left(\tfrac12\right)^n \le 2\left(\tfrac12\right)^N < \varepsilon.$$
+Hence $s_n \to 2$.
 -/

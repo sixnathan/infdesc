@@ -71,4 +71,7 @@ theorem sets_subset_refl {α : Type} (A : Set α) : A ⊆ A := by
 # Conclusion
 
 The library calls this `Set.Subset.refl`. It is yours to use from now on.
+
+# On paper
+Let $x \in A$. Then $x \in A$. Since $x$ was arbitrary, every element of $A$ is an element of $A$, so $A \subseteq A$.
 -/

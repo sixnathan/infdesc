@@ -78,4 +78,14 @@ theorem division_euclid_step (a b q : ℕ) : Nat.gcd (b * q + a) b = Nat.gcd a b
 
 Lean defines `Nat.gcd` by exactly this step (`Nat.gcd_rec`). For example
 `gcd(252, 198) = gcd(54, 198) = gcd(36, 54) = gcd(18, 36) = gcd(0, 18) = 18`.
+
+# On paper
+
+Let $d = \gcd(bq + a, b)$ and $e = \gcd(a, b)$; we show each divides the other.
+
+Since $d \mid b$, also $d \mid bq$. As $d \mid bq + a$, it divides the difference
+$(bq + a) - bq = a$. So $d$ is a common divisor of $a$ and $b$, and $d \mid e$.
+
+Conversely $e$ divides $a$ and $b$, hence divides the combination $bq + a$. So $e$ is a common
+divisor of $bq + a$ and $b$, and $e \mid d$. Since $d, e \ge 0$ divide each other, $d = e$.
 -/

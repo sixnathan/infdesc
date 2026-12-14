@@ -81,4 +81,7 @@ theorem induction_factorial_pos (n : ℕ) : 0 < n ! := by
 # Conclusion
 
 `positivity` proves this in one step. It knows factorials are positive because of a proof like yours.
+
+# On paper
+By induction on $n$. For $n = 0$, $0! = 1 > 0$. Suppose $k! > 0$. Then $(k+1)! = (k+1) \cdot k!$ is a product of two positive numbers, since $k + 1 \ge 1$, so it is positive. By induction, $n! > 0$ for every $n$.
 -/

@@ -84,4 +84,7 @@ theorem setops_compl_union {α : Type} (A B : Set α) : (A ∪ B)ᶜ = Aᶜ ∩ 
 # Conclusion
 
 The library has `Set.compl_union`, and the other law as `Set.compl_inter : (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ`.
+
+# On paper
+We show that $x \in (A \cup B)^c \Leftrightarrow x \in A^c \cap B^c$ for every $x$. ($\Rightarrow$) Suppose $x \notin A \cup B$. If $x \in A$, then $x \in A \cup B$, a contradiction; so $x \notin A$. Likewise $x \notin B$. Hence $x \in A^c \cap B^c$. ($\Leftarrow$) Suppose $x \notin A$ and $x \notin B$, and suppose for contradiction that $x \in A \cup B$. Then $x \in A$ or $x \in B$, and each case contradicts an assumption. So $x \notin A \cup B$.
 -/

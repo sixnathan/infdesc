@@ -76,4 +76,8 @@ theorem propositional_distrib (p q r : Prop) : p ∧ (q ∨ r) → (p ∧ q) ∨
 The proof followed the statement's shape. The implication gave `intro`, the hypothesis
 `obtain`, the goal `left`, `right` and `constructor`. Reading shapes finds most proofs in this
 world.
+
+# On paper
+
+Suppose $p \wedge (q \vee r)$. Then $p$ holds, and $q \vee r$ holds, so we argue by cases. If $q$, then $p \wedge q$ holds, so the left disjunct of $(p \wedge q) \vee (p \wedge r)$ is true. If $r$, then $p \wedge r$ holds, so the right disjunct is true. In both cases $(p \wedge q) \vee (p \wedge r)$, which proves the implication.
 -/

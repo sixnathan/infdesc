@@ -79,4 +79,7 @@ theorem orders_double_complement {α : Type} [BooleanAlgebra α] (a : α) : aᶜ
 
 For sets, the complement of the complement of $A$ is $A$. For propositions, $\neg\neg p \iff p$:
 classical logic.
+
+# On paper
+By uniqueness of complements, any $y$ with $x ⊓ y = ⊥$ and $x ⊔ y = ⊤$ equals $x^c$. Take $x = a^c$ and $y = a$. By commutativity and the defining equations of $a^c$, we have $a^c ⊓ a = a ⊓ a^c = ⊥$ and $a^c ⊔ a = a ⊔ a^c = ⊤$. Hence $a = (a^c)^c$.
 -/

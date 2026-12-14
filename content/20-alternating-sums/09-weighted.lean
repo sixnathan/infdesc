@@ -78,4 +78,7 @@ theorem alternating_sums_weighted (n : ℕ) :
 
 The idea was to pair up the terms. Most of the work was checking that signs and casts behave,
 which is typical.
+
+# On paper
+By induction on $n$. For $n = 0$ the sum is empty and equals $0 = -0$. Suppose the terms with $i < 2n$ sum to $-n$. The next two terms are $(-1)^{2n} \cdot 2n = 2n$ and $(-1)^{2n+1}(2n+1) = -(2n+1)$, because $(-1)^{2n} = ((-1)^2)^n = 1$. So the terms with $i < 2n + 2$ sum to $-n + 2n - (2n + 1) = -(n + 1)$.
 -/

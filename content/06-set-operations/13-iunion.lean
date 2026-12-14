@@ -71,4 +71,7 @@ theorem setops_subset_iUnion {α I : Type} (A : I → Set α) (i : I) : A i ⊆ 
 
 An indexed union is an `∃`. `use i` supplied the index, and Lean closed `x ∈ A i` with
 `hx` on its own.
+
+# On paper
+Let $x \in A_i$. Then there exists an index, namely $i$, such that $x$ is in the corresponding set of the family. By definition of the union of a family, $x \in \bigcup_{j \in I} A_j$. Hence $A_i \subseteq \bigcup_{j \in I} A_j$.
 -/

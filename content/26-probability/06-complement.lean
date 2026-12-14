@@ -116,4 +116,9 @@ theorem probability_complement {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonemp
 
 `rw [div_self]` left `a ≠ 0` as a goal for the end. `rw` does that with any hypothesis it
 can't fill in.
+
+# On paper
+Let $A$ be an event. Every outcome lies in exactly one of $A$ and $A^c$, so $|A^c| + |A| = |\Omega|$, that is, $|A^c| = |\Omega| - |A|$. Hence
+$$\mathbb{P}[A^c] = \frac{|\Omega| - |A|}{|\Omega|} = \frac{|\Omega|}{|\Omega|} - \frac{|A|}{|\Omega|} = 1 - \mathbb{P}[A],$$
+where $|\Omega| / |\Omega| = 1$ because $\Omega$ is nonempty.
 -/

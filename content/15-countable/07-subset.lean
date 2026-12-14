@@ -63,4 +63,7 @@ theorem countable_subset {α : Type} (s t : Set α) (ht : t.Countable) (h : s �
 # Conclusion
 
 So the primes and the perfect squares are countable, being subsets of `ℕ`.
+
+# On paper
+Since $t$ is countable there is an injection $g : t \to \mathbb{N}$. Because $s \subseteq t$, the restriction of $g$ to $s$ is a function $s \to \mathbb{N}$, and it is still injective. Hence $s$ is countable.
 -/

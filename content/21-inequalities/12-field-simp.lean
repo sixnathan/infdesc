@@ -63,4 +63,9 @@ theorem inequalities_field_simp (x : ℝ) (hx : x ≠ 0) : (x - 1) ^ 2 / x = x -
 
 If `field_simp` cannot find a needed `≠ 0` fact, it leaves the fraction alone. Prove the fact
 first with `have`.
+
+# On paper
+Since $x \ne 0$, we may put the right side over the common denominator $x$:
+$$x - 2 + \frac{1}{x} = \frac{x^2 - 2x + 1}{x} = \frac{(x - 1)^2}{x},$$
+which is the left side.
 -/

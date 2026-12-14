@@ -73,4 +73,7 @@ theorem finite_sets_boss (s t : Finset ℕ) (hs : s ⊆ Finset.range 10) (ht : t
 # Conclusion
 
 Pigeonhole on sets: the two sets need `12` elements' worth of room, and only `10` are available.
+
+# On paper
+Suppose for contradiction that $s$ and $t$ are disjoint. By the addition principle, $|s \cup t| = |s| + |t| = 6 + 6 = 12$. But $s$ and $t$ are both subsets of $\{0, 1, \ldots, 9\}$, so $s \cup t$ is too, and a subset is no bigger than the set containing it: $|s \cup t| \le 10$. This gives $12 \le 10$, a contradiction. Hence $s$ and $t$ are not disjoint.
 -/

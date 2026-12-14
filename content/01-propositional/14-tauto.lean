@@ -64,4 +64,12 @@ theorem propositional_tauto (p q : Prop) : ((p → q) → p) → p := by
 
 Later levels sometimes switch `tauto` off so you practise its moves by hand. It knows nothing
 about numbers, and about ∀ and ∃ only what propositional logic gives.
+
+# On paper
+
+Assume $(p \Rightarrow q) \Rightarrow p$; we prove $p$. By the law of excluded middle, either $p$ or $\neg p$. If $p$, we are done.
+
+Suppose $\neg p$. Then $p \Rightarrow q$ holds: if $p$ were true it would contradict $\neg p$, and from a contradiction $q$ follows. Applying the hypothesis to $p \Rightarrow q$ now gives $p$. So $p$ holds in this case too (indeed the case is impossible).
+
+Hence $p$, and the implication is proved.
 -/

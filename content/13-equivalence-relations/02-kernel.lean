@@ -81,4 +81,7 @@ theorem eqrel_kernel {X Y : Type*} (f : X → Y) : Equivalence (fun x y => f x =
 
 This relation is the *kernel* of `f`. Every equivalence relation is one: the kernel of the map
 sending each element to its class.
+
+# On paper
+Write $x \sim y$ for $f(x) = f(y)$. We check the three properties. Reflexive: for any $x$, $f(x) = f(x)$, so $x \sim x$. Symmetric: if $x \sim y$ then $f(x) = f(y)$, so $f(y) = f(x)$, that is, $y \sim x$. Transitive: if $x \sim y$ and $y \sim z$ then $f(x) = f(y) = f(z)$, so $x \sim z$. Hence $\sim$ is an equivalence relation.
 -/

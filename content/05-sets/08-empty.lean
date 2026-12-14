@@ -65,4 +65,7 @@ theorem sets_empty_subset {α : Type} (A : Set α) : ∅ ⊆ A := by
 
 Such statements are *vacuously true*: no element of `∅` could fail to be in `A`. The
 library calls this `Set.empty_subset`.
+
+# On paper
+Let $x \in \varnothing$. This is impossible, since the empty set has no elements; so from this contradiction anything follows, in particular $x \in A$. Hence $\varnothing \subseteq A$: the containment holds vacuously.
 -/

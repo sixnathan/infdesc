@@ -100,4 +100,8 @@ theorem strong_fibonacci (n : ℕ) : fib n < 2 ^ n := by
 # Conclusion
 
 $F_n$ grows like $\varphi^n$ with $\varphi = \frac{1+\sqrt5}{2} \approx 1.618$, so $2^n$ is a generous bound. A generous bound is often the easy one to prove.
+
+# On paper
+By strong induction on $n$. If $n = 0$, $F_0 = 0 < 1$; if $n = 1$, $F_1 = 1 < 2$. Otherwise $n = m + 2$, and the induction hypothesis applies to both $m$ and $m + 1$, giving $F_m < 2^m$ and $F_{m+1} < 2^{m+1}$. Then
+$$F_{m+2} = F_m + F_{m+1} < 2^m + 2^{m+1} < 2^{m+1} + 2^{m+1} = 2^{m+2}.$$
 -/
