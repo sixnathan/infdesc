@@ -1,4 +1,4 @@
-`Function.Surjective.of_comp : Function.Surjective (g ∘ f) → Function.Surjective g`, if a composite is surjective, its second function is.
+If a composite is surjective, its second function is.
 
 ## Usage
 ```

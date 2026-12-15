@@ -1,17 +1,28 @@
-Splits a goal built from parts, such as `p ∧ q` or `p ↔ q`, into one goal per part.
+Splits a goal made of two parts into one goal per part.
 
-## Usage
-```
-constructor    -- p ∧ q gives goals p and q; p ↔ q gives p → q and q → p
-```
+Use it when the goal is `p ∧ q` or `p ↔ q`.
 
 ## Example
+```example
+p q : Prop
+hp : p
+hq : q
+⊢ p ∧ q
+---
+constructor
+---
+⊢ p
+
+⊢ q
+```
+Then prove them one at a time. Type `\.` for the `·`:
 ```
 constructor
 · exact hp
 · exact hq
 ```
-Type `\.` for the `·` that focuses each new goal.
 
 ## Notes
-- With both parts at hand, `exact ⟨hp, hq⟩` does the same in one step.
+- `p ↔ q` splits into `p → q` and `q → p`.
+- `exact ⟨hp, hq⟩` does it all in one line.
+- To split a hypothesis instead of the goal, use `obtain`.

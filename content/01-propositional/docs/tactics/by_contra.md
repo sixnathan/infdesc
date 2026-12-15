@@ -1,10 +1,20 @@
-Proof by contradiction: assumes the negation of the goal and asks you to prove `False`.
+Proof by contradiction: assume the goal is false, then derive `False`.
 
-## Usage
+Use it when the goal gives you nothing to work with but its negation does.
+
+## Example
+```example
+p q : Prop
+h : ¬p → q
+hq : ¬q
+⊢ p
+---
+by_contra hp
+---
+hp : ¬p
+⊢ False
 ```
-by_contra h    -- goal p becomes False, with h : ¬p
-```
+Here `exact hq (h hp)` finishes.
 
 ## Notes
-- It relies on the law of excluded middle.
-- For a goal that is already a negation `¬p`, `intro hp` is usually more natural.
+- If the goal is already `¬p`, `intro hp` does the job.

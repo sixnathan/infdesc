@@ -1,11 +1,20 @@
-Proves two functions equal by comparing their values at an arbitrary input.
+Proves two functions equal by showing that they agree at every input.
 
-## Usage
+## Example
+```example
+f g : ℕ → ℕ
+h : ∀ (x : ℕ), f x = g x
+⊢ f = g
+---
+funext x
+---
+x : ℕ
+⊢ f x = g x
 ```
-funext x       -- f = g becomes f x = g x
-funext x y     -- functions of two arguments
-```
+Now `exact h x` finishes.
 
-## Notes
-- If a side is `fun x ↦ …`, `x` is plugged in.
-- `ext x` also works on function equalities.
+## Other forms
+```
+-- functions of two arguments
+funext x y
+```

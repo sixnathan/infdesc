@@ -1,10 +1,19 @@
-Changes any goal into `False`: from a contradiction, anything follows.
+Replaces the goal by `False`, since anything follows from a contradiction.
 
-## Usage
-```
+Use it when your hypotheses contradict each other and the goal no longer matters.
+
+## Example
+```example
+p q : Prop
+hp : p
+hnp : ¬p
+⊢ q
+---
 exfalso
+---
+⊢ False
 ```
+Now `exact hnp hp` finishes, because `¬p` means `p → False`.
 
 ## Notes
-- This is the book's axiom "from ⊥, conclude anything".
-- The original goal is gone, so use it only when your hypotheses really contradict each other.
+- The old goal is gone, so be sure that the hypotheses really clash.

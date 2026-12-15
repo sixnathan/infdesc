@@ -1,12 +1,26 @@
-Introduces hypotheses and takes them apart with patterns, in one step.
+Does `intro` and takes the hypothesis apart in the same step.
 
-## Usage
+Use it when you would `intro h` and then immediately `obtain … := h`.
+
+## Example
+```example
+p q : Prop
+⊢ p ∧ q → q
+---
+rintro ⟨hp, hq⟩
+---
+hp : p
+hq : q
+⊢ q
 ```
-rintro h ⟨x, hx⟩    -- intro h, then intro and split an ∃ (or ∧)
-rintro (hp | hq)    -- intro an ∨, one goal per case
-rintro x ⟨hp, hq⟩   -- a variable, then split an ∧
+
+## Other forms
+```
+-- the goal starts (∃ x, P x) → …
+rintro ⟨x, hx⟩
+-- the goal starts p ∨ q → … ; gives two cases
+rintro (hp | hq)
 ```
 
 ## Notes
-- `rintro pat` is `intro h` followed by `obtain pat := h`.
-- The patterns are those of `obtain`. Put an `|` pattern in parentheses.
+- Put an "or" pattern in round brackets.

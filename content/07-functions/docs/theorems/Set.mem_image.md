@@ -1,4 +1,4 @@
-`Set.mem_image f A y : y ∈ f '' A ↔ ∃ x ∈ A, f x = y`, membership in an image.
+`y` is in the image of `A` when some element of `A` is sent to `y`.
 
 ## Usage
 ```

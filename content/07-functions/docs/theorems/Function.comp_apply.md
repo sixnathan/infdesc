@@ -1,4 +1,4 @@
-`Function.comp_apply : (g ∘ f) x = g (f x)`, evaluating a composite.
+A composite is evaluated by applying `f`, then `g`.
 
 ## Usage
 ```

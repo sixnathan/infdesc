@@ -1,13 +1,25 @@
-Simplifies using only steps that hold by definition: plugs arguments into `fun`s, unfolds `∘` and
-`id`.
+Tidies up the goal: puts arguments into functions and unfolds `∘` and `id`.
 
-## Usage
+Use it when you see something like `(fun n ↦ n + 1) x`.
+
+## Example
+```example
+x y : ℕ
+⊢ (fun n ↦ n + 1) x = y
+---
+dsimp
+---
+⊢ x + 1 = y
 ```
-dsimp               -- (fun x ↦ 2 * x) 5 becomes 2 * 5
-dsimp at h          -- in hypothesis h
-dsimp only [foo]    -- unfold foo and nothing else
+
+## Other forms
+```
+-- in the hypothesis h
+dsimp at h
+-- unfold foo and nothing else
+dsimp only [foo]
 ```
 
 ## Notes
-- "dsimp made no progress": there was nothing to unfold.
-- It can't use lemmas such as `x + 0 = x`. Use `simp` or `ring` for those.
+- "dsimp made no progress" means there was nothing to tidy.
+- It does no algebra. Use `simp` or `ring` for that.

@@ -1,12 +1,26 @@
-Proves linear equalities and inequalities that follow from the hypotheses.
+Proves an inequality or equation by adding up the hypotheses you have.
 
-## Usage
-```
+Use it when the goal follows by adding hypotheses and multiplying them by numbers.
+
+## Example
+```example
+x y : ℝ
+h₁ : x < y
+h₂ : y < 3
+⊢ x + y < 6
+---
 linarith
-linarith [h1, sq_nonneg x]     -- with extra facts
+---
+done
+```
+It finds the combination itself.
+
+## Other forms
+```
+-- give it extra facts to use
+linarith [sq_nonneg x]
 ```
 
 ## Notes
-- Adds hypotheses and scales them by positive constants. Also proves `False` from contradictory ones.
-- Treats `x * y` or `x ^ 2` as opaque unknowns.
-- Works over `ℕ`, `ℤ`, `ℚ` and `ℝ`.
+- It treats `x * y` and `x ^ 2` as unknowns and can't multiply hypotheses. Try `nlinarith` for that.
+- It also proves `False` from hypotheses that contradict each other.

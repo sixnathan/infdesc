@@ -1,10 +1,19 @@
-Closes any goal when the hypotheses contain an obvious contradiction.
+Closes any goal when two hypotheses plainly contradict each other.
 
-## Usage
-```
+Use it when a case is impossible.
+
+## Example
+```example
+p q : Prop
+hp : p
+hnp : ¬p
+⊢ q
+---
 contradiction
+---
+done
 ```
-It looks for `hp : p` beside `hnp : ¬p`, a hypothesis `h : False`, or one like `h : a ≠ a`.
 
 ## Notes
-- It only looks. If reaching `False` takes work, use `exfalso` or `by_contra`.
+- It also closes the goal if you have `h : False` or `h : a ≠ a`.
+- It only looks at what is there. If the contradiction takes work, use `exfalso` and derive it.

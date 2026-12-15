@@ -1,18 +1,25 @@
-Clears denominators, using facts that they are non-zero.
+Clears fractions by multiplying through by the denominators.
 
-## Usage
-```
-field_simp       -- then usually ring
-field_simp at h  -- in hypothesis h
-```
+Use it for equations with `/`, usually followed by `ring`. Lean must know that the denominators aren't zero.
 
 ## Example
+```example
+x : ℝ
+hx : x ≠ 0
+⊢ (x - 1) ^ 2 / x = x - 2 + 1 / x
+---
+field_simp
+ring
+---
+done
 ```
-example (x : ℝ) (hx : x ≠ 0) : (x - 1) ^ 2 / x = x - 2 + 1 / x := by
-  field_simp
-  ring
+
+## Other forms
+```
+-- in the hypothesis h
+field_simp at h
 ```
 
 ## Notes
-- It finds `b ≠ 0` from hypotheses like `hb : b ≠ 0` or `hb : 0 < b`, or by simple arguments.
-- A denominator left over means it could not prove that one non-zero. Prove it with `have` first.
+- It uses hypotheses like `hx : x ≠ 0` or `hx : 0 < x`.
+- If a fraction is left over, first prove that its denominator isn't zero: `have hx : x ≠ 0 := by …`.

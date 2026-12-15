@@ -1,18 +1,20 @@
 Proves an inequality between two expressions of the same shape by comparing the parts that differ.
 
-## Usage
-```
-gcongr    -- x ^ 2 + 1 ≤ y ^ 2 + 1 reduces to x ≤ y
-```
+Use it for "since `x ≤ y`, also `x ^ 2 + 1 ≤ y ^ 2 + 1`".
 
 ## Example
-```
-example (a b c d : ℝ) (ha : 0 ≤ a) (hc : 0 ≤ c) (hab : a ≤ b) (hcd : c ≤ d) :
-    a * c ≤ b * d := by
-  gcongr
-  linarith    -- the side goal 0 ≤ b
+```example
+x y : ℝ
+hx : 0 ≤ x
+h : x ≤ y
+⊢ x ^ 2 + 1 ≤ y ^ 2 + 1
+---
+gcongr
+---
+done
 ```
 
 ## Notes
-- It closes the comparisons with hypotheses, and side conditions such as `0 ≤ x` with `positivity`.
-- Works for `+`, `-`, `*`, `/`, powers, `∑` and `|·|`, with `≤` and `<`.
+- If it can't prove `x ≤ y` from your hypotheses, it leaves that as the goal.
+- It may also ask for side conditions such as `0 ≤ x`. They matter: squaring doesn't preserve `≤` for negative numbers.
+- It works for `+`, `-`, `*`, `/`, powers and sums.

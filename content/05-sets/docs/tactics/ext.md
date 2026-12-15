@@ -1,12 +1,25 @@
-Proves two sets equal by comparing their elements.
+Proves two sets equal by showing that they have the same elements.
 
-## Usage
+It is the Lean form of "let `x` be arbitrary; we show `x ∈ A` if and only if `x ∈ B`".
+
+## Example
+```example
+A B : Set ℕ
+⊢ A ∩ B = B ∩ A
+---
+ext x
+---
+x : ℕ
+⊢ x ∈ A ∩ B ↔ x ∈ B ∩ A
 ```
-ext x        -- A = B becomes x ∈ A ↔ x ∈ B
-ext ⟨a, b⟩   -- for sets of pairs: split the element
+Often `constructor` comes next.
+
+## Other forms
+```
+-- sets of pairs
+ext ⟨a, b⟩
 ```
 
 ## Notes
-- Name the element. Plain `ext` picks an inaccessible name, shown with `✝`.
-- `ext` also proves functions equal, pointwise.
-- It fails when Lean knows no extensionality lemma for the goal's type.
+- It also proves two functions equal, by comparing their values.
+- Always give a name. Plain `ext` makes one up that you can't type.

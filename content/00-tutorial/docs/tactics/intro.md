@@ -1,8 +1,31 @@
-Assumes the hypothesis of an implication, or names the variable of a "for all".
+Assumes the hypothesis of a "→", or takes an arbitrary element for a "∀".
 
-## Usage
+It is the Lean form of "suppose `P`" and "let `x` be arbitrary". You choose the name.
+
+## Example
+```example
+P Q : Prop
+⊢ P → Q
+---
+intro hp
+---
+hp : P
+⊢ Q
 ```
-intro hp       -- ⊢ P → Q  becomes  hp : P ⊢ Q
-intro x        -- ⊢ ∀ x, P x  becomes  ⊢ P x, for an arbitrary x
-intro a b c    -- several at once
+```example
+⊢ ∀ (n : ℕ), 0 ≤ n
+---
+intro n
+---
+n : ℕ
+⊢ 0 ≤ n
 ```
+
+## Other forms
+```
+-- several at once
+intro x y h
+```
+
+## Notes
+- It also works on `¬P`, which means `P → False`, and on `A ⊆ B`.

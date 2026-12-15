@@ -1,14 +1,35 @@
-Rewrites the goal with simplification lemmas, as often as it can.
+Simplifies the goal with a big collection of standard facts.
 
-## Usage
+Use it to clear away routine things like `x + 0` or `x ∈ {a}`.
+
+## Example
+```example
+x : ℕ
+⊢ x + 0 = x * 1
+---
+simp
+---
+done
 ```
-simp only [h₁, h₂]   -- exactly these lemmas, also under ∀, ∃ and fun
-simp                 -- every lemma Mathlib tags @[simp]
-simp [h₁]            -- the simp set plus h₁
-simp at h            -- in h; at h ⊢ for both, at * for all
+`simp only` uses just the facts you list, as often as it can:
+```example
+A B : Set ℕ
+x : ℕ
+⊢ x ∈ A ∩ B
+---
+simp only [Set.mem_inter_iff]
+---
+⊢ x ∈ A ∧ x ∈ B
+```
+
+## Other forms
+```
+-- the standard facts, plus h
+simp [h]
+-- simplify the hypothesis h
+simp at h
 ```
 
 ## Notes
-- `simp only` is predictable. Plain `simp` is powerful but its result is hard to foresee.
-- "simp made no progress": no lemma applied.
-- `simp` closes a goal that becomes `True`.
+- "simp made no progress" means none of its facts applied.
+- The result can be hard to predict. In the middle of a proof, prefer `simp only`.

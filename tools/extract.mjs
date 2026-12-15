@@ -724,7 +724,11 @@ export function extract(root = ROOT) {
 	const signatureJobs = [];
 	for (const kind of ['theorems', 'definitions'])
 		for (const item of inventory[kind]) {
-			if (item.provenIn) continue;
+			if (item.provenIn) {
+				const l = levelById.get(item.provenIn.level);
+				signatureJobs.push({ item, imports: worldById.get(l.world).imports, preamble: `${l.preamble}\naxiom ${item.signature}` });
+				continue;
+			}
 			if (kind === 'definitions' && item.name in BUILTIN) {
 				item.signature = BUILTIN[item.name];
 				continue;
@@ -798,7 +802,8 @@ export function extract(root = ROOT) {
  * Fills in `signature` of inventory theorems and definitions with Lean's `#check Name` output,
  * run natively (tools/check-native.sh) in the module context of the level that introduces the
  * item (world imports + that level's preamble). Results are cached in build/game/signatures.json
- * by context and name. Items that do not resolve keep `signature: null` (and give a warning).
+ * by context and name. Theorems also get a `shape` (tools/shape.lean), from which their info page
+ * shows what they say and how to use them. Items that do not resolve keep `signature: null` (and give a warning).
  */
 export async function addSignatures(game, { root = ROOT, jobs = 6, warnings = [] } = {}) {
 	const { spawn } = await import('node:child_process');
@@ -807,12 +812,17 @@ export async function addSignatures(game, { root = ROOT, jobs = 6, warnings = []
 	try {
 		cache = JSON.parse(readFileSync(cachePath, 'utf8'));
 	} catch {}
+	const shapeSrc = readFileSync(join(ROOT, 'tools', 'shape.lean'), 'utf8');
+	const apply = (item, { signature, shape }) => {
+		if (!item.provenIn) item.signature = signature;
+		if (item.kind === 'theorem') item.shape = shape;
+	};
 	const groups = new Map();
 	for (const job of game.signatureJobs) {
-		const ctx = sha(`${job.imports.join('\n')}\n--\n${job.preamble}`).slice(0, 20);
+		const ctx = sha(`${shapeSrc}\n--\n${job.imports.join('\n')}\n--\n${job.preamble}`).slice(0, 20);
 		const key = `${ctx}:${job.item.name}`;
 		if (key in cache) {
-			job.item.signature = cache[key];
+			apply(job.item, cache[key]);
 			continue;
 		}
 		if (!groups.has(ctx)) groups.set(ctx, { ...job, ctx, items: [] });
@@ -823,10 +833,10 @@ export async function addSignatures(game, { root = ROOT, jobs = 6, warnings = []
 	const queue = [...groups.values()];
 	const run = (g) =>
 		new Promise((resolve) => {
-			const head = ['import GameKit', ...g.imports.map((m) => `import ${m}`), 'set_option linter.all false', g.preamble, ''].join('\n');
+			const head = ['import GameKit', ...g.imports.map((m) => `import ${m}`), 'set_option linter.all false', shapeSrc, g.preamble, ''].join('\n');
 			const firstLine = head.split('\n').length; // head ends with a newline
 			const file = join(dir, `${g.ctx}.lean`);
-			writeFileSync(file, head + g.items.map((it) => `#check ${it.name}`).join('\n') + '\n');
+			writeFileSync(file, head + g.items.map((it) => `#check ${it.name}\n${it.kind === 'theorem' ? `#shape ${it.name}` : ''}`).join('\n') + '\n');
 			const p = spawn('sh', [join(root, 'tools', 'check-native.sh'), file], { env: { ...process.env, LEAN_ARGS: '--json' } });
 			let out = '';
 			p.stdout.on('data', (d) => (out += d));
@@ -839,9 +849,11 @@ export async function addSignatures(game, { root = ROOT, jobs = 6, warnings = []
 					} catch {}
 				}
 				g.items.forEach((it, i) => {
-					const sig = byLine.get(firstLine + i) ?? null;
-					it.signature = sig;
-					cache[`${g.ctx}:${it.name}`] = sig;
+					let shape = null;
+					try {
+						shape = JSON.parse(byLine.get(firstLine + 2 * i + 1));
+					} catch {}
+					apply(it, (cache[`${g.ctx}:${it.name}`] = { signature: byLine.get(firstLine + 2 * i) ?? null, shape }));
 				});
 				resolve();
 			});
@@ -853,7 +865,7 @@ export async function addSignatures(game, { root = ROOT, jobs = 6, warnings = []
 	);
 	writeFileSync(cachePath, JSON.stringify(cache, null, '\t') + '\n');
 	for (const job of game.signatureJobs)
-		if (job.item.signature == null)
+		if (job.item.signature == null || (job.item.kind === 'theorem' && !job.item.shape))
 			warnings.push(`${job.item.kind} ${job.item.name} (introduced by ${job.item.introducedIn.level}): #check found no signature`);
 }
 

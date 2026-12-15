@@ -1,11 +1,19 @@
-Proves goals that follow from the hypotheses by propositional logic alone.
+Proves anything that follows by pure logic, as a truth table would.
 
-## Usage
-```
+Use it when the goal only needs ∧, ∨, →, ¬ and ↔.
+
+## Example
+```example
+p q : Prop
+h : ¬(p ∨ q)
+⊢ ¬q ∧ ¬p
+---
 tauto
+---
+done
 ```
-It splits ∧, ∨, →, ¬ and ↔ in the hypotheses and the goal and tries every case, like a truth table.
 
 ## Notes
+- It closes the goal or fails; it never leaves part of the work.
 - It knows nothing about numbers and little about ∀ and ∃.
-- Some levels disable it, so that you practise the steps by hand.
+- Some levels turn it off so that you practise the steps.

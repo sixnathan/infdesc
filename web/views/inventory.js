@@ -8,7 +8,7 @@ import { t } from '../i18n.js';
 import { game, inventoryStates, isSolved } from '../game.js';
 import { settings, unlockItem } from '../store.js';
 import { href } from '../router.js';
-import { renderMarkdown, highlightLean } from '../markdown.js';
+import { renderMarkdown, highlightLean, workedExample } from '../markdown.js';
 
 const KINDS = ['tactics', 'theorems', 'definitions'];
 const RANK = { new: 0, unlocked: 1, disabled: 2, locked: 3 };
@@ -93,7 +93,7 @@ export function createInventory(root, { onToggle } = {}) {
 					'button.inv-tab',
 					{ type: 'button', role: 'tab', 'aria-selected': String(k === kind), tabindex: k === kind ? 0 : -1, on: { click: () => ((kind = k), (open = null), render()), keydown: tabKeys } },
 					t(`inv.${k}`),
-					query ? h('span.count', lists[k].length) : news ? h('span.badge', { title: t('inv.state.new') }, news) : null
+					query ? h('span.count', lists[k].length) : news ? h('span.badge', news) : null
 				);
 			})
 		);
@@ -132,7 +132,7 @@ export function createInventory(root, { onToggle } = {}) {
 							`button.inv-item.st-${state}`,
 							{
 								type: 'button',
-								title: [item.summary, state === 'unlocked' ? '' : stateText(item, state)].filter(Boolean).join('\n'),
+								title: [item.summary, stateText(item, state)].filter(Boolean).join('\n'),
 								dataset: { name: item.name },
 								on: {
 									click: () => {
@@ -160,7 +160,7 @@ export function createInventory(root, { onToggle } = {}) {
 			if (!l) return t('inv.locked');
 			return t(item.provided ? 'inv.lockedProvides' : 'inv.lockedWhere', { world: l.worldObj.title, n: l.index });
 		}
-		return t(`inv.state.${state}`);
+		return '';
 	}
 
 	function renderDoc(item, state) {
@@ -177,16 +177,17 @@ export function createInventory(root, { onToggle } = {}) {
 				h(
 					'div.inv-doc-head',
 					h('button.icon.inv-doc-back', { type: 'button', 'aria-label': t('inv.back'), title: t('inv.back'), on: { click: () => ((open = null), render()) } }, icon('left')),
-					h('code.inv-doc-name', item.name),
-					state === 'unlocked' ? null : h(`span.tag.st-tag-${state}`, t(`inv.state.${state}`))
+					h('code.inv-doc-name', item.name)
 				),
 				state === 'disabled' ? h('p.notice.notice-warn', icon('alert', 14), t('inv.disabled')) : null,
 				state === 'locked' ? h('p.notice', icon('lock', 14), stateText(item, state)) : null,
 				state === 'locked' && settings.rules === 'relaxed'
 					? h('button.btn.btn-sm.unlock-btn', { type: 'button', on: { click: () => (unlockItem(item.kind, item.name), render()) } }, icon('lock', 14), t('inv.unlock'))
 					: null,
-				item.statement ? h('pre.code.inv-statement', h('code', highlightLean(item.statement))) : null,
-				item.doc ? renderMarkdown(item.doc, { headingOffset: 2 }) : h('p.muted', item.summary || t('inv.noDoc')),
+				item.summary && !item.doc?.startsWith(item.summary) ? h('div.inv-doc-summary', renderMarkdown(item.summary)) : null,
+				item.shape ? theoremBox(item.shape) : item.statement ? h('pre.code.inv-statement', h('code', highlightLean(plainSignature(item.statement)))) : null,
+				item.shape ? h('div.md', theoremUse(item)) : null,
+				item.doc ? renderMarkdown(item.shape ? withoutStatement(item) : item.doc, { headingOffset: 2 }) : item.summary ? null : h('p.muted', t('inv.noDoc')),
 				facts.length ? h('ul.inv-facts', facts) : null
 			)
 		);
@@ -231,4 +232,59 @@ export function createInventory(root, { onToggle } = {}) {
 			render();
 		}
 	};
+}
+
+const plainSignature = (s) => s.replace(/\.\{[^}]*\}/g, '').replace(/\b(Type|Sort) (u|v|w)(_?\d+)?\b/g, '$1');
+const code = (s) => h('code', highlightLean(s));
+
+// What a theorem says: its variables, "If" its hypotheses, "Then" its conclusion (see tools/shape.lean).
+function theoremBox({ vars, hyps, concl, typeVars, types }) {
+	const byType = new Map();
+	for (const v of vars) byType.set(v.type, [...(byType.get(v.type) ?? []), v.name]);
+	const row = (label, ...els) => h('div.worked-row', label ? h('span.worked-label', label) : null, ...els);
+	return h(
+		'div.worked.inv-says',
+		row(hyps.length ? t('inv.if') : null, ...hyps.map((x) => h('pre.code', code(`${x.name} : ${x.type}`))), hyps.length ? null : h('pre.code.inv-concl', code(concl))),
+		hyps.length ? row(t('inv.then'), h('pre.code.inv-concl', code(concl))) : null,
+		byType.size
+			? h(
+					'div.worked-row.inv-vars',
+					[...byType].map(([type, names]) => h('span', h('code', `${names.join(' ')} : ${type}`))),
+					types.length ? h('span', t('inv.canBe', { v: typeVars.join(', '), types: types.join(', ') })) : null
+				)
+			: null
+	);
+}
+
+// The usual way to use it: rewriting for an equation or ↔, otherwise `exact`. Lean has checked both.
+function theoremUse({ name, shape }) {
+	const { kind, lhs, rhs, call, hyps, rw, back, fact, apply, concl } = shape;
+	const plain = (s) => /^[\p{L}\p{N}_₀-₉']+$/u.test(s);
+	const rewrites = rw && !plain(lhs);
+	const also = (label, s) => h('li', h('span', label), code(s));
+	return [
+		h('h4', t('inv.use')),
+		rewrites ? workedExample(`⊢ … ${lhs} …\n---\nrw [${call}]\n---\n⊢ … ${rhs} …`) : workedExample(`⊢ ${concl}\n---\nexact ${call}\n---\ndone`),
+		h(
+			'ul.inv-also',
+			rewrites
+				? [also(t('inv.rwAt'), `rw [${call}] at h`), back && !plain(rhs) ? also(t('inv.rwBack'), `rw [← ${call}]`) : null]
+				: [hyps.length && apply ? also(t('inv.applyIt'), `apply ${name}`) : null, fact ? also(t('inv.asFact'), `have fact := ${call}`) : null]
+		)
+	];
+}
+
+// The written page, without the lines of its "Usage" block that only state the theorem again.
+function withoutStatement({ name, doc }) {
+	const short = name.split('.').at(-1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	const states = new RegExp(`^(?:theorem )?(?:[\\w.]*\\.)?${short}(?![\\w'.]).* : `, 'u');
+	const bare = new RegExp(`^(?:rw \\[|exact )(?:[\\w.]*\\.)?${short}\\b(?!.*(?:--| at ))`, 'u'); // shown above already
+	return doc
+		.replace(/^```\n([\s\S]*?)\n```$/gm, (all, body) => {
+			let dropping = false;
+			const kept = body.split('\n').filter((l) => !(dropping = states.test(l) || (dropping && /^\s/.test(l))));
+			return kept.some((l) => l.trim() && !bare.test(l)) ? `\`\`\`\n${kept.join('\n').trim()}\n\`\`\`` : '';
+		})
+		.replace(/^## Usage\s*(?=^## |(?![\s\S]))/gm, '')
+		.replace(/^## Usage$/gm, '## Examples');
 }

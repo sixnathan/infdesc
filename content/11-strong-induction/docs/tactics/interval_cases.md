@@ -1,12 +1,29 @@
-Splits into one goal for each value a bounded natural number or integer can take.
+Checks every value of a number that lies between two bounds.
 
-## Usage
+Use it when only finitely many whole numbers are possible.
+
+## Example
+```example
+n : ℕ
+h₁ : 2 ≤ n
+h₂ : n < 5
+⊢ n ∣ 12
+---
+interval_cases n
+---
+⊢ 2 ∣ 12
+
+⊢ 3 ∣ 12
+
+⊢ 4 ∣ 12
 ```
-interval_cases n             -- with h₁ : 2 ≤ n, h₂ : n < 5: goals for n = 2, 3, 4
-interval_cases n <;> omega   -- close every case the same way
+
+## Other forms
+```
+-- close every case in the same way
+interval_cases n <;> norm_num
 ```
 
 ## Notes
-- The bounds come from hypotheses. In `ℕ`, `0 ≤ n` is automatic.
-- If a bound is missing, add it with `have`.
-- `t1 <;> t2` runs `t2` on every goal `t1` produces.
+- The bounds must be among your hypotheses. If one is missing, prove it with `have`.
+- In `ℕ` you don't need `0 ≤ n`.

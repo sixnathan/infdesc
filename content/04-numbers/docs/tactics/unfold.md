@@ -1,12 +1,23 @@
-Replaces a defined name by its definition.
+Replaces a name by its definition.
 
-## Usage
-```
-unfold Odd               -- in the goal
-unfold Odd at h          -- in hypothesis h
-unfold Odd at h ⊢        -- in h and the goal
-```
-Type `\|-` for ⊢.
+Use it when you want to see what a word like `Odd` means.
 
-## Notes
-- Many tactics see through definitions anyway. Unfolding shows you what you are working with.
+## Example
+```example
+n : ℕ
+h : Odd n
+⊢ Odd (n + 2)
+---
+unfold Odd at h
+---
+h : ∃ k, n = 2 * k + 1
+⊢ Odd (n + 2)
+```
+
+## Other forms
+```
+-- in the goal
+unfold Odd
+-- in h and the goal (type \|- for ⊢)
+unfold Odd at h ⊢
+```

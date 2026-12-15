@@ -1,10 +1,16 @@
-Proves `a = b` when both sides are equal by definition, for example when they compute to the same value.
+Proves `a = b` when both sides are the same thing, perhaps after computing.
 
-## Usage
-```
+It is short for "reflexivity".
+
+## Example
+```example
+⊢ 2 + 2 = 4
+---
 rfl
+---
+done
 ```
 
 ## Notes
-- Also proves `p ↔ p` and `a ≤ a`.
-- Cannot prove `x + y = y + x`, which needs an argument. Use `ring`.
+- It also proves `p ↔ p` and `a ≤ a`.
+- It can't prove `x + y = y + x`, which needs a law of algebra. Use `ring`.

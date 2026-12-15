@@ -1,10 +1,18 @@
-Like `exact`, but the term may contain holes `?_`, and each hole becomes a new goal.
+Like `exact`, but you may leave holes `?_`, and each hole becomes a goal.
 
-## Usage
-```
-refine ⟨a, ha, ?_⟩    -- on ∃ x, P x ∧ Q x: witness a, first part ha, second part a new goal
-refine ⟨?_, ?_⟩       -- like constructor
+Use it when you know the shape of the proof but not all the parts.
+
+## Example
+Give 5 as the witness and leave the two facts about it for later.
+```example
+⊢ ∃ n : ℕ, n > 3 ∧ n < 10
+---
+refine ⟨5, ?_, ?_⟩
+---
+⊢ 5 > 3
+
+⊢ 5 < 10
 ```
 
 ## Notes
-- Holes become goals in the order they appear.
+- `refine ⟨?_, ?_⟩` is the same as `constructor`.

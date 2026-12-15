@@ -1,10 +1,16 @@
-Proves a disjunction `p ∨ q` by proving its left side `p`.
+To prove `p ∨ q`, chooses to prove the left side, `p`.
 
-## Usage
-```
-left    -- goal p ∨ q becomes p
+## Example
+```example
+p q : Prop
+hp : p
+⊢ p ∨ q
+---
+left
+---
+⊢ p
 ```
 
 ## Notes
-- Once you choose a side you must prove it. If it is false, `left` is a dead end.
-- See also `right`.
+- Pick the side you can actually prove. If it depends on the case, split into cases first.
+- `right` picks the other side.

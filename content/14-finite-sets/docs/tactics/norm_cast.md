@@ -1,18 +1,22 @@
-Removes casts such as `(n : ℤ)`, turning the goal into the same statement in `ℕ`.
+Removes casts: turns a statement about `↑a` in `ℤ` or `ℝ` into one about `a` in `ℕ`.
 
-## Usage
-
-```
-norm_cast        -- in the goal
-norm_cast at h   -- in hypothesis h
-```
+Use it when the arrows `↑` are in the way.
 
 ## Example
+```example
+a b c : ℕ
+⊢ (a : ℤ) + (b : ℤ) ≤ (c : ℤ)
+---
+norm_cast
+---
+⊢ a + b ≤ c
+```
 
-With `h : a ≤ b` in `ℕ`, `norm_cast` turns the goal `(a : ℤ) ≤ (b : ℤ)` into `a ≤ b`.
+## Other forms
+```
+-- in the hypothesis h
+norm_cast at h
+```
 
 ## Notes
-
-- Lean shows a cast as `↑a`. `norm_cast` moves casts outwards, then cancels them across `=`, `≤`
-  and `<`.
-- Numerals count: `(2 : ℤ)` is the cast of `2 : ℕ`.
+- `push_cast` goes the other way.

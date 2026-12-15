@@ -1,14 +1,47 @@
-Takes a hypothesis apart into its pieces, following a pattern.
+Takes a hypothesis apart and names the pieces.
 
-## Usage
+Use it when you *have* an "and", "or" or "there exists". The pattern matches the shape.
+
+## Example
+An "and" gives both parts. Type `\<` and `\>` for ⟨ ⟩.
+```example
+p q : Prop
+h : p ∧ q
+⊢ q
+---
+obtain ⟨hp, hq⟩ := h
+---
+hp : p
+hq : q
+⊢ q
 ```
-obtain ⟨hp, hq⟩ := h         -- h : p ∧ q
-obtain hp | hq := h          -- h : p ∨ q, one goal per case
-obtain ⟨x, hx⟩ := h          -- h : ∃ x, P x
-obtain ⟨hp, hq | hr⟩ := h    -- nested, h : p ∧ (q ∨ r)
+A "there exists" gives the element and what is known about it.
+```example
+P : ℕ → Prop
+h : ∃ n, P n
+⊢ ∃ k, P k
+---
+obtain ⟨n, hn⟩ := h
+---
+n : ℕ
+hn : P n
+⊢ ∃ k, P k
 ```
-Type `\<` `\>` for ⟨ ⟩.
+An "or" gives two cases.
+```example
+p q : Prop
+h : p ∨ q
+⊢ q ∨ p
+---
+obtain hp | hq := h
+---
+hp : p
+⊢ q ∨ p
+
+hq : q
+⊢ q ∨ p
+```
 
 ## Notes
-- The right side may be any proof, as in `obtain ⟨hp, hq⟩ := h a`.
-- `obtain pat := h` is the same as `rcases h with pat`.
+- Patterns nest: `⟨hp, hq | hr⟩` fits `p ∧ (q ∨ r)`.
+- The right side can be any proof, as in `obtain ⟨x, hx⟩ := h 3`.

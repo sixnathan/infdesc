@@ -1,13 +1,24 @@
-Pushes casts inwards: `↑(a + b)` becomes `↑a + ↑b`, and `↑(a * b)` becomes `↑a * ↑b`.
+Moves casts inwards: `↑(a + b)` becomes `↑a + ↑b`.
 
-## Usage
+Use it so that `ring` or `linarith` can see the parts.
 
+## Example
+```example
+a b : ℕ
+⊢ ((a + b : ℕ) : ℤ) = (b : ℤ) + (a : ℤ)
+---
+push_cast
+---
+⊢ ↑a + ↑b = ↑b + ↑a
 ```
-push_cast        -- in the goal
-push_cast at h   -- in hypothesis h
+Now `ring` finishes.
+
+## Other forms
+```
+-- in the hypothesis h
+push_cast at h
 ```
 
 ## Notes
-
-- The opposite of `norm_cast`. Use it to work in `ℤ` with `ring` or `linarith`.
-- `↑(a - b)` is pushed inwards only when Lean knows `b ≤ a`.
+- `↑(a - b)` only splits when Lean knows `b ≤ a`.
+- `norm_cast` goes the other way.

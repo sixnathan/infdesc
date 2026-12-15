@@ -1,4 +1,4 @@
-`Set.mem_preimage : x ∈ f ⁻¹' B ↔ f x ∈ B`, membership in a preimage.
+`x` is in the preimage of `B` when `f x` is in `B`.
 
 ## Usage
 ```

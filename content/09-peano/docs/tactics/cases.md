@@ -1,16 +1,29 @@
-Splits into cases by how a value was built: a natural number is `0` or `m + 1`.
+Splits into cases by how something was built. A natural number is `0` or `m + 1`.
 
-## Usage
-```
+Use it when zero needs a separate argument. If you need the statement for `m` as well, use `induction`.
+
+## Example
+```example
+n : ℕ
+⊢ n = 0 ∨ 0 < n
+---
 cases n with
-| zero => ...      -- n is 0
-| succ m => ...    -- n is m + 1
-cases h with       -- h : P ∨ Q
+| zero =>
+  -- goal: 0 = 0 ∨ 0 < 0
+  left
+  rfl
+| succ m =>
+  -- goal: m + 1 = 0 ∨ 0 < m + 1
+  right
+  omega
+---
+done
+```
+
+## Other forms
+```
+-- h : P ∨ Q
+cases h with
 | inl hp => ...
 | inr hq => ...
 ```
-
-## Notes
-- Without `with`, `cases n` picks the names for you.
-- `rcases n with _ | m` does the same with a pattern.
-- `cases` gives no induction hypothesis. If the `succ` case needs the statement for `m`, use `induction`.

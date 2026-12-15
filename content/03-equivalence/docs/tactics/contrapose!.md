@@ -1,10 +1,20 @@
-Proof by contraposition: swaps a hypothesis and the goal, negating both and pushing the negations inside.
+Proves `p → q` by proving "not `q` implies not `p`".
 
-## Usage
+Use it when the negation of the goal is easier to work with than the hypothesis.
+
+## Example
+```example
+m n : ℕ
+h : 10 < m + n
+⊢ 5 < m ∨ 5 < n
+---
+contrapose! h
+---
+h : m ≤ 5 ∧ n ≤ 5
+⊢ m + n ≤ 10
 ```
-contrapose! h     -- h : p, goal q  becomes  h : ¬q, goal ¬p
-```
+The goal and `h` have swapped places, both negated. `omega` finishes.
 
 ## Notes
-- Negations are pushed inwards as by `push Not`. Plain `contrapose h` skips that step.
-- The contrapositive `¬q → ¬p` is equivalent to `p → q`. The converse `q → p` is not.
+- The `!` simplifies the negations. `contrapose h` leaves the `¬` in front.
+- If the goal itself is an implication, write `contrapose!` with no name.

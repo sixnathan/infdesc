@@ -1,4 +1,4 @@
-`ite_eq_right : ¬c → (if c then a else b) = b`, an `if` whose condition fails picks the second branch.
+An `if` whose condition fails equals its second branch.
 
 ## Usage
 ```

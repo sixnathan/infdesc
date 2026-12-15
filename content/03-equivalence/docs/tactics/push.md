@@ -1,11 +1,24 @@
-`push Not` moves negations inwards through ∧, ∨, →, ∀ and ∃ until they sit next to basic statements.
+Moves a "not" inwards, so that `¬` stands only in front of simple statements.
 
-## Usage
-```
-push Not          -- on the goal
-push Not at h     -- on hypothesis h
+Write `push Not`. Use it when you meet `¬` in front of ∀, ∃, ∧, ∨ or →.
+
+## Example
+```example
+P : ℕ → Prop
+⊢ ¬∀ (n : ℕ), P n → n < 10
+---
+push Not
+---
+⊢ ∃ n, P n ∧ 10 ≤ n
 ```
 
+## Other forms
+```
+-- in the hypothesis h
+push Not at h
+```
+
+## The rules it uses
 | before | after |
 |---|---|
 | `¬¬p` | `p` |
@@ -14,7 +27,4 @@ push Not at h     -- on hypothesis h
 | `¬(p → q)` | `p ∧ ¬q` |
 | `¬ ∀ x, P x` | `∃ x, ¬ P x` |
 | `¬ ∃ x, P x` | `∀ x, ¬ P x` |
-
-## Notes
-- With numbers it also turns `¬ a < b` into `b ≤ a` and `¬ a = b` into `a ≠ b`.
-- Older code calls it `push_neg`, now deprecated.
+| `¬ a < b` | `b ≤ a` |

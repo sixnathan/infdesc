@@ -1,4 +1,4 @@
-`Function.LeftInverse.injective : Function.LeftInverse g f → Function.Injective f`, a function with a left inverse is injective.
+A function with a left inverse is injective.
 
 ## Usage
 ```

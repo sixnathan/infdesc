@@ -1,13 +1,27 @@
-Proves a goal by a chain of equalities and inequalities, each step with its own proof.
+Proves something by a chain of steps, each with its own reason, as on paper.
 
-## Usage
+## Example
+```example
+a b c : ℝ
+h₁ : a = b + 1
+h₂ : b + 1 ≤ c
+⊢ a ≤ c
+---
+calc a = b + 1 := h₁
+  _ ≤ c := h₂
+---
+done
 ```
-calc a = b := by ring
-  _ = c := by rw [h]
-  _ ≤ d := by linarith
+`_` stands for the right side of the line above. The reason comes after `:=`.
+
+## Other forms
+```
+-- prove a step with a tactic
+calc (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by ring
+  _ ≤ c := by linarith
 ```
 
 ## Notes
-- `_` is the previous right-hand side. This chain proves `a ≤ d`.
-- `<` with `≤` gives `<`. Steps with `=` keep the others' relation.
-- Indent the steps after the first consistently.
+- The chain must start and end with the two sides of the goal.
+- You can mix `=`, `≤` and `<`. One `<` makes the result `<`.
+- Line up the `_`s.

@@ -1,11 +1,23 @@
-Proves an existential statement by providing a witness.
+Proves "there exists" by giving the element.
 
-## Usage
+## Example
+To show that some real is bigger than `x`, offer `x + 1`.
+```example
+x : ℝ
+⊢ ∃ y, y > x
+---
+use x + 1
+---
+⊢ x + 1 > x
 ```
-use a       -- goal ∃ x, P x becomes P a
-use a, b    -- several nested ∃
+Now prove that it works, here with `linarith`.
+
+## Other forms
+```
+-- for ∃ x, ∃ y, …
+use 2, 3
 ```
 
 ## Notes
-- If `P a` is then obvious (a hypothesis, or true by `rfl`), `use` closes the goal.
-- The witness may depend on variables introduced earlier. Choosing it is the creative part.
+- Work out the right element on paper first; Lean won't find it for you.
+- If what remains is obvious, `use` closes it as well.

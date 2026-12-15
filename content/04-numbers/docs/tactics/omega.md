@@ -1,16 +1,21 @@
-Decides linear arithmetic over `ℕ` and `ℤ`, including `/` and `%` by constants.
+Proves statements about whole numbers that need only adding and comparing.
 
-## Usage
-```
-omega
-```
+Use it in `ℕ` or `ℤ` with `+`, `-`, `<`, `≤`, `=`, and multiplying or dividing by specific numbers.
 
 ## Example
-```
-example (x y : ℤ) (h : 2 * x + 1 = 2 * y) : False := by omega
+An even number is never odd:
+```example
+x y : ℤ
+h : 2 * x + 1 = 2 * y
+⊢ False
+---
+omega
+---
+done
 ```
 
 ## Notes
-- Knows `+`, `-` (truncated on `ℕ`), multiplication, `/`, `%` and `∣` by numerals, comparisons, and ∧ ∨ ¬ →.
-- Treats `x * y` or `x ^ 2` as unknowns.
-- Not for `ℚ` or `ℝ`. Use `linarith` there.
+- It uses your hypotheses by itself.
+- It treats `x * y` and `x ^ 2` as unknowns.
+- It doesn't work in `ℚ` or `ℝ`. Use `linarith` there.
+- It handles `∣` and `%` by specific numbers, and `∧ ∨ ¬ →`.

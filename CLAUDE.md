@@ -76,6 +76,9 @@
   courses' actual psets/exams). 95-gym-drills is generated: `node tools/gen-gym-drills.mjs`.
   96–99 adapt exercises from Newstead's book (CC BY-SA 4.0; attribution in each world.yaml intro).
 - Hint strings are Lean strings: double TeX backslashes or use Unicode.
+- Info pages (docs/): first line says what the item does; the page shows it on top. Tactic pages have
+  ```example fences (goal --- tactics --- result); `node tools/check-docs.mjs` checks them with Lean (4 s).
+  Theorem pages (If / Then / how to use) come from Lean itself: tools/shape.lean, run by extract.mjs.
 - Gym topics (the filter, and each world's Practise button) come from tags: web/topics.js. extract rejects a
   gym problem whose tags match no topic.
 - Gym sections: `group:` in world.yaml (variations | exams | topics | book | drills). `family:` on a level

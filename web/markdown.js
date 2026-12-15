@@ -6,6 +6,7 @@
 // Math goes through renderMath() only; it turns common TeX into Unicode. With KaTeX added to the
 // project, renderMath() is the one place to switch over.
 import { h } from './dom.js';
+import { t } from './i18n.js';
 
 // ---- math -----------------------------------------------------------------------------------------
 const TEX = {
@@ -194,7 +195,7 @@ export function highlightLean(code) {
 		let cls = null;
 		if (m[1]) cls = 'tok-comment';
 		else if (m[2]) cls = 'tok-str';
-		else if (m[3]) cls = KW.has(w) ? 'tok-kw' : TAC.has(w) ? 'tok-tac' : null;
+		else if (m[3] && code[m.index - 1] !== '.') cls = KW.has(w) ? 'tok-kw' : TAC.has(w) ? 'tok-tac' : null;
 		frag.append(cls ? h(`span.${cls}`, w) : w);
 		last = m.index + w.length;
 	}
@@ -234,6 +235,20 @@ function link(label, href, opts) {
 }
 
 // ---- blocks ---------------------------------------------------------------------------------------
+// ```example: `goal --- tactics --- result`, the result being goals separated by blank lines, or
+// `done`. Checked against Lean by tools/check-docs.mjs.
+export function workedExample(code) {
+	const [before, typed, after = ''] = code.split(/\n---\n/);
+	const pre = (s) => h('pre.code', h('code', highlightLean(s)));
+	const row = (label, cls, ...els) => h(`div.worked-row${cls}`, h('span.worked-label', label), ...els);
+	return h(
+		'div.worked',
+		row(t('example.before'), '', pre(before)),
+		row(t('example.type'), '.worked-type', pre(typed)),
+		after.trim() === 'done' ? row(t('example.after'), '.worked-done', h('span', t('example.done'))) : row(t('example.after'), '', after.split(/\n\s*\n/).map(pre))
+	);
+}
+
 export function renderMarkdown(md, opts = {}) {
 	const root = h('div.md');
 	const lines = (md ?? '').replace(/\r\n?/g, '\n').split('\n');
@@ -265,6 +280,10 @@ function blocks(lines, parent, opts) {
 			while (i < lines.length && !lines[i].trim().startsWith(fence)) body.push(lines[i++].slice(m[1].length));
 			i++;
 			const code = body.join('\n');
+			if (lang === 'example') {
+				parent.append(workedExample(code));
+				continue;
+			}
 			const el = h('code', { class: lang ? `lang-${lang}` : null });
 			if (!lang || /^lean/.test(lang)) el.append(highlightLean(code));
 			else el.textContent = code;

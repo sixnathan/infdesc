@@ -148,6 +148,7 @@ export function normalize(raw) {
 				doc: item.doc ?? item.summary ?? '',
 				level: item.level ?? item.introduced ?? (typeof item.introducedIn === 'object' ? item.introducedIn?.level : item.introducedIn) ?? null,
 				statement: item.statement ?? item.type ?? item.signature ?? null,
+				shape: plusOne(item.shape) ?? null,
 				provided: !!item.provenIn,
 				category: item.category ?? item.tab ?? null
 			});
@@ -386,3 +387,10 @@ export function lockedTheorems(l) {
 
 /** The imports a world's level documents start with. */
 export const worldImports = (w) => ['GameKit', ...w.imports.filter((m) => m !== 'GameKit')];
+
+// Lean prints `n.succ` in a few library statements; the player knows it as `n + 1`.
+function plusOne(shape) {
+	if (!shape) return null;
+	const fix = (s) => s.replace(/\b(\w+)\.succ\b/g, (m, n, i, all) => (i === 0 && !/^\./.test(all.slice(m.length)) ? `${n} + 1` : `(${n} + 1)`));
+	return { ...shape, lhs: fix(shape.lhs), rhs: fix(shape.rhs), concl: fix(shape.concl) };
+}

@@ -1,15 +1,15 @@
-Proves a statement by running a checking procedure, when one exists and the statement is true.
+Proves a concrete statement by computing whether it is true.
 
-## Usage
-```
-decide
-```
+Use it for small specific numbers, with no variables.
 
 ## Example
-```
-example : (7 : ℕ) ∣ 91 ∧ 2 ^ 5 = 32 := by decide
+```example
+⊢ 7 ∣ 91
+---
+decide
+---
+done
 ```
 
 ## Notes
-- Works for specific, small naturals and integers, and finite checks joined by ∧, ∨, ¬, →.
-- Fails with variables, with real numbers, and on large computations. Try `norm_num` there.
+- It fails with variables, real numbers and big computations. Try `norm_num` there.

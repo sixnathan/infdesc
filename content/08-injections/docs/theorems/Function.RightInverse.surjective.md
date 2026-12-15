@@ -1,4 +1,4 @@
-`Function.RightInverse.surjective : Function.RightInverse g f → Function.Surjective f`, a function with a right inverse is surjective.
+A function with a right inverse is surjective.
 
 ## Usage
 ```

@@ -1,13 +1,19 @@
-Turns “for every `x` there is a `y` with …” into a function picking such a `y`: the axiom of choice.
+Turns "for every `x` there is a `y`" into a function that gives such a `y`.
 
-## Usage
+This is the axiom of choice. Use it when you need all the `y`s at once.
+
+## Example
+```example
+h : ∀ (x : ℕ), ∃ y, x < y
+⊢ ∃ g : ℕ → ℕ, ∀ x, x < g x
+---
+choose g hg using h
+---
+g : ℕ → ℕ
+hg : ∀ (x : ℕ), x < g x
+⊢ ∃ g, ∀ (x : ℕ), x < g x
 ```
-choose g hg using h       -- h : ∀ x, ∃ y, P x y
-                          -- g : X → Y, hg : ∀ x, P x (g x)
-choose g k hgk using h    -- ∃ y z, …: two functions
-choose g hP hQ using h    -- ∃ y, P x y ∧ Q x y: two proofs
-```
+Name the function first, then the fact about it.
 
 ## Notes
-- Several `∀`s in front give a function of several arguments.
-- `g` is not computable in general. Proofs don't mind.
+- If the `y` has two properties (`P ∧ Q`), give two names: `choose g hP hQ using h`.

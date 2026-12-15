@@ -1,4 +1,4 @@
-`ite_eq_left : c → (if c then a else b) = a`, an `if` whose condition holds picks the first branch.
+An `if` whose condition holds equals its first branch.
 
 ## Usage
 ```

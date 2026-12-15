@@ -1,11 +1,18 @@
-Restates the goal in a form that is equal to it by definition.
+Restates the goal in another form that means the same thing by definition.
 
-## Usage
-```
-show ¬p → False    -- when the goal is ¬¬p
+Use it to see what the goal really says.
+
+## Example
+```example
+p : Prop
+h : p → False
+⊢ ¬p
+---
+show p → False
+---
+⊢ p → False
 ```
 
 ## Notes
-- It reveals hidden structure, since `¬p` is `p → False`.
-- It documents the proof: `show q` says what the next block proves.
+- The new form must be equal *by definition*. If a theorem is needed, use `rw`.
 - With several goals, `show` picks the one that matches.
