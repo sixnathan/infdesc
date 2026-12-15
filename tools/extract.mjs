@@ -84,6 +84,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { topicsOf } from '../web/topics.js';
 import { parseYaml } from './yaml-lite.mjs';
 import { buildLevelDocument, signature } from './level-doc.mjs';
 
@@ -421,6 +422,7 @@ export function extract(root = ROOT) {
 			const level = { ...r.level, world: world.id, index: idx + 1, file: relative(root, path) };
 			if (level.id && !level.id.startsWith(world.id + '.'))
 				errors.push(`${level.file}: id ${level.id} must start with "${world.id}."`);
+			if (world.kind === 'gym' && !topicsOf(level.tags).length) errors.push(`${level.file}: no tag belongs to a gym topic (web/topics.js)`);
 			const want = ['GameKit', ...world.imports];
 			if (level.imports.join('\n') !== want.join('\n'))
 				errors.push(`${level.file}: imports must be exactly GameKit + world.yaml's imports, in order (${want.join(', ')})`);

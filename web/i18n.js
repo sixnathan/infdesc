@@ -273,6 +273,8 @@ const en = {
 	'gym.titles': 'Titles (spoilers)',
 	'gym.solved': '{solved} / {total} solved',
 	'gym.empty': 'No problems match.',
+	'gym.topics': 'Topics',
+	'gym.practise': 'Practise',
 	'gym.course': 'Course',
 	'gym.level': 'Difficulty',
 	'gym.unsolvedOnly': 'Unsolved only',

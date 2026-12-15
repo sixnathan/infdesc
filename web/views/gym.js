@@ -7,6 +7,7 @@ import { game, isSolved } from '../game.js';
 import { settings, setSetting } from '../store.js';
 import { href, go } from '../router.js';
 import { renderMarkdown } from '../markdown.js';
+import { TOPICS, topicsOf } from '../topics.js';
 import { run, saveRun, matches, canDraw, startRun, stopRun, isMasked, shownTitle, shownDescription } from '../gym.js';
 
 const GROUPS = ['variations', 'exams', 'topics', 'book', 'drills'];
@@ -25,9 +26,12 @@ export function renderGym(main, focusId, { setCrumbs }) {
 	const set = (field, value) => () => {
 		run[field] = value;
 		saveRun();
+		// The page is drawn anew: keep the keyboard on the same chip.
+		const at = [...main.querySelectorAll('.gym-chip')].indexOf(document.activeElement);
 		render();
+		main.querySelectorAll('.gym-chip')[at]?.focus();
 	};
-	const chip = (label, active, onClick) => h(`button.gym-chip${active ? '.is-active' : ''}`, { type: 'button', 'aria-pressed': String(active), on: { click: onClick } }, label);
+	const chip = (label, active, onClick, disabled = false) => h(`button.gym-chip${active ? '.is-active' : ''}`, { type: 'button', disabled, 'aria-pressed': String(active), on: { click: onClick } }, label);
 
 	function itemEl(l) {
 		const masked = isMasked(l);
@@ -45,7 +49,7 @@ export function renderGym(main, focusId, { setCrumbs }) {
 	}
 
 	function setBody(w) {
-		const ls = w.levels.filter(matches);
+		const ls = w.levels.filter((l) => matches(l));
 		const families = [...new Set(w.levels.map((l) => l.family))];
 		return [
 			w.intro ? h('div.gym-set-intro', renderMarkdown(w.intro)) : null,
@@ -59,7 +63,7 @@ export function renderGym(main, focusId, { setCrumbs }) {
 	}
 
 	function setEl(w) {
-		const shown = w.levels.filter(matches).length;
+		const shown = w.levels.filter((l) => matches(l)).length;
 		const body = h('div.gym-set-body');
 		const fill = () => body.childElementCount || clear(body, setBody(w));
 		const isOpen = w === focus || run.open.includes(w.id);
@@ -93,7 +97,9 @@ export function renderGym(main, focusId, { setCrumbs }) {
 	function render() {
 		const sets = focus ? [focus] : game.gym;
 		const all = sets.flatMap((w) => w.levels);
-		const shown = all.filter(matches);
+		const shown = all.filter((l) => matches(l));
+		const chosen = all.filter((l) => matches(l, 'unsolved'));
+		const pickable = all.filter((l) => matches(l, 'topics'));
 		clear(
 			main,
 			h(
@@ -116,10 +122,24 @@ export function renderGym(main, focusId, { setCrumbs }) {
 						icon('shuffle', 18),
 						t('gym.random')
 					),
-					h('span.muted', t('gym.solved', { solved: all.filter((l) => isSolved(l.id)).length, total: all.length }))
+					h('span.muted', t('gym.solved', { solved: chosen.filter((l) => isSolved(l.id)).length, total: chosen.length }))
 				),
 				h(
 					'div.gym-filters',
+					h(
+						'div.gym-filter',
+						h('span.gym-filter-label', t('gym.topics')),
+						h(
+							'div.gym-topics',
+							chip(t('gym.all'), !run.topics.length, set('topics', [])),
+							TOPICS.map((x) => {
+								const n = pickable.filter((l) => topicsOf(l.tags).includes(x)).length;
+								const on = run.topics.includes(x.id);
+								if (!on && !all.some((l) => topicsOf(l.tags).includes(x))) return null;
+								return chip([x.title, h('span.gym-chip-count', n)], on, set('topics', on ? run.topics.filter((id) => id !== x.id) : [...run.topics, x.id]), !n && !on);
+							})
+						)
+					),
 					focus
 						? null
 						: h('div.gym-filter', h('span.gym-filter-label', t('gym.course')), chip(t('gym.all'), !run.course, set('course', null)), courses.map((c) => chip(c, run.course === c, set('course', c)))),
@@ -144,7 +164,7 @@ export function renderGym(main, focusId, { setCrumbs }) {
 					: focus
 						? setEl(focus)
 						: GROUPS.map((g) => {
-								const inGroup = sets.filter((w) => w.group === g && w.levels.some(matches));
+								const inGroup = sets.filter((w) => w.group === g && w.levels.some((l) => matches(l)));
 								if (!inGroup.length) return null;
 								return h('section.gym-group', h('h2', t(`gym.group.${g}`)), h('p.gym-group-note', t(`gym.groupNote.${g}`)), inGroup.map(setEl));
 							})

@@ -35,7 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-counting.crowded-month
 title: A crowded month
 difficulty: 3
-tags: pigeonhole cardinality
+tags: pigeonhole finite-sets
 ---
 -/
 

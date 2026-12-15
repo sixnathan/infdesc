@@ -36,7 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.rationals-in-interval
 title: "Infinitely many rationals in an interval"
 difficulty: 3
-tags: combinatorics finite-sets reals
+tags: finite-sets reals
 ---
 
 # Intro

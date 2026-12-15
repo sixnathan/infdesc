@@ -36,7 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.finite-union-finite
 title: "Finite unions of finite sets"
 difficulty: 1
-tags: combinatorics finite-sets
+tags: finite-sets
 ---
 -/
 

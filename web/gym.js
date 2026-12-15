@@ -4,6 +4,7 @@
 import { t } from './i18n.js';
 import { game, isSolved, prevLevel, nextLevel } from './game.js';
 import { settings } from './store.js';
+import { TOPICS, topicsOf } from './topics.js';
 
 const KEY = 'infdesc:gym';
 const read = () => {
@@ -14,7 +15,7 @@ const read = () => {
 	}
 };
 // trail: the problems drawn so far, so that "previous" goes back. Empty when not drawing at random.
-export const run = { trail: [], set: null, course: null, difficulty: null, unsolved: false, open: [], ...read() };
+export const run = { trail: [], set: null, topics: [], course: null, difficulty: null, unsolved: false, open: [], ...read() };
 export function saveRun() {
 	try {
 		sessionStorage.setItem(KEY, JSON.stringify(run));
@@ -53,8 +54,20 @@ export const shownName = (l) => (isMasked(l) ? 'problem' : l.name);
 /** The statement, without the "(Book, Exercise …)" at its end while the problem is blind. */
 export const shownDescription = (l) => (isMasked(l) ? l.description.replace(/\s*\((?:Book|Inspired by|From)\b(?:[^()]|\([^()]*\))*\)\.?\s*$/, '') : l.description);
 
-export const matches = (l) =>
-	(!run.course || l.worldObj.courses.includes(run.course)) && (!run.difficulty || l.difficulty === run.difficulty) && (!run.unsolved || !isSolved(l.id));
+/** Whether a problem passes the filters; `except` leaves one out. Courses belong to whole sets. */
+export const matches = (l, except = null) =>
+	(except === 'topics' || !run.topics.length || topicsOf(l.tags).some((x) => run.topics.includes(x.id))) &&
+	(run.set || !run.course || l.worldObj.courses.includes(run.course)) &&
+	(!run.difficulty || l.difficulty === run.difficulty) &&
+	(except === 'unsolved' || !run.unsolved || !isSolved(l.id));
+
+/** The topics that a story world teaches and the gym has problems on. */
+export const worldTopics = (w) => TOPICS.filter((x) => x.worlds.includes(w.id) && game.gym.some((s) => s.levels.some((l) => topicsOf(l.tags).includes(x))));
+/** Sets the gym to a world's topics, for a link to it. */
+export function practise(w) {
+	Object.assign(run, { trail: [], set: null, topics: worldTopics(w).map((x) => x.id), course: null, difficulty: null });
+	saveRun();
+}
 
 // Mock exams are left out of the draw (they are for sitting whole), unless drawing within one.
 const pool = () => game.gym.filter((w) => (run.set ? w.id === run.set : w.group !== 'exams')).flatMap((w) => w.levels.filter((l) => matches(l) && !isSolved(l.id)));

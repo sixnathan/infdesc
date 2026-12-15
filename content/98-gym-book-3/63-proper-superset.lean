@@ -36,7 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.proper-superset
 title: "Every finite set of naturals has a proper superset"
 difficulty: 1
-tags: combinatorics finite-sets
+tags: finite-sets
 ---
 
 # Intro

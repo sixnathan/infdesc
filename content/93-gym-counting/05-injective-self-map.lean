@@ -35,7 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-counting.injective-self-map
 title: Injective means bijective
 difficulty: 1
-tags: cardinality bijection
+tags: finite-sets bijection
 ---
 -/
 

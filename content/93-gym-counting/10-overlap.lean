@@ -35,7 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-counting.overlap
 title: Too big to be disjoint
 difficulty: 2
-tags: cardinality
+tags: finite-sets
 ---
 -/
 

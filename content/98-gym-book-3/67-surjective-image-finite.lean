@@ -36,7 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.surjective-image-finite
 title: "Surjective images of finite sets"
 difficulty: 1
-tags: combinatorics finite-sets functions
+tags: finite-sets functions
 ---
 -/
 

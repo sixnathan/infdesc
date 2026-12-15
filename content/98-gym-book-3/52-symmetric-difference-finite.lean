@@ -36,7 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.symmetric-difference-finite
 title: "Finite symmetric differences"
 difficulty: 2
-tags: combinatorics finite-sets
+tags: finite-sets
 ---
 -/
 

@@ -36,7 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.finitely-many-subsets
 title: "Finite sets have finitely many subsets"
 difficulty: 1
-tags: combinatorics finite-sets
+tags: finite-sets
 ---
 -/
 

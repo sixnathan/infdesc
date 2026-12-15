@@ -8,7 +8,7 @@ import { layout } from '../layout.js';
 import { href, go } from '../router.js';
 import { renderMarkdown, inline } from '../markdown.js';
 import { prefetch } from '../lean.js';
-import { shownTitle } from '../gym.js';
+import { shownTitle, worldTopics, practise } from '../gym.js';
 
 const R = 30; // world circle radius
 const RING = R + 13; // radius of the level dots
@@ -349,7 +349,12 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 			rec.length ? h('p.also-useful', worldLinks('world.recommends', rec)) : null,
 			use.length ? h('p.also-useful', worldLinks('world.alsoUseful', use)) : null,
 			missing.length ? h('p.notice', icon('info', 16), h('span', t('world.requires', { worlds: names(missing) }))) : null,
-			action || w.lesson ? h('div.panel-actions', action, w.lesson ? h('a.btn', { href: href.lesson(w.id) }, icon('book', 16), t('lesson.read')) : null) : null,
+			h(
+				'div.panel-actions',
+				action,
+				w.lesson ? h('a.btn', { href: href.lesson(w.id) }, icon('book', 16), t('lesson.read')) : null,
+				worldTopics(w).length ? h('a.btn', { href: href.gym(), on: { click: () => practise(w) } }, icon('gym', 16), t('gym.practise')) : null
+			),
 			w.intro ? renderMarkdown(w.intro) : null,
 			h('h2.list-title', t('world.levels')),
 			levelList(w)
