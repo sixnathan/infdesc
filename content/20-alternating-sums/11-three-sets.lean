@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: alternating-sums.three-sets
-title: "Boss: inclusion–exclusion for three sets"
+title: "Inclusion–exclusion for three sets"
 ---
 
 # Intro

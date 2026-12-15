@@ -20,6 +20,7 @@
 //     kind: gym                         optional: a practice set (not on the map; may use every
 //                                       tactic and theorem of the story worlds)
 //     courses: [21-127, 15-151]         optional (gym): the courses whose material it practises
+//     group: variations                 (gym) section of the Gym page: variations | exams | topics | book | drills
 // content/<NN>-<world-slug>/lesson.md: optional, the world's mathematics as a reading (markdown).
 // content/<NN>-<world-slug>/<NN>-<level-slug>.lean, levels in NN order, each a Lean file:
 //     import GameKit
@@ -39,6 +40,7 @@
 //     boss: true                        solving this level completes the world (default: last level)
 //     difficulty: 2                     optional, 1-3 (gym problems)
 //     tags: induction divisibility      optional, space-separated (gym problems)
+//     family: The pigeonhole principle   optional (gym): problems on one idea, listed under this heading
 //     ---
 //     # Intro                           (this heading is dropped)
 //     Markdown.
@@ -88,8 +90,8 @@ import { buildLevelDocument, signature } from './level-doc.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const LIST_FIELDS = ['new_tactics', 'new_theorems', 'new_definitions', 'disabled_tactics', 'disabled_theorems', 'blocked_theorems'];
-const LEVEL_FIELDS = new Set(['id', 'title', 'provides', 'boss', 'theorem_tab', 'difficulty', 'tags', ...LIST_FIELDS]);
-const WORLD_FIELDS = new Set(['id', 'title', 'chapter', 'depends_on', 'recommends', 'useful', 'imports', 'intro', 'kind', 'courses']);
+const LEVEL_FIELDS = new Set(['id', 'title', 'provides', 'boss', 'theorem_tab', 'difficulty', 'tags', 'family', ...LIST_FIELDS]);
+const WORLD_FIELDS = new Set(['id', 'title', 'chapter', 'depends_on', 'recommends', 'useful', 'imports', 'intro', 'kind', 'courses', 'group']);
 // world.yaml field -> edge kind, strongest first.
 const EDGE_FIELDS = [
 	['depends_on', 'essential'],
@@ -271,6 +273,7 @@ export function parseLevel(src, file) {
 		intro,
 		conclusion,
 		paper,
+		family: meta.family ? String(meta.family) : '',
 		difficulty: meta.difficulty == null ? null : Number(meta.difficulty),
 		tags: typeof meta.tags === 'string' ? meta.tags.split(/\s+/).filter(Boolean) : Array.isArray(meta.tags) ? meta.tags.map(String) : [],
 		description,
@@ -362,7 +365,8 @@ export function extract(root = ROOT) {
 	const warnings = [];
 	const contentDir = join(root, 'content');
 	const worldDirs = readdirSync(contentDir, { withFileTypes: true })
-		.filter((d) => d.isDirectory() && /^\d+-/.test(d.name))
+		// SKIP_WORLDS=<regex>: leave out worlds still being written (a deploy while they are in progress).
+		.filter((d) => d.isDirectory() && /^\d+-/.test(d.name) && !(process.env.SKIP_WORLDS && new RegExp(process.env.SKIP_WORLDS).test(d.name)))
 		.map((d) => d.name)
 		.sort();
 
@@ -399,10 +403,12 @@ export function extract(root = ROOT) {
 			intro: String(y.intro ?? '').trim(),
 			kind: y.kind === 'gym' ? 'gym' : 'story',
 			courses: Array.isArray(y.courses) ? y.courses.map(String) : [],
+			group: String(y.group ?? 'topics'),
 			lesson: existsSync(join(wdir, 'lesson.md')) ? readFileSync(join(wdir, 'lesson.md'), 'utf8').trim() : '',
 			levels: []
 		};
 		if (y.kind != null && y.kind !== 'gym') errors.push(`${rel}: kind must be gym`);
+		if (!['variations', 'exams', 'topics', 'book', 'drills'].includes(world.group)) errors.push(`${rel}: unknown group ${world.group}`);
 		worlds.push(world);
 
 		const files = readdirSync(wdir).filter((f) => /^\d+-.*\.lean$/.test(f)).sort();
@@ -740,6 +746,7 @@ export function extract(root = ROOT) {
 				intro: w.intro,
 				kind: w.kind,
 				courses: w.courses,
+				group: w.group,
 				lesson: w.lesson,
 				levels: w.levels,
 				completed_by: w.completed_by
@@ -755,6 +762,7 @@ export function extract(root = ROOT) {
 			conclusion: l.conclusion,
 			paper: l.paper,
 			difficulty: l.difficulty,
+			family: l.family,
 			tags: l.tags,
 			description: l.description,
 			preamble: l.preamble,

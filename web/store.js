@@ -20,6 +20,7 @@ const DEFAULT_SETTINGS = {
 	rules: 'regular', // regular | relaxed
 	reduceMotion: false,
 	showLocked: false, // inventory: show locked items
+	gymTitles: false, // gym: show titles and topics before a problem is solved
 	layout: null // panel widths, set by dragging
 };
 

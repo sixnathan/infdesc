@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: primes.boss-infinitely-many
-title: "Boss: infinitely many primes"
+title: "Infinitely many primes"
 blocked_theorems: Nat.exists_infinite_primes Nat.infinite_setOf_prime Nat.not_bddAbove_setOf_prime
 ---
 
@@ -46,7 +46,7 @@ blocked_theorems: Nat.exists_infinite_primes Nat.infinite_setOf_prime Nat.not_bd
 open scoped Nat
 
 /-- For every $n$ there is a prime $p > n$. -/
-theorem primes_boss_infinitely_many (n : ℕ) : ∃ p, n < p ∧ Nat.Prime p := by
+theorem primes_infinitely_many (n : ℕ) : ∃ p, n < p ∧ Nat.Prime p := by
   hint "Which number has only prime factors bigger than `n`?"
   hint (hidden := true) "A prime factor of `n ! + 1`. `Nat.factorial_pos` shows `n ! + 1 ≠ 1`."
   hint (hidden := true) "Try `have hf := Nat.factorial_pos n`, then `obtain ⟨p, hp, hd⟩ := Nat.exists_prime_and_dvd (show n ! + 1 ≠ 1 by omega)`."

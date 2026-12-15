@@ -7,4 +7,4 @@ intro: |
   You prove statements in Lean one small step at a time. Each level shows a goal, and you change
   it with *tactics* until nothing is left. This world teaches how to read a statement and the goal
   panel, how to read Lean's error messages, how to type symbols, and the three tactics everything
-  builds on: `exact`, `intro` and `apply`. The boss uses all of them.
+  builds on: `exact`, `intro` and `apply`. The last level uses all of them.

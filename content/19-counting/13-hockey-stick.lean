@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: counting.hockey-stick
-title: "Boss: the hockey stick"
+title: "The hockey stick"
 new_theorems: Finset.sum_range_succ Finset.sum_range_one
 disabled_tactics: simp decide
 blocked_theorems: Nat.sum_Icc_choose Nat.sum_range_add_choose

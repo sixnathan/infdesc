@@ -41,7 +41,7 @@ blocked_theorems: not_or_intro
 
 # Intro
 
-The other De Morgan law: “neither $p$ nor $q$” means “not $p$ and not $q$”. Unlike the boss of
+The other De Morgan law: “neither $p$ nor $q$” means “not $p$ and not $q$”. Unlike the last level of
 the propositional world, it needs no proof by contradiction. Both directions use strategies you
 already know.
 -/

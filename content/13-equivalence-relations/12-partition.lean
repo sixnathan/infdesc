@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: equivalence-relations.partition
-title: "Boss: partitions give equivalence relations"
+title: "Partitions give equivalence relations"
 ---
 
 # Intro

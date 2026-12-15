@@ -10,4 +10,4 @@ intro: |
   $$\mathbb{P}[A] = \frac{|A|}{|\Omega|}.$$
 
   You build the rules one at a time: the axioms, inclusion–exclusion, Bayes's theorem,
-  independence and expectation. The boss: neither of two independent events happens.
+  independence and expectation. The last level: neither of two independent events happens.

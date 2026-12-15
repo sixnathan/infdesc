@@ -86,7 +86,7 @@ theorem Peano.plus_comm (m n : ℕ) : plus m n = plus n m := by
 /-!
 # Conclusion
 
-Commutativity, from Peano's axioms and one recursive definition. It joins your inventory as `plus_comm` in the boss level.
+Commutativity, from Peano's axioms and one recursive definition. It joins your inventory as `plus_comm` in the last level.
 
 # On paper
 

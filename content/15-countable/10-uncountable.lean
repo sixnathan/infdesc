@@ -48,7 +48,7 @@ exists_surjective_nat α [Nonempty α] [Countable α] : ∃ f : ℕ → α, Func
 
 *Cantor's theorem* says no set maps onto its power set:
 `Function.cantor_surjective (f : α → Set α) : ¬ Function.Surjective f`. Use it here. You prove it
-yourself in the boss.
+yourself in the last level.
 -/
 
 /-- The power set of $\mathbb{N}$ is uncountable. -/

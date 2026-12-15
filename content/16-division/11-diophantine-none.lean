@@ -64,7 +64,7 @@ theorem division_diophantine_none : ¬ ∃ x y : ℤ, 6 * x + 9 * y = 4 := by
 /-!
 # Conclusion
 
-In general a solution needs `gcd(a, b) ∣ c`. The boss shows that this is also enough.
+In general a solution needs `gcd(a, b) ∣ c`. The last level shows that this is also enough.
 
 # On paper
 

@@ -50,5 +50,5 @@ theorem drill_bezout_647_119 : ∃ x y : ℤ, 647 * x + 119 * y = 1 := by
 
 /-!
 # On paper
-Euclid's algorithm: 647 = 5 \cdot 119 + 52, 119 = 2 \cdot 52 + 15, 52 = 3 \cdot 15 + 7, 15 = 2 \cdot 7 + 1, 7 = 7 \cdot 1 + 0, so $\gcd(647, 119) = 1$. Substituting the remainders back from the last nontrivial step gives $647 \cdot (-16) + 119 \cdot 87 = 1$. So $x = -16$, $y = 87$ work.
+Euclid's algorithm: $647 = 5 \cdot 119 + 52$, $119 = 2 \cdot 52 + 15$, $52 = 3 \cdot 15 + 7$, $15 = 2 \cdot 7 + 1$, $7 = 7 \cdot 1 + 0$, so $\gcd(647, 119) = 1$. Substituting the remainders back from the last nontrivial step gives $647 \cdot (-16) + 119 \cdot 87 = 1$. So $x = -16$, $y = 87$ work.
 -/

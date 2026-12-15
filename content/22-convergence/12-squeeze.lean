@@ -34,12 +34,12 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: convergence.squeeze
-title: Boss: the squeeze theorem
+title: The squeeze theorem
 ---
 
 # Intro
 
-**Boss level.** The *squeeze theorem*. No new tools: plan it on paper first.
+The *squeeze theorem*. No new tools: plan it on paper first.
 
 > Recall `abs_lt : |a| < b ↔ -b < a ∧ a < b`.
 -/

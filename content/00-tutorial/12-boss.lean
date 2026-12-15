@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: tutorial.boss
-title: "Boss: sharing an assumption"
+title: "Sharing an assumption"
 ---
 
 # Intro
@@ -48,7 +48,7 @@ not things to prove. Check the panel after every step.
 
 
 /-- If $P \Rightarrow (Q \Rightarrow R)$ and $P \Rightarrow Q$, then $P \Rightarrow R$. -/
-theorem tutorial_boss (P Q R : Prop) : (P → Q → R) → (P → Q) → P → R := by
+theorem tutorial_sharing_assumption (P Q R : Prop) : (P → Q → R) → (P → Q) → P → R := by
   hint "How many assumptions does the goal offer?"
   hint (hidden := true) "Three: `P → Q → R`, `P → Q` and `P`. Name them all at once."
   hint (hidden := true) "Try `intro hpqr hpq hp`."

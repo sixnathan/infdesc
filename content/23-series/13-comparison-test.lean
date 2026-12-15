@@ -34,13 +34,13 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: series.comparison-test
-title: Boss: the comparison test
+title: The comparison test
 new_theorems: monotone_convergence le_limit_of_monotone monotone_nat_of_le_succ
 ---
 
 # Intro
 
-**Boss level.** The *comparison test*. The sum of $\sum a_k$ can't be named in advance: it comes
+The *comparison test*. The sum of $\sum a_k$ can't be named in advance: it comes
 from the *completeness* of ℝ.
 
 ```

@@ -42,7 +42,7 @@ blocked_theorems: Nat.even_pow Nat.even_pow' Nat.even_mul
 
 # Intro
 
-One ingredient for the boss. `Even n` means `∃ r, n = r + r`, and `Odd n` means
+One ingredient for the last level. `Even n` means `∃ r, n = r + r`, and `Odd n` means
 `∃ k, n = 2 * k + 1`. Every number is one or the other:
 
 ```

@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: functions.boss
-title: "Boss: image of a composite"
+title: "Image of a composite"
 new_theorems: Set.image_comp
 disabled_theorems: Set.image_comp
 disabled_tactics: simp
@@ -47,7 +47,7 @@ Pushing `A` along `g ∘ f` is the same as pushing it along `f`, then along `g`.
 -/
 
 /-- $(g \circ f)[A] = g[f[A]]$. -/
-theorem functions_boss {X Y Z : Type} (f : X → Y) (g : Y → Z) (A : Set X) :
+theorem functions_image_composite {X Y Z : Type} (f : X → Y) (g : Y → Z) (A : Set X) :
     (g ∘ f) '' A = g '' (f '' A) := by
   hint "How do you prove two sets are equal?"
   hint (hidden := true) "Try `ext z`, then `constructor`."

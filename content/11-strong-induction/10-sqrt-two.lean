@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: strong-induction.sqrt-two
-title: "Boss: the square root of two"
+title: "The square root of two"
 ---
 
 # Intro

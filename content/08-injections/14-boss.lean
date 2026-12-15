@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: injections.boss
-title: "Boss: bijections are invertible"
+title: "Bijections are invertible"
 blocked_theorems: Function.bijective_iff_has_inverse
 ---
 
@@ -44,7 +44,7 @@ The chapter's last result: bijections are exactly the functions with a two-sided
 -/
 
 /-- $f$ is bijective if and only if it has an inverse $g$ with $g \circ f = \mathrm{id}$ and $f \circ g = \mathrm{id}$. -/
-theorem injections_boss {X Y : Type} (f : X → Y) :
+theorem injections_bijections_are_invertible {X Y : Type} (f : X → Y) :
     Function.Bijective f ↔ ∃ g : Y → X, Function.LeftInverse g f ∧ Function.RightInverse g f := by
   hint "An `↔` has two directions."
   hint (hidden := true) "Try `constructor`."

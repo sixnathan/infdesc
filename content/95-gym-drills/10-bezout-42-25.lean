@@ -50,5 +50,5 @@ theorem drill_bezout_42_25 : ∃ x y : ℤ, 42 * x + 25 * y = 1 := by
 
 /-!
 # On paper
-Euclid's algorithm: 42 = 1 \cdot 25 + 17, 25 = 1 \cdot 17 + 8, 17 = 2 \cdot 8 + 1, 8 = 8 \cdot 1 + 0, so $\gcd(42, 25) = 1$. Substituting the remainders back from the last nontrivial step gives $42 \cdot 3 + 25 \cdot (-5) = 1$. So $x = 3$, $y = -5$ work.
+Euclid's algorithm: $42 = 1 \cdot 25 + 17$, $25 = 1 \cdot 17 + 8$, $17 = 2 \cdot 8 + 1$, $8 = 8 \cdot 1 + 0$, so $\gcd(42, 25) = 1$. Substituting the remainders back from the last nontrivial step gives $42 \cdot 3 + 25 \cdot (-5) = 1$. So $x = 3$, $y = -5$ work.
 -/

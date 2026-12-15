@@ -441,7 +441,7 @@ function tBezout(d, variant) {
 		E = euclid(a, b);
 	} while (E.steps.length < (d === 1 ? 2 : 4) || (d === 3 && E.g < 3) || (d < 3 && E.g === b));
 	const { g, x, y, steps } = E;
-	const euclidTex = steps.map(([r0, q, r1, r]) => `${r0} = ${q} \\cdot ${r1} + ${r}`).join(', ');
+	const euclidTex = steps.map(([r0, q, r1, r]) => `$${r0} = ${q} \\cdot ${r1} + ${r}$`).join(', ');
 	if (d === 3) {
 		let c;
 		do c = int(g + 1, 6 * g); while (c % g === 0);
@@ -708,6 +708,7 @@ writeFileSync(
 title: Drills
 chapter: "Gym"
 kind: gym
+group: drills
 courses: [21-127, 21-128, 15-251]
 imports: [${IMPORTS.join(', ')}]
 intro: |

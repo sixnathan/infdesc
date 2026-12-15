@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: set-operations.boss
-title: "Boss: distributing over a family"
+title: "Distributing over a family"
 disabled_tactics: simp
 blocked_theorems: Set.inter_iUnion
 ---
@@ -46,7 +46,7 @@ help: `⋃` hides a quantifier.
 -/
 
 /-- $B \cap \bigcup_i A_i = \bigcup_i (B \cap A_i)$. -/
-theorem setops_boss {α I : Type} (A : I → Set α) (B : Set α) :
+theorem setops_distributing_over_family {α I : Type} (A : I → Set α) (B : Set α) :
     B ∩ (⋃ i, A i) = ⋃ i, (B ∩ A i) := by
   hint "How do you prove two sets are equal?"
   hint (hidden := true) "Try `ext x`, then `constructor`."

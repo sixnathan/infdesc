@@ -6,4 +6,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   An *injective* function never sends two inputs to one output. A *surjective* one hits every
   element of its codomain. This world ties both to left and right inverses, and building one
-  needs the axiom of choice. The boss: bijections are exactly the invertible functions.
+  needs the axiom of choice. The last level: bijections are exactly the invertible functions.

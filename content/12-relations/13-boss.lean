@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: relations.boss
-title: "Boss: a close call"
+title: "A close call"
 ---
 
 # Intro
@@ -59,7 +59,7 @@ def IsAntisymmetric {α : Type*} (R : α → α → Prop) : Prop := ∀ x y, R x
 def IsIrreflexive {α : Type*} (R : α → α → Prop) : Prop := ∀ x, ¬ R x x
 
 /-- The relation $a \le b + 1$ on $\mathbb{Z}$ is reflexive, not symmetric, and not transitive. -/
-theorem relations_boss :
+theorem relations_close_call :
     IsReflexive (fun a b : ℤ => a ≤ b + 1) ∧ ¬ IsSymmetric (fun a b : ℤ => a ≤ b + 1) ∧
       ¬ IsTransitive (fun a b : ℤ => a ≤ b + 1) := by
   hint "The goal is a conjunction of three parts."

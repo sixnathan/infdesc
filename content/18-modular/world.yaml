@@ -8,5 +8,5 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   Two integers are *congruent modulo `n`*, written `a ≡ b [ZMOD n]`, when `n` divides their
   difference. Congruence respects `+`, `×` and powers, so remainders can stand in for huge
-  numbers. Fermat's, Euler's and Wilson's theorems follow, and the boss is the Chinese
+  numbers. Fermat's, Euler's and Wilson's theorems follow, and the last level is the Chinese
   remainder theorem.

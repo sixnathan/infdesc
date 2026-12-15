@@ -8,4 +8,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   Number theory starts from one relation, *divides*. The road runs through the division
   theorem and the Euclidean algorithm to Bézout's lemma: the gcd of two numbers is an integer
-  combination of them. The boss decides which equations `a * x + b * y = c` have integer solutions.
+  combination of them. The last level decides which equations `a * x + b * y = c` have integer solutions.

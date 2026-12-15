@@ -50,5 +50,5 @@ theorem drill_bezout_72_15 : ∃ x y : ℤ, 72 * x + 15 * y = 3 := by
 
 /-!
 # On paper
-Euclid's algorithm: 72 = 4 \cdot 15 + 12, 15 = 1 \cdot 12 + 3, 12 = 4 \cdot 3 + 0, so $\gcd(72, 15) = 3$. Substituting the remainders back from the last nontrivial step gives $72 \cdot (-1) + 15 \cdot 5 = 3$. So $x = -1$, $y = 5$ work.
+Euclid's algorithm: $72 = 4 \cdot 15 + 12$, $15 = 1 \cdot 12 + 3$, $12 = 4 \cdot 3 + 0$, so $\gcd(72, 15) = 3$. Substituting the remainders back from the last nontrivial step gives $72 \cdot (-1) + 15 \cdot 5 = 3$. So $x = -1$, $y = 5$ work.
 -/

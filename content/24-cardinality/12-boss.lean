@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: cardinality.boss
-title: "Boss: ℤ and ℕ have the same size"
+title: "ℤ and ℕ have the same size"
 disabled_tactics: simp norm_num
 blocked_theorems: Cardinal.mk_int Cardinal.mk_eq_aleph0 Cardinal.mk_denumerable
 ---
@@ -54,7 +54,7 @@ Nat.pair_eq_pair : Nat.pair a b = Nat.pair c d ↔ a = c ∧ b = d
 open Cardinal
 
 /-- $|\mathbb{Z}| = |\mathbb{N}|$. -/
-theorem cardinality_boss : #ℤ = #ℕ := by
+theorem cardinality_int_nat : #ℤ = #ℕ := by
   hint "Find an injection each way, then apply Schröder–Bernstein."
   hint (hidden := true) "Encode `z` by `z.toNat` and `(-z).toNat`, then `Nat.pair`."
   hint (hidden := true) "Try `have hf : Function.Injective (fun z : ℤ => Nat.pair z.toNat (-z).toNat) := by`."

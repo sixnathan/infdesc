@@ -50,5 +50,5 @@ theorem drill_bezout_625_457_4 : ∃ x y : ℤ, 625 * x + 457 * y = 4 := by
 
 /-!
 # On paper
-Euclid's algorithm: 625 = 1 \cdot 457 + 168, 457 = 2 \cdot 168 + 121, 168 = 1 \cdot 121 + 47, 121 = 2 \cdot 47 + 27, 47 = 1 \cdot 27 + 20, 27 = 1 \cdot 20 + 7, 20 = 2 \cdot 7 + 6, 7 = 1 \cdot 6 + 1, 6 = 6 \cdot 1 + 0, so $\gcd(625, 457) = 1$. Substituting the remainders back from the last nontrivial step gives $625 \cdot (-68) + 457 \cdot 93 = 1$; multiplying by $4$, $625 \cdot (-272) + 457 \cdot 372 = 4$. So $x = -272$, $y = 372$ work.
+Euclid's algorithm: $625 = 1 \cdot 457 + 168$, $457 = 2 \cdot 168 + 121$, $168 = 1 \cdot 121 + 47$, $121 = 2 \cdot 47 + 27$, $47 = 1 \cdot 27 + 20$, $27 = 1 \cdot 20 + 7$, $20 = 2 \cdot 7 + 6$, $7 = 1 \cdot 6 + 1$, $6 = 6 \cdot 1 + 0$, so $\gcd(625, 457) = 1$. Substituting the remainders back from the last nontrivial step gives $625 \cdot (-68) + 457 \cdot 93 = 1$; multiplying by $4$, $625 \cdot (-272) + 457 \cdot 372 = 4$. So $x = -272$, $y = 372$ work.
 -/

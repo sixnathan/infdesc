@@ -6,4 +6,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   *Strong induction* lets the step use every smaller case, not only the one just before. This
   world adds several base cases, the well-ordering principle and *proof by infinite descent*, the
-  method this book is named after. The boss: no fraction squares to two.
+  method this book is named after. The last level: no fraction squares to two.

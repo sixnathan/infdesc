@@ -35,7 +35,6 @@ export function createInventory(root, { onToggle } = {}) {
 	const body = h('div.inv-body', { role: 'tabpanel' });
 	const head = h(
 		'div.panel-head',
-		h('h2', icon('box', 16), t('inv.title')),
 		h('span.panel-head-gap'),
 		h('button.icon.inv-search-btn', { type: 'button', title: t('inv.search'), 'aria-label': t('inv.search'), 'aria-expanded': 'false', on: { click: () => (tools.hidden ? openSearch() : closeSearch()) } }, icon('search', 16)),
 		onToggle ? h('button.icon.collapse-btn', { type: 'button', title: t('panel.collapse'), 'aria-label': t('panel.collapse'), on: { click: onToggle } }, icon('right', 16)) : null
@@ -133,7 +132,7 @@ export function createInventory(root, { onToggle } = {}) {
 							`button.inv-item.st-${state}`,
 							{
 								type: 'button',
-								title: `${item.summary ? item.summary + '\n' : ''}${stateText(item, state)}`,
+								title: [item.summary, state === 'unlocked' ? '' : stateText(item, state)].filter(Boolean).join('\n'),
 								dataset: { name: item.name },
 								on: {
 									click: () => {
@@ -179,7 +178,7 @@ export function createInventory(root, { onToggle } = {}) {
 					'div.inv-doc-head',
 					h('button.icon.inv-doc-back', { type: 'button', 'aria-label': t('inv.back'), title: t('inv.back'), on: { click: () => ((open = null), render()) } }, icon('left')),
 					h('code.inv-doc-name', item.name),
-					h(`span.tag.st-tag-${state}`, t(`inv.state.${state}`))
+					state === 'unlocked' ? null : h(`span.tag.st-tag-${state}`, t(`inv.state.${state}`))
 				),
 				state === 'disabled' ? h('p.notice.notice-warn', icon('alert', 14), t('inv.disabled')) : null,
 				state === 'locked' ? h('p.notice', icon('lock', 14), stateText(item, state)) : null,

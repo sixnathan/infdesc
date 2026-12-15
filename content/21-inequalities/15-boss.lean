@@ -34,12 +34,12 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: inequalities.boss
-title: Boss: Cauchy–Schwarz in space
+title: Cauchy–Schwarz in space
 ---
 
 # Intro
 
-**Boss.** Cauchy–Schwarz in $\mathbb{R}^3$:
+Cauchy–Schwarz in $\mathbb{R}^3$:
 
 $$(ax + by + cz)^2 \le (a^2 + b^2 + c^2)(x^2 + y^2 + z^2).$$
 
@@ -52,7 +52,7 @@ nlinarith [sq_nonneg (p - q), sq_nonneg (p + q)]
 -/
 
 /-- **Cauchy–Schwarz in $\mathbb{R}^3$.** -/
-theorem inequalities_boss (a b c x y z : ℝ) :
+theorem inequalities_cauchy_schwarz_3d (a b c x y z : ℝ) :
     (a * x + b * y + c * z) ^ 2 ≤ (a ^ 2 + b ^ 2 + c ^ 2) * (x ^ 2 + y ^ 2 + z ^ 2) := by
   hint "Mimic the last level. What is the difference of the two sides?"
   hint (hidden := true) "A sum of three squares, one per pair of coordinates."

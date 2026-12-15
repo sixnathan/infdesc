@@ -7,4 +7,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   Analysis runs on inequalities, and distance on the real line is the magnitude $|x - y|$. This
   world unpacks magnitudes, proves the triangle inequality, and adds `gcongr` and `field_simp`
-  for AM–GM. The boss is the Cauchy–Schwarz inequality in space.
+  for AM–GM. The last level is the Cauchy–Schwarz inequality in space.

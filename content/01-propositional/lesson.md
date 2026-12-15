@@ -69,7 +69,7 @@ Assume $p \Rightarrow q$ and $q \Rightarrow r$. To prove $p \Rightarrow r$, assu
 
 **Example.** Show that $\neg(p \wedge q)$ implies $\neg p \vee \neg q$ (one of *De Morgan's laws*).
 
-Here we cannot immediately pick a side of the disjunction, because which side is true depends on $p$. So split by excluded middle. If $\neg p$, the left side holds. If $p$, we show $\neg q$: assuming $q$ gives $p \wedge q$, contradicting the hypothesis. This is the boss level; the key idea is that a case split can come from excluded middle rather than from a hypothesis.
+Here we cannot immediately pick a side of the disjunction, because which side is true depends on $p$. So split by excluded middle. If $\neg p$, the left side holds. If $p$, we show $\neg q$: assuming $q$ gives $p \wedge q$, contradicting the hypothesis. The key idea is that a case split can come from excluded middle rather than from a hypothesis.
 
 **Example.** Is $(p \Rightarrow q) \Rightarrow (q \Rightarrow p)$ a tautology?
 

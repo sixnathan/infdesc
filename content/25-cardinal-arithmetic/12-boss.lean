@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: cardinal-arithmetic.boss
-title: "Boss: pairs of subsets"
+title: "Pairs of subsets"
 new_theorems: Cardinal.power_add
 disabled_tactics: simp norm_num ring
 blocked_theorems: Cardinal.mul_eq_self
@@ -53,7 +53,7 @@ Cardinal.power_add a b c : a ^ (b + c) = a ^ b * a ^ c
 open Cardinal
 
 /-- $|\mathcal{P}(\mathbb{N}) \times \mathcal{P}(\mathbb{N})| = |\mathcal{P}(\mathbb{N})|$. -/
-theorem cardinal_arithmetic_boss : #(Set ℕ × Set ℕ) = #(Set ℕ) := by
+theorem cardinal_arithmetic_pairs_subsets : #(Set ℕ × Set ℕ) = #(Set ℕ) := by
   hint "Write each side as a power of `2`, then use exponent laws."
   hint (hidden := true) "Plan: `2^ℵ₀ · 2^ℵ₀ = 2^(ℵ₀ + ℵ₀) = 2^ℵ₀`. Start with the product."
   hint (hidden := true) "Try `rw [← Cardinal.mul_def]`."

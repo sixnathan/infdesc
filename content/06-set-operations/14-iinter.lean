@@ -42,13 +42,26 @@ disabled_tactics: simp
 
 # Intro
 
-The intersection `⋂ i, A i` holds the elements in every `A i`:
+The intersection `⋂ i, A i` holds the elements that lie in **every** `A i`.
+
+**Example.** Take $A_1 = \{1, 2, 3\}$, $A_2 = \{2, 3, 4\}$ and $A_3 = \{3, 4, 5\}$ again. Only
+$3$ is in all three, so $\bigcap_i A_i = \{3\}$. The union was $\{1, 2, 3, 4, 5\}$.
+
+So a union is a “there exists”, and an intersection is a “for all”:
 
 ```
+Set.mem_iUnion : x ∈ ⋃ i, A i ↔ ∃ i, x ∈ A i
 Set.mem_iInter : x ∈ ⋂ i, A i ↔ ∀ i, x ∈ A i
 ```
 
-This level *uses* each kind: membership of a union, then of an intersection.
+There are two claims to prove:
+
+- If every set of the family fits inside `B`, so does their union. In the example,
+  $B = \{0, 1, \dots, 9\}$ would do.
+- The intersection fits inside any one set `A j` you pick. In the example, $\{3\}$ is inside
+  each of the three.
+
+The `i` in `⋃ i` and `⋂ i` is only a placeholder, while `j` is one fixed index.
 
 Type `\I` or `\bigcap` for ⋂.
 -/
@@ -71,18 +84,20 @@ theorem setops_iUnion_iInter {α I : Type} (A : I → Set α) (B : Set α) (h : 
     hint (hidden := true) "Try `exact h i hi`."
     exact h i hi
   · hint "Take an element of the intersection. What does its membership mean?"
+    hint (hidden := true) "Introduce `x` and `hx`, then unfold `hx` with `Set.mem_iInter`."
     hint (hidden := true) "Try `intro x hx`, then `rw [Set.mem_iInter] at hx`."
     intro x hx
     rw [Set.mem_iInter] at hx
     hint "`hx` is a `∀`. How do you use one?"
+    hint (hidden := true) "`hx` says `x` is in `A i` for every `i`. Which index does the goal care about? Give `hx` that index, like an argument to a function."
     hint (hidden := true) "Try `exact hx j`."
     exact hx j
 
 /-!
 # Conclusion
 
-Using a union means taking out an index (`obtain`). Using an intersection means specialising
-to one (`hx j`).
+Knowing `x` is in a union gives you *some* index, and you don't get to choose it: `obtain`
+names it. Knowing `x` is in an intersection covers *every* index, so you choose: `hx j`.
 
 # On paper
 For the first part, let $x \in \bigcup_i A_i$. Then $x \in A_i$ for some index $i$. By hypothesis $A_i \subseteq B$, so $x \in B$. Hence $\bigcup_i A_i \subseteq B$.

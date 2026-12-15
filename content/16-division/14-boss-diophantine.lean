@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: division.boss-diophantine
-title: "Boss: solving a x + b y = c"
+title: "Solving a x + b y = c"
 new_theorems: Int.natCast_dvd_natCast
 blocked_theorems: Int.gcd_dvd_iff
 ---
@@ -51,7 +51,7 @@ Int.natCast_dvd_natCast : (↑m ∣ ↑n) ↔ m ∣ n
 -/
 
 /-- For natural numbers $a, b$ and an integer $c$, $ax + by = c$ has an integer solution iff $\gcd(a, b) \mid c$. -/
-theorem division_boss_diophantine (a b : ℕ) (c : ℤ) :
+theorem division_linear_diophantine (a b : ℕ) (c : ℤ) :
     (∃ x y : ℤ, a * x + b * y = c) ↔ (Nat.gcd a b : ℤ) ∣ c := by
   hint "An `↔` has two directions."
   hint (hidden := true) "Try `constructor`."

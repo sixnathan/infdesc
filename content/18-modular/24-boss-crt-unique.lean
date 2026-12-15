@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: modular.boss-crt-unique
-title: "Boss: uniqueness in the CRT"
+title: "Uniqueness in the CRT"
 disabled_tactics: simp
 ---
 
@@ -48,7 +48,7 @@ world for cancelling coprime factors.
 
 /-- If $um + vn = 1$, $x \equiv y \pmod m$ and $x \equiv y \pmod n$, then
 $x \equiv y \pmod{mn}$. -/
-theorem modular_boss_crt_unique (m n u v x y : ℤ) (h : u * m + v * n = 1)
+theorem modular_uniqueness_in_crt (m n u v x y : ℤ) (h : u * m + v * n = 1)
     (hm : x ≡ y [ZMOD m]) (hn : x ≡ y [ZMOD n]) : x ≡ y [ZMOD m * n] := by
   hint "Convert everything to divisibility and unpack the hypotheses."
   hint (hidden := true) "Try `rw [Int.modEq_iff_dvd] at *`, `obtain ⟨k, hk⟩ := hm`, `obtain ⟨l, hl⟩ := hn`."

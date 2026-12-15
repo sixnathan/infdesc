@@ -6,4 +6,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   Enumerative combinatorics asks *how many?* A finite set is a `Finset`, and its size is
   `s.card`, written $|s|$ on paper. Each level adds one counting principle and its lemma:
-  products, sums, subsets, pigeonholes, double counting. The boss is the hockey stick identity.
+  products, sums, subsets, pigeonholes, double counting. The last level is the hockey stick identity.

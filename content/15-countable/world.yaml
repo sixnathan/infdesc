@@ -6,4 +6,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   A set is *countable* if it can be listed, `a₀, a₁, a₂, …`, or equivalently if it injects into `ℕ`.
   `ℕ × ℕ`, `ℤ` and `ℚ` all are, and countability survives subsets, images and unions. The power set
-  of `ℕ` is not. The boss is Cantor's theorem.
+  of `ℕ` is not. The last level is Cantor's theorem.

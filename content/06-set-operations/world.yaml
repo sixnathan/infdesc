@@ -6,4 +6,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   New sets from old: `A ∩ B`, `A ∪ B`, `A \ B` and `Aᶜ`. Each is a logical connective in
   disguise, so every set identity is a law of logic. Then come products and families of sets. The
-  boss distributes `∩` over the union of a family.
+  last level distributes `∩` over the union of a family.

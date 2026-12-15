@@ -5,7 +5,7 @@
 // the imports are the same).
 import { h, icon, clear, debounce } from '../dom.js';
 import { t } from '../i18n.js';
-import { settings, setSetting, progress, levelProgress, saveProof, restoreProof, replacedByMerge, setNotes, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
+import { settings, setSetting, progress, levelProgress, saveProof, restoreProof, replacedByMerge, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
 import { game, isSolved, needsRecheck, prevLevel, nextLevel, worldRecommended, missingPrereqs, childWorlds, worldImports } from '../game.js';
 import { href, go } from '../router.js';
 import { renderMarkdown, highlightLean } from '../markdown.js';
@@ -16,6 +16,7 @@ import { renderGoals, leanMessage, goalsFromUnsolved, goalEl, parseGoal } from '
 import { createTypewriter, splitSteps, joinSteps } from './typewriter.js';
 import { createInventory } from './inventory.js';
 import { levelList, worldNames } from './map.js';
+import { isGym, isMasked, isDrawn, shownTitle, shownName, shownDescription, revealTitle, gymPrev, gymNext, draw, canDraw } from '../gym.js';
 import { confirm, modal, toast } from './modal.js';
 
 let editorModule = null;
@@ -160,9 +161,9 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			return;
 		}
 		const w = level.worldObj;
-		document.title = `${level.title} · ${w.title} · ${t('app.title')}`;
-		if (w.kind === 'gym') setCrumbs([{ label: t('gym.title'), href: href.gym() }, { label: w.title, href: href.gym(w.id) }, { label: `${level.index}. ${level.title}` }]);
+		if (w.kind === 'gym') gymHeader();
 		else {
+			document.title = `${level.title} · ${w.title} · ${t('app.title')}`;
 			setLast(level.id);
 			setCrumbs([
 				{ label: t('map.title'), href: href.map() },
@@ -192,6 +193,8 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			if (my !== seq) return;
 			editor.setDoc(proofText);
 			caretToEnd(proofText);
+			// Vim keys work at once, with the block cursor in view (not on touch screens: no keyboard there).
+			if (settings.vim && !matchMedia('(pointer: coarse)').matches && !document.querySelector('dialog[open]') && !document.activeElement?.closest('input, textarea')) editor.focus();
 		} else {
 			editorHost.hidden = true;
 			twHost.hidden = false;
@@ -522,21 +525,27 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	let currentEdited = false;
 
 	function showSuccess() {
-		const next = nextLevel(level);
+		const gym = isGym(level);
+		const next = gym ? gymNext(level) : nextLevel(level);
 		const w = level.worldObj;
 		const nextWorlds = next ? [] : childWorlds(w).filter(Boolean);
-		const nextBtn = next
+		const nextBtn = gym && isDrawn(level) && canDraw()
+			? h('a.btn.primary', { href: href.gym(), on: { click: drawNext } }, icon('shuffle', 16), t('gym.next'))
+			: gym && !next
+			? h('a.btn.primary', { href: href.gym() }, t('gym.back'), icon('gym', 16))
+			: next
 			? h('a.btn.primary', { href: href.level(next.id) }, t('level.next'), icon('arrowRight', 16))
 			: nextWorlds[0]
 				? h('a.btn.primary', { href: href.world(nextWorlds[0].id) }, t('level.nextWorld', { world: nextWorlds[0].title }), icon('arrowRight', 16))
 				: h('a.btn.primary', { href: href.map() }, t('level.backToMap'), icon('map', 16));
 		clear(
 			success,
-			h('div.success-head', h('span.success-icon', icon('check', 20)), h('div', h('h3', t('level.solved')), h('p.muted', `${w.title} · ${t('level.of', { n: level.index, total: w.levels.length })}`))),
+			h('div.success-head', h('span.success-icon', icon('check', 20)), h('div', h('h3', t('level.solved')), h('p.muted', gym ? `${w.title} · ${level.title}` : `${w.title} · ${t('level.of', { n: level.index, total: w.levels.length })}`))),
 			level.conclusion ? h('div.success-conclusion', renderMarkdown(level.conclusion)) : null,
-			h('div.success-actions', next ? h('a.btn', { href: href.world(w.id) }, icon('map', 16), w.title) : null, nextBtn)
+			h('div.success-actions', gym ? h('a.btn', { href: href.gym(isDrawn(level) ? null : w.id) }, icon('gym', 16), t('gym.title')) : next ? h('a.btn', { href: href.world(w.id) }, icon('map', 16), w.title) : null, nextBtn)
 		);
 		success.hidden = false;
+		unmask();
 		tw.setSolved(true);
 		renderGuideConclusion(true);
 		if (!solvedShown) {
@@ -870,42 +879,57 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 
 	// ---- rendering pieces -----------------------------------------------------------------------------
 	const conclusionBox = h('section.conclusion', { hidden: true });
-	function renderGuide() {
+	// A gym problem's crumbs: its set is named only when it was opened from there.
+	function gymHeader() {
 		const w = level.worldObj;
+		document.title = `${shownTitle(level)} · ${t('gym.title')} · ${t('app.title')}`;
+		setCrumbs([{ label: t('gym.title'), href: href.gym() }, isDrawn(level) && isMasked(level) ? null : { label: w.title, href: href.gym(w.id) }, { label: shownTitle(level) }].filter(Boolean));
+	}
+	// Solved or revealed: the title, set and source of a blind problem appear.
+	function unmask() {
+		if (!isGym(level) || isMasked(level)) return;
+		gymHeader();
+		guideBody.querySelector('.level-head')?.replaceWith(levelHead());
+		renderStatement();
+	}
+	function levelHead() {
+		const w = level.worldObj;
+		const masked = isMasked(level);
+		return h(
+			'div.level-head',
+			level.difficulty ? h('p.eyebrow', h('span.difficulty', { title: t('gym.difficulty') }, '★'.repeat(level.difficulty) + '☆'.repeat(Math.max(0, 3 - level.difficulty)))) : null,
+			h('h1.level-title', shownTitle(level)),
+			masked
+				? h(
+						'button.gym-reveal',
+						{
+							type: 'button',
+							on: {
+								click: () => {
+									revealTitle(level);
+									unmask();
+								}
+							}
+						},
+						t('gym.reveal')
+					)
+				: !masked && isGym(level) && level.family
+					? h('p.gym-family-note', level.family)
+					: null
+		);
+	}
+
+	function renderGuide() {
 		clear(
 			guideBody,
-			h(
-				'p.eyebrow',
-				`${w.title} · ${t('level.of', { n: level.index, total: w.levels.length })}`,
-				level.difficulty ? h('span.difficulty', { title: t('gym.difficulty') }, '★'.repeat(level.difficulty) + '☆'.repeat(Math.max(0, 3 - level.difficulty))) : null,
-				w.lesson ? h('a.lesson-link', { href: href.lesson(w.id) }, icon('book', 13), t('lesson.short')) : null
-			),
-			h('h1.level-title', level.title, level.boss && w.kind !== 'gym' ? h('span.tag.tag-boss', t('world.boss')) : null),
+			levelHead(),
 			level.intro ? h('div.intro', renderMarkdown(level.intro)) : null,
 			hintsBox,
-			conclusionBox,
-			notesBox()
+			conclusionBox
 		);
 		renderHints();
 		renderGuideConclusion(false);
 	}
-	// The player's notes on this level: saved as they type, kept with the progress (and its backup).
-	function notesBox() {
-		const id = level.id;
-		const area = h('textarea.notes-input', { rows: 2, placeholder: t('notes.placeholder'), 'aria-label': t('notes.label'), spellcheck: true });
-		area.value = levelProgress(id)?.notes ?? '';
-		const fit = () => {
-			area.style.height = 'auto';
-			area.style.height = `${area.scrollHeight + 2}px`;
-		};
-		area.addEventListener('input', () => {
-			setNotes(id, area.value);
-			fit();
-		});
-		requestAnimationFrame(fit);
-		return h('section.notes', h('h2.section-title', icon('note', 16), t('notes.label'), h('a.notes-all', { href: href.notes() }, t('notes.all'))), area);
-	}
-
 	function renderGuideConclusion(show) {
 		// After solving: the conclusion, and the same proof written as a mathematician would.
 		const paper = level.paper ? h('details.on-paper', { open: true }, h('summary', icon('edit', 14), t('level.onPaper')), renderMarkdown(level.paper)) : null;
@@ -921,8 +945,8 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 				h('span.eyebrow', t('level.statement')),
 				isSolved(level.id) ? h('span.done-chip', icon('check', 12), t('level.solvedBefore')) : null
 			),
-			level.description ? h('div.statement-text', renderMarkdown(level.description)) : null,
-			h('pre.code.statement-code', h('code', highlightLean(`theorem ${level.name} ${level.signature} := by`)))
+			level.description ? h('div.statement-text', renderMarkdown(shownDescription(level))) : null,
+			h('pre.code.statement-code', h('code', highlightLean(`theorem ${shownName(level)} ${level.signature} := by`)))
 		);
 	}
 
@@ -1064,25 +1088,37 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	}
 
 	function renderPageTools() {
-		const prev = prevLevel(level);
-		const next = nextLevel(level);
+		const gym = isGym(level);
+		const drawn = isDrawn(level);
+		const prev = gym ? gymPrev(level) : prevLevel(level);
+		const next = gym ? gymNext(level) : nextLevel(level);
+		const anew = drawn && !next && canDraw();
 		setPageTools(
 			h(
 				'div.level-nav',
 				prev
 					? h('a.icon', { href: href.level(prev.id), title: `${t('nav.prev')} (Alt+←)`, 'aria-label': t('nav.prev') }, icon('left', 20))
 					: h('span.icon.disabled', { 'aria-hidden': 'true' }, icon('left', 20)),
-				h(
+				drawn ? h('span.icon', { title: t('gym.random') }, icon('shuffle', 16)) : h(
 					'button.btn.btn-sm.levels-btn',
 					{ type: 'button', 'aria-haspopup': 'dialog', on: { click: toggleDrawer } },
 					icon('list', 16),
 					h('span', `${level.index} / ${level.worldObj.levels.length}`)
 				),
-				next
+				anew
+					? h('a.icon', { href: href.gym(), title: `${t('gym.next')} (Alt+→)`, 'aria-label': t('gym.next'), on: { click: drawNext } }, icon('right', 20))
+					: next
 					? h('a.icon', { href: href.level(next.id), title: `${t('nav.next')} (Alt+→)`, 'aria-label': t('nav.next') }, icon('right', 20))
 					: h('span.icon.disabled', { 'aria-hidden': 'true' }, icon('right', 20))
 			)
 		);
+	}
+
+	function drawNext(e) {
+		const l = draw();
+		if (!l) return;
+		e?.preventDefault();
+		go(href.level(l.id));
 	}
 
 	function toggleDrawer() {
@@ -1096,7 +1132,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 				{ role: 'dialog', 'aria-label': t('nav.levels') },
 				h('div.drawer-head', h('h2', w.title), h('button.icon', { type: 'button', 'aria-label': t('settings.close'), on: { click: closeDrawer } }, icon('x'))),
 				levelList(w, level),
-				h('a.btn.btn-sm.drawer-map', { href: href.world(w.id) }, icon('map', 14), t('nav.map'))
+				isGym(level) ? h('a.btn.btn-sm.drawer-map', { href: href.gym(w.id) }, icon('gym', 14), t('gym.title')) : h('a.btn.btn-sm.drawer-map', { href: href.world(w.id) }, icon('map', 14), t('nav.map'))
 			)
 		);
 		drawer.hidden = false;
@@ -1246,7 +1282,9 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	// ---- keys and settings ------------------------------------------------------------------------------
 	function onKey(e) {
 		if (e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && level) {
-			const target = e.key === 'ArrowLeft' ? prevLevel(level) : nextLevel(level);
+			const gym = isGym(level);
+			const target = e.key === 'ArrowLeft' ? (gym ? gymPrev(level) : prevLevel(level)) : gym ? gymNext(level) : nextLevel(level);
+			if (!target && e.key === 'ArrowRight' && isDrawn(level)) return drawNext(e);
 			if (target) {
 				e.preventDefault();
 				go(href.level(target.id));
@@ -1265,9 +1303,23 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		}
 	}
 	addEventListener('keydown', onKey);
+	// With Vim keys there is no "click, then type": a key pressed with the focus on a button, a
+	// panel or nowhere belongs to the editor. Text fields and open dialogs keep their keys, and so
+	// do Enter, Space, Tab and the arrows, which work the focused control.
+	function vimKey(e) {
+		if (!settings.vim || mode !== 'editor' || !editor || editor.hasFocus || e.altKey || e.metaKey || e.ctrlKey || e.isComposing) return;
+		if (e.key !== 'Escape' && (e.key.length !== 1 || e.key === ' ')) return;
+		if (e.target.closest?.('input, textarea, select, [contenteditable="true"]') || document.querySelector('dialog[open]') || !drawer.hidden) return;
+		editor.takeKey(e);
+	}
+	addEventListener('keydown', vimKey, true);
 	const unsubSettings = onStore('settings', ({ name, value }) => {
 		if (!level) return;
-		if (name === 'vim') editor?.setVim(value);
+		if (name === 'vim') {
+			editor?.setVim(value);
+			// The typewriter is a plain text field: Vim keys mean the editor.
+			if (value && mode !== 'editor') switchMode('editor');
+		}
 		else if (name === 'rules') (recheck(), inventory.refresh());
 		else if (name === 'showLocked') inventory.refresh();
 		else if (name === 'mode' && value !== mode) switchMode(value);
@@ -1294,6 +1346,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		destroy() {
 			seq++;
 			removeEventListener('keydown', onKey);
+			removeEventListener('keydown', vimKey, true);
 			unsubStatus();
 			unsubSettings();
 			unsubProgress();

@@ -6,4 +6,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   Two sets have the *same cardinality* when there is a bijection between them, and `X` is no bigger
   than `Y` when there is an injection `X → Y`. Mathlib gives every type `α` a cardinal `#α`.
-  The boss: `ℤ` and `ℕ` have the same size.
+  The last level: `ℤ` and `ℕ` have the same size.

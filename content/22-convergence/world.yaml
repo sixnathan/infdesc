@@ -13,4 +13,4 @@ intro: |
     ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
   ```
 
-  Every proof follows one skeleton: take `ε`, choose `N`, estimate. The boss is the squeeze theorem.
+  Every proof follows one skeleton: take `ε`, choose `N`, estimate. The last level is the squeeze theorem.

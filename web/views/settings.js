@@ -54,7 +54,7 @@ export function openSettings() {
 							[12, 13, 14, 15, 16, 18, 20].map((n) => h('option', { value: n, selected: settings.fontSize === n }, `${n}px`))
 						)
 					),
-					toggle('vim', t('settings.vim'))
+					toggle('vim', t('settings.vim'), t('settings.vim.help'))
 				),
 				h(
 					'fieldset',

@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: inductive-sets.reverse-reverse
-title: "Boss: reversing twice"
+title: "Reversing twice"
 new_theorems: MyList.reverse_append
 disabled_tactics: simp decide norm_num
 ---

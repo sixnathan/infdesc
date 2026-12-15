@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: sets.boss
-title: "Boss: equal power sets"
+title: "Equal power sets"
 disabled_tactics: simp
 ---
 
@@ -45,7 +45,7 @@ forces `A ⊆ B`.
 -/
 
 /-- $\mathcal{P}(A) = \mathcal{P}(B)$ if and only if $A = B$. -/
-theorem sets_boss {α : Type} (A B : Set α) : 𝒫 A = 𝒫 B ↔ A = B := by
+theorem sets_equal_power_sets {α : Type} (A B : Set α) : 𝒫 A = 𝒫 B ↔ A = B := by
   hint "The goal is an `↔`. How do you start?"
   hint (hidden := true) "Try `constructor`."
   constructor

@@ -6,4 +6,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   Cardinals add, multiply and take powers, and each law is proved by a bijection. Infinite
   cardinals break old rules: `ℵ₀ + ℵ₀ = ℵ₀`. `simp`, `norm_num` and `ring` are off.
-  The boss: a pair of subsets of `ℕ` is no bigger than one.
+  The last level: a pair of subsets of `ℕ` is no bigger than one.

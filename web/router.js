@@ -3,7 +3,6 @@
 //   #/map              world map
 //   #/world/<id>       world map with that world open
 //   #/level/<id>       a level
-//   #/notes            the player's notes, all levels
 //   #/gym              practice problems (gym sets)
 //   #/lesson/<id>      a world's lesson (its mathematics, as a reading)
 export function parseRoute(hash = location.hash) {
@@ -12,7 +11,6 @@ export function parseRoute(hash = location.hash) {
 	const id = rest.join('/');
 	if (!head) return { name: 'home' };
 	if (head === 'map') return { name: 'map' };
-	if (head === 'notes') return { name: 'notes' };
 	if (head === 'gym') return { name: 'gym', id: id || null };
 	if (head === 'lesson' && id) return { name: 'lesson', id };
 	if (head === 'world' && id) return { name: 'world', id };
@@ -23,7 +21,6 @@ export function parseRoute(hash = location.hash) {
 export const href = {
 	home: () => '#/',
 	map: () => '#/map',
-	notes: () => '#/notes',
 	gym: (set) => (set ? `#/gym/${encodeURIComponent(set)}` : '#/gym'),
 	lesson: (id) => `#/lesson/${encodeURIComponent(id)}`,
 	world: (id) => `#/world/${encodeURIComponent(id)}`,

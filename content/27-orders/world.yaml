@@ -6,4 +6,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   A *partial order* is a reflexive, antisymmetric and transitive relation $\le$. In a
   *lattice* any two elements have a supremum $a \sqcup b$ and an infimum $a \sqcap b$, like $\cup$
-  and $\cap$ for sets. `simp` is off. The boss: De Morgan's law in any Boolean algebra.
+  and $\cap$ for sets. `simp` is off. The last level: De Morgan's law in any Boolean algebra.

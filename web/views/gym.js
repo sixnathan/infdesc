@@ -1,101 +1,153 @@
-// Gym: practice problems (gym sets, content/9x-gym-*). Every tactic of the story is unlocked there.
-// The page lists the sets with their problems; filters by course and difficulty, and a button that
-// opens a random unsolved problem among those shown.
+// Gym: practice problems (gym sets, content/9*-gym-*). Every tactic of the story is unlocked there.
+// Problems are blind until solved (see ../gym.js): the main way in is a random draw, and the lists
+// show statements instead of titles. Filters apply to the draw and to the lists.
 import { h, icon, clear } from '../dom.js';
 import { t } from '../i18n.js';
 import { game, isSolved } from '../game.js';
+import { settings, setSetting } from '../store.js';
 import { href, go } from '../router.js';
 import { renderMarkdown } from '../markdown.js';
+import { run, saveRun, matches, canDraw, startRun, stopRun, isMasked, shownTitle, shownDescription } from '../gym.js';
 
-const filters = { course: null, difficulty: null, unsolved: false };
-
+const GROUPS = ['variations', 'exams', 'topics', 'book', 'drills'];
 const stars = (n) => (n ? '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n)) : '');
 
-export function renderGym(main, focusSet, { setCrumbs }) {
-	setCrumbs(focusSet && game.worldById.get(focusSet) ? [{ label: t('gym.title'), href: href.gym() }, { label: game.worldById.get(focusSet).title }] : [{ label: t('gym.title') }]);
+export function renderGym(main, focusId, { setCrumbs }) {
+	const focus = game.gym.find((w) => w.id === focusId) ?? null;
+	setCrumbs(focus ? [{ label: t('gym.title'), href: href.gym() }, { label: focus.title }] : [{ label: t('gym.title') }]);
 	const courses = [...new Set(game.gym.flatMap((w) => w.courses))].sort();
+	if (run.set !== (focus?.id ?? null)) {
+		run.set = focus?.id ?? null;
+		run.trail = [];
+		saveRun();
+	}
 
-	const matches = (l) =>
-		(!filters.course || l.worldObj.courses.includes(filters.course)) &&
-		(!filters.difficulty || l.difficulty === filters.difficulty) &&
-		(!filters.unsolved || !isSolved(l.id));
+	const set = (field, value) => () => {
+		run[field] = value;
+		saveRun();
+		render();
+	};
+	const chip = (label, active, onClick) => h(`button.gym-chip${active ? '.is-active' : ''}`, { type: 'button', 'aria-pressed': String(active), on: { click: onClick } }, label);
 
-	function chip(label, active, onClick) {
-		return h(`button.gym-chip${active ? '.is-active' : ''}`, { type: 'button', 'aria-pressed': String(active), on: { click: onClick } }, label);
+	function itemEl(l) {
+		const masked = isMasked(l);
+		return h(
+			`li.gym-item${isSolved(l.id) ? '.is-solved' : ''}${masked ? '.is-masked' : ''}`,
+			h(
+				'a',
+				{ href: href.level(l.id), 'aria-label': shownTitle(l), on: { click: stopRun } },
+				h('span.gym-check', isSolved(l.id) ? icon('check', 14) : null),
+				masked && l.description ? h('span.gym-statement', renderMarkdown(shownDescription(l))) : h('span.gym-title', shownTitle(l)),
+				!masked && l.tags.length && !l.family ? h('span.gym-tags', l.tags.join(' · ')) : null,
+				h('span.gym-stars', { title: t('gym.difficulty') }, stars(l.difficulty))
+			)
+		);
+	}
+
+	function setBody(w) {
+		const ls = w.levels.filter(matches);
+		const families = [...new Set(w.levels.map((l) => l.family))];
+		return [
+			w.intro ? h('div.gym-set-intro', renderMarkdown(w.intro)) : null,
+			families.map((f, i) => {
+				const mine = ls.filter((l) => l.family === f);
+				if (!mine.length) return null;
+				const named = f && w.levels.filter((l) => l.family === f).every((l) => !isMasked(l));
+				return [f ? h('h3.gym-family', named ? f : t('gym.idea', { n: i + 1 })) : null, h('ol.gym-list', mine.map(itemEl))];
+			})
+		];
+	}
+
+	function setEl(w) {
+		const shown = w.levels.filter(matches).length;
+		const body = h('div.gym-set-body');
+		const fill = () => body.childElementCount || clear(body, setBody(w));
+		const isOpen = w === focus || run.open.includes(w.id);
+		if (isOpen) fill();
+		return h(
+			'details.gym-set',
+			{
+				open: isOpen,
+				on: {
+					toggle: (e) => {
+						run.open = run.open.filter((id) => id !== w.id);
+						if (e.currentTarget.open) {
+							fill();
+							run.open.push(w.id);
+						}
+						saveRun();
+					}
+				}
+			},
+			h(
+				'summary',
+				icon('right', 16),
+				h('span.gym-set-title', w.title),
+				h('span.gym-courses', w.courses.join(' · ')),
+				h('span.gym-count', shown === w.levels.length ? `${w.levels.filter((l) => isSolved(l.id)).length} / ${w.levels.length}` : t('gym.shown', { n: shown }))
+			),
+			body
+		);
 	}
 
 	function render() {
-		const sets = game.gym.filter((w) => !focusSet || w.id === focusSet);
-		const shown = sets.flatMap((w) => w.levels.filter(matches));
-		const all = game.gym.flatMap((w) => w.levels);
+		const sets = focus ? [focus] : game.gym;
+		const all = sets.flatMap((w) => w.levels);
+		const shown = all.filter(matches);
 		clear(
 			main,
 			h(
 				'article.gym',
+				h('header.gym-head', h('h1', focus ? focus.title : t('gym.title')), focus ? null : h('p.gym-lede', t('gym.intro'))),
 				h(
-					'header.gym-head',
-					h('h1', t('gym.title')),
-					h('p.gym-lede', t('gym.intro')),
-					h('p.muted.small', t('gym.solved', { solved: all.filter((l) => isSolved(l.id)).length, total: all.length }))
+					'div.gym-draw',
+					h(
+						'button.btn.primary.btn-lg',
+						{
+							type: 'button',
+							disabled: !canDraw(),
+							on: {
+								click: () => {
+									const l = startRun(focus?.id ?? null);
+									if (l) go(href.level(l.id));
+								}
+							}
+						},
+						icon('shuffle', 18),
+						t('gym.random')
+					),
+					h('span.muted', t('gym.solved', { solved: all.filter((l) => isSolved(l.id)).length, total: all.length }))
 				),
 				h(
 					'div.gym-filters',
-					courses.length
-						? h('div.gym-filter', h('span.gym-filter-label', t('gym.course')), chip(t('gym.all'), !filters.course, () => ((filters.course = null), render())), courses.map((c) => chip(c, filters.course === c, () => ((filters.course = c), render()))))
-						: null,
+					focus
+						? null
+						: h('div.gym-filter', h('span.gym-filter-label', t('gym.course')), chip(t('gym.all'), !run.course, set('course', null)), courses.map((c) => chip(c, run.course === c, set('course', c)))),
 					h(
 						'div.gym-filter',
 						h('span.gym-filter-label', t('gym.level')),
-						chip(t('gym.all'), !filters.difficulty, () => ((filters.difficulty = null), render())),
-						[1, 2, 3].map((d) => chip(stars(d), filters.difficulty === d, () => ((filters.difficulty = d), render())))
+						chip(t('gym.all'), !run.difficulty, set('difficulty', null)),
+						[1, 2, 3].map((d) => chip(stars(d), run.difficulty === d, set('difficulty', d)))
 					),
 					h(
 						'div.gym-filter',
-						chip(t('gym.unsolvedOnly'), filters.unsolved, () => ((filters.unsolved = !filters.unsolved), render())),
-						h(
-							'button.btn.primary.btn-sm',
-							{
-								type: 'button',
-								disabled: !shown.some((l) => !isSolved(l.id)),
-								on: {
-									click: () => {
-										const open = shown.filter((l) => !isSolved(l.id));
-										if (open.length) go(href.level(open[Math.floor(Math.random() * open.length)].id));
-									}
-								}
-							},
-							icon('play', 14),
-							t('gym.random')
-						)
+						h('span.gym-filter-label', t('gym.show')),
+						chip(t('gym.unsolvedOnly'), run.unsolved, set('unsolved', !run.unsolved)),
+						chip(t('gym.titles'), settings.gymTitles, () => {
+							setSetting('gymTitles', !settings.gymTitles);
+							render();
+						})
 					)
 				),
 				!shown.length
 					? h('p.muted', t('gym.empty'))
-					: sets.map((w) => {
-							const ls = w.levels.filter(matches);
-							if (!ls.length) return null;
-							return h(
-								'section.gym-set',
-								h('h2', w.title, w.courses.length ? h('span.gym-courses', w.courses.join(' · ')) : null),
-								w.intro ? h('div.gym-set-intro', renderMarkdown(w.intro)) : null,
-								h(
-									'ol.gym-list',
-									ls.map((l) =>
-										h(
-											`li.gym-item${isSolved(l.id) ? '.is-solved' : ''}`,
-											h(
-												'a',
-												{ href: href.level(l.id) },
-												h('span.gym-check', isSolved(l.id) ? icon('check', 14) : null),
-												h('span.gym-title', l.title),
-												l.tags.length ? h('span.gym-tags', l.tags.join(' · ')) : null,
-												h('span.gym-stars', { title: t('gym.difficulty') }, stars(l.difficulty))
-											)
-										)
-									)
-								)
-							);
-						})
+					: focus
+						? setEl(focus)
+						: GROUPS.map((g) => {
+								const inGroup = sets.filter((w) => w.group === g && w.levels.some(matches));
+								if (!inGroup.length) return null;
+								return h('section.gym-group', h('h2', t(`gym.group.${g}`)), h('p.gym-group-note', t(`gym.groupNote.${g}`)), inGroup.map(setEl));
+							})
 			)
 		);
 	}

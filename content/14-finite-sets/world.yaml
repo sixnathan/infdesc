@@ -7,4 +7,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   A finite set has a size, a natural number: `s.card` for a `Finset`, `Fintype.card α` for a finite
   type. Sizes compare through injections and surjections, and add and multiply under unions and
-  products. The boss: two six-element subsets of `{0, …, 9}` must meet.
+  products. The last level: two six-element subsets of `{0, …, 9}` must meet.

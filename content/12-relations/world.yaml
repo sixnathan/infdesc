@@ -8,4 +8,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   A *relation* `R : X → X → Prop` says, for each pair `x, y`, whether `x` is related to `y`, as
   `≤`, `=` and “divides” do. This world asks which relations are reflexive, symmetric,
-  transitive, antisymmetric or irreflexive. The boss: “at most one more than”.
+  transitive, antisymmetric or irreflexive. The last level: “at most one more than”.

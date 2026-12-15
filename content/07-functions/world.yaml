@@ -6,4 +6,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   A function `f : X → Y` gives each input `x` exactly one output `f x`. This world proves
   functions equal, composes them, and moves sets along them: forward as images, back as
-  preimages. The boss is the image under a composite.
+  preimages. The last level is the image under a composite.

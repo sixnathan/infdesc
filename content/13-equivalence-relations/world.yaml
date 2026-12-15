@@ -6,4 +6,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   An *equivalence relation* is reflexive, symmetric and transitive: it says when two things are
   the same in some respect. Its classes cut the set into a *partition*, and the set of classes is
-  the *quotient*. The boss: every partition comes from an equivalence relation.
+  the *quotient*. The last level: every partition comes from an equivalence relation.

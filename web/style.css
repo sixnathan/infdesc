@@ -155,7 +155,6 @@ code, kbd, pre { font-family: var(--mono); font-variant-ligatures: none; }
 .button-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
 .tag { display: inline-block; font: 600 .7rem/1.5 var(--sans); text-transform: uppercase; letter-spacing: .05em; padding: 0 .4rem; border-radius: 3px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; vertical-align: middle; }
 .tag-new { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
-.tag-boss { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
 .tag-warn { background: var(--warning-soft); border-color: transparent; color: var(--warning); }
 .tag-skip { border-style: dashed; }
 .tag-next { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
@@ -279,7 +278,6 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; outline: n
 .lvl-recheck { fill: var(--warning-line); stroke: var(--warning-line); }
 .lvl-next { stroke: var(--accent); stroke-width: 2.2; }
 .lvl-skipped { fill: var(--card); stroke: var(--accent); stroke-dasharray: 2 1.5; }
-.lvl-boss { stroke-width: 2; }
 .world.state-ahead .lvl:not(.lvl-done) { stroke: var(--locked); }
 .map-tip { position: absolute; z-index: 5; max-width: 300px; padding: .45rem .7rem; background: var(--card); color: var(--fg); border: 1px solid var(--border-strong); border-radius: var(--radius); box-shadow: var(--shadow); font-size: .9rem; pointer-events: none; }
 .map-tip p { margin: 0; } .map-tip p + p { margin-top: .3rem; font-size: .85rem; }
@@ -663,27 +661,9 @@ body.dragging { user-select: none; }
 .history-head button { margin-left: auto; }
 .history-item pre { margin: 0; font: 13px/1.45 var(--mono); white-space: pre-wrap; max-height: 12rem; overflow: auto; color: var(--fg); }
 
-/* notes (level) and notebook */
-.notes { margin-top: 1.5rem; }
-.notes .section-title { display: flex; align-items: center; gap: .4rem; }
-.notes-all { margin-left: auto; font: 400 .85rem var(--sans); text-transform: none; letter-spacing: 0; color: var(--muted); }
-.notes-all:hover { color: var(--accent); }
-.notes-input { display: block; width: 100%; min-height: 3.2rem; resize: none; overflow: hidden; padding: .5rem .6rem; border: 1px solid transparent; border-bottom-color: var(--border); border-radius: var(--radius) var(--radius) 0 0; background: var(--bg-soft); color: var(--fg); font: .95rem/1.5 var(--sans); }
-.notes-input:focus { outline: none; border-color: var(--border); border-bottom-color: var(--accent); background: var(--bg); }
-.notes-input::placeholder { color: var(--muted); font-style: italic; }
-.notebook { width: 100%; max-width: 42rem; margin: 0 auto; box-sizing: border-box; overflow: auto; padding: 2.5rem 1.5rem 4rem; }
-.notebook h1 { margin: 0 0 1.5rem; }
-.notebook-world { margin-top: 2rem; }
-.notebook-world h2 { display: flex; gap: .6rem; align-items: baseline; font-size: 1.15rem; margin: 0 0 .75rem; padding-bottom: .35rem; border-bottom: 1px solid var(--border); }
-.notebook-chapter { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
-.notebook-entry { margin: 0 0 1.1rem; }
-.notebook-level { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; color: var(--fg); text-decoration: none; }
-.notebook-level:hover { color: var(--accent); }
-.notebook-index { color: var(--muted); font-weight: 400; }
-.notebook-text { margin: .25rem 0 0; white-space: pre-wrap; color: var(--fg); line-height: 1.55; }
 
 /* ---- prose: the text reads like a page of a book (serif), the interface stays a tool (sans) ---- */
-.intro, .hint-card, .conclusion .md, .success-conclusion, .inv-doc .md, .world-panel .md, .tw-guidance, .notebook-text {
+.intro, .hint-card, .conclusion .md, .success-conclusion, .inv-doc .md, .world-panel .md, .tw-guidance {
   font-family: var(--serif); font-optical-sizing: auto; font-kerning: normal;
   font-variant-ligatures: common-ligatures; text-wrap: pretty; hanging-punctuation: first;
 }
@@ -726,7 +706,6 @@ body.dragging { user-select: none; }
 /* world intro on the map panel */
 .world-panel .md { font-size: 1.05rem; line-height: 1.6; max-width: 34em; }
 .eyebrow { letter-spacing: .12em; font-size: .7rem; }
-.notebook h1, .notebook-world h2 { font-family: var(--serif); font-weight: 600; }
 .panel-title { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
 .page-home h1, .page-home h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; }
 .inv-doc .md pre.code { font-size: 12.5px; line-height: 1.5; white-space: pre; overflow-x: auto; word-break: normal; margin-left: 0; }
@@ -742,8 +721,20 @@ body.dragging { user-select: none; }
 .gym-chip { font: 600 .85rem var(--sans); padding: .15rem .65rem; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--fg); cursor: pointer; }
 .gym-chip:hover { background: var(--hover); }
 .gym-chip.is-active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.gym-set { margin: 0 0 2rem; }
-.gym-set h2 { display: flex; align-items: baseline; gap: .7rem; font: 600 1.3rem var(--serif); margin: 0 0 .3rem; color: var(--strong); }
+.gym-group { margin: 0 0 2.2rem; }
+.gym-group > h2 { font: 600 1.45rem/1.2 var(--serif); margin: 0 0 .15rem; color: var(--strong); }
+.gym-group-note { font: .98rem/1.5 var(--serif); color: var(--muted); margin: 0 0 .7rem; }
+.gym-set { border-top: 1px solid var(--border); }
+.gym-set:last-child { border-bottom: 1px solid var(--border); }
+.gym-set > summary { display: flex; align-items: center; gap: .6rem; padding: .6rem .2rem; cursor: pointer; list-style: none; }
+.gym-set > summary::-webkit-details-marker { display: none; }
+.gym-set > summary:hover { background: var(--hover); }
+.gym-set > summary > svg { flex: none; color: var(--muted); transition: transform .12s; }
+.gym-set[open] > summary > svg { transform: rotate(90deg); }
+.gym-set-title { font: 600 1.08rem/1.3 var(--serif); color: var(--strong); }
+.gym-count { margin-left: auto; font: 600 .8rem var(--sans); color: var(--muted); white-space: nowrap; }
+.gym-set[open] { padding-bottom: 1rem; }
+.gym-family { font: italic 600 1.02rem/1.3 var(--serif); color: var(--accent); margin: 1.1rem 0 .35rem; }
 .gym-courses { font: 600 .7rem var(--sans); letter-spacing: .08em; color: var(--muted); }
 .gym-set-intro { font: .98rem/1.5 var(--serif); color: var(--muted); margin-bottom: .5rem; }
 .gym-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
@@ -755,8 +746,6 @@ body.dragging { user-select: none; }
 .gym-tags { font: .78rem var(--sans); color: var(--muted); }
 .gym-stars, .difficulty { font-size: .8rem; color: var(--gold); letter-spacing: .05em; white-space: nowrap; }
 .difficulty { margin-left: .5rem; letter-spacing: 0; display: inline-block; }
-.lesson-link { margin-left: .6rem; display: inline-flex; align-items: center; gap: .2rem; color: var(--accent); text-decoration: none; letter-spacing: .08em; }
-.lesson-link:hover { text-decoration: underline; }
 
 /* ---- lesson ---- */
 .lesson-body { font: 1.08rem/1.65 var(--serif); }
@@ -775,3 +764,15 @@ body.dragging { user-select: none; }
 .on-paper > summary::-webkit-details-marker { display: none; }
 .on-paper .md { font: 1rem/1.6 var(--serif); margin-top: .5rem; }
 .on-paper .md > p:last-child::after { content: "\a0∎"; color: var(--ok); font-family: var(--sans); }
+@media (max-width: 600px) { .gym-set > summary .gym-courses { display: none; } }
+
+/* blind gym problems: statements in the lists, the title on request */
+.gym-draw { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; margin: 1.2rem 0 0; }
+.gym-statement { flex: 1; min-width: 0; font: 1rem/1.5 var(--serif); }
+.gym-statement .md { font: inherit; }
+.gym-statement .md > * { margin: 0; }
+.gym-statement .md > * + * { margin-top: .3rem; }
+.gym-statement .math { white-space: normal; }
+.gym-reveal { margin: -.4rem 0 .9rem; padding: 0; border: 0; background: none; font: .85rem var(--sans); color: var(--muted); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+.gym-reveal:hover { color: var(--accent); }
+.gym-family-note { margin: -.4rem 0 .9rem; font: italic 1rem var(--serif); color: var(--muted); }

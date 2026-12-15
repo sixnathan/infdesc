@@ -6,4 +6,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   Four connectives, ∧ ∨ → ¬, and two questions about each: how do you *prove* one, and how do you
   *use* one? The book answers each with a proof strategy, and Lean with a tactic.
-  The boss is one of De Morgan's laws.
+  The last level is one of De Morgan's laws.

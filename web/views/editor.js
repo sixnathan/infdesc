@@ -8,7 +8,7 @@ import { setDiagnostics, lintGutter } from '@codemirror/lint';
 import { closeBracketsKeymap } from '@codemirror/autocomplete';
 import { searchKeymap, highlightSelectionMatches } from '@codemirror/search';
 import { tags as tg } from '@lezer/highlight';
-import { vim, Vim } from '@replit/codemirror-vim';
+import { vim, Vim, getCM } from '@replit/codemirror-vim';
 import { lean } from '../../runtime/lean-mode.js';
 import { leanInput } from '../../runtime/abbrev.js';
 import { leanIndent, leanBrackets } from '../../runtime/lean-editing.js';
@@ -26,6 +26,37 @@ const highlight = HighlightStyle.define([
 
 Vim.defineEx('write', 'w', () => {});
 
+// The unnamed register shares the system clipboard, like Vim's clipboard=unnamedplus: yanks and
+// deletes are copied out, and text copied elsewhere becomes what `p` pastes (only where the browser
+// already lets the page read the clipboard: asking on every paste would be worse).
+const registers = Vim.getRegisterController();
+let lastWritten = null;
+const pushText = registers.pushText.bind(registers);
+registers.pushText = (name, operator, text, linewise, blockwise) => {
+	// `dd` on the last line yields the newline before the line instead of the one after it, and `p`
+	// would then paste a blank line too.
+	if (linewise && text.startsWith('\n') && !text.endsWith('\n')) text = text.slice(1) + '\n';
+	pushText(name, operator, text, linewise, blockwise);
+	if (name && name !== '"') return;
+	lastWritten = registers.unnamedRegister.toString();
+	if (vimOn) navigator.clipboard?.writeText(lastWritten).catch(() => {});
+};
+let vimOn = false;
+async function pullClipboard() {
+	if (!vimOn) return;
+	try {
+		if ((await navigator.permissions.query({ name: 'clipboard-read' })).state !== 'granted') return;
+		const text = await navigator.clipboard.readText();
+		if (text && text !== lastWritten) {
+			lastWritten = text;
+			registers.unnamedRegister.setText(text, text.endsWith('\n'));
+		}
+	} catch {
+		/* no permission */
+	}
+}
+addEventListener('focus', pullClipboard);
+
 /**
  * opts: { doc, placeholder, vim, onChange(text), onCursor(line0, col), hover(line0, col) ->
  *         Promise<{ value: markdown, from?: {line, col}, to?: {line, col} } | null>, renderHover(md) -> Node,
@@ -33,7 +64,7 @@ Vim.defineEx('write', 'w', () => {});
  */
 export function createEditor(parent, opts) {
 	const vimC = new Compartment();
-	const vimExt = (on) => (on ? vim({ status: true }) : []);
+	const vimExt = (on) => ((vimOn = !!on), on ? vim({ status: true }) : []);
 	let silent = false;
 
 	const hover = hoverTooltip(
@@ -152,6 +183,18 @@ export function createEditor(parent, opts) {
 			view.dispatch({ effects: vimC.reconfigure(vimExt(on)) });
 		},
 		focus: () => view.focus(),
+		get hasFocus() {
+			return view.hasFocus;
+		},
+		/** Vim: a key pressed while nothing on the page takes text goes to the editor. */
+		takeKey(e) {
+			view.contentDOM.focus({ preventScroll: true });
+			e.stopImmediatePropagation();
+			// In insert mode the browser itself now types the character into the editor.
+			if (getCM(view)?.state.vim?.insertMode && e.key.length === 1) return;
+			e.preventDefault();
+			view.contentDOM.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, code: e.code, keyCode: e.keyCode, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, bubbles: true, cancelable: true }));
+		},
 		destroy: () => view.destroy()
 	};
 }

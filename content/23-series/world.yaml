@@ -13,4 +13,4 @@ intro: |
   ```
 
   `Finset.range n` is $\{0, 1, \dots, n-1\}$. You compute, compare and telescope partial sums,
-  then sum a geometric series. The boss is the comparison test.
+  then sum a geometric series. The last level is the comparison test.

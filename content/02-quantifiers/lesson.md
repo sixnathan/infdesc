@@ -45,7 +45,7 @@ The converse fails, as the example shows (with the roles of the variables rename
 
 (2) If some $a$ has $\neg P(a)$, then $\forall x, P(x)$ would give $P(a)$, a contradiction. The other direction is the subtle one. Suppose $\neg \forall x, P(x)$, and suppose for contradiction that no $x$ satisfies $\neg P(x)$. Then for an arbitrary $x$, the assumption $\neg P(x)$ would give such an object; so $P(x)$. Hence $\forall x, P(x)$, contradicting the hypothesis.
 
-Note that the last direction uses proof by contradiction twice and produces an object without ever saying which one. That is the boss level of this world.
+Note that the last direction uses proof by contradiction twice and produces an object without ever saying which one. That is the last level of this world.
 
 **Proof by counterexample.** By part (2), to disprove $\forall x, P(x)$ it suffices to exhibit one $a$ with $\neg P(a)$. One counterexample refutes a universal claim, while no number of examples proves one.
 

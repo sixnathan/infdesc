@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: induction.hockey-stick
-title: "Boss: the hockey stick"
+title: "The hockey stick"
 new_theorems: Nat.choose_self zero_add
 disabled_tactics: simp decide
 ---

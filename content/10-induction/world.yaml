@@ -7,4 +7,4 @@ intro: |
   Induction proves formulas for sums, divisibility facts, inequalities, and identities about
   factorials and binomial coefficients. The art is the step: rewrite the goal for `k + 1` until
   the statement for `k` appears, use `ih`, and finish with `ring` or `linarith`.
-  The boss is the hockey stick.
+  The last level is the hockey stick.

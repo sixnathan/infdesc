@@ -76,3 +76,7 @@
   courses' actual psets/exams). 95-gym-drills is generated: `node tools/gen-gym-drills.mjs`.
   96–99 adapt exercises from Newstead's book (CC BY-SA 4.0; attribution in each world.yaml intro).
 - Hint strings are Lean strings: double TeX backslashes or use Unicode.
+- Gym sections: `group:` in world.yaml (variations | exams | topics | book | drills). `family:` on a level
+  groups a set's problems under a heading. 991–994 are Variations (families of 6 on one idea: concrete,
+  disguised, other structure, general, sharpness, synthesis), 995–998 mock exams. Statements and titles
+  there must not give the idea away. Inspired by MIT OCW exams; text and proofs are our own.

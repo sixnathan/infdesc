@@ -6,4 +6,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   Overcount, then correct: adding and subtracting in turn gives *alternating sums*. Two ideas
   from §8.2 drive the world, inclusion–exclusion and involutions that cancel terms in pairs.
-  Signs push the work into `ℤ`, with casts. The boss is inclusion–exclusion for three sets.
+  Signs push the work into `ℤ`, with casts. The last level is inclusion–exclusion for three sets.

@@ -52,5 +52,5 @@ theorem drill_no_solution_822x_702y_19 (x y : ℤ) : 822 * x + 702 * y ≠ 19 :=
 
 /-!
 # On paper
-By Euclid's algorithm (822 = 1 \cdot 702 + 120, 702 = 5 \cdot 120 + 102, 120 = 1 \cdot 102 + 18, 102 = 5 \cdot 18 + 12, 18 = 1 \cdot 12 + 6, 12 = 2 \cdot 6 + 0), $\gcd(822, 702) = 6$; indeed $822 = 6 \cdot 137$ and $702 = 6 \cdot 117$. So for all integers $x, y$, $822x + 702y = 6(137x + 117y)$ is a multiple of $6$. But $19 = 6 \cdot 3 + 1$ is not a multiple of $6$, so $822x + 702y \ne 19$.
+By Euclid's algorithm ($822 = 1 \cdot 702 + 120$, $702 = 5 \cdot 120 + 102$, $120 = 1 \cdot 102 + 18$, $102 = 5 \cdot 18 + 12$, $18 = 1 \cdot 12 + 6$, $12 = 2 \cdot 6 + 0$), $\gcd(822, 702) = 6$; indeed $822 = 6 \cdot 137$ and $702 = 6 \cdot 117$. So for all integers $x, y$, $822x + 702y = 6(137x + 117y)$ is a multiple of $6$. But $19 = 6 \cdot 3 + 1$ is not a multiple of $6$, so $822x + 702y \ne 19$.
 -/

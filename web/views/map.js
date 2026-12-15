@@ -8,6 +8,7 @@ import { layout } from '../layout.js';
 import { href, go } from '../router.js';
 import { renderMarkdown, inline } from '../markdown.js';
 import { prefetch } from '../lean.js';
+import { shownTitle } from '../gym.js';
 
 const R = 30; // world circle radius
 const RING = R + 13; // radius of the level dots
@@ -124,13 +125,13 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 			const a = (2 * Math.PI * i) / Math.max(n, 1) - Math.PI / 2 + (n > 1 ? 0 : 0);
 			const ls = levelState(l);
 			const skipped = skippedAhead(l);
-			const dot = s(`circle.lvl.lvl-${ls}${skipped ? '.lvl-skipped' : ''}${l.boss ? '.lvl-boss' : ''}`, {
+			const dot = s(`circle.lvl.lvl-${ls}${skipped ? '.lvl-skipped' : ''}`, {
 				cx: (Math.cos(a) * RING).toFixed(1),
 				cy: (Math.sin(a) * RING).toFixed(1),
-				r: l.boss ? 6.5 : 4.2,
+				r: 4.2,
 				dataset: { level: l.id }
 			});
-			dot.append(s('title', `${t('map.level', { n: l.index, title: l.title })}${l.boss ? ` · ${t('map.boss')}` : ''}${skipped ? ` · ${t('world.skipped')}` : ''}`));
+			dot.append(s('title', `${t('map.level', { n: l.index, title: l.title })}${skipped ? ` · ${t('world.skipped')}` : ''}`));
 			g.append(dot);
 		});
 		const label = s('text.world-label', { y: RING + 22, 'text-anchor': 'middle' }, w.title);
@@ -396,8 +397,7 @@ export function levelList(w, current = null) {
 					`a.level-item.lvl-${st}${l === current ? '.current' : ''}`,
 					{ href: href.level(l.id), 'aria-current': l === current ? 'page' : null },
 					h('span.li-mark', { 'aria-hidden': 'true' }, st === 'done' || st === 'recheck' ? icon('check', 14) : String(l.index)),
-					h('span.li-title', l.title),
-					l.boss ? h('span.tag.tag-boss', t('world.boss')) : null,
+					h('span.li-title', shownTitle(l)),
 					st === 'recheck' ? h('span.tag.tag-warn', t('level.recheckBadge')) : null,
 					skipped ? h('span.tag.tag-skip', { title: t('world.skippedTitle') }, t('world.skipped')) : null,
 					st === 'next' ? h('span.tag.tag-next', t('world.next')) : null,

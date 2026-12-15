@@ -8,4 +8,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   Binary trees and lists, built from scratch the way $\mathbb{N}$ is built from $0$ and $n + 1$:
   *inductively defined sets*. Define functions on them by *structural recursion* and prove facts
-  by *structural induction*. The boss: reversing a list twice gives back the list.
+  by *structural induction*. The last level: reversing a list twice gives back the list.

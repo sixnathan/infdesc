@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: countable.boss
-title: "Boss: Cantor's theorem"
+title: "Cantor's theorem"
 disabled_theorems: Function.cantor_surjective
 ---
 
@@ -44,7 +44,7 @@ Now prove the theorem you have been borrowing. `Function.cantor_surjective` is l
 -/
 
 /-- **Cantor's theorem.** No function $f : \alpha \to \mathcal{P}(\alpha)$ is surjective. -/
-theorem countable_boss {α : Type} (f : α → Set α) : ¬ Function.Surjective f := by
+theorem countable_cantor {α : Type} (f : α → Set α) : ¬ Function.Surjective f := by
   hint "Mimic the diagonal argument: find a subset that `f` misses."
   hint (hidden := true) "Flip the diagonal: `{x | x ∉ f x}`."
   hint (hidden := true) "Try `intro hf`, then `obtain ⟨a, ha⟩ := hf {x | x ∉ f x}`."

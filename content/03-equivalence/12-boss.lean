@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: equivalence.boss
-title: "Boss: the drinker paradox"
+title: "The drinker paradox"
 disabled_tactics: tauto
 ---
 
@@ -49,7 +49,7 @@ Here `α` is the set of people in the pub, `a` is one of them, and `P x` means �
 variable (α : Type) (P : α → Prop)
 
 /-- In a non-empty pub, there is someone such that if they drink, then everybody drinks. -/
-theorem equivalence_boss (a : α) : ∃ x, P x → ∀ y, P y := by
+theorem equivalence_drinker_paradox (a : α) : ∃ x, P x → ∀ y, P y := by
   hint "There is no obvious witness. What could you split into cases?"
   hint (hidden := true) "Either everyone drinks, or not everyone does."
   hint (hidden := true) "Try `by_cases h : ∀ y, P y`."

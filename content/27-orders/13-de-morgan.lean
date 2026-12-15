@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: orders.de-morgan
-title: "Boss: De Morgan's law"
+title: "De Morgan's law"
 new_theorems: inf_assoc sup_assoc inf_left_comm bot_inf_eq inf_bot_eq sup_bot_eq sup_top_eq
 disabled_tactics: simp
 blocked_theorems: compl_sup compl_sup_distrib

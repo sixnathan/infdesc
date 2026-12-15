@@ -9,4 +9,4 @@ intro: |
   Peano describes ℕ by five rules: `0` is a number, every `n` has a *successor* `n + 1`, `0` is
   no successor, different numbers have different successors, and *induction*. From them you build
   addition and multiplication yourself, with `omega` and `linarith` switched off.
-  The boss is cancellation.
+  The last level is cancellation.

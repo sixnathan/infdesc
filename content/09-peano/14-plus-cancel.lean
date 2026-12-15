@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: peano.plus-cancel
-title: "Boss: cancellation"
+title: "Cancellation"
 new_theorems: Peano.plus_comm
 disabled_tactics: omega decide norm_num linarith nlinarith positivity simp unfold
 disabled_theorems: Peano.plus_eq_add

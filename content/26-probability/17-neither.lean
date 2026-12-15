@@ -34,7 +34,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: probability.neither
-title: "Boss: neither happens"
+title: "Neither happens"
 new_theorems: expect_indicator
 disabled_tactics: field_simp
 ---

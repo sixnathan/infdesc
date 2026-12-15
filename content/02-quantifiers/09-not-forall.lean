@@ -65,7 +65,7 @@ theorem quantifiers_not_forall (h : ∃ x, ¬ P x) : ¬ ∀ x, P x := by
 # Conclusion
 
 The converse, from `¬ ∀ x, P x` to `∃ x, ¬ P x`, is true too, but needs proof by
-contradiction. It is this world's boss.
+contradiction. It is this world's last level.
 
 # On paper
 

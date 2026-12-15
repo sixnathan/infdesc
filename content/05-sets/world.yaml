@@ -6,4 +6,4 @@ imports: [Mathlib.Tactic.Use, Mathlib.Tactic.Push, Mathlib.Tactic.ByContra, Math
 intro: |
   A set is a collection of *elements*, and every question here reduces to one: is `x ∈ A`? In
   Lean that is a proposition, so the logic of Chapter 1 applies. Along the way you meet `ext` and
-  `simp`. The boss: sets with equal power sets are equal.
+  `simp`. The last level: sets with equal power sets are equal.
