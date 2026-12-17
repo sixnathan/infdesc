@@ -39,6 +39,10 @@ const en = {
 	'lean.unsupported': 'This browser lacks {what}, which Lean needs. Try a recent Chrome, Edge, Firefox or Safari.',
 	'lean.packs': 'This world needs {mb} MB of libraries, downloaded once.',
 	'lean.loadingWorld': 'Loading libraries…',
+	'lean.firstDownload': 'Downloading Lean ({mb} MB), only this once.',
+	'lean.downloadingMore': 'Downloading this world\u2019s libraries ({mb} MB), only this once.',
+	'lean.eta': 'About {s} left.',
+	'lean.keepWriting': 'You can start writing.',
 
 	'map.title': 'World map',
 	'map.zoomIn': 'Zoom in',

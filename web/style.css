@@ -521,6 +521,11 @@ body.dragging { user-select: none; }
 .overlay-card { width: min(360px, 90%); text-align: center; padding: 1.2rem 1.4rem; background: var(--card); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); }
 .overlay-card p { margin: .5rem 0 0; }
 .overlay-card .ic { color: var(--error); }
+.lean-overlay.slim { position: static; flex: none; display: block; background: none; backdrop-filter: none; border-top: 1px solid var(--border); }
+.lean-overlay.slim .overlay-card { width: auto; margin: .5rem .6rem; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: .8rem; text-align: left; padding: .6rem .9rem; }
+.lean-overlay.slim .overlay-card p { margin: 0; }
+.lean-overlay.slim .spinner { width: 16px; height: 16px; border-width: 2px; }
+.lean-overlay.slim .progress { grid-column: 1 / -1; margin-top: .5rem; }
 .spinner { display: inline-block; width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--border); border-top-color: var(--accent); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .progress { height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; margin-top: .7rem; }

@@ -27,8 +27,10 @@
   then `EXTRA_ROOTS=... node scripts/mathlib/pack.mjs --target=GameKit,<world.yaml imports, comma-separated> --out=$HOME/Desktop/school/infdesc/build/packs`
   then here `node scripts/publish-packs.mjs` and commit packs.lock.json. CI fails if lean/
   changed without new packs.
-- Imports: every world uses the same list (content/04-numbers/world.yaml's), so moving between
-  worlds never restarts Lean. Logic worlds used a smaller list until Dec 2026; switching meant
+- Imports: every world but the first uses the same list (content/04-numbers/world.yaml's), so moving
+  between them never restarts Lean. 00-tutorial imports only GameKit (Dec 2026): a first visit downloads
+  ~275 MB instead of ~720 MB, and level.js prefetches the next world's library as soon as Lean is up,
+  so entering world 1 costs one ~3 s restart from the cache. Logic worlds used a smaller list until Dec 2026; switching meant
   reloading the library. 2571 modules, 0.58 GB gz. Adding Mathlib.FieldTheory.Finite.Basic (or
   NumberTheory.Wilson) to this list made the wasm Lean hold a thread per declaration (129 threads for
   40 plain theorems, vs 6 without; cause not found), which exhausted the 128-thread pool and stalled
@@ -85,3 +87,12 @@
   groups a set's problems under a heading. 991–994 are Variations (families of 6 on one idea: concrete,
   disguised, other structure, general, sharpness, synthesis), 995–998 mock exams. Statements and titles
   there must not give the idea away. Inspired by MIT OCW exams; text and proofs are our own.
+
+## Performance and loading (Dec 2026)
+- scripts/build.mjs ships game.json with the levels' name lists as indexes into `names` (packGame;
+  web/game.js unpacks): 9.9 MB -> 4.7 MB. build/game/game.json, which the tools read, is unchanged.
+- No source maps in dist/ (SOURCEMAPS=1 node scripts/build.mjs for a debugging build).
+- While Lean downloads, a bar under the editor (not over it) shows size and time left; typing works and
+  is checked once Lean is up. Measured cold first level (live, ~12 MB/s): 60 s before the light tutorial.
+- Gym drafts that are not ready live in drafts/ (gitignored): the mock exams 995-998 (no problems yet)
+  and 8 variation problems that fail check-content (drafts/failing).

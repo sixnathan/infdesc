@@ -114,7 +114,7 @@ await writeFile(path.join(LEAN_OUT, manifestName), manifest);
 
 let gameUrl = null;
 if (existsSync(GAME_JSON)) {
-	const game = await readFile(GAME_JSON);
+	const game = packGame(JSON.parse(await readFile(GAME_JSON, 'utf8')));
 	gameUrl = `/game-${hash(game)}.json`;
 	await writeFile(path.join(DIST, gameUrl), game);
 	await writeFile(path.join(DIST, 'game.json'), game);
@@ -128,7 +128,7 @@ const common = {
 	bundle: true,
 	format: 'esm',
 	minify: true,
-	sourcemap: true,
+	sourcemap: !!process.env.SOURCEMAPS, // not shipped: SOURCEMAPS=1 for a debugging build
 	target: ['chrome120', 'firefox120', 'safari17'],
 	entryNames: '[name]-[hash]',
 	metafile: true,
@@ -209,3 +209,23 @@ const size = async (dir) => {
 	return n;
 };
 console.log('built', { pages: built, worker, leanDir, manifest: manifestName, packs: packs ? `${packModules} modules` : null, game: gameUrl, files: await size(DIST) });
+
+// The per-level name lists (inventory states, locked theorems, allowed tactics, ...) repeat the same
+// few hundred names on every level: ship each name once, in `names`, and the lists as indexes into
+// it (web/game.js unpacks them). Cuts game.json to about a third, which the page parses at start.
+function packGame(game) {
+	const names = [];
+	const index = new Map();
+	const id = (s) => {
+		if (!index.has(s)) index.set(s, names.push(s) - 1);
+		return index.get(s);
+	};
+	const pack = (a) => (Array.isArray(a) && a.every((x) => typeof x === 'string') ? a.map(id) : a);
+	const packAll = (o) => o && typeof o === 'object' && !Array.isArray(o) && Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? pack(v) : packAll(v) || v]));
+	for (const l of Array.isArray(game.levels) ? game.levels : Object.values(game.levels ?? {})) {
+		for (const f of ['locked_theorems', 'allowed_tactics', 'provided_before']) if (l[f]) l[f] = pack(l[f]);
+		for (const f of ['inventory', 'uses']) if (l[f]) l[f] = packAll(l[f]);
+	}
+	game.names = names;
+	return JSON.stringify(game);
+}

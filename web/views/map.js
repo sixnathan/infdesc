@@ -270,7 +270,9 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 		setTimeout(() => viewport.classList.remove('animating'), 260);
 	}
 	function fit(anim = false) {
-		const r = svg.getBoundingClientRect();
+		const box = svg.getBoundingClientRect();
+		// The legend sits over the bottom of the canvas: keep the map above it.
+		const r = { width: box.width, height: box.height - (canvas.querySelector('.map-legend')?.offsetHeight ?? 0) - 12 };
 		const b = geom.bbox;
 		// Fit the width, but stay legible; a tall map then starts at its top.
 		const k = Math.max(0.62, Math.min(1.1, Math.min(r.width / (b.x1 - b.x0), (b.y1 - b.y0) * 0.5 < r.height ? r.height / (b.y1 - b.y0) : Infinity) * 0.96));

@@ -833,7 +833,7 @@ export async function addSignatures(game, { root = ROOT, jobs = 6, warnings = []
 	const queue = [...groups.values()];
 	const run = (g) =>
 		new Promise((resolve) => {
-			const head = ['import GameKit', ...g.imports.map((m) => `import ${m}`), 'set_option linter.all false', shapeSrc, g.preamble, ''].join('\n');
+			const head = ['import GameKit', 'import Lean', ...g.imports.map((m) => `import ${m}`), 'set_option linter.all false', shapeSrc, g.preamble, ''].join('\n');
 			const firstLine = head.split('\n').length; // head ends with a newline
 			const file = join(dir, `${g.ctx}.lean`);
 			writeFileSync(file, head + g.items.map((it) => `#check ${it.name}\n${it.kind === 'theorem' ? `#shape ${it.name}` : ''}`).join('\n') + '\n');

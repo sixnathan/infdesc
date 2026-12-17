@@ -204,8 +204,10 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			tw.hideError();
 		}
 		await recheck(my);
-		// Warm the cache for the worlds that come next.
-		if (level.index >= w.levels.length - 2) for (const c of childWorlds(w)) if (c) prefetch(worldImports(c));
+		// Warm the cache for the worlds that come next: at once when they need a larger library than
+		// this world (the first world is kept small so that Lean starts quickly), else near the end.
+		const bigger = (c) => c.imports.join() !== w.imports.join();
+		for (const c of childWorlds(w)) if (c && (bigger(c) || level.index >= w.levels.length - 2)) prefetch(worldImports(c));
 	}
 
 	async function ensureEditor(text) {
@@ -1234,11 +1236,21 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		checking = b;
 		// "Checking…" only for checks that take a moment: most finish in ~50 ms and would just flicker.
 		clearTimeout(checkingTimer);
-		if (b) checkingTimer = setTimeout(() => checking && setStatus(t('lean.checking'), 'busy'), 350);
+		if (b) checkingTimer = setTimeout(() => checking && leanPhase?.phase === 'ready' && setStatus(t('lean.checking'), 'busy'), 350);
 	}
 
 	let overlayNote = '';
 	let leanPhase = null;
+	// While Lean downloads or starts, a slim bar under the proof says how long is left; the editor
+	// stays usable, so the player can read and start writing. Only a failure covers the proof.
+	let rate = null; // { t, got } at the first progress report, for the time estimate
+	function eta(s) {
+		if (!['download', 'restarting'].includes(s.phase) || !s.total || !s.got) return (rate = null), '';
+		const now = performance.now();
+		if (!rate || s.got < rate.got) rate = { t: now, got: s.got };
+		const secs = now - rate.t > 2000 ? ((s.total - s.got) * (now - rate.t)) / 1000 / (s.got - rate.got || 1) : 0;
+		return secs > 0 ? t('lean.eta', { s: secs < 60 ? `${Math.max(5, Math.round(secs / 5) * 5)} s` : `${Math.round(secs / 60)} min` }) : '';
+	}
 	function renderOverlay() {
 		const s = leanPhase;
 		if (!s) return;
@@ -1246,31 +1258,30 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		overlay.hidden = !show;
 		if (!show) {
 			overlayNote = '';
+			rate = null;
 			return;
 		}
 		const pct = s.total ? Math.round((100 * s.got) / s.total) : 0;
-		const mb = (n) => (n / 1e6).toFixed(0);
 		const failed = s.phase === 'error' || s.phase === 'unsupported';
+		overlay.classList.toggle('slim', !failed);
+		const what = failed
+			? s.phase === 'unsupported'
+				? t('lean.unsupported', { what: s.error })
+				: `${t('lean.error')}: ${s.error ?? ''}`
+			: s.phase === 'restarting'
+				? s.total
+					? t('lean.downloadingMore', { mb: Math.round(s.total / 1e6) })
+					: t('lean.loadingWorld')
+				: s.phase === 'starting' || !s.total
+					? t('lean.starting')
+					: t('lean.firstDownload', { mb: Math.round(s.total / 1e6) });
 		clear(
 			overlay,
 			h(
 				'div.overlay-card',
 				failed ? icon('alert', 22) : h('span.spinner', { 'aria-hidden': 'true' }),
-				h(
-					'p',
-					failed
-						? s.phase === 'unsupported'
-							? t('lean.unsupported', { what: s.error })
-							: `${t('lean.error')}: ${s.error ?? ''}`
-						: s.phase === 'restarting'
-							? t('lean.loadingWorld')
-							: s.phase === 'starting' || !s.total
-								? t('lean.starting')
-								: t('lean.downloading', { what: s.label || 'Lean' })
-				),
-				!failed && s.total ? h('div.progress', { role: 'progressbar', 'aria-valuenow': pct, 'aria-valuemin': 0, 'aria-valuemax': 100 }, h('span', { style: { width: `${pct}%` } })) : null,
-				!failed && s.total ? h('p.muted.small', t('lean.progress', { got: mb(s.got), total: mb(s.total) })) : null,
-				overlayNote ? h('p.muted.small', overlayNote) : null
+				h('div.overlay-text', h('p', what), !failed ? h('p.muted.small', [eta(s), overlayNote, t('lean.keepWriting')].filter(Boolean).join(' ')) : null),
+				!failed && s.total ? h('div.progress', { role: 'progressbar', 'aria-valuenow': pct, 'aria-valuemin': 0, 'aria-valuemax': 100 }, h('span', { style: { width: `${pct}%` } })) : null
 			)
 		);
 	}

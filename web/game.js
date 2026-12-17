@@ -21,8 +21,21 @@ export async function loadGame() {
 	}
 	// Until the extractor's output is part of the build, develop against the bundled sample.
 	if (!raw) raw = (await import('./fixtures/game.json')).default;
-	game = normalize(raw);
+	game = normalize(unpack(raw));
 	return game;
+}
+
+// scripts/build.mjs ships the levels' name lists as indexes into raw.names: turn them back.
+function unpack(raw) {
+	const names = raw.names;
+	if (!Array.isArray(names)) return raw;
+	const un = (a) => (Array.isArray(a) && a.every((x) => typeof x === 'number') ? a.map((i) => names[i]) : a);
+	const unAll = (o) => o && typeof o === 'object' && !Array.isArray(o) && Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? un(v) : unAll(v) || v]));
+	for (const l of Array.isArray(raw.levels) ? raw.levels : Object.values(raw.levels ?? {})) {
+		for (const f of ['locked_theorems', 'allowed_tactics', 'provided_before']) if (l[f]) l[f] = un(l[f]);
+		for (const f of ['inventory', 'uses']) if (l[f]) l[f] = unAll(l[f]);
+	}
+	return raw;
 }
 
 const list = (v) => (Array.isArray(v) ? v : typeof v === 'string' ? v.split(/\s+/).filter(Boolean) : []);
