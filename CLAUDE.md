@@ -95,4 +95,20 @@
 - While Lean downloads, a bar under the editor (not over it) shows size and time left; typing works and
   is checked once Lean is up. Measured cold first level (live, ~12 MB/s): 60 s before the light tutorial.
 - Gym drafts that are not ready live in drafts/ (gitignored): the mock exams 995-998 (no problems yet)
-  and 8 variation problems that fail check-content (drafts/failing).
+  (drafts/failing: there-and-back duplicates gym-var-1.dividing-both-sides; the other 7 are repaired).
+
+## The proof page (Dec 2026)
+- Owner wants it quiet (reference: Superhot). On the sheet only statement, proof, goal; proof and goal side by
+  side from 940 px of sheet width (container query). "Text"/"Hints" (left) and "Tools" (right) are words at
+  the edges: hover peeks, click pins (settings.layout: textPinned, hintsPinned, toolsPinned). Header: level
+  arrows and one Menu (web/menu.js; pages add items with setPageMenu). body.is-writing fades header and edges.
+  Don't add icons or toolbars back; new actions go into the menu.
+- After solving, "Why does it work?" asks for the player's own words (stored as the level's `notes`, synced)
+  before the proof on paper. Lean alone lets a level be finished by rewriting symbols.
+
+## Content direction (Dec 2026)
+- More proofs, and the same concept in changed contexts, so that it has to be recognised: 89-gym-images (20,
+  abstract) and 990-gym-var-5 (24: four ideas in six contexts each, most without a visible function).
+  No true/false problems.
+- Sources: Newstead is CC BY-SA (adapt with attribution). Johnson's "Learning to Think Like a Mathematician"
+  (21-127, Fall 2026) has no open licence: use it for scope only, never copy text or exercises.

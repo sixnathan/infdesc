@@ -1,11 +1,11 @@
-// The level page, three columns: introduction and hints (left), statement, proof (editor or
-// typewriter) and goals (centre), inventory (right). The side columns are resizable and
-// collapsible; on narrow screens the columns become tabs. One instance stays mounted while the player moves
-// between levels; a level switch swaps the content and replaces Lean's document (no restart when
+// The level page: statement, proof (editor or typewriter) and goals on one quiet sheet. The text
+// with the hints (left) and the tools (right) wait at the edges: hovering over an edge shows the
+// panel on top of the page, a click pins it as a column. Everything else is in the header's menu. On
+// narrow screens the three parts are tabs. One instance stays mounted while the player moves between levels; a level switch swaps the content and replaces Lean's document (no restart when
 // the imports are the same).
 import { h, icon, clear, debounce } from '../dom.js';
 import { t } from '../i18n.js';
-import { settings, setSetting, progress, levelProgress, saveProof, restoreProof, replacedByMerge, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
+import { settings, setSetting, progress, levelProgress, saveProof, setNotes, restoreProof, replacedByMerge, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
 import { game, isSolved, needsRecheck, prevLevel, nextLevel, worldRecommended, missingPrereqs, childWorlds, worldImports } from '../game.js';
 import { href, go } from '../router.js';
 import { renderMarkdown, highlightLean } from '../markdown.js';
@@ -22,12 +22,13 @@ import { confirm, modal, toast } from './modal.js';
 let editorModule = null;
 const loadEditor = () => (editorModule ??= import('./editor.js'));
 
-export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
+export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu }) {
 	main.className = 'page-level';
 
 	// ---- skeleton ---------------------------------------------------------------------------------
 	const guideBody = h('div.guide-body');
-	const guideRail = h('button.rail', { type: 'button', title: t('panel.expand'), 'aria-label': `${t('panel.expand')}: ${t('level.intro')}`, on: { click: () => collapse('guide', false) } }, icon('right', 16), h('span', t('level.intro')));
+	const guideLabel = h('span');
+	const guideRail = h('button.rail', { type: 'button', title: t('panel.pin'), on: { click: () => collapse('guide', false) } }, guideLabel);
 	const guide = h(
 		'aside.pane.pane-guide',
 		{ 'aria-label': t('level.intro'), dataset: { pane: 'text' } },
@@ -38,11 +39,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 
 	const notices = h('div.notices');
 	const statement = h('section.statement', { 'aria-label': t('level.statement') });
-	const modeSeg = h('div.seg.seg-sm.mode-seg', { role: 'radiogroup', 'aria-label': t('level.mode.label') });
 	const statusEl = h('span.check-status', { 'aria-live': 'polite' });
-	const resetBtn = h('button.icon', { type: 'button', title: t('level.reset'), 'aria-label': t('level.reset') }, icon('refresh', 16));
-	const historyBtn = h('button.icon', { type: 'button', title: t('level.history'), 'aria-label': t('level.history') }, icon('history', 16));
-	const toolbar = h('div.proof-toolbar', h('h2.sr-only', t('level.proof')), modeSeg, statusEl, historyBtn, resetBtn);
 	const editorHost = h('div.editor-host');
 	const twHost = h('div.tw-host');
 	const messages = h('div.messages', { 'aria-label': t('level.messages') });
@@ -51,16 +48,19 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	const proofBody = h('div.proof-body', editorHost, twHost, overlay);
 	const goalsTitle = h('span.panel-sub');
 	const goalsBody = h('div.goals-body');
-	const goalsSection = h('section.goals-section', { 'aria-label': t('level.goals') }, h('div.panel-head', h('h2', icon('target', 16), t('level.goals')), goalsTitle), goalsBody);
+	const goalsSection = h('section.goals-section', { 'aria-label': t('level.goals') }, h('div.panel-head', h('h2', t('level.goals')), goalsTitle, statusEl), goalsBody);
 	const splitGoals = h('div.split.split-y', { role: 'separator', 'aria-orientation': 'horizontal', tabindex: -1 });
-	const lower = h('div.proof-lower', success, goalsSection, messages);
+	const splitCols = h('div.split.split-x.split-cols', { role: 'separator', 'aria-orientation': 'vertical', tabindex: -1 });
+	const conclusionBox = h('section.conclusion', { hidden: true });
+	const lower = h('div.proof-lower', success, conclusionBox, goalsSection, messages);
 	const moreBelow = () => lower.classList.toggle('more-below', lower.scrollTop + lower.clientHeight < lower.scrollHeight - 4);
 	lower.addEventListener('scroll', moreBelow, { passive: true });
 	new ResizeObserver(moreBelow).observe(lower);
 	new MutationObserver(() => requestAnimationFrame(moreBelow)).observe(lower, { childList: true, subtree: true, characterData: true });
-	const proof = h('section.pane.pane-proof', { dataset: { pane: 'proof' } }, notices, statement, toolbar, proofBody, splitGoals, lower);
+	const sheet = h('div.sheet', notices, statement, h('h2.sr-only', t('level.proof')), proofBody, splitGoals, splitCols, lower);
+	const proof = h('section.pane.pane-proof', { dataset: { pane: 'proof' } }, sheet);
 
-	const invRail = h('button.rail', { type: 'button', title: t('panel.expand'), 'aria-label': `${t('panel.expand')}: ${t('inv.title')}`, on: { click: () => collapse('inv', false) } }, icon('left', 16), h('span', t('inv.title')));
+	const invRail = h('button.rail', { type: 'button', title: t('panel.pin'), on: { click: () => collapse('inv', false) } }, h('span', t('inv.title')));
 	const invPane = h('section.pane.pane-inv', { dataset: { pane: 'inventory' } });
 	const side = h('div.side', invPane, invRail);
 	const split1 = h('div.split.split-x', { role: 'separator', 'aria-orientation': 'vertical', tabindex: -1 });
@@ -85,14 +85,41 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	const layout = settings.layout ?? {};
 	if (layout.guide) page.style.setProperty('--guide-w', `${layout.guide}px`);
 	if (layout.side) page.style.setProperty('--side-w', `${layout.side}px`);
-	if (layout.lower) proof.style.setProperty('--lower-h', `${layout.lower}px`);
-	page.classList.toggle('guide-collapsed', !!layout.guideCollapsed);
-	page.classList.toggle('inv-collapsed', !!layout.invCollapsed);
-	function collapse(which, on) {
-		page.classList.toggle(`${which}-collapsed`, on);
-		setSetting('layout', { ...(settings.layout ?? {}), [`${which}Collapsed`]: on });
-		(on ? (which === 'guide' ? guideRail : invRail) : page.querySelector(which === 'guide' ? '.guide-collapse' : '.pane-inv .collapse-btn'))?.focus();
+	if (layout.lower) sheet.style.setProperty('--lower-h', `${layout.lower}px`);
+	if (layout.goals) sheet.style.setProperty('--goals-w', `${layout.goals}px`);
+	// Pinned or at the edge. The tools start at the edge; the text starts pinned where there is one to
+	// read (a gym problem has only hints). What the player chooses is remembered, per kind of level.
+	const foldKey = (which) => (which === 'inv' ? 'toolsPinned' : level?.intro ? 'textPinned' : 'hintsPinned');
+	function applyFolds() {
+		const l = settings.layout ?? {};
+		page.classList.toggle('guide-collapsed', !(l[foldKey('guide')] ?? !!level?.intro));
+		page.classList.toggle('inv-collapsed', !(l.toolsPinned ?? false));
+		guideLabel.textContent = t(level?.intro ? 'level.mobile.text' : 'level.hints');
 	}
+	function collapse(which, on) {
+		setSetting('layout', { ...(settings.layout ?? {}), [foldKey(which)]: !on });
+		peek(which, false);
+		applyFolds();
+		(on ? (which === 'guide' ? guideRail : invRail) : page.querySelector(which === 'guide' ? '.guide-collapse' : '.pane-inv .collapse-btn'))?.focus({ preventScroll: true });
+	}
+	const peek = (which, on) => page.classList.toggle(`${which}-peek`, on);
+	const peeking = (which) => page.classList.contains(`${which}-peek`);
+	for (const [which, el, rail] of [['guide', guide, guideRail], ['inv', side, invRail]]) {
+		let timer = 0;
+		const later = (on, ms) => {
+			clearTimeout(timer);
+			timer = setTimeout(() => (on || !el.contains(document.activeElement) || document.activeElement === rail) && peek(which, on), ms);
+		};
+		rail.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && later(true, 90));
+		el.addEventListener('pointerenter', () => peeking(which) && clearTimeout(timer));
+		el.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && later(false, 280));
+		el.addEventListener('focusout', (e) => peeking(which) && !el.contains(e.relatedTarget) && !el.matches(':hover') && later(false, 0));
+	}
+	// While the player writes, the header and the edges step back; moving the mouse brings them back.
+	const writing = (e) => !e.metaKey && !e.ctrlKey && e.key.length === 1 && document.body.classList.add('is-writing');
+	const notWriting = (e) => (e.movementX || e.movementY) && document.body.classList.remove('is-writing');
+	proofBody.addEventListener('keydown', writing);
+	addEventListener('pointermove', notWriting, { passive: true });
 	dragger(split1, 'x', (x) => {
 		const r = page.getBoundingClientRect();
 		const w = Math.round(Math.min(Math.max(x - r.left, 220), r.width * 0.4));
@@ -106,10 +133,17 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		return { side: w };
 	});
 	dragger(splitGoals, 'y', (y) => {
-		const r = proof.getBoundingClientRect();
+		const r = sheet.getBoundingClientRect();
 		const hgt = Math.round(Math.min(Math.max(r.bottom - y, 100), r.height - 220));
-		proof.style.setProperty('--lower-h', `${hgt}px`);
+		sheet.style.setProperty('--lower-h', `${hgt}px`);
 		return { lower: hgt };
+	});
+
+	dragger(splitCols, 'x', (x) => {
+		const r = sheet.getBoundingClientRect();
+		const w = Math.round(Math.min(Math.max(r.right - x, 280), r.width - 340));
+		sheet.style.setProperty('--goals-w', `${w}px`);
+		return { goals: w };
 	});
 
 	const inventory = createInventory(invPane, { onToggle: () => collapse('inv', true) });
@@ -166,15 +200,16 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			document.title = `${level.title} · ${w.title} · ${t('app.title')}`;
 			setLast(level.id);
 			setCrumbs([
-				{ label: t('map.title'), href: href.map() },
 				{ label: w.title, href: href.world(w.id) },
 				{ label: `${level.index}. ${level.title}` }
 			]);
 		}
+		applyFolds();
+		peek('guide', false);
+		peek('inv', false);
 		renderPageTools();
 		renderGuide();
 		renderStatement();
-		renderModeSeg();
 		inventory.setLevel(level);
 		renderNotices();
 		success.hidden = true;
@@ -543,7 +578,6 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		clear(
 			success,
 			h('div.success-head', h('span.success-icon', icon('check', 20)), h('div', h('h3', t('level.solved')), h('p.muted', gym ? `${w.title} · ${level.title}` : `${w.title} · ${t('level.of', { n: level.index, total: w.levels.length })}`))),
-			level.conclusion ? h('div.success-conclusion', renderMarkdown(level.conclusion)) : null,
 			h('div.success-actions', gym ? h('a.btn', { href: href.gym(isDrawn(level) ? null : w.id) }, icon('gym', 16), t('gym.title')) : next ? h('a.btn', { href: href.world(w.id) }, icon('map', 16), w.title) : null, nextBtn)
 		);
 		success.hidden = false;
@@ -669,7 +703,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	async function updateCursor() {
 		if (mode !== 'editor' || !doc) return;
 		const my = ++cursorSeq;
-		goalsTitle.textContent = `${t('msg.line', { n: cursor.line + 1 })}`;
+		goalsTitle.textContent = '';
 		renderHints();
 		renderMessages();
 		// Lean doesn't have the current text yet: its goals would be for the old one.
@@ -880,7 +914,6 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 	}
 
 	// ---- rendering pieces -----------------------------------------------------------------------------
-	const conclusionBox = h('section.conclusion', { hidden: true });
 	// A gym problem's crumbs: its set is named only when it was opened from there.
 	function gymHeader() {
 		const w = level.worldObj;
@@ -926,43 +959,69 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			guideBody,
 			levelHead(),
 			level.intro ? h('div.intro', renderMarkdown(level.intro)) : null,
-			hintsBox,
-			conclusionBox
+			hintsBox
 		);
 		renderHints();
 		renderGuideConclusion(false);
 	}
+	// After solving: the conclusion, and the same proof as a mathematician would write it. Lean accepts
+	// a proof that was found by trying tactics, so the player first says in their own words why it
+	// works (kept with the level's progress), or asks for the proof right away.
+	let askedFor = null; // the level whose proof on paper was opened without an answer
 	function renderGuideConclusion(show) {
-		// After solving: the conclusion, and the same proof written as a mathematician would.
-		const paper = level.paper ? h('details.on-paper', { open: true }, h('summary', icon('edit', 14), t('level.onPaper')), renderMarkdown(level.paper)) : null;
-		conclusionBox.hidden = !show || (!level.conclusion && !paper);
-		if (show) clear(conclusionBox, level.conclusion ? [h('h2.section-title', icon('sparkle', 16), t('level.conclusion')), renderMarkdown(level.conclusion)] : null, paper);
+		conclusionBox.hidden = !show || (!level.conclusion && !level.paper);
+		if (conclusionBox.hidden) return clear(conclusionBox);
+		const said = (levelProgress(level.id)?.notes ?? '').trim();
+		// Rechecks while the player is writing leave the form alone.
+		if (conclusionBox.dataset.level === level.id && conclusionBox.querySelector('textarea') && !said && askedFor !== level.id) return;
+		conclusionBox.dataset.level = level.id;
+		const ready = !level.paper || said || askedFor === level.id;
+		clear(conclusionBox, ready ? answer(said) : question());
+	}
+	function question() {
+		const id = `own-words-${level.id}`;
+		const text = h('textarea', { id, rows: 3 });
+		const submit = () => {
+			if (!text.value.trim()) return text.focus();
+			setNotes(level.id, text.value.trim());
+			renderGuideConclusion(true);
+		};
+		text.addEventListener('keydown', (e) => e.key === 'Enter' && (e.metaKey || e.ctrlKey) && submit());
+		return h(
+			'div.own-words',
+			h('label', { for: id }, t('level.ownWords')),
+			text,
+			h(
+				'div.own-words-actions',
+				h('button.btn.btn-sm', { type: 'button', on: { click: submit } }, t('level.compare')),
+				h('button.link-btn', { type: 'button', on: { click: () => ((askedFor = level.id), renderGuideConclusion(true)) } }, t('level.showPaper'))
+			)
+		);
+	}
+	function answer(said) {
+		return [
+			level.conclusion ? renderMarkdown(level.conclusion) : null,
+			level.paper
+				? [
+						said ? h('div.said', h('p', said), h('button.link-btn', { type: 'button', on: { click: () => rewrite(said) } }, t('level.rewrite'))) : null,
+						h('details.on-paper', { open: true }, h('summary', t('level.onPaper')), renderMarkdown(level.paper))
+					]
+				: null
+		];
+	}
+	function rewrite(said) {
+		clear(conclusionBox, question());
+		const text = conclusionBox.querySelector('textarea');
+		text.value = said;
+		text.focus();
 	}
 
 	function renderStatement() {
 		clear(
 			statement,
-			h(
-				'div.statement-head',
-				h('span.eyebrow', t('level.statement')),
-				isSolved(level.id) ? h('span.done-chip', icon('check', 12), t('level.solvedBefore')) : null
-			),
+			isSolved(level.id) ? h('span.done-chip', icon('check', 12), t('level.solvedBefore')) : null,
 			level.description ? h('div.statement-text', renderMarkdown(shownDescription(level))) : null,
 			h('pre.code.statement-code', h('code', highlightLean(`theorem ${shownName(level)} ${level.signature} := by`)))
-		);
-	}
-
-	function renderModeSeg() {
-		clear(
-			modeSeg,
-			['editor', 'typewriter'].map((m) =>
-				h(
-					'label',
-					h('input', { type: 'radio', name: 'proof-mode', value: m, checked: mode === m, on: { change: () => switchMode(m) } }),
-					icon(m === 'editor' ? 'edit' : 'type', 14),
-					h('span', t(`level.mode.${m}`))
-				)
-			)
 		);
 	}
 
@@ -971,7 +1030,6 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		const text = currentProof();
 		mode = m;
 		setSetting('mode', m);
-		renderModeSeg();
 		if (m === 'editor') {
 			twHost.hidden = true;
 			editorHost.hidden = false;
@@ -1103,9 +1161,8 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 					: h('span.icon.disabled', { 'aria-hidden': 'true' }, icon('left', 20)),
 				drawn ? h('span.icon', { title: t('gym.random') }, icon('shuffle', 16)) : h(
 					'button.btn.btn-sm.levels-btn',
-					{ type: 'button', 'aria-haspopup': 'dialog', on: { click: toggleDrawer } },
-					icon('list', 16),
-					h('span', `${level.index} / ${level.worldObj.levels.length}`)
+					{ type: 'button', 'aria-haspopup': 'dialog', title: t('nav.levels'), on: { click: toggleDrawer } },
+					`${level.index} / ${level.worldObj.levels.length}`
 				),
 				anew
 					? h('a.icon', { href: href.gym(), title: `${t('gym.next')} (Alt+→)`, 'aria-label': t('gym.next'), on: { click: drawNext } }, icon('right', 20))
@@ -1161,7 +1218,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 		recheck();
 	}
 
-	historyBtn.addEventListener('click', () => {
+	function showHistory() {
 		if (!level) return;
 		const e = levelProgress(level.id);
 		const current = currentProof();
@@ -1208,9 +1265,9 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 							)
 				)
 		});
-	});
+	}
 
-	resetBtn.addEventListener('click', async () => {
+	async function resetProof() {
 		if (!level || !currentProof().trim()) return;
 		if (!(await confirm({ title: t('level.reset'), body: t('level.resetConfirm'), ok: t('level.reset'), danger: true }))) return;
 		saveProof(level.id, '');
@@ -1222,7 +1279,14 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			tw.hideError();
 		}
 		recheck();
-	});
+	}
+	setPageMenu(() => [
+		level ? [
+			{ label: t(`level.modeTo.${mode === 'editor' ? 'typewriter' : 'editor'}`), run: () => switchMode(mode === 'editor' ? 'typewriter' : 'editor') },
+			{ label: t('level.history'), run: showHistory },
+			{ label: t('level.reset'), run: resetProof }
+		] : []
+	]);
 
 	// ---- status / overlay -----------------------------------------------------------------------------
 	let lastStatus = ['', ''];
@@ -1306,10 +1370,12 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			closeDrawer();
 			return;
 		}
+		if (e.key === 'Escape') for (const which of ['guide', 'inv']) peek(which, false);
 		const typing = e.target.closest?.('input, textarea, select, .cm-editor');
 		if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) {
 			e.preventDefault();
 			if (matchMedia('(max-width: 900px)').matches) setTab('inventory');
+			else if (page.classList.contains('inv-collapsed')) peek('inv', true);
 			inventory.focusSearch();
 		}
 	}
@@ -1358,6 +1424,8 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools }) {
 			seq++;
 			removeEventListener('keydown', onKey);
 			removeEventListener('keydown', vimKey, true);
+			removeEventListener('pointermove', notWriting);
+			document.body.classList.remove('is-writing');
 			unsubStatus();
 			unsubSettings();
 			unsubProgress();

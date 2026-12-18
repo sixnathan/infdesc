@@ -17,6 +17,7 @@ import { loadGame, game, continueLevel, worldImports } from './game.js';
 import { onRoute, href, go } from './router.js';
 import { bootLean, onStatus, retryLean } from './lean.js';
 import { levelImports } from './leveldoc.js';
+import { createMenu } from './menu.js';
 import { openSettings, openShortcuts } from './views/settings.js';
 import { renderLanding } from './views/landing.js';
 import { renderMap } from './views/map.js';
@@ -79,11 +80,24 @@ function buildHeader() {
 		tools,
 		h('div.page-tools', { id: 'page-tools' }),
 		leanPill(),
-		h('a.icon', { href: href.map(), title: t('nav.map'), 'aria-label': t('nav.map') }, icon('map', 20)),
-		h('a.icon', { href: href.gym(), title: t('nav.gym'), 'aria-label': t('nav.gym') }, icon('gym', 20)),
-		h('button.icon.hide-sm', { type: 'button', title: t('nav.shortcuts'), 'aria-label': t('nav.shortcuts'), on: { click: openShortcuts } }, icon('keyboard', 20)),
-		h('button.icon', { type: 'button', title: t('nav.settings'), 'aria-label': t('nav.settings'), on: { click: openSettings } }, icon('gear', 20))
+		createMenu(() => [
+			...pageMenu(),
+			[
+				{ label: t('nav.map'), href: href.map() },
+				{ label: t('nav.gym'), href: href.gym() }
+			],
+			[
+				{ label: t('nav.shortcuts'), run: openShortcuts },
+				{ label: t('nav.settings'), run: openSettings }
+			]
+		])
 	);
+}
+
+// Items a page adds in front of the menu: fn() -> [[{ label, href | run }, …], …].
+let pageMenu = () => [];
+export function setPageMenu(fn) {
+	pageMenu = fn ?? (() => []);
 }
 
 export function setCrumbs(items) {
@@ -110,7 +124,7 @@ async function show(route) {
 			return;
 		}
 		unmount();
-		current = { name: 'level', view: mod.mountLevel(main, route.id, { setCrumbs, setPageTools }) };
+		current = { name: 'level', view: mod.mountLevel(main, route.id, { setCrumbs, setPageTools, setPageMenu }) };
 		return;
 	}
 	unmount();
@@ -130,6 +144,7 @@ async function show(route) {
 
 function unmount() {
 	current?.view?.destroy?.();
+	setPageMenu();
 	current = null;
 }
 
