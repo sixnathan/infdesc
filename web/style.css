@@ -853,13 +853,8 @@ body.dragging { user-select: none; }
 .is-solved .goals-section:has(.goals-done:not(.goals-case-done)) { display: none; }
 .proof-lower > .conclusion { margin: 1rem 1.5rem 2rem; }
 .proof-lower > .conclusion .on-paper { margin-top: 1.4rem; }
-.own-words label { display: block; margin-bottom: .5rem; font: 1.08rem/1.45 var(--serif); color: var(--strong); }
-.own-words textarea { display: block; width: 100%; min-height: 5.5rem; padding: .6rem .7rem; resize: vertical; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--card); color: var(--fg); font: 1.02rem/1.5 var(--serif); }
-.own-words-actions { display: flex; align-items: center; gap: .9rem; margin-top: .6rem; }
 .link-btn { border: 0; background: none; padding: .2rem 0; font: .92rem var(--sans); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .link-btn:hover { color: var(--accent); }
-.said { margin: 1rem 0; padding-left: .9rem; border-left: 2px solid var(--rule); }
-.said p { margin: 0; font: italic 1.04rem/1.5 var(--serif); white-space: pre-wrap; }
 /* solved: one quiet line with the way on */
 .sheet .success { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .4rem 1.5rem 1.2rem; padding: 0; border: 0; background: none; }
 .sheet .success-head p { display: none; }

@@ -103,8 +103,8 @@
   the edges: hover peeks, click pins (settings.layout: textPinned, hintsPinned, toolsPinned). Header: level
   arrows and one Menu (web/menu.js; pages add items with setPageMenu). body.is-writing fades header and edges.
   Don't add icons or toolbars back; new actions go into the menu.
-- After solving, "Why does it work?" asks for the player's own words (stored as the level's `notes`, synced)
-  before the proof on paper. Lean alone lets a level be finished by rewriting symbols.
+- After solving, the conclusion and the proof on paper show right away. The owner tried an "explain it in
+  your own words" step and didn't want it: don't add writing prompts.
 
 ## Content direction (Dec 2026)
 - More proofs, and the same concept in changed contexts, so that it has to be recognised: 89-gym-images (20,

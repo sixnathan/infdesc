@@ -5,7 +5,7 @@
 // the imports are the same).
 import { h, icon, clear, debounce } from '../dom.js';
 import { t } from '../i18n.js';
-import { settings, setSetting, progress, levelProgress, saveProof, setNotes, restoreProof, replacedByMerge, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
+import { settings, setSetting, progress, levelProgress, saveProof, restoreProof, replacedByMerge, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
 import { game, isSolved, needsRecheck, prevLevel, nextLevel, worldRecommended, missingPrereqs, childWorlds, worldImports } from '../game.js';
 import { href, go } from '../router.js';
 import { renderMarkdown, highlightLean } from '../markdown.js';
@@ -964,56 +964,17 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		renderHints();
 		renderGuideConclusion(false);
 	}
-	// After solving: the conclusion, and the same proof as a mathematician would write it. Lean accepts
-	// a proof that was found by trying tactics, so the player first says in their own words why it
-	// works (kept with the level's progress), or asks for the proof right away.
-	let askedFor = null; // the level whose proof on paper was opened without an answer
+	// After solving: the conclusion, and the same proof as a mathematician would write it.
 	function renderGuideConclusion(show) {
 		conclusionBox.hidden = !show || (!level.conclusion && !level.paper);
-		if (conclusionBox.hidden) return clear(conclusionBox);
-		const said = (levelProgress(level.id)?.notes ?? '').trim();
-		// Rechecks while the player is writing leave the form alone.
-		if (conclusionBox.dataset.level === level.id && conclusionBox.querySelector('textarea') && !said && askedFor !== level.id) return;
+		if (conclusionBox.hidden) return delete conclusionBox.dataset.level, clear(conclusionBox);
+		if (conclusionBox.dataset.level === level.id) return;
 		conclusionBox.dataset.level = level.id;
-		const ready = !level.paper || said || askedFor === level.id;
-		clear(conclusionBox, ready ? answer(said) : question());
-	}
-	function question() {
-		const id = `own-words-${level.id}`;
-		const text = h('textarea', { id, rows: 3 });
-		const submit = () => {
-			if (!text.value.trim()) return text.focus();
-			setNotes(level.id, text.value.trim());
-			renderGuideConclusion(true);
-		};
-		text.addEventListener('keydown', (e) => e.key === 'Enter' && (e.metaKey || e.ctrlKey) && submit());
-		return h(
-			'div.own-words',
-			h('label', { for: id }, t('level.ownWords')),
-			text,
-			h(
-				'div.own-words-actions',
-				h('button.btn.btn-sm', { type: 'button', on: { click: submit } }, t('level.compare')),
-				h('button.link-btn', { type: 'button', on: { click: () => ((askedFor = level.id), renderGuideConclusion(true)) } }, t('level.showPaper'))
-			)
-		);
-	}
-	function answer(said) {
-		return [
+		clear(
+			conclusionBox,
 			level.conclusion ? renderMarkdown(level.conclusion) : null,
-			level.paper
-				? [
-						said ? h('div.said', h('p', said), h('button.link-btn', { type: 'button', on: { click: () => rewrite(said) } }, t('level.rewrite'))) : null,
-						h('details.on-paper', { open: true }, h('summary', t('level.onPaper')), renderMarkdown(level.paper))
-					]
-				: null
-		];
-	}
-	function rewrite(said) {
-		clear(conclusionBox, question());
-		const text = conclusionBox.querySelector('textarea');
-		text.value = said;
-		text.focus();
+			level.paper ? h('details.on-paper', { open: true }, h('summary', t('level.onPaper')), renderMarkdown(level.paper)) : null
+		);
 	}
 
 	function renderStatement() {
