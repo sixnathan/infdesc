@@ -43,7 +43,9 @@ blocked_theorems: Set.mem_inter
 
 # Intro
 
-**Definition.** The *intersection* `A ∩ B` holds the elements in both `A` and `B`:
+**Definition.** The *intersection* $A \cap B$ is the set of objects in both $A$ and $B$:
+$x \in A \cap B \iff x \in A \wedge x \in B$. For example $\{1, 2, 3\} \cap \{2, 3, 4\} = \{2, 3\}$,
+and $\{1\} \cap \{2\} = \varnothing$. In Lean:
 
 ```
 Set.mem_inter_iff x A B : x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B

@@ -42,8 +42,9 @@ blocked_theorems: odd_add_two
 
 # Intro
 
-**Definition.** An integer `n` is *odd* if `n = 2k + 1` for some integer `k`, and *even* if
-`n = 2k`. Lean calls these `Odd n` and `Even n`.
+**Definition.** An integer $n$ is *even* if $n = 2k$ for some integer $k$, and *odd* if
+$n = 2k + 1$ for some integer $k$. Both are existence statements. For example $7 = 2 \cdot 3 + 1$ is
+odd and $-4 = 2 \cdot (-2)$ is even. Lean calls these `Odd n` and `Even n`.
 
 ```
 unfold Even at h'

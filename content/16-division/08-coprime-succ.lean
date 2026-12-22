@@ -43,8 +43,10 @@ blocked_theorems: Nat.coprime_self_add_right Nat.coprime_add_self_right
 
 # Intro
 
-**Definition.** `a` and `b` are *coprime* when `Nat.gcd a b = 1`. That is what
-`Nat.Coprime a b` means, and `unfold Nat.Coprime` shows it. A new fact about `1`:
+**Definition.** $a$ and $b$ are *coprime* if their only common positive divisor is $1$, that is
+$\gcd(a, b) = 1$. For example $8$ and $15$ are coprime though neither is prime, and $6$ and $15$
+are not: $3$ divides both. Lean writes `Nat.Coprime a b` for `Nat.gcd a b = 1`, and
+`unfold Nat.Coprime` shows it. A new fact about `1`:
 
 ```
 Nat.dvd_one : n ∣ 1 ↔ n = 1

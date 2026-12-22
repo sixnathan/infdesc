@@ -40,8 +40,11 @@ new_definitions: Function.Bijective
 
 # Intro
 
-**Definition.** A *bijection* is both injective and surjective: `Function.Bijective f` means
-`Function.Injective f ∧ Function.Surjective f`.
+**Definition.** $f \colon X \to Y$ is *bijective* (a bijection) if it is injective and
+surjective: every $y \in Y$ is the output of **exactly one** $x \in X$. It pairs off the elements
+of $X$ and $Y$ with none left over on either side. For example $x \mapsto x + 1$ is a bijection
+$\mathbb{Z} \to \mathbb{Z}$, but not $\mathbb{N} \to \mathbb{N}$, where $0$ is missed. Lean writes
+`Function.Bijective f` for `Function.Injective f ∧ Function.Surjective f`.
 -/
 
 /-- The function $x \mapsto 3 - x$ on $\mathbb{Z}$ is a bijection. -/

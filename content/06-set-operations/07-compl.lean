@@ -43,8 +43,10 @@ blocked_theorems: compl_compl
 
 # Intro
 
-**Definition.** The *complement* `Aᶜ` holds everything of the ambient type not in `A`. It is
-`Set.univ \ A`.
+**Definition.** Fix a universe $U$; in Lean it is every object of the type. The *complement*
+$A^c$ is the set of elements of $U$ not in $A$: $A^c = U \setminus A$, so
+$x \in A^c \iff x \notin A$. For example, in $U = \mathbb{N}$ the complement of the even numbers
+is the odd numbers. The complement depends on $U$. In Lean `Aᶜ` is `Set.univ \ A`, and:
 
 ```
 Set.mem_compl_iff A x : x ∈ Aᶜ ↔ x ∉ A

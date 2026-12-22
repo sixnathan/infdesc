@@ -40,8 +40,12 @@ new_definitions: Function.Injective
 
 # Intro
 
-**Definition.** `f : X → Y` is *injective* when different inputs give different outputs. Lean
-uses the contrapositive: `Function.Injective f` means `∀ a b, f a = f b → a = b`.
+**Definition.** $f \colon X \to Y$ is *injective* (one-to-one) if different inputs give
+different outputs. It is used in the contrapositive form
+$$\forall a, b \in X,\ f(a) = f(b) \Rightarrow a = b$$
+so each output comes from at most one input. For example $x \mapsto x^3$ on $\mathbb{R}$ is
+injective, and $x \mapsto x^2$ is not: $(-1)^2 = 1^2$. Lean writes `Function.Injective f` for
+`∀ a b, f a = f b → a = b`.
 -/
 
 /-- The function $x \mapsto 2x + 3$ on $\mathbb{Z}$ is injective. -/

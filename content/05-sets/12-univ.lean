@@ -41,8 +41,9 @@ new_definitions: Set.univ
 
 # Intro
 
-**Definition.** The *universal set* `Set.univ` holds every element of the type `α`, and
-`Set.mem_univ x` proves `x ∈ Set.univ`.
+**Definition.** The *universal set* of a type $\alpha$ contains every object of type $\alpha$:
+$x \in \mathrm{univ}$ holds for every $x$. Every set of elements of $\alpha$ is a subset of it.
+Lean writes `Set.univ`, and `Set.mem_univ x` proves `x ∈ Set.univ`.
 
 Plain `simp` uses every lemma Mathlib tags as a simplification, including `Set.mem_univ` and
 `Set.mem_ofPred_eq`. It is powerful but unpredictable: tidy routine steps with it, then finish by

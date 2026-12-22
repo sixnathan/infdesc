@@ -43,8 +43,10 @@ blocked_theorems: Set.sdiff_inter_self Set.diff_inter_self
 
 # Intro
 
-**Definition.** The *relative complement* `A \ B`, read “`A` minus `B`”, holds the elements
-of `A` not in `B`:
+**Definition.** The *relative complement* $A \setminus B$, read "$A$ minus $B$", is the set of
+elements of $A$ that are not in $B$: $x \in A \setminus B \iff x \in A \wedge x \notin B$. For
+example $\{1, 2, 3\} \setminus \{2, 5\} = \{1, 3\}$; removing $5$ changes nothing, as it was never
+in $A$. In Lean:
 
 ```
 Set.mem_sdiff x : x ∈ A \ B ↔ x ∈ A ∧ x ∉ B

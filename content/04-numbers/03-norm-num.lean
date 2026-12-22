@@ -40,7 +40,9 @@ new_tactics: norm_num
 
 # Intro
 
-**Definition.** `ℚ` is the set of fractions `a / b` with `a, b` integers and `b ≠ 0`.
+**Definition.** A *rational number* is a quotient $a/b$ of integers $a$ and $b$ with $b \neq 0$,
+and $\mathbb{Q}$ is the set of them. Different fractions can name the same number:
+$\tfrac{1}{2} = \tfrac{2}{4}$.
 
 `norm_num` (normalise numerals) evaluates arithmetic with specific numbers in any number
 system: sums, products, powers, fractions, and comparisons between them.

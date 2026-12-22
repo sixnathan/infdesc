@@ -42,7 +42,8 @@ disabled_tactics: decide omega simp
 
 # Intro
 
-**Definition.** `R` is *symmetric* if it works both ways:
+**Definition.** $R$ is *symmetric* if whenever $x$ is related to $y$, $y$ is related to $x$:
+$\forall x, y,\ x \mathrel{R} y \Rightarrow y \mathrel{R} x$. In Lean:
 
 ```
 IsSymmetric R := ∀ x y, R x y → R y x

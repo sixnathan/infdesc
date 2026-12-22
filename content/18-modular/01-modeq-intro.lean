@@ -40,9 +40,13 @@ disabled_tactics: decide norm_num simp omega rfl tauto
 
 # Intro
 
-**Definition.** Integers `a` and `b` are *congruent modulo `n`*, written `a ≡ b [ZMOD n]`,
-when `n ∣ b - a`. Lean defines it by equal remainders, `a % n = b % n`. This rewrite gives the
-divisibility form:
+**Definition.** Let $n$ be an integer. Integers $a$ and $b$ are *congruent modulo $n$*, written
+$a \equiv b \pmod{n}$, if $n \mid b - a$: they differ by a multiple of $n$. On a clock with $n$
+hours they land on the same hour. For example $17 \equiv 2 \pmod{5}$, since $5 \mid -15$, and
+$17 \not\equiv 3 \pmod{5}$.
+
+Lean writes `a ≡ b [ZMOD n]` and defines it by equal remainders, `a % n = b % n`. This rewrite
+gives the divisibility form:
 
 ```
 Int.modEq_iff_dvd : a ≡ b [ZMOD n] ↔ n ∣ b - a

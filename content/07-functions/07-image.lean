@@ -43,8 +43,14 @@ disabled_tactics: simp
 
 # Intro
 
-**Definition.** The *image* $f[A]$ is the set of outputs `f x` with `x ∈ A`. Lean writes
-`f '' A`, with two single quotes.
+**Definition.** Let $f \colon X \to Y$ and $A \subseteq X$. The *image* of $A$ is the set of
+outputs of inputs from $A$:
+$$f[A] = \{f(x) \mid x \in A\}$$
+that is,
+$$y \in f[A] \iff \exists x \in A,\ f(x) = y$$
+Being in an image is an existence statement: some $x \in A$ is sent to $y$. For example, with
+$f(x) = x^2$ on $\mathbb{Z}$, $f[\{-2, 1, 2\}] = \{1, 4\}$, and $9 \notin f[\{-2, 1, 2\}]$ even though
+$9 = f(3)$, because $3 \notin A$. Lean writes `f '' A`, with two single quotes.
 
 The lemma `Set.mem_image` turns `y ∈ f '' A` into `∃ x ∈ A, f x = y`.
 -/

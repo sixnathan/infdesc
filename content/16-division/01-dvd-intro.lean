@@ -40,8 +40,10 @@ disabled_tactics: decide norm_num omega simp
 
 # Intro
 
-**Definition.** `a` *divides* `b`, written `a ∣ b`, when `b = a * k` for some integer `k`.
-So `a ∣ b` is an existence statement in disguise.
+**Definition.** For integers $a$ and $b$, $a$ *divides* $b$, written $a \mid b$, if $b = ak$
+for some integer $k$. So $a \mid b$ is an existence statement in disguise:
+$\exists k \in \mathbb{Z},\ b = ak$. For example $4 \mid -12$ (take $k = -3$) and $4 \nmid 6$. And
+$a \mid b$ is a statement, while $a / b$ is a number.
 
 Type `\mid` for ∣. It is not the keyboard's `|`.
 -/

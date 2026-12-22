@@ -42,8 +42,10 @@ disabled_tactics: tauto
 
 # Intro
 
-**Definition.** A type `α` is *countable* if every element can get its own natural-number label:
-there is an injection `α → ℕ`. Lean writes `Countable α`, and
+**Definition.** A set $X$ is *countable* if its elements can be given distinct natural-number
+labels: there is an injection $X \to \mathbb{N}$. Labels may skip numbers. For example
+$\mathbb{Z}$ is countable (label $n \ge 0$ by $2n$ and $n < 0$ by $-2n - 1$), and $\mathbb{R}$ is
+not. Lean writes `Countable α`, and
 
 ```
 countable_iff_exists_injective α : Countable α ↔ ∃ f : α → ℕ, Function.Injective f

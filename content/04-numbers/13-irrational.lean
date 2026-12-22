@@ -41,8 +41,9 @@ new_theorems: Rat.cast_sub
 
 # Intro
 
-**Definition.** A real number is *irrational* if it equals no rational number. Here
-`IsIrrational x` means `∀ q : ℚ, x ≠ q`.
+**Definition.** A real number $x$ is *irrational* if it is not rational: $x \neq q$ for every
+$q \in \mathbb{Q}$. It is a statement about every fraction at once. For example $\sqrt{2}$ is
+irrational, but $0.75 = \tfrac{3}{4}$ is not. Here `IsIrrational x` means `∀ q : ℚ, x ≠ q`.
 
 `(q : ℝ)`, shown as `↑q`, is `q` viewed as a real number: a *cast*. `Rat.cast_sub` says
 casting respects subtraction:

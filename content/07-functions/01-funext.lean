@@ -40,7 +40,10 @@ new_tactics: funext
 
 # Intro
 
-**Definition.** Functions `f g : X → Y` are equal when `f x = g x` for every `x`.
+**Definition.** Functions $f, g \colon X \to Y$ are *equal* when they agree on every input:
+$$f = g \iff \forall x \in X,\ f(x) = g(x)$$
+Only the values count, not how the rule is written: $x \mapsto 2x$ and $x \mapsto x + x$ are the
+same function on $\mathbb{Z}$.
 
 ```
 funext y

@@ -42,7 +42,8 @@ blocked_theorems: refl refl_of
 
 # Intro
 
-**Definition.** A relation `R` is *reflexive* if every element is related to itself:
+**Definition.** A relation $R$ on $X$ is *reflexive* if every element is related to itself:
+$\forall x \in X,\ x \mathrel{R} x$. In Lean:
 
 ```
 IsReflexive R := ∀ x, R x x

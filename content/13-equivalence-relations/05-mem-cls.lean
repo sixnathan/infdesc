@@ -41,8 +41,11 @@ new_theorems: Equivalence.refl Equivalence.symm Equivalence.trans
 
 # Intro
 
-**Definition.** The *equivalence class* of `a` is everything related to `a`,
-`cls R a = {x | R x a}`. So `x ∈ cls R a` means `R x a`. From `hR : Equivalence R` you get
+**Definition.** Let $R$ be an equivalence relation on $X$. The *equivalence class* of $a$ is the
+set of everything related to $a$:
+$$[a] = \{x \in X \mid x \mathrel{R} a\}$$
+For congruence mod $3$, $[1] = \{\dots, -2, 1, 4, 7, \dots\}$. Here it is `cls R a = {x | R x a}`,
+so `x ∈ cls R a` means `R x a`. From `hR : Equivalence R` you get
 
 ```
 hR.refl x : R x x

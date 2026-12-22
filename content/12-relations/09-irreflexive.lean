@@ -42,7 +42,8 @@ disabled_tactics: decide omega simp linarith nlinarith
 
 # Intro
 
-**Definition.** `R` is *irreflexive* if nothing is related to itself:
+**Definition.** $R$ is *irreflexive* if no element is related to itself:
+$\forall x,\ \neg(x \mathrel{R} x)$. In Lean:
 
 ```
 IsIrreflexive R := ∀ x, ¬ R x x

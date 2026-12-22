@@ -40,7 +40,11 @@ disabled_tactics: tauto
 
 # Intro
 
-**Definition.** The book's `∃! x, P x`, "there is a *unique* `x` with `P x`", means
+**Definition.** "There is a *unique* $x$ with $P(x)$", written $\exists! x,\ P(x)$, means there is
+at least one such $x$ and at most one:
+$$\exists x,\ (P(x) \wedge \forall y,\ P(y) \Rightarrow y = x)$$
+The first half is existence; the second says any $y$ with $P(y)$ is that same $x$. For example,
+exactly one real $x$ has $2x = 6$, but $x^2 = 4$ has two solutions, $2$ and $-2$. In Lean:
 
 ```
 ∃ x, P x ∧ ∀ y, P y → y = x

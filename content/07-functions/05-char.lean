@@ -41,8 +41,10 @@ new_definitions: χ
 
 # Intro
 
-**Definition.** The *characteristic function* `χ A : X → ℕ` answers “is `x` in `A`?” with `1`
-or `0`:
+**Definition.** For $A \subseteq X$, the *characteristic function* $\chi_A \colon X \to \{0, 1\}$
+records membership: $\chi_A(x) = 1$ if $x \in A$, and $\chi_A(x) = 0$ if $x \notin A$. For example,
+with $A$ the even numbers, $\chi_A(4) = 1$ and $\chi_A(7) = 0$. A set and its characteristic
+function carry the same information. In Lean, `χ A : X → ℕ` is
 
 ```
 χ A x = if x ∈ A then 1 else 0

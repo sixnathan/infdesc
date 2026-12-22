@@ -41,7 +41,9 @@ new_definitions: Set.ofPred
 
 # Intro
 
-**Definition.** The set `{x | P x}` holds exactly the `x` with property `P`. The theorem
+**Definition.** For a property $P$, the set $\{x \mid P(x)\}$ has as elements exactly the objects
+with property $P$: $a \in \{x \mid P(x)\}$ holds precisely when $P(a)$ holds. For example
+$5 \in \{n \mid n > 3\}$ because $5 > 3$, and $2 \notin \{n \mid n > 3\}$. The theorem
 `Set.mem_ofPred_eq` says `(a ∈ {x | P x}) = P a`, so you can rewrite with it:
 
 ```

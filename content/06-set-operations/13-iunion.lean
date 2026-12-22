@@ -42,8 +42,10 @@ disabled_tactics: simp
 
 # Intro
 
-**Definition.** A *family* of sets is a function `A : I → Set α`: one set `A i` for each index
-`i`. Its union `⋃ i, A i` holds the elements that lie in **at least one** `A i`.
+**Definition.** A *family* of sets indexed by $I$ gives a set $A_i$ for each index $i \in I$;
+in Lean it is a function `A : I → Set α`. Its *union* holds the elements that lie in
+**at least one** $A_i$:
+$$\bigcup_{i \in I} A_i = \{x \mid \exists i \in I,\ x \in A_i\}$$
 
 **Example.** With three indices, let $A_1 = \{1, 2, 3\}$, $A_2 = \{2, 3, 4\}$ and
 $A_3 = \{3, 4, 5\}$. Then $\bigcup_i A_i = \{1, 2, 3, 4, 5\}$.

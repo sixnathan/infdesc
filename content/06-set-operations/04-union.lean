@@ -44,7 +44,9 @@ blocked_theorems: Set.subset_union_of_subset_left
 
 # Intro
 
-**Definition.** The *union* `A ∪ B` holds the elements in `A` or in `B`:
+**Definition.** The *union* $A \cup B$ is the set of objects in $A$ or in $B$, or in both:
+$x \in A \cup B \iff x \in A \vee x \in B$. For example $\{1, 2\} \cup \{2, 3\} = \{1, 2, 3\}$.
+In Lean:
 
 ```
 Set.mem_union x A B : x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B

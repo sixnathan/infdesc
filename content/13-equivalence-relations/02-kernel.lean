@@ -41,7 +41,9 @@ blocked_theorems: Equivalence.of_isEquiv InvImage.equivalence equivalence_iff_is
 
 # Intro
 
-**Definition.** `Equivalence R` bundles three properties:
+**Definition.** A relation $R$ is an *equivalence relation* if it is reflexive, symmetric and
+transitive. It behaves like "is the same as, in some respect": same remainder, same colour, same
+value under $f$. `Equivalence R` bundles the three:
 
 ```
 refl  : ∀ x, R x x

@@ -43,8 +43,12 @@ blocked_theorems: Function.LeftInverse.surjective Function.HasRightInverse.surje
 
 # Intro
 
-**Definition.** `g : Y → X` is a *right inverse* of `f` when `f (g y) = y` for every `y`, that
-is `f ∘ g = id`. Lean writes `Function.RightInverse g f`.
+**Definition.** Let $f \colon X \to Y$ and $g \colon Y \to X$. Then $g$ is a *right inverse* of
+$f$ if $f \circ g = \mathrm{id}_Y$:
+$$\forall y \in Y,\ f(g(y)) = y$$
+Doing $g$ and then $f$ changes nothing. One-sided inverses need not work the other way round: on
+$\mathbb{N}$, $g(n) = n + 1$ is a right inverse of $f(n) = n - 1$ (with $0 - 1 = 0$), but
+$g(f(0)) = 1$. Lean writes `Function.RightInverse g f`.
 
 **Careful.** Lean puts `g` first in both `LeftInverse g f` and `RightInverse g f`.
 -/

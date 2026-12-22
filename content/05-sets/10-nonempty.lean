@@ -41,8 +41,10 @@ blocked_theorems: Set.Nonempty.mono Set.MapsTo.nonempty
 
 # Intro
 
-**Definition.** A set is *inhabited* when it has an element. Lean writes `A.Nonempty`, meaning
-`∃ x, x ∈ A`, so the Chapter 1 moves for `∃` apply:
+**Definition.** A set $A$ is *inhabited* (nonempty) if it has at least one element:
+$\exists x,\ x \in A$. For example $\{n \in \mathbb{N} \mid n > 3\}$ is inhabited, as $4$ is in it,
+and $\{n \in \mathbb{N} \mid n < 0\}$ is not. Lean writes `A.Nonempty`, meaning `∃ x, x ∈ A`, so
+the Chapter 1 moves for `∃` apply:
 
 ```
 obtain ⟨y, hy⟩ := h

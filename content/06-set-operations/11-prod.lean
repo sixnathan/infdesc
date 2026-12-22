@@ -43,8 +43,10 @@ blocked_theorems: Set.prod_mono Set.prod_mono_right Set.prod_subset_prod_iff
 
 # Intro
 
-**Definition.** The *Cartesian product* `A ×ˢ B : Set (α × β)` holds the pairs `(a, b)` with
-`a ∈ A` and `b ∈ B`. A pair `p` has components `p.1` and `p.2`:
+**Definition.** The *Cartesian product* $A \times B$ is the set of ordered pairs $(a, b)$ with
+$a \in A$ and $b \in B$. For example $\{1, 2\} \times \{7\} = \{(1, 7), (2, 7)\}$. Order matters:
+$(1, 7) \neq (7, 1)$. Lean writes `A ×ˢ B : Set (α × β)`, and a pair `p` has components `p.1` and
+`p.2`:
 
 ```
 Set.mem_prod : p ∈ A ×ˢ B ↔ p.1 ∈ A ∧ p.2 ∈ B

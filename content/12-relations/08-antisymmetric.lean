@@ -42,7 +42,9 @@ disabled_tactics: decide omega simp
 
 # Intro
 
-**Definition.** `R` is *antisymmetric* if different elements are never related both ways:
+**Definition.** $R$ is *antisymmetric* if two different elements are never related both ways:
+$\forall x, y,\ (x \mathrel{R} y \wedge y \mathrel{R} x) \Rightarrow x = y$. It is not the opposite of
+symmetric: $=$ is both. In Lean:
 
 ```
 IsAntisymmetric R := ∀ x y, R x y → R y x → x = y

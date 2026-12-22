@@ -41,8 +41,9 @@ new_definitions: Dvd
 
 # Intro
 
-**Definition (divisibility).** For integers `a` and `b`, `a` *divides* `b`, written `a ∣ b`,
-if `b = a * k` for some integer `k`.
+**Definition (divisibility).** For integers $a$ and $b$, $a$ *divides* $b$, written $a \mid b$,
+if $b = ak$ for some integer $k$: $b$ is a multiple of $a$. For example $3 \mid 12$ (take $k = 4$),
+$3 \nmid 10$, and $a \mid 0$ for every $a$ (take $k = 0$).
 
 For specific small numbers this is a finite check, and `decide` runs it.
 

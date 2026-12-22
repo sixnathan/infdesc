@@ -43,7 +43,10 @@ blocked_theorems: Set.powerset_mono
 
 # Intro
 
-**Definition.** The *power set* `𝒫 A` is the set of all subsets of `A`. Its elements are sets:
+**Definition.** The *power set* $\mathcal{P}(A)$ is the set of all subsets of $A$:
+$X \in \mathcal{P}(A)$ exactly when $X \subseteq A$. Its elements are sets. For example
+$\mathcal{P}(\{1, 2\}) = \{\varnothing, \{1\}, \{2\}, \{1, 2\}\}$, so $\{1\} \in \mathcal{P}(\{1, 2\})$
+but $1 \notin \mathcal{P}(\{1, 2\})$. In Lean:
 
 ```
 Set.mem_powerset_iff : X ∈ 𝒫 A ↔ X ⊆ A

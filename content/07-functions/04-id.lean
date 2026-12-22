@@ -43,7 +43,9 @@ disabled_tactics: simp
 
 # Intro
 
-**Definition.** The *identity function* `id : X → X` sends each `x` to itself: `id x = x`.
+**Definition.** The *identity function* on $X$ is $\mathrm{id}_X \colon X \to X$ with
+$\mathrm{id}_X(x) = x$ for every $x \in X$: it returns its input unchanged. Lean writes `id`, and
+`id x = x`.
 -/
 
 /-- $f \circ \mathrm{id}_X = f$ and $\mathrm{id}_Y \circ f = f$. -/

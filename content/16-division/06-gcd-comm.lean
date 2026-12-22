@@ -42,8 +42,10 @@ disabled_theorems: Nat.gcd_comm
 
 # Intro
 
-**Definition.** `Nat.gcd a b` is the *greatest common divisor* of `a` and `b`. It divides
-`a` (`Nat.gcd_dvd_left`) and `b` (`Nat.gcd_dvd_right`), and every common divisor divides it:
+**Definition.** The *greatest common divisor* $\gcd(a, b)$ is the largest integer dividing both
+$a$ and $b$. It has a stronger property: every common divisor divides it. For example
+$\gcd(12, 18) = 6$, and the common divisors $1, 2, 3, 6$ all divide $6$. Lean's `Nat.gcd a b`
+divides `a` (`Nat.gcd_dvd_left`) and `b` (`Nat.gcd_dvd_right`), and every common divisor divides it:
 
 ```
 Nat.dvd_gcd : k ∣ a → k ∣ b → k ∣ Nat.gcd a b

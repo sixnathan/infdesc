@@ -44,8 +44,14 @@ disabled_tactics: simp
 
 # Intro
 
-**Definition.** The *preimage* $f^{-1}[B]$ is the set of inputs that `f` sends into `B`. Lean
-writes `f ⁻¹' B`, and `x ∈ f ⁻¹' B` means `f x ∈ B` by definition.
+**Definition.** Let $f \colon X \to Y$ and $B \subseteq Y$. The *preimage* of $B$ is the set of
+inputs that $f$ sends into $B$:
+$$f^{-1}[B] = \{x \in X \mid f(x) \in B\}$$
+that is,
+$$x \in f^{-1}[B] \iff f(x) \in B$$
+No inverse function is involved: every $f$ has preimages. For example, with $f(x) = x^2$ on
+$\mathbb{Z}$, $f^{-1}[\{4, 5\}] = \{-2, 2\}$ and $f^{-1}[\{-1\}] = \varnothing$. Lean writes
+`f ⁻¹' B`, and `x ∈ f ⁻¹' B` is `f x ∈ B` by definition.
 
 Type `\-1'` for ⁻¹'.
 

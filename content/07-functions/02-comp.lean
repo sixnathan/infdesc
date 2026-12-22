@@ -43,8 +43,11 @@ disabled_tactics: simp
 
 # Intro
 
-**Definition.** The *composite* `g ∘ f` of `f : X → Y` and `g : Y → Z` applies `f`, then `g`:
-`(g ∘ f) x = g (f x)`.
+**Definition.** Given $f \colon X \to Y$ and $g \colon Y \to Z$, the *composite*
+$g \circ f \colon X \to Z$ is defined by $(g \circ f)(x) = g(f(x))$: apply $f$ first, then $g$, so
+read it right to left. It needs the codomain of $f$ to be the domain of $g$, and order matters:
+with $f(x) = x + 1$ and $g(x) = x^2$, $(g \circ f)(2) = 9$ but $(f \circ g)(2) = 5$. Lean writes
+`g ∘ f`, and `(g ∘ f) x = g (f x)`.
 
 Type `\o` for ∘.
 

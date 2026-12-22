@@ -43,8 +43,11 @@ blocked_theorems: Function.RightInverse.injective Function.HasLeftInverse.inject
 
 # Intro
 
-**Definition.** `g : Y → X` is a *left inverse* of `f` when `g` undoes `f`:
-`Function.LeftInverse g f` means `∀ x, g (f x) = x`.
+**Definition.** Let $f \colon X \to Y$ and $g \colon Y \to X$. Then $g$ is a *left inverse* of
+$f$ if $g \circ f = \mathrm{id}_X$:
+$$\forall x \in X,\ g(f(x)) = x$$
+$g$ undoes $f$. ($g$ is written to the left of $f$.) For example, on $\mathbb{N}$, $g(n) = n - 1$
+(with $0 - 1 = 0$) is a left inverse of $f(n) = n + 1$. Lean writes `Function.LeftInverse g f`.
 -/
 
 /-- If $f$ has a left inverse, then $f$ is injective. -/

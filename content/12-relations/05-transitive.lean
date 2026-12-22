@@ -41,7 +41,8 @@ disabled_tactics: decide omega simp
 
 # Intro
 
-**Definition.** `R` is *transitive* if relations chain together:
+**Definition.** $R$ is *transitive* if relations chain together:
+$\forall x, y, z,\ (x \mathrel{R} y \wedge y \mathrel{R} z) \Rightarrow x \mathrel{R} z$. In Lean:
 
 ```
 IsTransitive R := ∀ x y z, R x y → R y z → R x z

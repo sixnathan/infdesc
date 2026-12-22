@@ -41,8 +41,13 @@ blocked_theorems: add_right_surjective AddAction.surjective_vadd
 
 # Intro
 
-**Definition.** `f : X → Y` is *surjective* when every element of the codomain is an output:
-`Function.Surjective f` means `∀ y, ∃ x, f x = y`.
+**Definition.** $f \colon X \to Y$ is *surjective* (onto) if every element of the codomain $Y$
+is an output:
+$$\forall y \in Y,\ \exists x \in X,\ f(x) = y$$
+No element of $Y$ is missed. The $x$ may depend on $y$, and need not be unique. Surjectivity
+depends on $Y$: $x \mapsto 2x$ is surjective from $\mathbb{R}$ to $\mathbb{R}$, but not from
+$\mathbb{Z}$ to $\mathbb{Z}$, where no $x$ has $2x = 1$. Lean writes `Function.Surjective f` for
+`∀ y, ∃ x, f x = y`.
 -/
 
 /-- The function $x \mapsto x - 7$ on $\mathbb{Z}$ is surjective. -/
