@@ -718,6 +718,26 @@ export function extract(root = ROOT) {
 		};
 	}
 
+	// Glossary. A definition's card in level text is the **Definition.** paragraph of the level that
+	// introduces it (with the code or display maths that paragraph leads into), and the words it puts
+	// in italics are the terms that open the card. A level that introduces several definitions gives
+	// each the terms that name it.
+	// A term belongs to the first definition that claims it ("union" is the union of two sets, not
+	// the indexed union), and words that are common in prose ("even though") are never terms.
+	const PROSE = new Set(['even']);
+	const claimed = new Set();
+	const place = new Map(levelsInOrder.map((l, i) => [l.id, i]));
+	const firstIntroduced = (a, b) => place.get(a.introducedIn.level) - place.get(b.introducedIn.level);
+	for (const item of [...inventory.definitions].sort(firstIntroduced)) {
+		const l = levelById.get(item.introducedIn.level);
+		const text = definitionText(l.intro);
+		if (!text) continue;
+		const own = l.new_definitions.length === 1 ? () => true : (term) => namesItem(term, item.name);
+		const terms = italicTerms(text).filter((term) => own(term) && !PROSE.has(term) && !claimed.has(term));
+		for (const term of terms) claimed.add(term);
+		if (terms.length) Object.assign(item, { definition: text, terms });
+	}
+
 	// Signature lookups for addSignatures(): the module context of each introducing level.
 	// Built-in syntax with no constant behind it, which `#check` can't look up.
 	const BUILTIN = { Forall: '∀ x, p x' };
@@ -897,4 +917,36 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
 				(errors.length ? ` (${errors.length} errors)` : '')
 		);
 	process.exit(errors.length ? 1 : 0);
+}
+
+// The **Definition.** paragraph of a level intro, without its label; one that ends in a colon keeps
+// the block it introduces.
+function definitionText(intro) {
+	const m = /^\*\*Definition[^*]*\*\*[ \t]*/m.exec(intro ?? '');
+	if (!m) return '';
+	const rest = intro.slice(m.index + m[0].length);
+	const end = rest.search(/\n[ \t]*\n/);
+	const para = (end < 0 ? rest : rest.slice(0, end)).trim();
+	if (!para.endsWith(':') || end < 0) return para;
+	const after = rest.slice(end).replace(/^\s*\n/, '');
+	const fence = /^(```+|~~~+)/.exec(after);
+	const block = fence ? after.slice(0, after.indexOf(fence[1], fence[1].length) + fence[1].length) : after.split(/\n[ \t]*\n/)[0];
+	return `${para}\n\n${block.trim()}`;
+}
+
+// The words a paragraph puts in *italics* (not **bold**, not inside code), maths left out.
+function italicTerms(text) {
+	const plain = text.replace(/```[\s\S]*?```|`[^`]*`/g, '');
+	const out = [];
+	for (const m of plain.matchAll(/(?<![*\w])\*(?!\*)([^*\n]+?)\*(?![*\w])/g)) {
+		const term = m[1].replace(/\$[^$]*\$/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+		if (term && !out.includes(term)) out.push(term);
+	}
+	return out;
+}
+
+// Whether a term names a definition: "odd" names Odd, "surjective" names Function.Surjective.
+function namesItem(term, name) {
+	const last = name.slice(name.lastIndexOf('.') + 1).toLowerCase();
+	return term.includes(last) || last.includes(term.replace(/ /g, ''));
 }

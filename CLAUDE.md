@@ -106,6 +106,12 @@
 - After solving, the conclusion and the proof on paper show right away. The owner tried an "explain it in
   your own words" step and didn't want it: don't add writing prompts.
 
+- Definitions in level text (web/glossary.js): a word naming a definition the player has met is marked
+  (dotted underline, first appearance per text); hover or focus shows a card, click opens it in Tools.
+  Card text = the **Definition.** paragraph of the introducing level; the words it puts in *italics* are
+  the terms (tools/extract.mjs, glossary; first definition to claim a word keeps it; PROSE lists words
+  never linked). So italics in a Definition paragraph are only for the term being defined.
+
 ## Content direction (Dec 2026)
 - More proofs, and the same concept in changed contexts, so that it has to be recognised: 89-gym-images (20,
   abstract) and 990-gym-var-5 (24: four ideas in six contexts each, most without a visible function).

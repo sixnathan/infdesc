@@ -176,6 +176,7 @@ const en = {
 	'inv.empty': 'Nothing here yet.',
 	'inv.noMatch': 'Nothing matches “{q}”.',
 	'inv.back': 'Back',
+	'glossary.more': 'Click the word to open it in Tools.',
 	'inv.introducedIn': 'Introduced in',
 	'inv.provenIn': 'Proven in',
 	'inv.mathlibDocs': 'Mathlib docs',

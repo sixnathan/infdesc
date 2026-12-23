@@ -42,7 +42,7 @@ disabled_tactics: field_simp
 
 # Intro
 
-**Definition.** The probability of $A$ *given* $B$ counts only the outcomes in $B$:
+**Definition.** The *conditional probability* of $A$ given $B$ counts only the outcomes in $B$:
 $$\mathbb{P}[A \mid B] = \frac{\mathbb{P}[A \cap B]}{\mathbb{P}[B]},$$
 written `condProb A B`. If $\mathbb{P}[B] = 0$ it is $0$, by Lean's convention $x / 0 = 0$.
 

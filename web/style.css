@@ -807,6 +807,16 @@ body.dragging { user-select: none; }
 .menu-list a, .menu-list button { display: block; width: 100%; padding: .42rem .7rem; border: 0; border-radius: 4px; background: none; font: 1rem var(--sans); text-align: left; color: var(--fg); text-decoration: none; cursor: pointer; }
 .menu-list a:hover, .menu-list button:hover { background: var(--hover); color: var(--strong); }
 
+/* Definitions in level text: a dotted underline, and on hover or focus a card with the definition. */
+.term { text-decoration: underline dotted var(--border-strong); text-decoration-thickness: 1.5px; text-underline-offset: .22em; cursor: help; border-radius: 2px; }
+.term:hover, .term:focus-visible, .term[aria-describedby] { text-decoration-color: var(--accent); }
+.term:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.term-card { position: fixed; top: 0; left: 0; z-index: 60; width: min(24rem, calc(100vw - 16px)); max-height: min(60vh, 26rem); overflow: auto; padding: .8rem .95rem .6rem; background: var(--card); color: var(--fg); border: 1px solid var(--border-strong); border-radius: 6px; box-shadow: var(--shadow); font: .98rem/1.5 var(--serif); }
+.term-card .md > :first-child { margin-top: 0; }
+.term-card pre.code { font-size: .85rem; }
+.term-card-more { margin: .55rem 0 0; padding-top: .45rem; border-top: 1px solid var(--border); font: .8rem var(--sans); color: var(--muted); }
+@media (hover: none) { .term-card-more { display: none; } }
+
 .rail { background: transparent; justify-content: center; font-size: .9rem; transition: color .15s, background .15s; }
 .rail span { writing-mode: vertical-rl; }
 .pane-guide .rail span { transform: rotate(180deg); }

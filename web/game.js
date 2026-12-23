@@ -163,7 +163,10 @@ export function normalize(raw) {
 				statement: item.statement ?? item.type ?? item.signature ?? null,
 				shape: plusOne(item.shape) ?? null,
 				provided: !!item.provenIn,
-				category: item.category ?? item.tab ?? null
+				category: item.category ?? item.tab ?? null,
+				// Definitions: the paragraph that defines it, and the words that open it in level text.
+				definition: item.definition ?? null,
+				terms: item.terms ?? []
 			});
 		}
 	}

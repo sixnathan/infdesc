@@ -184,7 +184,12 @@ export function createInventory(root, { onToggle } = {}) {
 				state === 'locked' && settings.rules === 'relaxed'
 					? h('button.btn.btn-sm.unlock-btn', { type: 'button', on: { click: () => (unlockItem(item.kind, item.name), render()) } }, icon('lock', 14), t('inv.unlock'))
 					: null,
-				item.summary && !item.doc?.startsWith(item.summary) ? h('div.inv-doc-summary', renderMarkdown(item.summary)) : null,
+				// A definition leads with its paragraph from the level that introduces it (as in the cards in level text).
+				item.definition
+					? h('div.inv-doc-summary', renderMarkdown(item.definition))
+					: item.summary && !item.doc?.startsWith(item.summary)
+						? h('div.inv-doc-summary', renderMarkdown(item.summary))
+						: null,
 				item.shape ? theoremBox(item.shape) : item.statement ? h('pre.code.inv-statement', h('code', highlightLean(plainSignature(item.statement)))) : null,
 				item.shape ? h('div.md', theoremUse(item)) : null,
 				item.doc ? renderMarkdown(item.shape ? withoutStatement(item) : item.doc, { headingOffset: 2 }) : item.summary ? null : h('p.muted', t('inv.noDoc')),

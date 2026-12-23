@@ -42,7 +42,7 @@ disabled_tactics: rfl decide norm_num omega linarith nlinarith unfold simp
 
 # Intro
 
-**Definition.** The axioms say nothing about addition, so you define it by *recursion* on the
+**Definition.** The axioms say nothing about addition, so you define it by recursion on the
 second argument:
 
 ```

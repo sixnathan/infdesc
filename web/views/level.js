@@ -6,7 +6,7 @@
 import { h, icon, clear, debounce } from '../dom.js';
 import { t } from '../i18n.js';
 import { settings, setSetting, progress, levelProgress, saveProof, restoreProof, replacedByMerge, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
-import { game, isSolved, needsRecheck, prevLevel, nextLevel, worldRecommended, missingPrereqs, childWorlds, worldImports } from '../game.js';
+import { game, inventoryStates, isSolved, needsRecheck, prevLevel, nextLevel, worldRecommended, missingPrereqs, childWorlds, worldImports } from '../game.js';
 import { href, go } from '../router.js';
 import { renderMarkdown, highlightLean } from '../markdown.js';
 import { levelDocument, levelImports, plainMode } from '../leveldoc.js';
@@ -15,6 +15,7 @@ import { check, edit, processed, goalsAt, hoverAt, needsRestart, packInfo, onSta
 import { renderGoals, leanMessage, goalsFromUnsolved, goalEl, parseGoal } from './goals.js';
 import { createTypewriter, splitSteps, joinSteps } from './typewriter.js';
 import { createInventory } from './inventory.js';
+import { createGlossary } from '../glossary.js';
 import { levelList, worldNames } from './map.js';
 import { isGym, isMasked, isDrawn, shownTitle, shownName, shownDescription, revealTitle, gymPrev, gymNext, draw, canDraw } from '../gym.js';
 import { confirm, modal, toast } from './modal.js';
@@ -108,7 +109,8 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		let timer = 0;
 		const later = (on, ms) => {
 			clearTimeout(timer);
-			timer = setTimeout(() => (on || !el.contains(document.activeElement) || document.activeElement === rail) && peek(which, on), ms);
+			// A definition card from this pane's text keeps it open while it is shown.
+			timer = setTimeout(() => (on || ((!el.contains(document.activeElement) || document.activeElement === rail) && !glossary.shownFrom(el))) && peek(which, on), ms);
 		};
 		rail.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && later(true, 90));
 		el.addEventListener('pointerenter', () => peeking(which) && clearTimeout(timer));
@@ -147,6 +149,24 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 	});
 
 	const inventory = createInventory(invPane, { onToggle: () => collapse('inv', true) });
+	function showInTools(kind, name) {
+		inventory.show(kind, name);
+		if (matchMedia('(max-width: 900px)').matches) setTab('inventory');
+		else if (page.classList.contains('inv-collapsed')) peek('inv', true);
+	}
+
+	// Level text: markdown, with the definitions the player has met marked (hover for the definition).
+	const glossary = createGlossary({ open: (item) => showInTools('definitions', item.name) });
+	let known = { level: null, items: [] };
+	function md(text) {
+		if (known.level !== level) {
+			const states = inventoryStates(level).definitions;
+			known = { level, items: [...game.inventory.definitions.values()].filter((d) => d.terms.length && ['unlocked', 'disabled'].includes(states.get(d.name))) };
+		}
+		const el = renderMarkdown(text);
+		glossary.mark(el, known.items);
+		return el;
+	}
 
 	// ---- state ------------------------------------------------------------------------------------
 	let level = null;
@@ -211,6 +231,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		renderGuide();
 		renderStatement();
 		inventory.setLevel(level);
+		glossary.hide();
 		renderNotices();
 		success.hidden = true;
 		clear(messages);
@@ -897,7 +918,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		clear(
 			hintsBox,
 			h('h2.section-title', icon('bulb', 16), t('level.hints')),
-			items.map((x, i) => h(`div.hint-card${i ? '.hint-hidden' : ''}`, renderMarkdown(x.text))),
+			items.map((x, i) => h(`div.hint-card${i ? '.hint-hidden' : ''}`, md(x.text))),
 			!parsed
 				? h('p.muted.small', t('level.waiting'))
 				: !list.length
@@ -958,7 +979,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		clear(
 			guideBody,
 			levelHead(),
-			level.intro ? h('div.intro', renderMarkdown(level.intro)) : null,
+			level.intro ? h('div.intro', md(level.intro)) : null,
 			hintsBox
 		);
 		renderHints();
@@ -972,8 +993,8 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		conclusionBox.dataset.level = level.id;
 		clear(
 			conclusionBox,
-			level.conclusion ? renderMarkdown(level.conclusion) : null,
-			level.paper ? h('details.on-paper', { open: true }, h('summary', t('level.onPaper')), renderMarkdown(level.paper)) : null
+			level.conclusion ? md(level.conclusion) : null,
+			level.paper ? h('details.on-paper', { open: true }, h('summary', t('level.onPaper')), md(level.paper)) : null
 		);
 	}
 
@@ -981,7 +1002,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		clear(
 			statement,
 			isSolved(level.id) ? h('span.done-chip', icon('check', 12), t('level.solvedBefore')) : null,
-			level.description ? h('div.statement-text', renderMarkdown(shownDescription(level))) : null,
+			level.description ? h('div.statement-text', md(shownDescription(level))) : null,
 			h('pre.code.statement-code', h('code', highlightLean(`theorem ${shownName(level)} ${level.signature} := by`)))
 		);
 	}
@@ -1385,6 +1406,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 			seq++;
 			removeEventListener('keydown', onKey);
 			removeEventListener('keydown', vimKey, true);
+			glossary.destroy();
 			removeEventListener('pointermove', notWriting);
 			document.body.classList.remove('is-writing');
 			unsubStatus();
