@@ -194,6 +194,7 @@ async function start() {
 	// cloud backup if it is on.
 	navigator.storage?.persist?.().catch(() => {});
 	startSync();
+	sessionStorage.removeItem('infdesc:boot-retry');
 	startCollecting();
 	// Load the level view in idle time, so the first level opens without a network round trip.
 	(globalThis.requestIdleCallback ?? setTimeout)(() => loadLevelModule());

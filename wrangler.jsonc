@@ -16,7 +16,7 @@
   "assets": {
     "directory": "dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"],
+    "run_worker_first": ["/api/*", "/app-*", "/dev-*", "/lean-worker-*", "/chunks/*", "/assets/*", "/lean/*", "/game-*"],
     // Navigations to client-side routes get index.html; missing files are still 404.
     "not_found_handling": "single-page-application"
   }

@@ -92,6 +92,12 @@ export default {
 			}
 		}
 		if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 404);
-		return env.ASSETS.fetch(request);
+		const res = await env.ASSETS.fetch(request);
+		// A hashed script, style or Lean file that does not exist (a page from before a deploy, or the
+		// seconds while one spreads) must not get the single-page fallback: that HTML would be cached
+		// as the file for a year (these paths are immutable).
+		if (url.pathname !== '/' && /\.(m?js|css|wasm|gz|json)$/.test(url.pathname) && (res.headers.get('content-type') ?? '').startsWith('text/html'))
+			return new Response('not found', { status: 404, headers: { 'content-type': 'text/plain', 'cache-control': 'no-store' } });
+		return res;
 	}
 };

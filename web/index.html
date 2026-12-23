@@ -22,6 +22,14 @@
   <div class="tools" id="tools"></div>
 </header>
 <main id="main" tabindex="-1"><div class="boot-skeleton" aria-hidden="true"></div></main>
+<script>
+// Just after a deploy the new page can arrive before its script has spread: retry a few times.
+addEventListener('error', (e) => {
+  if (e.target?.tagName !== 'SCRIPT') return;
+  const n = +sessionStorage.getItem('infdesc:boot-retry') || 0;
+  if (n < 3) { sessionStorage.setItem('infdesc:boot-retry', n + 1); setTimeout(() => location.reload(), 1500 * (n + 1)); }
+}, true);
+</script>
 <script type="module" src="%APP%"></script>
 </body>
 </html>
