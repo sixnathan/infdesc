@@ -40,7 +40,7 @@ tags: finite-sets
 ---
 -/
 
-/-- True or false: the union of finitely many finite sets is finite. True. (Book, Exercise 8.E.22) -/
+/-- The union of finitely many finite sets is finite. (Book, Exercise 8.E.22) -/
 theorem book3_finite_union_finite {α : Type} (U : ℕ → Set α) (n : ℕ) (h : ∀ i < n, (U i).Finite) :
     (⋃ i < n, U i).Finite := by
   hint (hidden := true) "Induct on $n$: $\\bigcup_{i<n+1} U_i = \\bigcup_{i<n} U_i \\cup U_n$, and a union of two finite sets is finite."

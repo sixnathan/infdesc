@@ -40,7 +40,7 @@ tags: number-theory modular
 ---
 -/
 
-/-- True or false: every integer is congruent modulo $7$ to its remainder when divided by $21$. It is true. (Book, Exercise 7.E.21) -/
+/-- Every integer is congruent modulo $7$ to its remainder when divided by $21$. (Book, Exercise 7.E.21) -/
 theorem book3_remainder_mod_twenty_one (a : ℤ) : a ≡ a % 21 [ZMOD 7] := by
   hint (hidden := true) "$a = 21q + r$ and $7 \\mid 21q$, so $a \\equiv r \\pmod 7$."
   hint (hidden := true) "`Int.emod_emod_of_dvd a (h : 7 ∣ 21) : a % 21 % 7 = a % 7`."

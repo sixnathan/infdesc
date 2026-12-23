@@ -41,7 +41,7 @@ disabled_tactics: simp norm_num
 ---
 -/
 
-/-- Always, sometimes or never: for $a, b \in \mathbb{Z}$, $\gcd(a, b) = \gcd(a, \gcd(a, b))$. Always. (Book, Exercise 7.E.24) -/
+/-- For $a, b \in \mathbb{Z}$, $\gcd(a, b) = \gcd(a, \gcd(a, b))$. (Book, Exercise 7.E.24) -/
 theorem book3_gcd_absorbs (a b : ℤ) : Int.gcd a (Int.gcd a b) = Int.gcd a b := by
   hint (hidden := true) "If $g \\mid a$, then $\\gcd(a, g) = |g|$. Here $g = \\gcd(a, b) \\geq 0$ divides $a$."
   hint (hidden := true) "Unfold `Int.gcd` to `Nat.gcd` of absolute values; then `Int.natAbs_natCast` and `Nat.gcd_eq_right (Nat.gcd_dvd_left _ _)`."

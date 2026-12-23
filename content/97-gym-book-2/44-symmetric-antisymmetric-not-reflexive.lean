@@ -49,7 +49,7 @@ def IsSymmetric {α : Type*} (R : α → α → Prop) : Prop := ∀ x y, R x y �
 /-- `R` is antisymmetric: if `x` and `y` are related both ways, then `x = y`. -/
 def IsAntisymmetric {α : Type*} (R : α → α → Prop) : Prop := ∀ x y, R x y → R y x → x = y
 
-/-- True or false: every symmetric, antisymmetric relation is reflexive. False. (Book, Exercise 5.E.18) -/
+/-- A symmetric, antisymmetric relation need not be reflexive. (Book, Exercise 5.E.18) -/
 theorem gym_book2_symmetric_antisymmetric_not_reflexive :
     ¬ ∀ (X : Type) (R : X → X → Prop), IsSymmetric R → IsAntisymmetric R → IsReflexive R := by
   hint (hidden := true) "The empty relation on an inhabited set."

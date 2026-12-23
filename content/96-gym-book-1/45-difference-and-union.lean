@@ -34,13 +34,13 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: gym-book-1.difference-and-union
-title: "Always, sometimes or never?"
+title: Difference and union
 difficulty: 2
 tags: sets difference union
 ---
 -/
 
-/-- Let $X, Y, Z$ be sets with $X \setminus Y = Z$ and $Y \subseteq Z$. Then $X = Y \cup Z$ (always). (Book, Exercise 2.E.40) -/
+/-- Let $X, Y, Z$ be sets with $X \setminus Y = Z$ and $Y \subseteq Z$. Then $X = Y \cup Z$. (Book, Exercise 2.E.40) -/
 theorem book1_difference_and_union {α : Type} (X Y Z : Set α) (h : X \ Y = Z) (hYZ : Y ⊆ Z) : X = Y ∪ Z := by
   hint (hidden := true) "The hypotheses force $Y = \\emptyset$: an element of $Y$ would be in $Z = X \\setminus Y$, hence not in $Y$."
   hint (hidden := true) "For $\\subseteq$, split on `x ∈ Y` with `by_cases`. Rewrite with `← h` to turn `Z` into `X \\ Y`."

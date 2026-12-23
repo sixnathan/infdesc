@@ -40,7 +40,7 @@ tags: finite-sets
 ---
 -/
 
-/-- Always, sometimes or never: for a finite set $X$, some proper subset $U \subsetneq X$ has $|U| = |X|$. Never. (Book, Exercise 8.E.27) -/
+/-- For a finite set $X$, no proper subset $U \subsetneq X$ has $|U| = |X|$. (Book, Exercise 8.E.27) -/
 theorem book3_proper_subset_smaller {α : Type} (X U : Finset α) (h : U ⊂ X) : U.card ≠ X.card := by
   hint (hidden := true) "$X$ contains an element $a \\notin U$, so $U \\subseteq X \\setminus \\{a\\}$, which has $|X| - 1$ elements."
   hint (hidden := true) "`Finset.card_lt_card h`."

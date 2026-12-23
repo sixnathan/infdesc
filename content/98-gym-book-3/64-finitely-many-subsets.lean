@@ -40,7 +40,7 @@ tags: finite-sets
 ---
 -/
 
-/-- True or false: there is a finite set with infinitely many subsets. False. (Book, Exercise 8.E.24) -/
+/-- No finite set has infinitely many subsets. (Book, Exercise 8.E.24) -/
 theorem book3_finitely_many_subsets {α : Type} : ¬ ∃ X : Set α, X.Finite ∧ (Set.powerset X).Infinite := by
   hint (hidden := true) "A set with $n$ elements has $2^n$ subsets."
   hint (hidden := true) "`Set.Finite.powerset`."

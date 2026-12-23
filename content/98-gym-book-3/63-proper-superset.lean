@@ -43,7 +43,7 @@ tags: finite-sets
 Stated for finite sets of natural numbers; the book's argument adds an element not already present.
 -/
 
-/-- True or false: every finite set is a proper subset of another finite set. True. (Book, Exercise 8.E.23) -/
+/-- Every finite set of natural numbers is a proper subset of another finite set. (Book, Exercise 8.E.23) -/
 theorem book3_proper_superset (s : Finset ℕ) : ∃ t : Finset ℕ, s ⊂ t := by
   hint (hidden := true) "Add an element larger than everything in $s$, such as $\\max s + 1$."
   hint (hidden := true) "`s.sup id` is the maximum (or $0$); `Finset.le_sup` shows `s.sup id + 1 ∉ s`, and `Finset.ssubset_insert` finishes."

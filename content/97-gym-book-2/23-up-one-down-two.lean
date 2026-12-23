@@ -40,7 +40,7 @@ tags: induction integers
 ---
 -/
 
-/-- Always, sometimes or never: if $p(0)$, and $p(n)$ implies $p(n+1)$ and $p(n-2)$ for all $n \in \mathbb{Z}$, then $p(n)$ for all $n \in \mathbb{Z}$. Always. (Book, Exercise 4.E.35) -/
+/-- If $p(0)$, and $p(n)$ implies $p(n+1)$ and $p(n-2)$ for all $n \in \mathbb{Z}$, then $p(n)$ for all $n \in \mathbb{Z}$. (Book, Exercise 4.E.35) -/
 theorem gym_book2_up_one_down_two (p : ℤ → Prop) (h0 : p 0)
     (h : ∀ n, p n → p (n + 1) ∧ p (n - 2)) : ∀ n, p n := by
   hint (hidden := true) "Going down two and up one goes down one. Induct upwards and downwards from $0$."

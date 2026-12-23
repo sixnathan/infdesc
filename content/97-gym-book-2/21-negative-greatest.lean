@@ -40,7 +40,7 @@ tags: induction well-ordering true-false
 ---
 -/
 
-/-- True or false: every inhabited subset of $\mathbb{Z}^-$ (the negative integers) has a greatest element. True. (Book, Exercise 4.E.32) -/
+/-- Every inhabited subset of $\mathbb{Z}^-$ (the negative integers) has a greatest element. (Book, Exercise 4.E.32) -/
 theorem gym_book2_negative_greatest :
     ∀ S : Set ℤ, (∀ z ∈ S, z < 0) → S.Nonempty → ∃ m ∈ S, ∀ s ∈ S, s ≤ m := by
   hint (hidden := true) "Negate: $\\{k \\in \\mathbb{N} \\mid -k \\in S\\}$ is an inhabited set of naturals, so it has a least element $k$; then $-k$ is greatest in $S$."

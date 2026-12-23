@@ -40,7 +40,7 @@ tags: induction well-ordering true-false
 ---
 -/
 
-/-- True or false: every inhabited subset of $\mathbb{Q}_{\ge 0}$ has a least element. False. (Book, Exercise 4.E.30) -/
+/-- Not every inhabited subset of $\mathbb{Q}_{\ge 0}$ has a least element. (Book, Exercise 4.E.30) -/
 theorem gym_book2_nonneg_rationals_no_least :
     ¬ ∀ S : Set ℚ, (∀ q ∈ S, 0 ≤ q) → S.Nonempty → ∃ m ∈ S, ∀ s ∈ S, m ≤ s := by
   hint (hidden := true) "Consider the positive rationals: $m/2$ is smaller than any positive $m$."

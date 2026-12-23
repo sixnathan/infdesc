@@ -40,7 +40,7 @@ tags: induction well-ordering true-false
 ---
 -/
 
-/-- True or false: every inhabited subset of $\mathbb{Z}$ has a least element. False. (Book, Exercise 4.E.31) -/
+/-- Not every inhabited subset of $\mathbb{Z}$ has a least element. (Book, Exercise 4.E.31) -/
 theorem gym_book2_integers_no_least :
     ¬ ∀ S : Set ℤ, S.Nonempty → ∃ m ∈ S, ∀ s ∈ S, m ≤ s := by
   hint (hidden := true) "Take $S = \\mathbb{Z}$ itself: $m - 1 < m$."

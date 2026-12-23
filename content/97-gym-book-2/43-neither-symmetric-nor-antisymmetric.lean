@@ -46,7 +46,7 @@ def IsSymmetric {α : Type*} (R : α → α → Prop) : Prop := ∀ x y, R x y �
 /-- `R` is antisymmetric: if `x` and `y` are related both ways, then `x = y`. -/
 def IsAntisymmetric {α : Type*} (R : α → α → Prop) : Prop := ∀ x y, R x y → R y x → x = y
 
-/-- True or false: every relation that is not symmetric is antisymmetric. False. (Book, Exercise 5.E.17) -/
+/-- A relation that is not symmetric need not be antisymmetric. (Book, Exercise 5.E.17) -/
 theorem gym_book2_neither_symmetric_nor_antisymmetric :
     ¬ ∀ (X : Type) (R : X → X → Prop), ¬ IsSymmetric R → IsAntisymmetric R := by
   hint (hidden := true) "Try $x \\mathrel{R} y \\iff x \\le y + 1$ on $\\mathbb{N}$: $0 \\mathrel{R} 2$ but not $2 \\mathrel{R} 0$, while $0 \\mathrel{R} 1$ and $1 \\mathrel{R} 0$."

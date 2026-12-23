@@ -46,7 +46,7 @@ def IsReflexive {α : Type*} (R : α → α → Prop) : Prop := ∀ x, R x x
 /-- `R` is symmetric: if `x` is related to `y`, then `y` is related to `x`. -/
 def IsSymmetric {α : Type*} (R : α → α → Prop) : Prop := ∀ x y, R x y → R y x
 
-/-- True or false: every reflexive relation is symmetric. False. (Book, Exercise 5.E.15) -/
+/-- Not every reflexive relation is symmetric. (Book, Exercise 5.E.15) -/
 theorem gym_book2_reflexive_not_symmetric :
     ¬ ∀ (X : Type) (R : X → X → Prop), IsReflexive R → IsSymmetric R := by
   hint (hidden := true) "$\\le$ on $\\mathbb{N}$ is reflexive: $0 \\le 1$ but not $1 \\le 0$."

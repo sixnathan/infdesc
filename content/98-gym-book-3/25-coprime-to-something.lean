@@ -40,7 +40,7 @@ tags: number-theory gcd
 ---
 -/
 
-/-- True or false: there is an integer that is not coprime to any integer. It is false. (Book, Exercise 7.E.17) -/
+/-- Every integer is coprime to some integer. (Book, Exercise 7.E.17) -/
 theorem book3_coprime_to_something : ¬ ∃ a : ℤ, ∀ b : ℤ, Int.gcd a b ≠ 1 := by
   hint (hidden := true) "Every integer is coprime to $1$."
   hint (hidden := true) "`Int.gcd_one_right a : Int.gcd a 1 = 1`."

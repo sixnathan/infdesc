@@ -40,7 +40,7 @@ tags: relations functions true-false
 ---
 -/
 
-/-- True or false: for all sets $X$, the graph of a relation on $X$ is the graph of a function $X \to X$. False. (Book, Exercise 5.E.21) -/
+/-- Not every relation on a set $X$ is the graph of a function $X \to X$. (Book, Exercise 5.E.21) -/
 theorem gym_book2_relation_not_function :
     ¬ ∀ (X : Type) (R : X → X → Prop), ∃ f : X → X, ∀ x y, R x y ↔ f x = y := by
   hint (hidden := true) "A function relates every input to something; the empty relation on $\\mathbb{N}$ relates nothing."

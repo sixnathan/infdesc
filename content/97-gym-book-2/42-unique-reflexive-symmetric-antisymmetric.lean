@@ -49,7 +49,7 @@ def IsSymmetric {α : Type*} (R : α → α → Prop) : Prop := ∀ x y, R x y �
 /-- `R` is antisymmetric: if `x` and `y` are related both ways, then `x = y`. -/
 def IsAntisymmetric {α : Type*} (R : α → α → Prop) : Prop := ∀ x y, R x y → R y x → x = y
 
-/-- True or false: there is a unique relation on $\mathbb{N}$ that is reflexive, symmetric and antisymmetric. True: it is equality. (Book, Exercise 5.E.16) -/
+/-- There is exactly one relation on $\mathbb{N}$ that is reflexive, symmetric and antisymmetric. (Book, Exercise 5.E.16) -/
 theorem gym_book2_unique_reflexive_symmetric_antisymmetric :
     ∃! R : ℕ → ℕ → Prop, IsReflexive R ∧ IsSymmetric R ∧ IsAntisymmetric R := by
   hint (hidden := true) "Equality works. For uniqueness: if $x \\mathrel{R} y$ then $y \\mathrel{R} x$ by symmetry, so $x = y$; and $x \\mathrel{R} x$ by reflexivity."

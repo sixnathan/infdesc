@@ -42,7 +42,7 @@ tags: induction factorials
 
 open Nat
 
-/-- Always, sometimes or never: for $m, n \ge 2$, $(m + n)! = m! + n!$. Never. (Book, Exercise 4.E.34) -/
+/-- For $m, n \ge 2$, $(m + n)! \ne m! + n!$. (Book, Exercise 4.E.34) -/
 theorem gym_book2_factorial_sum (m n : ℕ) (hm : 2 ≤ m) (hn : 2 ≤ n) : (m + n)! ≠ m ! + n ! := by
   hint (hidden := true) "Let $s = m + n - 1 \\ge 3$. Then $m!, n! \\le s!$, while $(m+n)! = (s + 1) \\cdot s! \\ge 4 \\cdot s!$."
   hint (hidden := true) "Use `Nat.factorial_succ`, `Nat.factorial_le` and `Nat.factorial_pos`, then `nlinarith`."

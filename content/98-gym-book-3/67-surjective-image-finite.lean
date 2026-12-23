@@ -40,7 +40,7 @@ tags: finite-sets functions
 ---
 -/
 
-/-- Always, sometimes or never: if $X$ is finite and $f : X \to Y$ is a surjection, then $Y$ is finite. Always. (Book, Exercise 8.E.32) -/
+/-- If $X$ is finite and $f : X \to Y$ is a surjection, then $Y$ is finite. (Book, Exercise 8.E.32) -/
 theorem book3_surjective_image_finite (X Y : Type) [Finite X] (f : X → Y) (hf : Function.Surjective f) :
     Finite Y := by
   hint (hidden := true) "A surjection has a right inverse $g : Y \\to X$, which is injective, so $|Y| \\leq |X|$."

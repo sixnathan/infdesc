@@ -1312,3 +1312,6 @@ body[data-route=home] .menu-btn { background: var(--btn); color: var(--fg); text
 /* The first-visit note that proofs are collected (web/collect.js). */
 .proofs-notice { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 60; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; max-width: calc(100vw - 2rem); padding: .6rem .8rem; font-size: .9rem; color: var(--fg); background: var(--card); box-shadow: 0 0 0 var(--px) var(--wood-line), 0 4px 0 var(--drop); }
 .proofs-notice span { flex: 1 1 16rem; }
+/* Closed tiles in a row share a height; an open set's title bar is only as tall as itself (100% of an
+   open <details> is the whole list, which hid it). */
+.gym-set[open] > summary { height: auto; }

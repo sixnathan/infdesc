@@ -40,7 +40,7 @@ tags: induction true-false
 ---
 -/
 
-/-- True or false: given a surjection $f : \mathbb{N} \to X$ and a predicate $p$ on $X$, if $p(f(0))$ and $p(f(n)) \Rightarrow p(f(n+1))$ for all $n$, then $p(x)$ for all $x \in X$. True. (Book, Exercise 4.E.28) -/
+/-- Given a surjection $f : \mathbb{N} \to X$ and a predicate $p$ on $X$, if $p(f(0))$ and $p(f(n)) \Rightarrow p(f(n+1))$ for all $n$, then $p(x)$ for all $x \in X$. (Book, Exercise 4.E.28) -/
 theorem gym_book2_surjective_induction {X : Type*} (f : ℕ → X) (hf : Function.Surjective f)
     (p : X → Prop) (h0 : p (f 0)) (hs : ∀ n, p (f n) → p (f (n + 1))) : ∀ x, p x := by
   hint (hidden := true) "Write $x = f(n)$ and induct on $n$."

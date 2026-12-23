@@ -43,7 +43,7 @@ tags: number-theory primes
 Stated for positive primes, as lists of natural numbers. (Negative primes change only signs: replacing each prime by its absolute value keeps both lengths.)
 -/
 
-/-- Always, sometimes or never: if $p_1 p_2 \cdots p_s = q_1 q_2 \cdots q_t$ with all $p_i, q_j$ prime, then $s = t$. Always. (Book, Exercise 7.E.29) -/
+/-- If $p_1 p_2 \cdots p_s = q_1 q_2 \cdots q_t$ with all $p_i, q_j$ prime, then $s = t$. (Book, Exercise 7.E.29) -/
 theorem book3_prime_factor_count (l₁ l₂ : List ℕ) (h₁ : ∀ p ∈ l₁, p.Prime) (h₂ : ∀ q ∈ l₂, q.Prime)
     (h : l₁.prod = l₂.prod) : l₁.length = l₂.length := by
   hint (hidden := true) "Induct on the first list. Its head $p$ divides the other product, so (Euclid) $p$ occurs in the other list; remove one copy from each side and cancel $p$."

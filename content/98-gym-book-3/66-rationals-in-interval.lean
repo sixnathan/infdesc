@@ -43,7 +43,7 @@ tags: finite-sets reals
 $[a, b] \cap \mathbb{Q}$ is the set of reals in $[a, b]$ that are values of the inclusion $\mathbb{Q} \to \mathbb{R}$.
 -/
 
-/-- Always, sometimes or never: for $a < b$ in $\mathbb{R}$, $[a, b] \cap \mathbb{Q}$ is finite. Never: it is infinite. (Book, Exercise 8.E.30) -/
+/-- For $a < b$ in $\mathbb{R}$, $[a, b] \cap \mathbb{Q}$ is infinite. (Book, Exercise 8.E.30) -/
 theorem book3_rationals_in_interval (a b : ℝ) (hab : a < b) :
     (Set.Icc a b ∩ Set.range ((↑) : ℚ → ℝ)).Infinite := by
   hint (hidden := true) "Suppose it is finite. The elements greater than $a$ form a finite, nonempty set (there is a rational between $a$ and $b$), so they have a least element $m$. A rational strictly between $a$ and $m$ contradicts minimality."

@@ -43,7 +43,7 @@ tags: number-theory primes gcd
 `Prime p` is Mathlib's ring-theoretic primality, the book's Definition 7.2.1.
 -/
 
-/-- Always, sometimes or never: a prime $p \in \mathbb{Z}$ is coprime to all integers $a \neq p$. Never. (Book, Exercise 7.E.27) -/
+/-- A prime $p \in \mathbb{Z}$ is not coprime to every integer $a \neq p$. (Book, Exercise 7.E.27) -/
 theorem book3_prime_not_coprime_to_all (p : ℤ) (hp : Prime p) :
     ¬ ∀ a : ℤ, a ≠ p → Int.gcd p a = 1 := by
   hint (hidden := true) "Try $a = 0$: $\\gcd(p, 0) = |p| \\neq 1$ since a prime is not a unit, and $0 \\neq p$ since primes are nonzero."

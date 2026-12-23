@@ -43,7 +43,7 @@ tags: finite-sets
 An enumeration of an $n$-element set is a bijection from $[n]$; it suffices to look at $[n]$ itself, `Fin n`.
 -/
 
-/-- True or false: every finite set has a unique enumeration. False. (Book, Exercise 8.E.21) -/
+/-- A finite set can have more than one enumeration. (Book, Exercise 8.E.21) -/
 theorem book3_enumeration_not_unique : ¬ ∀ n : ℕ, ∃! f : Fin n → Fin n, Function.Bijective f := by
   hint (hidden := true) "The two-element set has two enumerations: the identity and the swap."
   hint (hidden := true) "`Function.bijective_id` and `Fin.rev_bijective`; uniqueness would make `id = Fin.rev`, and `congrFun` at `0` is refuted by `decide`."

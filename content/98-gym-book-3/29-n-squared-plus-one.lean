@@ -40,7 +40,7 @@ tags: number-theory gcd
 ---
 -/
 
-/-- Always, sometimes or never: for $n \in \mathbb{Z}$, $n^2 + 1$ is coprime to $n^4 + n^2 + 1$. Always. (Book, Exercise 7.E.26) -/
+/-- For $n \in \mathbb{Z}$, $n^2 + 1$ is coprime to $n^4 + n^2 + 1$. (Book, Exercise 7.E.26) -/
 theorem book3_n_squared_plus_one (n : ℤ) : Int.gcd (n ^ 2 + 1) (n ^ 4 + n ^ 2 + 1) = 1 := by
   hint (hidden := true) "$n^4 + n^2 + 1 = n^2(n^2 + 1) + 1$."
   hint (hidden := true) "After `Int.gcd_eq_one_iff`, a common divisor `c` divides `(n ^ 4 + n ^ 2 + 1) - n ^ 2 * (n ^ 2 + 1) = 1`."

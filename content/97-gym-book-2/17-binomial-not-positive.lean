@@ -34,13 +34,13 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: gym-book-2.binomial-not-positive
-title: Are binomial coefficients positive?
+title: A binomial coefficient of zero
 difficulty: 1
 tags: induction binomial true-false
 ---
 -/
 
-/-- True or false: every binomial coefficient is positive. False: $\binom{n}{k} = 0$ when $k > n$. (Book, Exercise 4.E.25) -/
+/-- Not every binomial coefficient is positive: some $\binom{n}{k}$ is $0$. (Book, Exercise 4.E.25) -/
 theorem gym_book2_binomial_not_positive : ¬ ∀ n k : ℕ, 0 < n.choose k := by
   hint (hidden := true) "Choose $k > n$, for instance $\\binom{0}{1}$."
   hint (hidden := true) "Try `intro h`, then `have h1 := h 0 1`."

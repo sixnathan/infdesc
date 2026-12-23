@@ -43,7 +43,7 @@ tags: number-theory fermat modular
 The story's `fermat_little` is stated for natural $a$; reduce an integer to its remainder first.
 -/
 
-/-- Always, sometimes or never: for $a, b \in \mathbb{Z}$ and a positive prime $p$, $p \mid (a + b)^p - a - b$. Always. (Book, Exercise 7.E.30) -/
+/-- For $a, b \in \mathbb{Z}$ and a positive prime $p$, $p \mid (a + b)^p - a - b$. (Book, Exercise 7.E.30) -/
 theorem book3_sum_power_minus (a b : ℤ) (p : ℕ) (hp : p.Prime) : (p : ℤ) ∣ (a + b) ^ p - a - b := by
   hint (hidden := true) "This is Fermat's little theorem for $x = a + b$: $x^p \\equiv x \\pmod p$. For an integer $x$, let $m \\geq 0$ be its remainder; then $x^p \\equiv m^p \\equiv m \\equiv x$."
   hint (hidden := true) "`Int.mod_modEq x p`, `Int.emod_nonneg`, `Int.toNat_of_nonneg`, `Int.ModEq.pow` and `Int.ModEq.dvd`."
