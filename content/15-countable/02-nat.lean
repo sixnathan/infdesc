@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: countable.nat
 title: ℕ is countable
 blocked_theorems: instCountableNat Encodable.countable Countable.of_linearOrder_locallyFiniteOrder countable_of_linear_succ_pred_arch countable_of_Lindelof_of_discrete inferInstance not_uncountable_iff Cardinal.mk_le_aleph0_iff
+disabled_tactics: tauto
 ---
 
 # Intro

@@ -40,7 +40,7 @@ new_theorems: Set.Subset.antisymm
 
 # Intro
 
-**Strategy (proof by double containment).** To prove `A = B`, prove `A ⊆ B` and `B ⊆ A`.
+To prove `A = B`, prove `A ⊆ B` and `B ⊆ A`.
 
 The library's `Set.Subset.antisymm` turns those two containments into the equality, so
 applying it leaves exactly those two goals.

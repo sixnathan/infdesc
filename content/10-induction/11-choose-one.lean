@@ -37,7 +37,7 @@ id: induction.choose-one
 title: Binomial coefficients
 new_theorems: Nat.choose_succ_succ Nat.choose_zero_right
 new_definitions: Nat.choose
-disabled_tactics: simp
+disabled_tactics: simp norm_num
 ---
 
 # Intro

@@ -34,20 +34,24 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: gym-drills.pow-13-25-mod-5
-title: 13 to the power 25 modulo 5
+title: A 25th power modulo 5
 difficulty: 1
 tags: number-theory congruences
 ---
 -/
 
-/-- $13^{25} \equiv 3 \pmod{5}$. -/
-theorem drill_pow_13_25_mod_5 : 13 ^ 25 ≡ 3 [MOD 5] := by
-  hint (hidden := true) "Find the first power of 3 that is 1 modulo 5, then split the exponent."
-  hint (hidden := true) "Lean can evaluate the remainder of a concrete power directly."
-  hint (hidden := true) "Try `decide`."
-  decide
+/-- If $a \equiv 13 \pmod{5}$, then $a^{25} \equiv 3 \pmod{5}$. -/
+theorem drill_pow_13_25_mod_5 (a : ℕ) (ha : a ≡ 13 [MOD 5]) : a ^ 25 ≡ 3 [MOD 5] := by
+  hint (hidden := true) "Reduce first: $13 \\equiv 3$. Which power of $3$ is $1$ modulo $5$?"
+  have h3 : a ≡ 3 [MOD 5] := ha.trans (by decide)
+  hint (hidden := true) "Raise `h3` to that power with `Nat.ModEq.pow`, then compute the small remainder."
+  have h4 : a ^ 4 ≡ 1 [MOD 5] := (h3.pow 4).trans (by decide)
+  hint (hidden := true) "$25 = 4 \\cdot 6 + 1$: write $a^{25}$ as $(a^4)^6 \\cdot a$ in a `calc`."
+  calc a ^ 25 = (a ^ 4) ^ 6 * a := by ring
+    _ ≡ 1 ^ 6 * 3 [MOD 5] := (h4.pow 6).mul h3
+    _ = 3 := by norm_num
 
 /-!
 # On paper
-Work modulo $5$. First $13 \equiv 3$. Computing successive powers, the first power of $3$ that is $\equiv 1$ is $3^{4}$ (it divides $4$, as Fermat's little theorem predicts). Since $25 = 4 \cdot 6 + 1$, we get $13^{25} = (13^{4})^{6} \cdot 13^{1} \equiv 1^{6} \cdot 3^{1} \equiv 3 \pmod{5}$, where $3^{1} \equiv 3$ is a short computation.
+Work modulo $5$. First $a \equiv 13 \equiv 3$. Computing successive powers, the first power of $3$ that is $\equiv 1$ is $3^{4} = 81$, so $a^4 \equiv 1$. Since $25 = 4 \cdot 6 + 1$, we get $a^{25} = (a^{4})^{6} \cdot a \equiv 1^{6} \cdot 3 = 3 \pmod{5}$.
 -/

@@ -37,6 +37,7 @@ id: gym-book-1.iff-via-inverse
 title: "Proving an iff through its inverse"
 difficulty: 1
 tags: logic equivalence
+disabled_tactics: tauto
 ---
 -/
 

@@ -37,6 +37,7 @@ id: gym-book-1.double-complement
 title: "Complement of a complement"
 difficulty: 2
 tags: sets complement
+disabled_tactics: simp norm_num
 ---
 -/
 

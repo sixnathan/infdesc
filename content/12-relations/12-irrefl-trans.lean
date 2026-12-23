@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: relations.irrefl-trans
 title: Strict orders are antisymmetric
+disabled_tactics: tauto
 ---
 
 # Intro

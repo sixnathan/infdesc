@@ -50,7 +50,7 @@ exactly one real $x$ has $2x = 6$, but $x^2 = 4$ has two solutions, $2$ and $-2$
 ∃ x, P x ∧ ∀ y, P y → y = x
 ```
 
-**Strategy (proving unique existence).** Exhibit a witness $a$ and show $P(a)$. Then let $y$
+Exhibit a witness $a$ and show $P(a)$. Then let $y$
 be arbitrary with $P(y)$ and prove $y = a$.
 -/
 

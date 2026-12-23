@@ -39,7 +39,7 @@ new_tactics: change
 new_theorems: Set.mem_preimage Set.preimage_inter
 disabled_theorems: Set.preimage_inter
 new_definitions: Set.preimage
-disabled_tactics: simp
+disabled_tactics: simp norm_num tauto constructor rfl
 ---
 
 # Intro

@@ -40,7 +40,7 @@ disabled_tactics: tauto
 
 # Intro
 
-**Strategy (proof by counterexample).** To prove `¬ ∀ x, P x`, find a counterexample: an
+To prove `¬ ∀ x, P x`, find a counterexample: an
 `x` with `¬ P x`.
 -/
 

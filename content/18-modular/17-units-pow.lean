@@ -43,7 +43,7 @@ blocked_theorems: ZMod.pow_totient pow_card_eq_one pow_card_eq_one' Nat.ModEq.po
 
 # Intro
 
-**Strategy.** In `∏ x, u * x = ∏ x, x`, pull out the `φ(n)` factors `u` and cancel the product
+In `∏ x, u * x = ∏ x, x`, pull out the `φ(n)` factors `u` and cancel the product
 of all units. This finishes the book's proof of Euler's theorem, inside `ZMod n`. New:
 
 ```

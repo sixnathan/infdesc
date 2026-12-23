@@ -42,7 +42,7 @@ new_definitions: Not False
 
 Lean calls the book's ⊥, *contradiction*, `False`. The *negation* `¬p` means `p → False`.
 
-**Strategy (proving a negation).** To prove $\neg p$, assume $p$ and derive a contradiction.
+To prove $\neg p$, assume $p$ and derive a contradiction.
 
 ```
 intro ha

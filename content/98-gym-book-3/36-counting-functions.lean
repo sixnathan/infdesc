@@ -37,6 +37,7 @@ id: gym-book-3.counting-functions
 title: "Counting functions"
 difficulty: 1
 tags: combinatorics functions
+disabled_tactics: simp norm_num
 ---
 -/
 

@@ -40,7 +40,7 @@ new_tactics: obtain
 
 # Intro
 
-**Strategy (assuming a conjunction).** From $p \wedge q$ you may use $p$, and you may use $q$.
+From $p \wedge q$ you may use $p$, and you may use $q$.
 
 ```
 obtain ⟨ha, hb⟩ := hab

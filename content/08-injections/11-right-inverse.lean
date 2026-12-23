@@ -39,6 +39,7 @@ new_theorems: Function.RightInverse.surjective
 disabled_theorems: Function.RightInverse.surjective
 new_definitions: Function.RightInverse
 blocked_theorems: Function.LeftInverse.surjective Function.HasRightInverse.surjective
+disabled_tactics: tauto
 ---
 
 # Intro
@@ -50,7 +51,7 @@ Doing $g$ and then $f$ changes nothing. One-sided inverses need not work the oth
 $\mathbb{N}$, $g(n) = n + 1$ is a right inverse of $f(n) = n - 1$ (with $0 - 1 = 0$), but
 $g(f(0)) = 1$. Lean writes `Function.RightInverse g f`.
 
-**Careful.** Lean puts `g` first in both `LeftInverse g f` and `RightInverse g f`.
+Lean puts `g` first in both `LeftInverse g f` and `RightInverse g f`.
 -/
 
 /-- If $f$ has a right inverse, then $f$ is surjective. -/

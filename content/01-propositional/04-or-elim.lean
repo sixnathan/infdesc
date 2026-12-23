@@ -40,7 +40,7 @@ new_tactics: rcases
 
 # Intro
 
-**Strategy (assuming a disjunction).** From $p \vee q$ you don't know which side holds. So
+From $p \vee q$ you don't know which side holds. So
 prove the goal twice, once assuming $p$ and once assuming $q$. This is *proof by cases*.
 
 ```

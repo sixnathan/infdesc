@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: injections.injective
 title: Injective functions
 new_definitions: Function.Injective
+disabled_tactics: simp norm_num nlinarith
 ---
 
 # Intro

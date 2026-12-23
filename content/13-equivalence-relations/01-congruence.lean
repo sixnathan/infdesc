@@ -37,7 +37,7 @@ id: equivalence-relations.congruence
 title: Congruence mod n
 new_definitions: Int.ModEq
 new_theorems: Int.modEq_iff_dvd
-disabled_tactics: decide omega rfl simp
+disabled_tactics: decide omega rfl simp tauto constructor
 ---
 
 # Intro

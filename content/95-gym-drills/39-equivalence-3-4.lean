@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-drills.equivalence-3-4
 title: An equivalence in 4 propositions (4)
+disabled_tactics: tauto
 difficulty: 3
 tags: logic
 ---
@@ -42,10 +43,8 @@ tags: logic
 
 /-- For all propositions $p, q, r, s$: $(\neg ((\neg p \leftrightarrow r) \to q) \leftrightarrow \neg s) \leftrightarrow (s \leftrightarrow (q \lor (r \leftrightarrow p)))$. -/
 theorem drill_equivalence_3_4 (p q r s : Prop) : (¬((¬p ↔ r) → q) ↔ ¬s) ↔ (s ↔ (q ∨ (r ↔ p))) := by
-  hint (hidden := true) "Compare truth tables: find the assignments where each side is true."
-  hint (hidden := true) "This is a propositional tautology; `tauto` proves those."
-  hint (hidden := true) "Try `tauto`."
-  tauto
+  hint (hidden := true) "A truth table in Lean: split on whether each proposition is true or false, then simplify each case."
+  by_cases hp : p <;> by_cases hq : q <;> by_cases hr : r <;> by_cases hs : s <;> simp [hp, hq, hr, hs]
 
 /-!
 # On paper

@@ -37,7 +37,7 @@ id: sets.powerset
 title: Power sets
 new_theorems: Set.mem_powerset_iff
 new_definitions: Set.powerset
-disabled_tactics: simp
+disabled_tactics: simp tauto
 blocked_theorems: Set.powerset_mono
 ---
 

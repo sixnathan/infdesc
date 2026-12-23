@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: relations.graph
 title: Functions are relations
 blocked_theorems: existsUnique_eq' existsUnique_eq
+disabled_tactics: simp norm_num tauto
 ---
 
 # Intro

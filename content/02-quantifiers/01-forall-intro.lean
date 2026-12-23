@@ -41,7 +41,7 @@ disabled_tactics: tauto
 
 # Intro
 
-**Strategy (proving a universal statement).** To prove $\forall x, P(x)$, let $x$ be
+To prove $\forall x, P(x)$, let $x$ be
 arbitrary and prove $P(x)$.
 
 ```
@@ -50,7 +50,7 @@ intro y
 
 does this, as for implications, naming the arbitrary object `y`.
 
-**Strategy (assuming a universal statement).** If `h : ∀ x, P x`, then `h a : P a` for any
+If `h : ∀ x, P x`, then `h a : P a` for any
 `a` you like.
 
 Type `\forall` for ∀.

@@ -40,7 +40,7 @@ new_tactics: contradiction
 
 # Intro
 
-**Strategy (assuming a negation).** If you know both $p$ and $\neg p$, you have a
+If you know both $p$ and $\neg p$, you have a
 contradiction, and the proof is finished.
 
 ```

@@ -39,7 +39,7 @@ title: Subtracting in ℤ
 
 # Intro
 
-**Careful.** The textbook form subtracts:
+The textbook form subtracts:
 $$|A \cup B| = |A| + |B| - |A \cap B|.$$
 Subtraction in `ℕ` is truncated, so this belongs in `ℤ`. Lean inserts casts `↑` to view the
 sizes as integers.

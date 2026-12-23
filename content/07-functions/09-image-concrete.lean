@@ -35,7 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: functions.image-concrete
 title: Computing an image
-disabled_tactics: simp
+disabled_tactics: simp norm_num
 ---
 
 # Intro

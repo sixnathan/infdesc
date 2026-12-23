@@ -38,6 +38,7 @@ title: The empty set
 new_theorems: Set.notMem_empty Set.empty_subset
 disabled_theorems: Set.empty_subset
 new_definitions: EmptyCollection
+disabled_tactics: tauto
 ---
 
 # Intro

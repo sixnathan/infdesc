@@ -39,6 +39,7 @@ new_theorems: Set.Subset.refl
 disabled_theorems: Set.Subset.refl
 new_definitions: Set.Subset
 blocked_theorems: Set.Subset.rfl subset_refl subset_rfl le_refl Preorder.le_refl
+disabled_tactics: tauto
 ---
 
 # Intro
@@ -49,7 +50,7 @@ $$\forall x,\ x \in A \Rightarrow x \in B$$
 For example $\{1, 2\} \subseteq \{1, 2, 3\}$, but $\{1, 4\} \not\subseteq \{1, 2, 3\}$: $4$ is in the
 first and not in the second. In Lean, `A ⊆ B` unfolds to `∀ x, x ∈ A → x ∈ B`.
 
-**Strategy (proving a subset containment).** Take an arbitrary `x ∈ A` and prove `x ∈ B`.
+Take an arbitrary `x ∈ A` and prove `x ∈ B`.
 
 ```
 intro y hy

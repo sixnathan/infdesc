@@ -38,6 +38,7 @@ title: Composing injections
 new_theorems: Function.Injective.comp
 disabled_theorems: Function.Injective.comp
 blocked_theorems: Function.Injective.of_comp_iff
+disabled_tactics: tauto
 ---
 
 # Intro

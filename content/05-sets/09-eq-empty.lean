@@ -41,7 +41,7 @@ blocked_theorems: Set.sep_eq_empty_iff_mem_false
 
 # Intro
 
-**Strategy (proving that a set is inhabited or empty).** To prove a set is empty, assume it has
+To prove a set is empty, assume it has
 an element and derive a contradiction. Rewriting with
 
 ```

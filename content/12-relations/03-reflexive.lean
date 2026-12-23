@@ -36,7 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: relations.reflexive
 title: Reflexivity
 new_definitions: IsReflexive
-disabled_tactics: decide omega norm_num simp
+disabled_tactics: decide omega norm_num simp tauto
 blocked_theorems: refl refl_of
 ---
 

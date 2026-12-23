@@ -37,6 +37,7 @@ id: gym-book-3.counting-relations
 title: "Counting relations"
 difficulty: 1
 tags: combinatorics relations
+disabled_tactics: simp norm_num
 ---
 
 # Intro

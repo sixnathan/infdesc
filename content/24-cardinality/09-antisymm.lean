@@ -39,7 +39,7 @@ title: Injections both ways
 
 # Intro
 
-**Strategy (proving that two sets have equal cardinality).** To prove $|X| = |Y|$, find an
+To prove $|X| = |Y|$, find an
 injection $X \to Y$ and an injection $Y \to X$.
 
 For cardinals this says `≤` is *antisymmetric*.

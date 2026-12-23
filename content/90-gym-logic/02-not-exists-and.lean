@@ -37,6 +37,7 @@ id: gym-logic.not-exists-and
 title: Negating an existential
 difficulty: 1
 tags: logic quantifiers
+disabled_tactics: simp norm_num
 ---
 -/
 

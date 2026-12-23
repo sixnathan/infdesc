@@ -37,6 +37,7 @@ id: gym-book-3.gcd-times-lcm
 title: "gcd times lcm"
 difficulty: 1
 tags: number-theory gcd lcm
+disabled_tactics: simp norm_num
 ---
 -/
 

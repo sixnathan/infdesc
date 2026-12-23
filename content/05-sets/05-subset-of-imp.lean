@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: sets.subset-of-imp
 title: Subsets from implications
+disabled_tactics: tauto
 ---
 
 # Intro

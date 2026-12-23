@@ -37,7 +37,7 @@ id: set-operations.inter
 title: Intersection
 new_theorems: Set.mem_inter_iff
 new_definitions: Set.inter
-disabled_tactics: simp
+disabled_tactics: simp tauto
 blocked_theorems: Set.mem_inter
 ---
 

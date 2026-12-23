@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-drills.implication-1-1
 title: An implication in 3 propositions (1)
+disabled_tactics: tauto
 difficulty: 1
 tags: logic
 ---
@@ -42,12 +43,12 @@ tags: logic
 
 /-- For all propositions $p, q, r$: $(\neg q \land \neg (p \lor \neg r)) \to (q \to \neg p)$. -/
 theorem drill_implication_1_1 (p q r : Prop) : (¬q ∧ ¬(p ∨ ¬r)) → (q → ¬p) := by
-  hint (hidden := true) "Find all assignments of truth values that make the hypothesis true, and check the conclusion in each."
-  hint (hidden := true) "This is a propositional tautology; `tauto` proves those."
-  hint (hidden := true) "Try `tauto`."
-  tauto
+  hint (hidden := true) "Assume the hypothesis and `q`. The hypothesis already says something about `q`."
+  intro h hq
+  hint (hidden := true) "`h.1 : ¬q` and `hq : q` contradict each other."
+  exact absurd hq h.1
 
 /-!
 # On paper
-Write $x'$ for "$x$ is false". Assume the hypothesis $\neg q \land \neg (p \lor \neg r)$. Checking the 8 assignments of truth values, it holds only in the case $p'q'r$. In each of these the conclusion $q \to \neg p$ is true (evaluate it directly), so the implication holds in every case.
+Assume $\neg q \land \neg (p \lor \neg r)$, and assume $q$. The first part of the hypothesis is $\neg q$, which contradicts $q$; from a contradiction anything follows, in particular $\neg p$.
 -/

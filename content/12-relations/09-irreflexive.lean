@@ -37,7 +37,7 @@ id: relations.irreflexive
 title: Irreflexivity
 new_definitions: IsIrreflexive
 new_theorems: lt_irrefl
-disabled_tactics: decide omega simp linarith nlinarith
+disabled_tactics: decide omega simp linarith nlinarith norm_num
 ---
 
 # Intro

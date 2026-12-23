@@ -43,7 +43,7 @@ blocked_theorems: Int.ModEq.pow_prime_eq_self ZMod.pow_card FiniteField.pow_card
 **Fermat's little theorem, alternative version.** If `p` is prime and `p ∤ a`, then
 `a ^ (p - 1) ≡ 1 (mod p)`.
 
-**Strategy.** Since `p ∤ a`, Bézout gives an inverse `u` of `a` modulo `p`. Multiply Fermat's
+Since `p ∤ a`, Bézout gives an inverse `u` of `a` modulo `p`. Multiply Fermat's
 `a ^ p ≡ a` by `u`.
 -/
 

@@ -37,6 +37,7 @@ id: gym-logic.peirce
 title: Peirce's law
 difficulty: 2
 tags: logic contradiction
+disabled_tactics: tauto
 ---
 -/
 

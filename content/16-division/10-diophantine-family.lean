@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: division.diophantine-family
 title: One solution gives many
+disabled_tactics: linarith nlinarith
 ---
 
 # Intro

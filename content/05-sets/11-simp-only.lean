@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: sets.simp-only
 title: Rewriting many times at once
 new_tactics: simp
+disabled_tactics: tauto
 ---
 
 # Intro

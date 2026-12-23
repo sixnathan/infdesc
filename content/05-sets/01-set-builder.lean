@@ -37,6 +37,7 @@ id: sets.set-builder
 title: Set-builder notation
 new_theorems: Set.mem_ofPred_eq
 new_definitions: Set.ofPred
+disabled_tactics: tauto
 ---
 
 # Intro

@@ -37,6 +37,7 @@ id: gym-logic.contrapositive-chain
 title: A chain of implications
 difficulty: 1
 tags: logic
+disabled_tactics: tauto
 ---
 -/
 

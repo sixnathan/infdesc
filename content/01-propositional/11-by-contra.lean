@@ -40,7 +40,7 @@ new_tactics: by_contra
 
 # Intro
 
-**Strategy (proof by contradiction).** To prove $p$, assume $\neg p$ and derive a
+To prove $p$, assume $\neg p$ and derive a
 contradiction.
 
 ```

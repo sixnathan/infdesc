@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-drills.implication-3-5
 title: An implication in 4 propositions (5)
+disabled_tactics: tauto
 difficulty: 3
 tags: logic
 ---
@@ -42,12 +43,17 @@ tags: logic
 
 /-- For all propositions $p, q, r, s$: $((p \lor s) \land (\neg r \land p)) \to ((s \lor (q \to q)) \land \neg r)$. -/
 theorem drill_implication_3_5 (p q r s : Prop) : ((p ∨ s) ∧ (¬r ∧ p)) → ((s ∨ (q → q)) ∧ ¬r) := by
-  hint (hidden := true) "Find all assignments of truth values that make the hypothesis true, and check the conclusion in each."
-  hint (hidden := true) "This is a propositional tautology; `tauto` proves those."
-  hint (hidden := true) "Try `tauto`."
-  tauto
+  hint (hidden := true) "Two things to prove. Which parts of the hypothesis does each one need?"
+  intro h
+  constructor
+  · hint (hidden := true) "`q → q` is always true."
+    right
+    intro hq
+    exact hq
+  · hint (hidden := true) "`¬r` is inside the hypothesis."
+    exact h.2.1
 
 /-!
 # On paper
-Write $x'$ for "$x$ is false". Assume the hypothesis $(p \lor s) \land (\neg r \land p)$. Checking the 16 assignments of truth values, it holds only in the cases $pq'r's'$, $pqr's'$, $pq'r's$, $pqr's$. In each of these the conclusion $(s \lor (q \to q)) \land \neg r$ is true (evaluate it directly), so the implication holds in every case.
+Assume $(p \lor s) \land (\neg r \land p)$. The first part of the conclusion holds whatever the hypothesis: $q \to q$ is always true, so $s \lor (q \to q)$ is. The second part, $\neg r$, is part of the hypothesis.
 -/

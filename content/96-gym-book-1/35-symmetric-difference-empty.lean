@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-1.symmetric-difference-empty
 title: "Equal sets have empty symmetric difference"
+disabled_tactics: simp norm_num
 difficulty: 2
 tags: sets symmetric-difference
 ---
@@ -52,8 +53,13 @@ theorem book1_symmetric_difference_empty {α : Type} (X Y : Set α) : X = Y ↔ 
   constructor
   · rintro rfl
     ext a
-    simp only [Set.mem_symmDiff, Set.mem_empty_iff_false, iff_false]
-    tauto
+    rw [Set.mem_symmDiff]
+    constructor
+    · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+      · exact h2 h1
+      · exact h2 h1
+    · intro h
+      exact absurd h (Set.notMem_empty a)
   · intro h
     ext a
     have ha : a ∉ symmDiff X Y := by

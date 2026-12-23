@@ -42,7 +42,7 @@ disabled_tactics: tauto
 
 # Intro
 
-**Strategy (proving an existential statement).** To prove $\exists x, P(x)$, find a specific
+To prove $\exists x, P(x)$, find a specific
 object $b$, the *witness*, and prove $P(b)$.
 
 ```

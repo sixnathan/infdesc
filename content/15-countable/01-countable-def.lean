@@ -37,7 +37,7 @@ id: countable.countable-def
 title: What countable means
 new_definitions: Countable
 new_theorems: countable_iff_exists_injective
-disabled_tactics: tauto
+disabled_tactics: tauto omega
 ---
 
 # Intro

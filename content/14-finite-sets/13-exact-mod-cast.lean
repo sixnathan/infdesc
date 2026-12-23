@@ -36,7 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: finite-sets.exact-mod-cast
 title: Exact, up to casts
 new_tactics: exact_mod_cast
-disabled_tactics: omega linarith
+disabled_tactics: omega linarith nlinarith
 ---
 
 # Intro

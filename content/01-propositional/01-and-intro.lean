@@ -43,7 +43,7 @@ new_definitions: And
 
 A *conjunction* $p \wedge q$ ("p and q") is true when both $p$ and $q$ are true.
 
-**Strategy (proving a conjunction).** To prove $p \wedge q$, prove $p$ and then prove $q$.
+To prove $p \wedge q$, prove $p$ and then prove $q$.
 
 ```
 constructor

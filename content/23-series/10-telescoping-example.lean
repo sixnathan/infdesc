@@ -41,7 +41,7 @@ title: A telescoping series
 
 $\displaystyle\sum_{k<n} \frac{1}{(k+1)(k+2)} = \frac{1}{1\cdot 2} + \frac{1}{2\cdot 3} + \cdots$
 
-**Careful.** For `k : ℕ`, `((k + 1 : ℕ) : ℝ)` and `(k : ℝ) + 1` are equal but look different to
+For `k : ℕ`, `((k + 1 : ℕ) : ℝ)` and `(k : ℝ) + 1` are equal but look different to
 `rw`; `norm_num` turns the first into the second. If Lean can't tell which `f` a lemma means,
 supply it:
 

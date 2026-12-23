@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: alternating-sums.plus-minus
 title: Plus, minus, plus, minus
+disabled_tactics: simp norm_num
 ---
 
 # Intro

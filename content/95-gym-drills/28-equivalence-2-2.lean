@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-drills.equivalence-2-2
 title: An equivalence in 3 propositions (2)
+disabled_tactics: tauto
 difficulty: 2
 tags: logic
 ---
@@ -42,12 +43,27 @@ tags: logic
 
 /-- For all propositions $p, q, r$: $((\neg r \land p) \lor q) \leftrightarrow (\neg (p \to r) \lor q)$. -/
 theorem drill_equivalence_2_2 (p q r : Prop) : ((¬r ∧ p) ∨ q) ↔ (¬(p → r) ∨ q) := by
-  hint (hidden := true) "Compare truth tables: find the assignments where each side is true."
-  hint (hidden := true) "This is a propositional tautology; `tauto` proves those."
-  hint (hidden := true) "Try `tauto`."
-  tauto
+  hint (hidden := true) "Prove each direction, by cases on the `∨`. The `q` cases are the same on both sides."
+  constructor
+  · rintro (⟨hnr, hp⟩ | hq)
+    · hint (hidden := true) "If `p → r` held, `p` would give `r`."
+      left
+      intro h
+      exact hnr (h hp)
+    · right
+      exact hq
+  · rintro (h | hq)
+    · hint (hidden := true) "Show `¬r` and `p` separately; each by contradiction with `h`."
+      left
+      constructor
+      · intro hr
+        exact h (fun _ ↦ hr)
+      · by_contra hnp
+        exact h (fun hp ↦ absurd hp hnp)
+    · right
+      exact hq
 
 /-!
 # On paper
-Write $x'$ for "$x$ is false". Evaluating both sides in all 8 assignments of truth values, each side is true exactly in the cases $pq'r'$, $p'qr'$, $pqr'$, $p'qr$, $pqr$. So the two sides always have the same truth value, which is what $\leftrightarrow$ asserts.
+Both sides are "$\ldots \lor q$", so it is enough to show $\neg r \land p$ iff $\neg (p \to r)$. If $\neg r$ and $p$, then $p \to r$ would give $r$, so $\neg (p \to r)$. Conversely, if $\neg (p \to r)$: were $r$ true, $p \to r$ would hold, so $\neg r$; were $p$ false, $p \to r$ would hold (its premise never holds), so $p$.
 -/

@@ -37,6 +37,7 @@ id: gym-book-3.fix-or-swap
 title: "An involution fixes or swaps"
 difficulty: 1
 tags: combinatorics involutions
+disabled_tactics: tauto
 ---
 -/
 

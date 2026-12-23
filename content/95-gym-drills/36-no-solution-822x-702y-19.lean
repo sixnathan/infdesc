@@ -37,6 +37,7 @@ id: gym-drills.no-solution-822x-702y-19
 title: 822x + 702y never equals 19
 difficulty: 3
 tags: number-theory gcd
+disabled_tactics: omega
 ---
 -/
 

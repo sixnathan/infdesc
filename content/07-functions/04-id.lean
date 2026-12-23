@@ -38,7 +38,7 @@ title: The identity function
 new_theorems: Function.comp_id Function.id_comp
 disabled_theorems: Function.comp_id Function.id_comp
 new_definitions: id
-disabled_tactics: simp
+disabled_tactics: simp norm_num tauto
 ---
 
 # Intro

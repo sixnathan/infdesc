@@ -42,7 +42,7 @@ blocked_theorems: and_comm And.comm
 
 # Intro
 
-**Strategy (proving a biconditional).** Prove both directions separately: `p ↔ q` means
+Prove both directions separately: `p ↔ q` means
 `(p → q) ∧ (q → p)`.
 
 ```

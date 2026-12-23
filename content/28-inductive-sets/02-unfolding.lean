@@ -36,7 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: inductive-sets.unfolding
 title: Unfolding a recursive definition
 new_definitions: BTree.nodes
-disabled_tactics: simp decide norm_num
+disabled_tactics: simp decide norm_num tauto constructor rfl
 ---
 
 # Intro

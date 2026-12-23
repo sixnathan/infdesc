@@ -37,6 +37,7 @@ id: gym-book-3.complement-involution
 title: "Complement is an involution"
 difficulty: 1
 tags: combinatorics involutions
+disabled_tactics: simp norm_num
 ---
 
 # Intro

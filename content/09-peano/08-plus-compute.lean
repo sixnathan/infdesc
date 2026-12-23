@@ -37,7 +37,7 @@ id: peano.plus-compute
 title: Addition by recursion
 new_theorems: Peano.plus_zero Peano.plus_succ
 new_definitions: Peano.plus
-disabled_tactics: rfl decide norm_num omega linarith nlinarith unfold simp
+disabled_tactics: rfl decide norm_num omega linarith nlinarith unfold simp tauto constructor
 ---
 
 # Intro

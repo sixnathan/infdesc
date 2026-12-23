@@ -48,7 +48,7 @@ Fintype.card_le_of_surjective (f : α → β) (hf : Function.Surjective f) :
   Fintype.card β ≤ Fintype.card α
 ```
 
-**Careful.** The inequality points the other way from the injective version.
+The inequality points the other way from the injective version.
 -/
 
 /-- If there is a surjection $[m] \to [n]$, then $n \le m$. -/

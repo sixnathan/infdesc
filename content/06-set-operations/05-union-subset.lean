@@ -42,7 +42,7 @@ disabled_tactics: simp
 
 # Intro
 
-**Strategy (assuming a disjunction).** From `x ∈ S ∪ T`, handle two cases: `x ∈ S`, then
+From `x ∈ S ∪ T`, handle two cases: `x ∈ S`, then
 `x ∈ T`. Membership of a union is an `∨`, so it splits as in Chapter 1:
 
 ```

@@ -43,7 +43,7 @@ new_definitions: Or
 
 A *disjunction* $p \vee q$ ("p or q") is true when at least one side is true, possibly both.
 
-**Strategy (proving a disjunction).** To prove $p \vee q$, prove $p$, or prove $q$. Pick the
+To prove $p \vee q$, prove $p$, or prove $q$. Pick the
 side you can prove.
 
 ```

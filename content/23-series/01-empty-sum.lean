@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: series.empty-sum
 title: The empty sum
+disabled_tactics: tauto constructor rfl
 new_theorems: Finset.range_zero Finset.sum_empty
 new_definitions: partialSum
 ---

@@ -37,6 +37,7 @@ id: gym-book-1.bijective-composite-example
 title: "A bijective composite of non-bijections"
 difficulty: 2
 tags: functions bijective counterexample
+disabled_tactics: decide
 ---
 
 # Intro

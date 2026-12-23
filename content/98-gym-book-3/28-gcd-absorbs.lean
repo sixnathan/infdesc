@@ -37,6 +37,7 @@ id: gym-book-3.gcd-absorbs
 title: "gcd(a, gcd(a, b)) = gcd(a, b)"
 difficulty: 1
 tags: number-theory gcd
+disabled_tactics: simp norm_num
 ---
 -/
 

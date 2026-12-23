@@ -38,6 +38,7 @@ title: "Maps between power sets"
 difficulty: 3
 tags: functions images preimages powerset injective surjective
 blocked_theorems: Set.image_injective Set.preimage_injective Function.Injective.image_injective Function.Surjective.preimage_injective
+disabled_tactics: simp norm_num
 ---
 -/
 

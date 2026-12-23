@@ -37,7 +37,7 @@ id: functions.image-preimage
 title: Image of a preimage
 new_theorems: Set.image_preimage_subset
 disabled_theorems: Set.image_preimage_subset
-disabled_tactics: simp
+disabled_tactics: simp norm_num
 blocked_theorems: Set.image_subset_iff Set.MapsTo.image_subset Set.mapsTo_iff_image_subset
 ---
 

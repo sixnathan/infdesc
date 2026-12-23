@@ -38,7 +38,7 @@ title: Union
 new_theorems: Set.mem_union Set.subset_union_left Set.subset_union_right
 disabled_theorems: Set.subset_union_left Set.subset_union_right
 new_definitions: Set.union
-disabled_tactics: simp
+disabled_tactics: simp tauto
 blocked_theorems: Set.subset_union_of_subset_left
 ---
 

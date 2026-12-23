@@ -41,7 +41,7 @@ disabled_tactics: tauto
 
 # Intro
 
-**Strategy (proof by contraposition).** To prove `p → q`, assume `¬q` and prove `¬p`. The
+To prove `p → q`, assume `¬q` and prove `¬p`. The
 *contrapositive* `¬q → ¬p` is logically equivalent to `p → q`.
 
 ```

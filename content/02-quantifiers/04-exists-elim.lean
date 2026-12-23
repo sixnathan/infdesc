@@ -40,7 +40,7 @@ disabled_tactics: tauto
 
 # Intro
 
-**Strategy (assuming an existential statement).** From $\exists x, P(x)$ you may name an
+From $\exists x, P(x)$ you may name an
 object $x$ with $P(x)$. You know nothing else about it.
 
 ```

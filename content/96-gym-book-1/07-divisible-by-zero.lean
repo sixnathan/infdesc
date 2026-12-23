@@ -37,6 +37,7 @@ id: gym-book-1.divisible-by-zero
 title: "Divisible by zero"
 difficulty: 1
 tags: logic existence divisibility
+disabled_tactics: simp norm_num tauto
 ---
 -/
 

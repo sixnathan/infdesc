@@ -37,7 +37,7 @@ id: orders.sup
 title: Least upper bounds
 new_theorems: le_sup_left le_sup_right sup_le
 new_definitions: Lattice
-disabled_tactics: simp
+disabled_tactics: simp norm_num
 ---
 
 # Intro

@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: relations.symm-antisymm
 title: Symmetric and antisymmetric
+disabled_tactics: tauto
 ---
 
 # Intro

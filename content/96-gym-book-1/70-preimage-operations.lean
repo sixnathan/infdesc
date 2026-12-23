@@ -37,6 +37,7 @@ id: gym-book-1.preimage-operations
 title: "Preimages preserve unions and complements"
 difficulty: 1
 tags: functions preimages
+disabled_tactics: simp norm_num tauto
 ---
 -/
 

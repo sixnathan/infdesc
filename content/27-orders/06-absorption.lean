@@ -36,7 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: orders.absorption
 title: Absorption
 new_theorems: le_rfl
-disabled_tactics: simp
+disabled_tactics: simp norm_num
 ---
 
 # Intro

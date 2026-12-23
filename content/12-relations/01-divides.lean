@@ -35,7 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: relations.divides
 title: A relation
-disabled_tactics: decide omega linarith nlinarith simp positivity
+disabled_tactics: decide omega linarith nlinarith simp positivity norm_num
 ---
 
 # Intro
@@ -52,9 +52,9 @@ theorem relations_divides : (3 : ℤ) ∣ 12 := by
   hint (hidden := true) "Provide it with `use`."
   hint (hidden := true) "Try `use 4`."
   use 4
-  hint "Only a numerical fact is left."
-  hint (hidden := true) "`norm_num` checks numerical facts. Try `norm_num`."
-  norm_num
+  hint "Only a calculation is left."
+  hint (hidden := true) "Both sides compute to the same number. Try `rfl`."
+  rfl
 
 /-!
 # Conclusion

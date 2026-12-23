@@ -37,6 +37,7 @@ id: gym-logic.image-subset-iff
 title: Images and preimages are adjoint
 difficulty: 1
 tags: functions images
+disabled_tactics: simp norm_num
 ---
 -/
 

@@ -42,7 +42,7 @@ disabled_tactics: simp
 
 Last step of the Chinese remainder theorem: the solution is unique modulo `m * n`.
 
-**Strategy.** Multiply `y - x` by Bézout's `1 = u * m + v * n`, the trick from the Division
+Multiply `y - x` by Bézout's `1 = u * m + v * n`, the trick from the Division
 world for cancelling coprime factors.
 -/
 

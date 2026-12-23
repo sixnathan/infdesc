@@ -45,7 +45,7 @@ blocked_theorems: Nat.Prime.dvd_choose_self Nat.Prime.dvd_choose Nat.Prime.dvd_c
 Fermat's little theorem rests on this fact, the book's Exercise 7.2.5. Row `7` of Pascal's
 triangle: `1, 7, 21, 35, 35, 21, 7, 1`.
 
-**Strategy.** `p` divides `p! = C(p, k) * k! * (p - k)!`. By Euclid's lemma it divides a
+`p` divides `p! = C(p, k) * k! * (p - k)!`. By Euclid's lemma it divides a
 factor, and it can't divide `k!` or `(p - k)!`, whose factors are all below `p`. Two new facts:
 
 ```

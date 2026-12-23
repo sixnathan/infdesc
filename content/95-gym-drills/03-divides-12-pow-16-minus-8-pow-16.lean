@@ -34,20 +34,21 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: gym-drills.divides-12-pow-16-minus-8-pow-16
-title: 4 divides 12^16 - 8^16
+title: Sixteenth powers modulo 4
 difficulty: 1
 tags: number-theory divisibility
 ---
 -/
 
-/-- $4 \mid 12^{16} - 8^{16}$. -/
-theorem drill_divides_12_pow_16_minus_8_pow_16 : 4 ∣ 12 ^ 16 - 8 ^ 16 := by
-  hint (hidden := true) "Reduce 12 modulo 4: it is congruent to something simple."
-  hint (hidden := true) "Both sides are concrete numbers, so Lean can check the divisibility by computation."
-  hint (hidden := true) "Try `decide`."
-  decide
+/-- If $a \equiv 12$ and $b \equiv 8 \pmod{4}$, then $4 \mid a^{16} - b^{16}$. -/
+theorem drill_divides_12_pow_16_minus_8_pow_16 (a b : ℤ) (ha : a ≡ 12 [ZMOD 4]) (hb : b ≡ 8 [ZMOD 4]) :
+    4 ∣ a ^ 16 - b ^ 16 := by
+  hint (hidden := true) "Show first that $a \\equiv b \\pmod 4$: chain `ha`, a small computation, and `hb` backwards."
+  have h : a ≡ b [ZMOD 4] := ha.trans ((by decide : (12 : ℤ) ≡ 8 [ZMOD 4]).trans hb.symm)
+  hint (hidden := true) "Congruences can be raised to powers (`Int.ModEq.pow`), and `Int.ModEq.dvd` turns $x \\equiv y$ into $n \\mid y - x$."
+  exact (h.pow 16).symm.dvd
 
 /-!
 # On paper
-Since $4 \mid 12 - 8 = 4$, we have $12 \equiv 8 \pmod{4}$, hence $12^{16} \equiv 8^{16} \pmod{4}$ (congruences may be multiplied, so they may be raised to powers). So $4$ divides $12^{16} - 8^{16}$, which is a natural number because $12 > 8$.
+Since $a \equiv 12 \equiv 8 \equiv b \pmod{4}$ (as $4 \mid 12 - 8$), and congruences may be multiplied, so raised to powers, $a^{16} \equiv b^{16} \pmod{4}$. That is, $4$ divides $a^{16} - b^{16}$.
 -/

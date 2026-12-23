@@ -36,7 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: orders.double-complement
 title: The double complement
 new_theorems: eq_compl_of_inf_sup
-disabled_tactics: simp
+disabled_tactics: simp norm_num
 blocked_theorems: compl_compl
 ---
 

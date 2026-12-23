@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-drills.set-identity-2-3
 title: A set identity in 3 sets (3)
+disabled_tactics: simp norm_num
 difficulty: 2
 tags: sets
 ---
@@ -43,10 +44,11 @@ tags: sets
 /-- For all sets $A, B, C$ (of natural numbers): $(B \cup A^c) \cap C = ((B \cup A^c) \setminus C^c) \cap C$. -/
 theorem drill_set_identity_2_3 (A B C : Set ℕ) : (B ∪ Aᶜ) ∩ C = ((B ∪ Aᶜ) \ Cᶜ) ∩ C := by
   hint (hidden := true) "Fix an element $x$ and compare the two memberships: each is a statement of logic about $x$ being in A, B, C."
-  hint (hidden := true) "After `ext x`, unfold the memberships with `simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_sdiff, Set.mem_compl_iff]`; `tauto` finishes."
+  hint (hidden := true) "After `ext x`, unfold the memberships with `rw [Set.mem_inter_iff, Set.mem_inter_iff, Set.mem_sdiff, Set.mem_union, Set.mem_compl_iff, Set.mem_compl_iff]`; `tauto` finishes."
   hint (hidden := true) "Try `ext x`."
   ext x
-  simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_sdiff, Set.mem_compl_iff]
+  rw [Set.mem_inter_iff, Set.mem_inter_iff, Set.mem_sdiff, Set.mem_union, Set.mem_compl_iff,
+    Set.mem_compl_iff]
   tauto
 
 /-!

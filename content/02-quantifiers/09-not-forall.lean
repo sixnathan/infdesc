@@ -41,7 +41,7 @@ blocked_theorems: not_forall_of_exists_not Classical.not_forall
 
 # Intro
 
-**Strategy (proof by counterexample).** To show that $\forall x, P(x)$ is false, it is enough
+To show that $\forall x, P(x)$ is false, it is enough
 to find one $x$ for which $P(x)$ fails.
 -/
 

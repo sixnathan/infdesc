@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-drills.implication-2-3
 title: An implication in 3 propositions (3)
+disabled_tactics: tauto
 difficulty: 2
 tags: logic
 ---
@@ -42,12 +43,16 @@ tags: logic
 
 /-- For all propositions $p, q, r$: $(\neg (q \to (\neg p \to r))) \to ((r \land \neg r) \lor q)$. -/
 theorem drill_implication_2_3 (p q r : Prop) : (¬(q → (¬p → r))) → ((r ∧ ¬r) ∨ q) := by
-  hint (hidden := true) "Find all assignments of truth values that make the hypothesis true, and check the conclusion in each."
-  hint (hidden := true) "This is a propositional tautology; `tauto` proves those."
-  hint (hidden := true) "Try `tauto`."
-  tauto
+  hint (hidden := true) "$r \\land \\neg r$ can never hold, so aim for the right side, `q`."
+  intro h
+  right
+  hint (hidden := true) "Suppose `q` were false. Then `h` is contradicted: an implication from `q` holds."
+  by_contra hq
+  apply h
+  intro hq'
+  exact absurd hq' hq
 
 /-!
 # On paper
-Write $x'$ for "$x$ is false". Assume the hypothesis $\neg (q \to (\neg p \to r))$. Checking the 8 assignments of truth values, it holds only in the case $p'qr'$. In each of these the conclusion $(r \land \neg r) \lor q$ is true (evaluate it directly), so the implication holds in every case.
+Assume $\neg (q \to (\neg p \to r))$. We show $q$, the right side of the conclusion. Suppose $q$ is false. Then $q \to (\neg p \to r)$ holds, because its premise $q$ never holds, and this contradicts the hypothesis. So $q$ is true.
 -/

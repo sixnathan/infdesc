@@ -38,7 +38,7 @@ title: Images
 new_theorems: Set.mem_image Set.mem_image_of_mem
 disabled_theorems: Set.mem_image_of_mem
 new_definitions: Set.image
-disabled_tactics: simp
+disabled_tactics: simp tauto
 ---
 
 # Intro

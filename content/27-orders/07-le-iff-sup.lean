@@ -36,7 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: orders.le-iff-sup
 title: Order from the supremum
 new_theorems: sup_inf_self inf_sup_self
-disabled_tactics: simp
+disabled_tactics: simp norm_num
 blocked_theorems: sup_eq_right
 ---
 
