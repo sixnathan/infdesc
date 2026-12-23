@@ -243,7 +243,15 @@ export function workedExample(code) {
 	const row = (label, cls, ...els) => h(`div.worked-row${cls}`, h('span.worked-label', label), ...els);
 	return h(
 		'div.worked',
-		row(t('example.before'), '', pre(before)),
+		// What is on screen before: the hypotheses, then the goal (the lines from ⊢ on).
+		...(() => {
+			const lines = before.split('\n');
+			const at = lines.findIndex((l) => l.startsWith('⊢'));
+			const hyps = at < 0 ? [] : lines.slice(0, at).filter((l) => l.trim());
+			const goal = at < 0 ? lines : lines.slice(at);
+			const many = goal.filter((l) => l.startsWith('⊢')).length > 1;
+			return [hyps.length ? row(t('example.hyps'), '.worked-hyps', pre(hyps.join('\n'))) : null, row(t(many ? 'example.goals' : 'example.goal'), '', pre(goal.join('\n')))];
+		})(),
 		row(t('example.type'), '.worked-type', pre(typed)),
 		after.trim() === 'done' ? row(t('example.after'), '.worked-done', h('span', t('example.done'))) : row(t('example.after'), '', after.split(/\n\s*\n/).map(pre))
 	);

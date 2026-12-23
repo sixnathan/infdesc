@@ -1286,3 +1286,18 @@ body[data-route=home] .topbar { background: transparent; box-shadow: none; }
 body[data-route=home] .menu-btn { background: var(--btn); color: var(--fg); text-shadow: none; box-shadow: 0 0 0 2px var(--wood-line), inset 0 -2px 0 var(--btn-lo); }
 /* The map takes clicks for panning: no focus ring around all of it. Worlds keep theirs. */
 .map-svg:focus, .map-svg:focus-visible { outline: none; }
+
+/* ---------- Tools: one item's page ---------- */
+.inv-doc-head { align-items: flex-start; gap: .6rem; margin-bottom: .8rem; padding-bottom: .7rem; border-bottom: var(--px) solid var(--slot); }
+.inv-doc-titles { display: grid; gap: .15rem; min-width: 0; }
+.inv-doc-kind { font: 700 .7rem var(--sans); color: var(--muted); }
+.inv-doc-name { font-size: 1.2rem; }
+.inv-doc .inv-doc-summary { margin-bottom: .9rem; }
+/* Section titles: plain, small, no rules or capitals. */
+.inv-doc .md h2, .inv-doc .md h3, .inv-doc .md h4 { display: block; margin: 1.2rem 0 .45rem; font: 700 .85rem/1.2 var(--sans); letter-spacing: 0; text-transform: none; color: var(--strong); }
+.inv-doc .md h2::after, .inv-doc .md h3::after, .inv-doc .md h4::after { content: none; }
+.inv-signature { margin: 1.1rem 0 0; font-size: .85rem; color: var(--muted); }
+.inv-signature summary { cursor: pointer; font-weight: 600; }
+.inv-signature pre { margin-top: .4rem; }
+.inv-facts { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.worked-hyps + .worked-row { border-top-style: dashed; }

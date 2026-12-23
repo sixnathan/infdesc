@@ -175,24 +175,28 @@ export function createInventory(root, { onToggle } = {}) {
 			h(
 				'article.inv-doc',
 				h(
-					'div.inv-doc-head',
+					'header.inv-doc-head',
 					h('button.icon.inv-doc-back', { type: 'button', 'aria-label': t('inv.back'), title: t('inv.back'), on: { click: () => ((open = null), render()) } }, icon('left')),
-					h('code.inv-doc-name', item.name)
+					h('div.inv-doc-titles', h('span.inv-doc-kind', t(`inv.kind.${item.kind}`)), h('code.inv-doc-name', item.name))
 				),
 				state === 'disabled' ? h('p.notice.notice-warn', icon('alert', 14), t('inv.disabled')) : null,
 				state === 'locked' ? h('p.notice', icon('lock', 14), stateText(item, state)) : null,
 				state === 'locked' && settings.rules === 'relaxed'
 					? h('button.btn.btn-sm.unlock-btn', { type: 'button', on: { click: () => (unlockItem(item.kind, item.name), render()) } }, icon('lock', 14), t('inv.unlock'))
 					: null,
-				// A definition leads with its paragraph from the level that introduces it (as in the cards in level text).
+				// What it is, in one or two sentences (a definition: its paragraph from the level that introduces it).
 				item.definition
 					? h('div.inv-doc-summary', renderMarkdown(item.definition))
 					: item.summary && !item.doc?.startsWith(item.summary)
 						? h('div.inv-doc-summary', renderMarkdown(item.summary))
 						: null,
-				item.shape ? theoremBox(item.shape) : item.statement ? h('pre.code.inv-statement', h('code', highlightLean(plainSignature(item.statement)))) : null,
+				item.shape ? theoremBox(item.shape) : item.statement && item.kind === 'theorems' ? h('pre.code.inv-statement', h('code', highlightLean(plainSignature(item.statement)))) : null,
 				item.shape ? h('div.md', theoremUse(item)) : null,
-				item.doc ? renderMarkdown(item.shape ? withoutStatement(item) : item.doc, { headingOffset: 2 }) : item.summary ? null : h('p.muted', t('inv.noDoc')),
+				item.doc ? renderMarkdown(retitle(item.shape ? withoutStatement(item) : item.doc), { headingOffset: 2 }) : item.summary ? null : h('p.muted', t('inv.noDoc')),
+				// The raw Lean type is for the curious: folded away at the end.
+				!item.shape && item.statement && item.kind === 'definitions'
+					? h('details.inv-signature', h('summary', t('inv.signature')), h('pre.code.inv-statement', h('code', highlightLean(plainSignature(item.statement)))))
+					: null,
 				facts.length ? h('ul.inv-facts', facts) : null
 			)
 		);
@@ -239,6 +243,8 @@ export function createInventory(root, { onToggle } = {}) {
 	};
 }
 
+// Section titles of the written pages, in plain words.
+const retitle = (md) => md.replace(/^## (Usage|Notes)$/gm, (all, x) => `## ${t(`inv.h.${x}`)}`);
 const plainSignature = (s) => s.replace(/\.\{[^}]*\}/g, '').replace(/\b(Type|Sort) (u|v|w)(_?\d+)?\b/g, '$1');
 const code = (s) => h('code', highlightLean(s));
 
