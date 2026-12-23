@@ -738,6 +738,9 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		clearTimeout(slow);
 		if (my !== cursorSeq) return;
 		goalsBody.classList.remove('dim');
+		// A half-typed line that doesn't parse (`in` on the way to `intro`) leaves Lean with no proof
+		// state at all: keep showing the last goals rather than blinking to "no goals" and back.
+		if (!r.goals?.length && errorLines.has(cursor.line) && goalsBody.querySelector('.goal')) return;
 		const done = r.goals && !r.goals.length;
 		// A line after the proof was already finished ("no goals to be solved" on it).
 		const extraLine = editorMessages.some((m) => /^no goals to be solved/i.test(m.message) && editorRange(m).line0 === cursor.line);
@@ -917,7 +920,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		const left = list.length - shown;
 		clear(
 			hintsBox,
-			h('h2.section-title', icon('bulb', 16), t('level.hints')),
+			h('h2.section-title', t('level.hints')),
 			items.map((x, i) => h(`div.hint-card${i ? '.hint-hidden' : ''}`, md(x.text))),
 			!parsed
 				? h('p.muted.small', t('level.waiting'))
@@ -927,7 +930,6 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 						? h(
 								'button.btn.btn-sm.more-help',
 								{ type: 'button', on: { click: () => (revealHint(level.id, key, shown + 1), renderHints()) } },
-								icon('bulb', 14),
 								shown ? t('level.moreHelpLeft', { n: left }) : t('level.firstHint')
 							)
 						: null
@@ -1101,7 +1103,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		if (!worldRecommended(w) && !progress.worlds[w.id]?.goAhead) {
 			parts.push(
 				h(
-					'div.notice-card',
+					'div.ahead-pop',
 					{ role: 'note' },
 					h('div.notice-text', h('strong', t('world.aheadTitle')), h('p', t('world.aheadBody', { world: w.title, worlds: worldNames(missingPrereqs(w)) }))),
 					h(

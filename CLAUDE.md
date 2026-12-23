@@ -118,3 +118,44 @@
   No true/false problems.
 - Sources: Newstead is CC BY-SA (adapt with attribution). Johnson's "Learning to Think Like a Mathematician"
   (21-127, Fall 2026) has no open licence: use it for scope only, never copy text or exercises.
+
+## Open problem: automation shortcuts (to read about; Dec 2026)
+- A level whose point is an idea can fall to one decision procedure (`omega`, `decide`,
+  `interval_cases` + `simp_all`, `norm_num`, `tauto`, `linarith`), which teaches nothing. Example fixed:
+  gym-var-5.a-cipher, where `omega` proved injectivity by calculating, though the point is that it
+  follows from having an inverse. Now the inverse is a hypothesis and those tactics are disabled.
+- The owner wants this read about and thought through before changing many levels. Leads:
+  - lean4game's DisabledTactic / OnlyTactic per level (what NNG does: almost no automation).
+  - Macbeth, The Mechanics of Proof: book-specific weak tactics (addarith, numbers, rel, extra) so
+    that automation only calculates and the student does the logic.
+  - Massot's Verbose Lean (ITP 2024): tactics at the granularity of paper proofs.
+  - Proof Assistants for Teaching: a Survey (arXiv 2505.13472).
+- Audit: `node tools/audit-automation.mjs [-j N] [--out f.json] [ids]` tries each level, under its own
+  rules, with finishers alone or after intro/constructor/refine/interval_cases (~7 min for all).
+  Attempts whose structural step alone solves the level (`constructor`/`rfl` close concrete
+  equalities by definition) are not credited to the finisher. First run (Dec 2026): 91/902 levels.
+  Fixed: 53 by `disabled_tactics` (mostly `tauto` in the set and function worlds, `norm_num` in
+  orders, `simp` in gym-book-3); six concrete power drills in gym-drills restated for a general `a`
+  with a congruence hypothesis (a concrete number can always be computed); five logic drills given
+  real proofs with `tauto` off; relations.divides, injections.injective, gym-book-3.divisible-by-five.
+- Second pass: `tauto`/`constructor`/`rfl` off where they closed a level by definition and the sample
+  rewrites (peano.plus-compute, series.empty-sum, inductive-sets.unfolding, functions.preimage,
+  equivalence-relations.congruence); two set identities rewritten with `rw` so `simp` is off.
+  Now 15/902, all left on purpose: the levels that introduce each finisher (numbers.*,
+  propositional.tauto); samples that are `rfl` (functions.comp-assoc, finite-sets.card-explicit,
+  inductive-sets.trees); injections.injective (`intro a b h; linarith` is the sample minus `dsimp`);
+  and samples that need the same tactic (functions.funext `ring`, inequalities.abs-mul `norm_num`,
+  gym-counting.difference-pairs `omega`). `exact rfl` cannot be blocked by tactic rules.
+
+## Look (pixel landscape; Dec 2026)
+- web/scene.js: a WebGL2 shader behind every page, drawn at 3 CSS px per art pixel with 8-colour ramps
+  and Bayer dithering. setPlace picks the landscape (home valley with a cottage, map pine hills, gym
+  mountains, lesson lake); day or night follows the theme. Small moving things: birds, smoke,
+  fireflies, a shooting star, a boat. It must not stop the page: createScene is wrapped in try/catch.
+- Panels are wooden frames (border-image `--frame`), corners are stepped clip-paths, `--radius: 0`.
+  Fonts are system stacks (as the Lean books use). The top bar's lettering is cream outlined in wood.
+- web/banner.js + banner-scenes.js: a world's panel banner, a small scene of its idea (dominoes for
+  induction, a clock tower for modular arithmetic, ...). web/world-icons.js: the same objects as
+  10x10 pictures on the map's signs and the gym's topic tiles.
+- Home is a title screen over the landscape; the gym leads with a practice card (random problem,
+  weakest topic) and topic tiles.

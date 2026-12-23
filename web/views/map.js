@@ -1,5 +1,5 @@
-// World map: the worlds as an SVG DAG (layered layout from layout.js), their levels as dots
-// around them, progress colours, pan / zoom, keyboard navigation, and a side panel with the
+// World map: the worlds as an SVG DAG (layered layout from layout.js), each a pixel signboard
+// with its levels as pips below, progress colours, pan / zoom, keyboard navigation, and a side panel with the
 // selected world's introduction and level list.
 import { h, s, icon, clear } from '../dom.js';
 import { t } from '../i18n.js';
@@ -7,12 +7,20 @@ import { game, worldStats, worldState, levelState, skippedAhead, missingPrereqs,
 import { layout } from '../layout.js';
 import { href, go } from '../router.js';
 import { renderMarkdown, inline } from '../markdown.js';
+import { PIXEL_ICONS } from '../pixel-icons.js';
+import { WORLD_ICONS } from '../world-icons.js';
+import { worldBanner } from '../banner.js';
 import { prefetch } from '../lean.js';
 import { shownTitle, worldTopics, practise } from '../gym.js';
 
-const R = 30; // world circle radius
-const RING = R + 13; // radius of the level dots
-const SPACING = { tb: { rank: 150, pos: 178 }, lr: { rank: 200, pos: 140 } };
+// A world: a square sign (in art pixels of 3 units) with its number, and to its right a plank with
+// its name and a pip for each level. Compact, so that the whole tree fits on one screen.
+const PX = 3;
+const HALF = 7 * PX; // half the sign
+const PIP = 5; // pip size; pips are PIP + 2 apart
+const TOP = HALF + 5; // from the centre: room above and below the sign
+const BOTTOM = HALF + 5;
+const SPACING = { tb: { rank: 74, pos: 255 }, lr: { rank: 300, pos: 66 } };
 
 export function renderMap(main, selectedId, { setCrumbs }) {
 	const selected = selectedId ? game.worldById.get(selectedId) : null;
@@ -20,9 +28,9 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 
 	const svg = s('svg.map-svg', { role: 'group', 'aria-label': t('map.title') });
 	const viewport = s('g.viewport');
-	svg.append(defs(), viewport);
+	svg.append(viewport);
 	const tip = h('div.map-tip', { role: 'tooltip', hidden: true });
-	const canvas = h('div.map-canvas', svg, tip, controls(), legend());
+	const canvas = h('div.map-canvas', svg, tip, controls());
 	const panel = h('aside.world-panel', { 'aria-live': 'polite' });
 	const root = h('div.map-page', canvas, panel);
 	clear(main, root);
@@ -36,44 +44,52 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 		const rect = canvas.getBoundingClientRect();
 		orient = pickOrient(rect);
 		const sp = SPACING[orient];
-		const ids = game.worlds.map((w) => w.id);
-		const shown = game.edges.filter((e) => e.display);
-		const L = layout(ids, shown.map((e) => ({ from: e.from, to: e.to, kind: e.kind, edge: e })));
+		const { ids, tree, extra } = skillTree();
+		const L = layout(ids, tree.map((e) => ({ from: e.from, to: e.to, kind: e.kind, edge: e })));
 		const at = (p) => (orient === 'tb' ? { x: p.pos * sp.pos, y: p.rank * sp.rank } : { x: p.rank * sp.rank, y: p.pos * sp.pos });
 		const nodes = new Map([...L.nodes].map(([id, p]) => [id, at(p)]));
 		geom = { nodes };
 		const edgeLayer = s('g.edges');
 		const nodeLayer = s('g.nodes');
+		// The tree's lines; then the other links, drawn straight from world to world, shown only
+		// while one of their worlds is hovered or selected.
 		for (const e of L.edges) edgeLayer.append(edgeEl(e.edge, e.points.map(at)));
+		for (const e of extra) edgeLayer.append(edgeEl(e, [nodes.get(e.from), nodes.get(e.to)], true));
 		for (const w of game.worlds) nodeLayer.append(worldEl(w, nodes.get(w.id)));
 		clear(viewport, edgeLayer, nodeLayer);
 		const xs = [...nodes.values()].map((p) => p.x);
 		const ys = [...nodes.values()].map((p) => p.y);
-		geom.bbox = { x0: Math.min(...xs) - 90, x1: Math.max(...xs) + 90, y0: Math.min(...ys) - RING - 12, y1: Math.max(...ys) + RING + 44 };
+		geom.bbox = { x0: Math.min(...xs) - HALF - 12, x1: Math.max(...xs) + 250, y0: Math.min(...ys) - TOP - 12, y1: Math.max(...ys) + BOTTOM + 12 };
 	}
 
-	function edgeEl(e, pts) {
+	function edgeEl(e, pts, extra = false) {
 		const from = game.worldById.get(e.from);
 		const to = game.worldById.get(e.to);
-		// Leave the world circles (and their level dots) clear at both ends.
-		const gapAt = (a, b, d) => {
-			const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-			return { x: a.x + ((b.x - a.x) * d) / len, y: a.y + ((b.y - a.y) * d) / len };
-		};
-		const p = pts.map((q) => ({ ...q }));
-		p[0] = gapAt(pts[0], pts[1], RING + 8);
-		p[p.length - 1] = gapAt(pts.at(-1), pts.at(-2), RING + 10);
-		let d = `M${p[0].x},${p[0].y}`;
-		for (let i = 1; i < p.length; i++) {
-			const a = p[i - 1];
-			const b = p[i];
-			if (orient === 'tb') d += ` C${a.x},${(a.y + b.y) / 2} ${b.x},${(a.y + b.y) / 2} ${b.x},${b.y}`;
-			else d += ` C${(a.x + b.x) / 2},${a.y} ${(a.x + b.x) / 2},${b.y} ${b.x},${b.y}`;
+		// Skill-tree lines: straight out of the sign, across halfway between the rows, straight into
+		// the next (through the layout's waypoints for a line that spans several rows); no arrowheads,
+		// as the tree always reads one way. Snapped to the art-pixel grid.
+		const q = (v) => Math.round(v / PX) * PX;
+		const p = pts.map((r) => ({ x: q(r.x), y: q(r.y) }));
+		let d;
+		if (orient === 'tb') {
+			d = `M${p[0].x},${p[0].y + BOTTOM}`;
+			for (let i = 1; i < p.length; i++) {
+				const mid = q((p[i - 1].y + p[i].y) / 2);
+				const end = i === p.length - 1 ? p[i].y - TOP : p[i].y;
+				d += ` V${mid} H${p[i].x} V${end}`;
+			}
+		} else {
+			d = `M${p[0].x + 240},${p[0].y}`;
+			for (let i = 1; i < p.length; i++) {
+				const mid = q((p[i - 1].x + 240 + p[i].x) / 2);
+				const end = i === p.length - 1 ? p[i].x - HALF - 6 : p[i].x;
+				d += ` H${mid} V${p[i].y} H${end}`;
+			}
 		}
 		const label = edgeLabel(e, from, to);
 		const done = worldState(from) === 'done';
-		const g = s(`g.edge.edge-${e.kind}${done ? '.edge-done' : ''}`, { tabindex: 0, role: 'img', 'aria-label': label.text, dataset: { from: e.from, to: e.to } });
-		g.append(s('path.edge-hit', { d }), s('path.edge-line', { d, 'marker-end': `url(#arrow-${e.kind}${done ? '-done' : ''})` }));
+		const g = s(`g.edge.edge-${e.kind}${extra ? '.edge-extra' : ''}${done ? '.edge-done' : ''}`, { tabindex: 0, role: 'img', 'aria-label': label.text, dataset: { from: e.from, to: e.to } });
+		g.append(s('path.edge-hit', { d }), s('path.edge-line', { d }));
 		const show = (ev) => {
 			const r = canvas.getBoundingClientRect();
 			let x;
@@ -109,33 +125,44 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 			'aria-label': t('map.world', { title: w.title, solved: st.solved, total: st.total }) + (state === 'ahead' ? `. ${t('map.waiting', { worlds: names(missingPrereqs(w)) })}` : ''),
 			dataset: { world: w.id }
 		});
-		g.append(s('circle.world-halo', { r: R + 7 }), s('circle.world-disc', { r: R }));
-		// Progress arc.
-		if (st.solved && st.solved < st.total) {
-			const a = (2 * Math.PI * st.solved) / st.total;
-			const x = Math.sin(a) * (R - 4);
-			const y = -Math.cos(a) * (R - 4);
-			g.append(s('path.world-arc', { d: `M0,${-(R - 4)} A${R - 4},${R - 4} 0 ${a > Math.PI ? 1 : 0} 1 ${x},${y}` }));
-		}
-		if (state === 'done') g.append(s('path.world-check', { d: 'M-9,1 L-3,7 L9,-6' }));
-		else g.append(s('text.world-num', { 'text-anchor': 'middle', dy: '0.35em' }, w.chapter ? `${w.chapter}` : String(w.mapIndex)));
-		// Level dots around the circle, starting at the top.
+		// The sign: a dark outline with stepped corners, a face lit on top and shaded below.
+		const H = HALF;
+		const P = PX;
+		const stepped = (r) => `M${-r + P},${-r}H${r - P}V${-r + P}H${r}V${r - P}H${r - P}V${r}H${-r + P}V${r - P}H${-r}V${-r + P}H${-r + P}Z`;
+		const sign = s('g.world-sign');
+		sign.append(
+			s('path.ws-ring', { d: stepped(H + 2 * P) }),
+			s('path.ws-line', { d: stepped(H) }),
+			s('rect.ws-lo', { x: -H + P, y: -H + P, width: 2 * H - 2 * P, height: 2 * H - 2 * P }),
+			s('rect.ws-face', { x: -H + P, y: -H + P, width: 2 * H - 2 * P, height: 2 * H - 4 * P }),
+			s('rect.ws-hi', { x: -H + P, y: -H + P, width: 2 * H - 2 * P, height: P })
+		);
+		g.append(sign);
+		// The world's own icon on the sign (its number if it has none); a finished world's turns green.
+		const art = WORLD_ICONS[w.id];
+		const num = w.chapter ? `${w.chapter}` : String(w.mapIndex);
+		if (art) {
+			const pic = s('g.ws-pic', { transform: `translate(${-5 * P} ${-6 * P}) scale(${P})`, 'shape-rendering': 'crispEdges' });
+			for (const part of art) pic.append(s('path', { d: part.d, fill: part.fill }));
+			g.append(pic);
+		} else if (state === 'done') g.append(s('path.ws-check', { d: PIXEL_ICONS.check, transform: `translate(${-4.5 * P} ${-5 * P}) scale(${P})`, 'shape-rendering': 'crispEdges' }));
+		else g.append(s('text.world-num', { 'text-anchor': 'middle', dy: '0.3em', y: -P / 2 }, num));
+		// The plank: the name, and a pip per level below it (its width from an estimate of the text's).
 		const n = w.levels.length;
+		const x0 = H + 2 * P;
+		const lead = art ? num.length * 6 + 6 : 0; // the section number, before the name
+		const pw = Math.max(w.title.length * 7.6 + 16 + lead, n * (PIP + 2) + 14);
+		const label = s('text.world-label', { x: x0 + 8, y: -2 });
+		if (art) label.append(s('tspan.world-sec', num + ' '));
+		label.append(w.title);
+		g.append(s('rect.ws-plank', { x: x0, y: -H + P, width: Math.round(pw), height: 2 * H - 2 * P }), label);
 		w.levels.forEach((l, i) => {
-			const a = (2 * Math.PI * i) / Math.max(n, 1) - Math.PI / 2 + (n > 1 ? 0 : 0);
 			const ls = levelState(l);
 			const skipped = skippedAhead(l);
-			const dot = s(`circle.lvl.lvl-${ls}${skipped ? '.lvl-skipped' : ''}`, {
-				cx: (Math.cos(a) * RING).toFixed(1),
-				cy: (Math.sin(a) * RING).toFixed(1),
-				r: 4.2,
-				dataset: { level: l.id }
-			});
+			const dot = s(`rect.lvl.lvl-${ls}${skipped ? '.lvl-skipped' : ''}`, { x: x0 + 8 + i * (PIP + 2), y: 5, width: PIP, height: PIP, dataset: { level: l.id } });
 			dot.append(s('title', `${t('map.level', { n: l.index, title: l.title })}${skipped ? ` · ${t('world.skipped')}` : ''}`));
 			g.append(dot);
 		});
-		const label = s('text.world-label', { y: RING + 22, 'text-anchor': 'middle' }, w.title);
-		g.append(label);
 		if (state === 'ahead') g.append(s('title', t('map.waiting', { worlds: names(missingPrereqs(w)) })));
 		return g;
 	}
@@ -254,7 +281,7 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 	);
 
 	function zoomTo(k, cx, cy) {
-		k = Math.max(0.3, Math.min(2.5, k));
+		k = Math.max(0.2, Math.min(2.5, k));
 		view.x = cx - ((cx - view.x) * k) / view.k;
 		view.y = cy - ((cy - view.y) * k) / view.k;
 		view.k = k;
@@ -271,17 +298,14 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 	}
 	function fit(anim = false) {
 		const box = svg.getBoundingClientRect();
-		// The legend sits over the bottom of the canvas: keep the map above it.
-		const r = { width: box.width, height: box.height - (canvas.querySelector('.map-legend')?.offsetHeight ?? 0) - 12 };
+		const r = { width: box.width - 32, height: box.height - 16 };
 		const b = geom.bbox;
-		// Fit the width, but stay legible; a tall map then starts at its top.
-		const k = Math.max(0.62, Math.min(1.1, Math.min(r.width / (b.x1 - b.x0), (b.y1 - b.y0) * 0.5 < r.height ? r.height / (b.y1 - b.y0) : Infinity) * 0.96));
+		// The whole tree in view, however small that makes it; zooming in is a scroll away.
+		const k = Math.max(0.2, Math.min(1.1, Math.min(r.width / (b.x1 - b.x0), r.height / (b.y1 - b.y0))));
 		const go = () => {
 			view.k = k;
-			view.x = r.width / 2 - ((b.x0 + b.x1) / 2) * k;
-			view.y = r.height / 2 - ((b.y0 + b.y1) / 2) * k;
-			// A tall map (portrait) starts at its top rather than shrunk to illegibility.
-			if ((b.y1 - b.y0) * k > r.height) view.y = 16 - b.y0 * k;
+			view.x = 16 + r.width / 2 - ((b.x0 + b.x1) / 2) * k;
+			view.y = 8 + r.height / 2 - ((b.y0 + b.y1) / 2) * k;
 			apply();
 		};
 		anim ? animate(go) : go();
@@ -316,9 +340,10 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 		if (!selected) {
 			clear(
 				panel,
+				worldBanner('map'),
 				h('h1.panel-title', game.title),
-				h('p.muted', t('world.select')),
-				h('p.muted.small', t('map.help')),
+				// How to use the map, for screen readers only: it shows itself.
+				h('p.sr-only', t('map.help')),
 				game.gym.length ? h('div.panel-actions', h('a.btn', { href: href.gym() }, icon('gym', 16), t('map.gym'))) : null
 			);
 			return;
@@ -326,7 +351,6 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 		const w = selected;
 		const st = worldStats(w);
 		const state = worldState(w);
-		const missing = missingPrereqs(w);
 		const into = edgesInto(w);
 		const of = (k) => into.filter((e) => e.kind === k).map((e) => game.worldById.get(e.from));
 		const req = of('essential');
@@ -344,13 +368,13 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 			: null;
 		clear(
 			panel,
+			worldBanner(w.id),
 			h('p.eyebrow', w.chapter ? t('world.follows', { section: w.chapter }) : t('map.title')),
 			h('h1.panel-title', w.title),
 			h('div.world-meta', h('span.progress-chip', t('world.progress', st)), state === 'done' ? h('span.done-chip', icon('check', 14), t('world.complete')) : null),
 			req.length ? h('p.builds-on', worldLinks('world.buildsOn', req)) : null,
 			rec.length ? h('p.also-useful', worldLinks('world.recommends', rec)) : null,
 			use.length ? h('p.also-useful', worldLinks('world.alsoUseful', use)) : null,
-			missing.length ? h('p.notice', icon('info', 16), h('span', t('world.requires', { worlds: names(missing) }))) : null,
 			h(
 				'div.panel-actions',
 				action,
@@ -426,9 +450,51 @@ function worldLinks(key, worlds) {
 	return out;
 }
 
-// Top to bottom reads best for a deep, narrow graph; a tiny game on a wide screen goes left to right.
+// The map as a skill tree: each world hangs from one prerequisite, the deepest of its essential
+// ones (so every line drops one row); its other links are extras, shown on hover.
+let treeCache = null;
+function skillTree() {
+	if (treeCache) return treeCache;
+	const ids = game.worlds.map((w) => w.id);
+	const shown = game.edges.filter((e) => e.display);
+	const depth = new Map();
+	const deep = (id, seen = new Set()) => {
+		if (depth.has(id)) return depth.get(id);
+		if (seen.has(id)) return 0;
+		seen.add(id);
+		const d = Math.max(-1, ...shown.filter((e) => e.kind === 'essential' && e.to === id).map((e) => deep(e.from, seen))) + 1;
+		depth.set(id, d);
+		return d;
+	};
+	const parentOf = new Map();
+	for (const e of shown) {
+		if (e.kind !== 'essential') continue;
+		const best = parentOf.get(e.to);
+		if (!best || deep(e.from) > deep(best.from)) parentOf.set(e.to, e);
+	}
+	const tree = [...parentOf.values()];
+	const inTree = new Set(tree);
+	treeCache = { ids, tree, extra: shown.filter((e) => !inTree.has(e)) };
+	return treeCache;
+}
+
+// Whichever way round shows the whole tree largest in this canvas: top to bottom, or left to right.
+let shape = null; // the layout's extent, in ranks and positions
 function pickOrient(rect) {
-	return rect.width > rect.height * 1.6 && game.worlds.length <= 6 ? 'lr' : 'tb';
+	if (!shape) {
+		const { ids, tree } = skillTree();
+		const L = layout(ids, tree.map((e) => ({ from: e.from, to: e.to })));
+		const ps = [...L.nodes.values()];
+		const span = (f) => Math.max(...ps.map(f)) - Math.min(...ps.map(f));
+		shape = { ranks: span((p) => p.rank), pos: span((p) => p.pos) };
+	}
+	const fit = (o) => {
+		const sp = SPACING[o];
+		const w = (o === 'tb' ? shape.pos * sp.pos : shape.ranks * sp.rank) + 180;
+		const hgt = (o === 'tb' ? shape.ranks * sp.rank : shape.pos * sp.pos) + TOP + BOTTOM + 20;
+		return Math.min(rect.width / w, rect.height / hgt);
+	};
+	return fit('lr') > fit('tb') ? 'lr' : 'tb';
 }
 
 const names = (ws) => {
@@ -457,32 +523,5 @@ function edgeLabel(e, from, to) {
 	return { text, nodes };
 }
 
-function defs() {
-	const marker = (id, cls) =>
-		s('marker', { id, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, s(`path.${cls}`, { d: 'M1,1 L9,5 L1,9 z' }));
-	return s(
-		'defs',
-		marker('arrow-essential', 'arrow'),
-		marker('arrow-essential-done', 'arrow-done'),
-		marker('arrow-recommended', 'arrow-rec'),
-		marker('arrow-recommended-done', 'arrow-rec'),
-		marker('arrow-useful', 'arrow-rec'),
-		marker('arrow-useful-done', 'arrow-rec')
-	);
-}
-
-function legend() {
-	const item = (cls, label) => h('li', s('svg', { width: 16, height: 16, viewBox: '-8 -8 16 16', 'aria-hidden': 'true' }, s(`circle.${cls}`, { r: 6 })), label);
-	return h(
-		'ul.map-legend',
-		item('lg-done', t('map.legend.done')),
-		item('lg-progress', t('map.legend.progress')),
-		item('lg-open', t('map.legend.open')),
-		item('lg-ahead', t('map.legend.ahead')),
-		h('li', s('svg', { width: 22, height: 10, 'aria-hidden': 'true' }, s('path.lg-req', { d: 'M1,5 H21' })), t('map.legend.essential')),
-		h('li', s('svg', { width: 22, height: 10, 'aria-hidden': 'true' }, s('path.lg-rec', { d: 'M1,5 H21' })), t('map.legend.recommended')),
-		h('li', s('svg', { width: 22, height: 10, 'aria-hidden': 'true' }, s('path.lg-use', { d: 'M1,5 H21' })), t('map.legend.useful'))
-	);
-}
 
 export { names as worldNames };

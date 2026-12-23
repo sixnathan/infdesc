@@ -1,13 +1,5 @@
 // Entry point: styles, the header, routing, and Lean's background boot. The level view (and
 // CodeMirror, inside it) load on demand, so the first paint needs only this bundle.
-import '@fontsource/source-sans-3/400.css';
-import '@fontsource/source-sans-3/600.css';
-import '@fontsource/source-sans-3/700.css';
-import '@fontsource/source-sans-3/400-italic.css';
-import '@fontsource-variable/source-serif-4/opsz.css';
-import '@fontsource-variable/source-serif-4/opsz-italic.css';
-import '@fontsource/source-code-pro/400.css';
-import '@fontsource/source-code-pro/600.css';
 import './style.css';
 import { h, $, clear, icon } from './dom.js';
 import { t } from './i18n.js';
@@ -23,8 +15,20 @@ import { renderLanding } from './views/landing.js';
 import { renderMap } from './views/map.js';
 import { renderGym } from './views/gym.js';
 import { renderLesson } from './views/lesson.js';
+import { createScene } from './scene.js';
 
 applyAppearance();
+
+// The pixel landscape behind every page; it holds still under the level page, which covers it.
+// The scene is decoration: without it (no WebGL2, a shader the GPU refuses) the pages still work.
+let scene;
+try {
+	scene = createScene();
+} catch (e) {
+	console.warn('landscape off:', e);
+	scene = { canvas: null, setLive() {}, setPlace() {} };
+}
+if (scene.canvas) document.body.prepend(scene.canvas);
 
 const main = $('#main');
 let current = null; // { name, view } of the mounted page
@@ -83,6 +87,7 @@ function buildHeader() {
 		createMenu(() => [
 			...pageMenu(),
 			[
+				{ label: t('nav.home'), href: href.home() },
 				{ label: t('nav.map'), href: href.map() },
 				{ label: t('nav.gym'), href: href.gym() }
 			],
@@ -117,6 +122,8 @@ export function setPageTools(...children) {
 
 // ---- routing --------------------------------------------------------------------------------------
 async function show(route) {
+	scene.setLive(route.name !== 'level');
+	scene.setPlace({ home: 0, map: 1, world: 1, gym: 2, lesson: 3 }[route.name] ?? 0);
 	if (route.name === 'level') {
 		const mod = await loadLevelModule();
 		if (current?.name === 'level') {
@@ -130,6 +137,7 @@ async function show(route) {
 	unmount();
 	setPageTools();
 	main.className = `page-${route.name}`;
+	document.body.dataset.route = route.name; // the home page hides the name in the top bar: its title is the page
 	if (route.name === 'home') current = { name: 'home', view: renderLanding(main, { setCrumbs }) };
 	else if (route.name === 'gym') current = { name: 'gym', view: renderGym(main, route.id, { setCrumbs }) };
 	else if (route.name === 'lesson') current = { name: 'lesson', view: renderLesson(main, route.id, { setCrumbs }) };

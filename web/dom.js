@@ -1,4 +1,5 @@
 // Tiny DOM helpers: h('div.class#id', { attrs, on: { click } }, ...children).
+import { PIXEL_ICONS } from './pixel-icons.js';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function build(ns, spec, attrs, children) {
@@ -85,7 +86,12 @@ export function icon(name, size = 18, cls = '') {
 	const span = document.createElement('span');
 	span.className = `ic ${cls}`.trim();
 	span.setAttribute('aria-hidden', 'true');
-	span.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] ?? ''}</svg>`;
+	const pixels = PIXEL_ICONS[name];
+	if (pixels) {
+		// A whole number of screen pixels per art pixel: 9 or 18 (or more) wide.
+		const px = 9 * Math.max(1, Math.round(size / 9));
+		span.innerHTML = `<svg viewBox="0 0 9 9" width="${px}" height="${px}" fill="currentColor" shape-rendering="crispEdges"><path d="${pixels}"/></svg>`;
+	} else span.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] ?? ''}</svg>`;
 	return span;
 }
 

@@ -261,7 +261,9 @@ function blocks(lines, parent, opts) {
 	let para = [];
 	const endPara = () => {
 		if (para.length) {
-			const text = para.join('\n');
+			// A definition needs no label: its term is in italics. (The marker stays in the source:
+			// tools/extract.mjs finds the glossary's definitions by it.)
+			const text = para.join('\n').replace(/^\*\*Definition(?: \([^)]*\))?\.\*\*\s+/, '');
 			// `**Label.** text`: a run-in label; ``Type `\x` for y.``: a key tip (see style.css).
 			const cls = /^\*\*[^*]+[.:]\*\*\s/.test(text) ? 'p.runin' : /^Type `\\[^`]+`/.test(text) && text.length < 90 ? 'p.keytip' : 'p';
 			parent.append(h(cls, ...inline(text, opts)));

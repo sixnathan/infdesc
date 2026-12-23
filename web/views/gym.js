@@ -1,7 +1,9 @@
 // Gym: practice problems (gym sets, content/9*-gym-*). Every tactic of the story is unlocked there.
 // Problems are blind until solved (see ../gym.js): the main way in is a random draw, and the lists
 // show statements instead of titles. Filters apply to the draw and to the lists.
-import { h, icon, clear } from '../dom.js';
+import { h, s, icon, clear } from '../dom.js';
+import { worldBanner } from '../banner.js';
+import { WORLD_ICONS } from '../world-icons.js';
 import { t } from '../i18n.js';
 import { game, isSolved } from '../game.js';
 import { settings, setSetting } from '../store.js';
@@ -11,6 +13,17 @@ import { TOPICS, topicsOf } from '../topics.js';
 import { run, saveRun, matches, canDraw, startRun, stopRun, isMasked, shownTitle, shownDescription } from '../gym.js';
 
 const GROUPS = ['variations', 'exams', 'topics', 'book', 'drills'];
+const solvedIn = (ls) => ls.filter((l) => isSolved(l.id)).length;
+// A pixel progress bar: what is solved, out of what there is.
+const bar = (done, total) => h('span.gym-bar', { role: 'img', 'aria-label': t('gym.solved', { solved: done, total }) }, h('span', { style: { width: `${total ? (100 * done) / total : 0}%` } }));
+// A topic's picture: its own, else that of the first world that teaches it.
+const PICTURE_OF = { logic: 'propositional', countability: 'countable', divisibility: 'division', sequences: 'convergence' };
+function picture(topic, size = 30) {
+	const art = WORLD_ICONS[topic.id] ?? WORLD_ICONS[PICTURE_OF[topic.id]] ?? WORLD_ICONS[topic.worlds[0]];
+	const svg = s('svg.gym-pic', { viewBox: '0 0 10 10', width: size, height: size, 'shape-rendering': 'crispEdges', 'aria-hidden': 'true' });
+	for (const part of art ?? []) svg.append(s('path', { d: part.d, fill: part.fill }));
+	return svg;
+}
 const stars = (n) => (n ? '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n)) : '');
 
 export function renderGym(main, focusId, { setCrumbs }) {
@@ -84,13 +97,43 @@ export function renderGym(main, focusId, { setCrumbs }) {
 				}
 			},
 			h(
-				'summary',
-				icon('right', 16),
-				h('span.gym-set-title', w.title),
-				h('span.gym-courses', w.courses.join(' · ')),
-				h('span.gym-count', shown === w.levels.length ? `${w.levels.filter((l) => isSolved(l.id)).length} / ${w.levels.length}` : t('gym.shown', { n: shown }))
+				'summary.slot',
+				h('span.gym-set-title', w.title.replace(/^Variations: /, '')),
+				h('span.gym-count', shown === w.levels.length ? `${solvedIn(w.levels)} / ${w.levels.length}` : t('gym.shown', { n: shown })),
+				bar(solvedIn(w.levels), w.levels.length)
 			),
 			body
+		);
+	}
+
+	// Like a puzzle site's "train weak themes": the topic with the smallest share solved, among those
+	// with something left to solve under the other filters.
+	function weakest(pickable) {
+		if (focus) return null;
+		let best = null;
+		for (const x of TOPICS) {
+			const ls = pickable.filter((l) => topicsOf(l.tags).includes(x));
+			const left = ls.length - solvedIn(ls);
+			if (!left) continue;
+			const share = solvedIn(ls) / ls.length;
+			if (!best || share < best.share || (share === best.share && left > best.left)) best = { x, share, left };
+		}
+		if (!best) return null;
+		return h(
+			'button.btn.gym-weakest',
+			{
+				type: 'button',
+				on: {
+					click: () => {
+						run.topics = [best.x.id];
+						saveRun();
+						const l = startRun(null);
+						if (l) go(href.level(l.id));
+					}
+				}
+			},
+			picture(best.x, 20),
+			t('gym.weakest', { topic: best.x.title })
 		);
 	}
 
@@ -104,9 +147,12 @@ export function renderGym(main, focusId, { setCrumbs }) {
 			main,
 			h(
 				'article.gym',
-				h('header.gym-head', h('h1', focus ? focus.title : t('gym.title')), focus ? null : h('p.gym-lede', t('gym.intro'))),
+				worldBanner('gym'),
+				h('header.gym-head', h('h1', focus ? focus.title : t('gym.title'))),
 				h(
-					'div.gym-draw',
+					'div.gym-draw.slot',
+					h(
+						'div.gym-draw-actions',
 					h(
 						'button.btn.primary.btn-lg',
 						{
@@ -122,40 +168,41 @@ export function renderGym(main, focusId, { setCrumbs }) {
 						icon('shuffle', 18),
 						t('gym.random')
 					),
-					h('span.muted', t('gym.solved', { solved: chosen.filter((l) => isSolved(l.id)).length, total: chosen.length }))
+					weakest(pickable)
+					),
+					h('div.gym-draw-progress', h('span.gym-draw-count', h('b', String(solvedIn(chosen))), ` / ${chosen.length} `, h('span.gym-draw-unit', t('gym.solvedShort'))), bar(solvedIn(chosen), chosen.length))
 				),
 				h(
 					'div.gym-filters',
 					h(
-						'div.gym-filter',
-						h('span.gym-filter-label', t('gym.topics')),
+						'div.gym-bar-row',
+						focus ? null : h('div.seg-row', { role: 'group', 'aria-label': t('gym.course') }, chip(t('gym.all'), !run.course, set('course', null)), courses.map((c) => chip(c, run.course === c, set('course', c)))),
+						h('div.seg-row', { role: 'group', 'aria-label': t('gym.level') }, chip(t('gym.all'), !run.difficulty, set('difficulty', null)), [1, 2, 3].map((d) => chip(h('span.gym-stars', stars(d)), run.difficulty === d, set('difficulty', d)))),
 						h(
-							'div.gym-topics',
-							chip(t('gym.all'), !run.topics.length, set('topics', [])),
-							TOPICS.map((x) => {
-								const n = pickable.filter((l) => topicsOf(l.tags).includes(x)).length;
-								const on = run.topics.includes(x.id);
-								if (!on && !all.some((l) => topicsOf(l.tags).includes(x))) return null;
-								return chip([x.title, h('span.gym-chip-count', n)], on, set('topics', on ? run.topics.filter((id) => id !== x.id) : [...run.topics, x.id]), !n && !on);
+							'div.seg-row',
+							{ role: 'group', 'aria-label': t('gym.show') },
+							chip(t('gym.unsolvedOnly'), run.unsolved, set('unsolved', !run.unsolved)),
+							chip(t('gym.titles'), settings.gymTitles, () => {
+								setSetting('gymTitles', !settings.gymTitles);
+								render();
 							})
 						)
 					),
-					focus
-						? null
-						: h('div.gym-filter', h('span.gym-filter-label', t('gym.course')), chip(t('gym.all'), !run.course, set('course', null)), courses.map((c) => chip(c, run.course === c, set('course', c)))),
 					h(
-						'div.gym-filter',
-						h('span.gym-filter-label', t('gym.level')),
-						chip(t('gym.all'), !run.difficulty, set('difficulty', null)),
-						[1, 2, 3].map((d) => chip(stars(d), run.difficulty === d, set('difficulty', d)))
-					),
-					h(
-						'div.gym-filter',
-						h('span.gym-filter-label', t('gym.show')),
-						chip(t('gym.unsolvedOnly'), run.unsolved, set('unsolved', !run.unsolved)),
-						chip(t('gym.titles'), settings.gymTitles, () => {
-							setSetting('gymTitles', !settings.gymTitles);
-							render();
+						'div.gym-topics',
+						{ role: 'group', 'aria-label': t('gym.topics') },
+						TOPICS.map((x) => {
+							const inTopic = pickable.filter((l) => topicsOf(l.tags).includes(x));
+							const on = run.topics.includes(x.id);
+							if (!on && !all.some((l) => topicsOf(l.tags).includes(x))) return null;
+							return h(
+								`button.gym-topic${on ? '.is-active' : ''}`,
+								{ type: 'button', disabled: !inTopic.length && !on, 'aria-pressed': String(on), on: { click: set('topics', on ? run.topics.filter((id) => id !== x.id) : [...run.topics, x.id]) } },
+								picture(x),
+								h('span.gym-topic-title', x.title),
+								h('span.gym-topic-count', `${solvedIn(inTopic)}/${inTopic.length}`),
+								bar(solvedIn(inTopic), inTopic.length)
+							);
 						})
 					)
 				),
@@ -166,7 +213,7 @@ export function renderGym(main, focusId, { setCrumbs }) {
 						: GROUPS.map((g) => {
 								const inGroup = sets.filter((w) => w.group === g && w.levels.some((l) => matches(l)));
 								if (!inGroup.length) return null;
-								return h('section.gym-group', h('h2', t(`gym.group.${g}`)), h('p.gym-group-note', t(`gym.groupNote.${g}`)), inGroup.map(setEl));
+								return h('section.gym-group', h('h2', t(`gym.group.${g}`)), h('div.gym-sets', inGroup.map(setEl)));
 							})
 			)
 		);
