@@ -43,8 +43,12 @@ blocked_theorems: Set.image_subset_iff Set.MapsTo.image_subset Set.mapsTo_iff_im
 
 # Intro
 
-Pull `B` back along `f`, then push it forward again. You land inside `B`, but maybe not on all
-of it: some elements of `B` may not be outputs.
+$f^{-1}[B]$ is the set of inputs $x$ with $f(x) \in B$. Applying $f$ to all of them gives
+$f[f^{-1}[B]]$, a set of outputs. Every one of these outputs is in $B$.
+
+You may not get all of $B$ back. Take $f(x) = x^2$ on $\mathbb{R}$ and $B = \{-1, 4\}$. Then
+$f^{-1}[B] = \{-2, 2\}$ and $f[\{-2, 2\}] = \{4\}$: the $-1$ is lost, since no real number
+squares to $-1$.
 -/
 
 /-- $f[f^{-1}[B]] \subseteq B$. -/
