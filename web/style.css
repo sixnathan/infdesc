@@ -1301,3 +1301,10 @@ body[data-route=home] .menu-btn { background: var(--btn); color: var(--fg); text
 .inv-signature pre { margin-top: .4rem; }
 .inv-facts { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
 .worked-hyps + .worked-row { border-top-style: dashed; }
+
+/* The map fills the whole width; the world panel floats over its right side. */
+@media (min-width: 901px) {
+  .map-canvas { grid-column: 1 / -1; grid-row: 1; }
+  .world-panel { grid-column: 2; grid-row: 1; position: relative; z-index: 2; }
+  .map-controls { right: calc(min(400px, 36vw) + 1.75rem); }
+}

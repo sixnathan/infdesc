@@ -302,7 +302,10 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 	}
 	function fit(anim = false) {
 		const box = svg.getBoundingClientRect();
-		const r = { width: box.width - 32, height: box.height - 16 };
+		// The panel floats over the map's right side on wide screens: fit the tree in what is left.
+		const pr = panel.getBoundingClientRect();
+		const covered = pr.width && pr.left > box.left + box.width / 2 ? box.right - pr.left : 0;
+		const r = { width: box.width - covered - 32, height: box.height - 16 };
 		const b = geom.bbox;
 		// The whole tree in view, however small that makes it; zooming in is a scroll away.
 		const k = Math.max(0.2, Math.min(1.1, Math.min(r.width / (b.x1 - b.x0), r.height / (b.y1 - b.y0))));
