@@ -6,6 +6,7 @@ import { t } from './i18n.js';
 import { applyAppearance, on as onStore } from './store.js';
 import { startSync } from './sync.js';
 import { startCollecting } from './collect.js';
+import { reloadForNewVersion } from './reload.js';
 import { loadGame, game, continueLevel, worldImports } from './game.js';
 import { onRoute, href, go } from './router.js';
 import { bootLean, onStatus, retryLean } from './lean.js';
@@ -34,7 +35,7 @@ if (scene.canvas) document.body.prepend(scene.canvas);
 const main = $('#main');
 let current = null; // { name, view } of the mounted page
 let levelModule = null;
-const loadLevelModule = () => (levelModule ??= import('./views/level.js'));
+const loadLevelModule = () => (levelModule ??= import('./views/level.js').catch((e) => ((levelModule = null), reloadForNewVersion(e))));
 
 // ---- header -------------------------------------------------------------------------------------
 function leanPill() {

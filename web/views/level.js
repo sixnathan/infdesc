@@ -3,6 +3,7 @@
 // panel on top of the page, a click pins it as a column. Everything else is in the header's menu. On
 // narrow screens the three parts are tabs. One instance stays mounted while the player moves between levels; a level switch swaps the content and replaces Lean's document (no restart when
 // the imports are the same).
+import { reloadForNewVersion } from '../reload.js';
 import { h, icon, clear, debounce } from '../dom.js';
 import { t } from '../i18n.js';
 import { settings, setSetting, progress, levelProgress, saveProof, restoreProof, replacedByMerge, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
@@ -21,7 +22,7 @@ import { isGym, isMasked, isDrawn, shownTitle, shownName, shownDescription, reve
 import { confirm, modal, toast } from './modal.js';
 
 let editorModule = null;
-const loadEditor = () => (editorModule ??= import('./editor.js'));
+const loadEditor = () => (editorModule ??= import('./editor.js').catch((e) => ((editorModule = null), reloadForNewVersion(e))));
 
 export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu }) {
 	main.className = 'page-level';
