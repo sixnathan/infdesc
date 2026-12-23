@@ -125,6 +125,8 @@ export function setPageTools(...children) {
 async function show(route) {
 	scene.setLive(route.name !== 'level');
 	scene.setPlace({ home: 0, map: 1, world: 1, gym: 2, lesson: 3 }[route.name] ?? 0);
+	// Set first: a level returns early below, and kept the home page's top bar.
+	document.body.dataset.route = route.name; // the home page hides the name in the top bar: its title is the page
 	if (route.name === 'level') {
 		const mod = await loadLevelModule();
 		if (current?.name === 'level') {
@@ -138,7 +140,6 @@ async function show(route) {
 	unmount();
 	setPageTools();
 	main.className = `page-${route.name}`;
-	document.body.dataset.route = route.name; // the home page hides the name in the top bar: its title is the page
 	if (route.name === 'home') current = { name: 'home', view: renderLanding(main, { setCrumbs }) };
 	else if (route.name === 'gym') current = { name: 'gym', view: renderGym(main, route.id, { setCrumbs }) };
 	else if (route.name === 'lesson') current = { name: 'lesson', view: renderLesson(main, route.id, { setCrumbs }) };

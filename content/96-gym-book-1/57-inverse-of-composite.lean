@@ -40,7 +40,7 @@ tags: functions inverses composition
 ---
 -/
 
-/-- If $f' $ is an inverse of $f : X \to Y$ and $g'$ is an inverse of $g : Y \to Z$, then $f' \circ g'$ is an inverse of $g \circ f$: $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$. (Book, Exercise 3.2.46) -/
+/-- If $f'$ is an inverse of $f : X \to Y$ and $g'$ is an inverse of $g : Y \to Z$, then $f' \circ g'$ is an inverse of $g \circ f$: $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$. (Book, Exercise 3.2.46) -/
 theorem book1_inverse_of_composite {X Y Z : Type} (f : X → Y) (g : Y → Z) (f' : Y → X) (g' : Z → Y)
     (hf : f' ∘ f = id ∧ f ∘ f' = id) (hg : g' ∘ g = id ∧ g ∘ g' = id) :
     (f' ∘ g') ∘ (g ∘ f) = id ∧ (g ∘ f) ∘ (f' ∘ g') = id := by
