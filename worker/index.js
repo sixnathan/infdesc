@@ -2,6 +2,7 @@
 //
 //   GET /api/progress/<code>   -> 200 { rev, data, updated } | 404
 //   PUT /api/progress/<code>   body { rev, data } -> 200 { rev } | 409 { rev, data, updated }
+//   POST /api/proofs           body { player, level, kind, proof } -> 204   (see web/collect.js)
 //
 // <code> is a random secret made by the player's browser; the database keys rows by its SHA-256,
 // so the codes themselves are never stored. `rev` makes writes compare-and-set: a browser whose copy
@@ -51,6 +52,27 @@ async function progress(request, env, code) {
 	return json({ error: 'method not allowed' }, 405);
 }
 
+// A proof a player wrote: kept once per player, level, kind and text.
+const PLAYER = /^[A-Za-z0-9]{16,40}$/;
+const LEVEL = /^[A-Za-z0-9._-]{1,100}$/;
+async function proofs(request, env) {
+	if (request.method !== 'POST') return json({ error: 'method not allowed' }, 405);
+	const text = await request.text();
+	if (text.length > 64 * 1024) return json({ error: 'too large' }, 413);
+	let body;
+	try {
+		body = JSON.parse(text);
+	} catch {
+		return json({ error: 'not json' }, 400);
+	}
+	const { player, level, kind, proof } = body ?? {};
+	if (!PLAYER.test(player ?? '') || !LEVEL.test(level ?? '') || !['solved', 'attempt'].includes(kind) || typeof proof !== 'string' || !proof.trim() || proof.length > 32 * 1024)
+		return json({ error: 'bad body' }, 400);
+	const digest = await rowId(proof);
+	await env.DB.prepare('INSERT OR IGNORE INTO proofs (player, level, kind, proof, digest, at) VALUES (?, ?, ?, ?, ?, ?)').bind(player, level, kind, proof, digest, Date.now()).run();
+	return new Response(null, { status: 204 });
+}
+
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
@@ -58,6 +80,13 @@ export default {
 		if (m) {
 			try {
 				return await progress(request, env, m[1]);
+			} catch (e) {
+				return json({ error: 'server error' }, 500);
+			}
+		}
+		if (url.pathname === '/api/proofs') {
+			try {
+				return await proofs(request, env);
 			} catch (e) {
 				return json({ error: 'server error' }, 500);
 			}

@@ -64,6 +64,7 @@ export function openSettings() {
 					toggle('showLocked', t('settings.showLocked'))
 				),
 				h('fieldset', h('legend', t('settings.accessibility')), toggle('reduceMotion', t('settings.motion'))),
+				h('fieldset', h('legend', t('settings.privacy')), toggle('shareProofs', t('settings.shareProofs'), t('settings.shareProofs.help'))),
 				cloudSection(),
 				h(
 					'fieldset',

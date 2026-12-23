@@ -5,6 +5,7 @@ import { h, $, clear, icon } from './dom.js';
 import { t } from './i18n.js';
 import { applyAppearance, on as onStore } from './store.js';
 import { startSync } from './sync.js';
+import { startCollecting } from './collect.js';
 import { loadGame, game, continueLevel, worldImports } from './game.js';
 import { onRoute, href, go } from './router.js';
 import { bootLean, onStatus, retryLean } from './lean.js';
@@ -191,6 +192,7 @@ async function start() {
 	// cloud backup if it is on.
 	navigator.storage?.persist?.().catch(() => {});
 	startSync();
+	startCollecting();
 	// Load the level view in idle time, so the first level opens without a network round trip.
 	(globalThis.requestIdleCallback ?? setTimeout)(() => loadLevelModule());
 }

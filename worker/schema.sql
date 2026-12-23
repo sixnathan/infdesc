@@ -6,3 +6,17 @@ CREATE TABLE IF NOT EXISTS progress (
 	data TEXT NOT NULL, -- the progress JSON
 	updated INTEGER NOT NULL -- ms since epoch
 );
+
+-- Proofs players write (see web/collect.js): solved proofs and unfinished attempts, under an
+-- anonymous random player id. Read them with tools/proofs.mjs.
+CREATE TABLE IF NOT EXISTS proofs (
+	n INTEGER PRIMARY KEY AUTOINCREMENT,
+	player TEXT NOT NULL, -- random id made by the player's browser
+	level TEXT NOT NULL,
+	kind TEXT NOT NULL, -- solved | attempt
+	proof TEXT NOT NULL,
+	digest TEXT NOT NULL, -- SHA-256 of the proof, to store each text once per player and level
+	at INTEGER NOT NULL, -- ms since epoch
+	UNIQUE (player, level, kind, digest)
+);
+CREATE INDEX IF NOT EXISTS proofs_level ON proofs (level, at);

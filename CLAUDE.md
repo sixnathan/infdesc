@@ -159,3 +159,11 @@
   10x10 pictures on the map's signs and the gym's topic tiles.
 - Home is a title screen over the landscape; the gym leads with a practice card (random problem,
   weakest topic) and topic tiles.
+
+## Players' proofs (Dec 2026)
+- web/collect.js POSTs to /api/proofs (worker/index.js) every solved proof, and a level's unfinished
+  text after 60 s without edits or on leaving the level/page. Anonymous random player id; stored once
+  per player, level, kind and text in D1 table `proofs` (worker/schema.sql). On by default with a
+  first-visit notice; Settings > Privacy > "Share my proofs" turns it off (settings.shareProofs).
+- Read them: `node tools/proofs.mjs` (summary), `node tools/proofs.mjs <level>`, `--html out.html`,
+  `--since=7d`, `--local` (wrangler dev's database). Uses the local wrangler login.

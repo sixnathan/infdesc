@@ -1308,3 +1308,7 @@ body[data-route=home] .menu-btn { background: var(--btn); color: var(--fg); text
   .world-panel { grid-column: 2; grid-row: 1; position: relative; z-index: 2; }
   .map-controls { right: calc(min(400px, 36vw) + 1.75rem); }
 }
+
+/* The first-visit note that proofs are collected (web/collect.js). */
+.proofs-notice { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 60; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; max-width: calc(100vw - 2rem); padding: .6rem .8rem; font-size: .9rem; color: var(--fg); background: var(--card); box-shadow: 0 0 0 var(--px) var(--wood-line), 0 4px 0 var(--drop); }
+.proofs-notice span { flex: 1 1 16rem; }

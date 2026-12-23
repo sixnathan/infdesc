@@ -21,6 +21,7 @@ const DEFAULT_SETTINGS = {
 	reduceMotion: false,
 	showLocked: false, // inventory: show locked items
 	gymTitles: false, // gym: show titles and topics before a problem is solved
+	shareProofs: true, // send proofs, anonymously, to the site (web/collect.js)
 	layout: null // panel widths, set by dragging
 };
 
@@ -177,6 +178,7 @@ export function saveProof(id, proof) {
 	e.proof = proof;
 	e.updatedAt = now;
 	save();
+	emit('proof', { id, proof });
 }
 
 /** The player's own notes on a level (plain text). */
