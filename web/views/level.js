@@ -220,6 +220,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 			document.title = `${level.title} · ${w.title} · ${t('app.title')}`;
 			setLast(level.id);
 			setCrumbs([
+				{ label: t('map.title'), href: href.map() },
 				{ label: w.title, href: href.world(w.id) },
 				{ label: `${level.index}. ${level.title}` }
 			]);

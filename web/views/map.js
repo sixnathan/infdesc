@@ -33,6 +33,10 @@ export function renderMap(main, selectedId, { setCrumbs }) {
 	const canvas = h('div.map-canvas', svg, tip, controls());
 	const panel = h('aside.world-panel', { 'aria-live': 'polite' });
 	const root = h('div.map-page', canvas, panel);
+	// A pinch anywhere on the map page zooms the map, never the whole page (which crops the top bar
+	// and the panel). Chrome reports a pinch as wheel + ctrlKey; Safari as gesture events.
+	root.addEventListener('wheel', (e) => e.ctrlKey && e.preventDefault(), { passive: false });
+	for (const type of ['gesturestart', 'gesturechange']) root.addEventListener(type, (e) => e.preventDefault());
 	clear(main, root);
 
 	let orient = null;
