@@ -77,6 +77,7 @@ export function goalEl(g, later = false) {
 	const box = h(`section.goal${later ? '.goal-later' : ''}`);
 	if (g.caseName) box.append(h('div.goal-head', h('span.goal-case', `case ${g.caseName}`)));
 	if (g.hyps.length) {
+		if (!later) box.append(h('div.goal-label', t('goals.assumptions')));
 		box.append(
 			h(
 				'ul.hyps',
@@ -92,6 +93,7 @@ export function goalEl(g, later = false) {
 			)
 		);
 	}
+	if (!later) box.append(h('div.goal-label', t('goals.goal')));
 	box.append(h('div.target', h('span.turnstile', { 'aria-label': t('goals.goal') }, '⊢'), h('code.target-type', g.target)));
 	return box;
 }

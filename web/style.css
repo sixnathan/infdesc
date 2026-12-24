@@ -1318,3 +1318,8 @@ body[data-route=home] .menu-btn { background: var(--btn); color: var(--fg); text
 /* The proofs notice steps aside while a dialog is open; the divider after the name only when crumbs follow. */
 body:has(dialog[open]) .proofs-notice { display: none; }
 .brand:has(+ .crumbs:empty) { box-shadow: none; }
+
+/* Labels in the goal panel: what you have, and what to show. */
+.goal-label { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #8a7a62); margin: .1rem 0 .2rem; }
+.goal .hyps + .goal-label { margin-top: .5rem; }
+.goals-body .goal:not(.goal-later) .hyps + .goal-label + .target { border-top: 0; padding-top: 0; }

@@ -134,6 +134,7 @@ const en = {
 	'goals.none': 'No goals',
 	'goals.solved': 'Goals accomplished',
 	'goals.goal': 'Goal',
+	'goals.assumptions': 'Assumptions',
 	'goals.count': '{n} goals',
 	'goals.caseDone': 'Intermediate goal solved! 🎉',
 	'goals.stepDone': 'Step done.',

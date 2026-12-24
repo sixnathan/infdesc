@@ -7,9 +7,6 @@ title: Hello, hypothesis
 new_tactics: exact
 ---
 
-# Intro
-
-Above `⊢`: assumptions. After it: the goal.
 -/
 
 
