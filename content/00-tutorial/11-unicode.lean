@@ -8,46 +8,37 @@ title: Typing symbols
 
 # Intro
 
-Lean uses symbols that are not on your keyboard. Type a backslash and a short name, and the
-editor replaces it as you go:
+Backslash, then a name:
 
 | type | get |
 |---|---|
-| `\to` or `\r` | → |
-| `\and`, `\or`, `\not` | ∧, ∨, ¬ |
-| `\1`, `\2`, `\3` | ₁, ₂, ₃ |
-| `\.` | · |
-
-So `h\1` becomes `h₁`. (Plain `->` also works for →.)
-
-In this level the hypotheses are called `h₁` and `h₂`, so you will have to type subscripts.
-The goal also needs an `intro` first.
+| `\to` | → |
+| `\and` `\or` `\not` | ∧ ∨ ¬ |
+| `\1` `\2` | ₁ ₂ |
 -/
 
 
 /-- If $Q \Rightarrow R$ and $P \Rightarrow Q$ hold, then $P \Rightarrow R$ holds. -/
 theorem tutorial_unicode (P Q R : Prop) (h₁ : Q → R) (h₂ : P → Q) : P → R := by
-  hint "The goal is an implication. What comes first?"
+  hint "Assume first."
   hint (hidden := true) "Assume `P`."
   hint (hidden := true) "Try `intro hp`."
   intro hp
-  hint "Which hypothesis ends in `R`? Type its name as `h\\1`."
-  hint (hidden := true) "`h₁` reduces `R` to `Q`."
+  hint "Which ends in `R`? Type `h\\1`."
+  hint (hidden := true) "`h₁`: back to `Q`."
   hint (hidden := true) "Try `apply h₁` (typed `apply h\\1`)."
   apply h₁
-  hint "Which hypothesis ends in `Q`?"
-  hint (hidden := true) "`h₂` reduces `Q` to `P`, and `{hp}` proves `P`."
+  hint "Which ends in `Q`?"
+  hint (hidden := true) "`h₂` needs `{hp}`."
   hint (hidden := true) "Try `exact h₂ {hp}`."
   exact h₂ hp
 
 /-!
 # Conclusion
 
-Implication is *transitive*: from $P \Rightarrow Q$ and $Q \Rightarrow R$ follows
-$P \Rightarrow R$.
+Implication is transitive.
 
 # On paper
 
-Assume $P$. Since $P \Rightarrow Q$, we have $Q$, and since $Q \Rightarrow R$, we have $R$.
-Hence $P \Rightarrow R$.
+$P$ gives $Q$, then $R$.
 -/
