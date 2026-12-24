@@ -59,9 +59,11 @@ theorem eqrel_fractions (a b c d e f : ℤ) (hd : d ≠ 0) (h1 : a * d = b * c)
   hint (hidden := true) "Go via `(a * d) * f` and `b * (c * f)` in a `calc`."
   hint (hidden := true) "Try:
 
-    calc d * (a * f) = (a * d) * f := by ring
-      _ = b * (c * f) := by rw [h1]; ring
-      _ = d * (b * e) := by rw [h2]; ring"
+```
+calc d * (a * f) = (a * d) * f := by ring
+  _ = b * (c * f) := by rw [h1]; ring
+  _ = d * (b * e) := by rw [h2]; ring
+```"
   calc d * (a * f) = (a * d) * f := by ring
     _ = b * (c * f) := by rw [h1]; ring
     _ = d * (b * e) := by rw [h2]; ring

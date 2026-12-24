@@ -56,21 +56,26 @@ theorem injections_left_inverse {X Y : Type} (f : X → Y) (g : Y → X)
   hint "Unfold what injectivity asks for."
   hint (hidden := true) "Try `intro a b h`."
   intro a b h
-  hint "How can you get from `a` to `b`, passing through `g`?"
-  hint (hidden := true) "Chain `a = g (f a) = g (f b) = b` with `calc`."
-  hint (hidden := true) "Try this `calc`:
-
-    calc a = g (f a) := (hg a).symm
-      _ = g (f b) := by rw [h]
-      _ = b := hg b"
-  calc a = g (f a) := (hg a).symm
-    _ = g (f b) := by rw [h]
-    _ = b := hg b
+  hint "`hg a` says `g (f a) = a`. Keep it with `have`."
+  hint (hidden := true) "Try `have ha := hg a`."
+  have ha := hg a
+  hint "Rewrite `ha` with `h`, then with `hg b`."
+  hint (hidden := true) "Try `rw [h, hg b] at ha`."
+  rw [h, hg b] at ha
+  hint "`ha` now says `b = a`."
+  hint (hidden := true) "Try `rw [ha]`."
+  rw [ha]
 
 /-!
 # Conclusion
 
-`hg a : g (f a) = a`, and `.symm` flips an equation.
+A `calc` chain works too:
+
+```
+calc a = g (f a) := (hg a).symm
+  _ = g (f b) := by rw [h]
+  _ = b := hg b
+```
 
 # On paper
 
