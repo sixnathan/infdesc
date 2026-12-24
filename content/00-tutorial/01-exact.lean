@@ -9,9 +9,7 @@ new_tactics: exact
 
 # Intro
 
-Above `⊢`: what you have. After it: the goal.
-
-`exact h`: done, if `h` is the goal.
+Above `⊢`: assumptions. After it: the goal.
 -/
 
 
