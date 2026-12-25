@@ -8,7 +8,7 @@ title: One step after another
 
 # Intro
 
-`g (f ha)`: inside first.
+Brackets group applications as in algebra: `g (f x)` applies `f` to `x`, then `g` to the result. Without brackets, `g f x` gives `g` two inputs, `f` and `x`.
 -/
 
 
@@ -22,7 +22,7 @@ theorem tutorial_nested (P Q R : Prop) (hp : P) (hpq : P → Q) (hqr : Q → R) 
 /-!
 # Conclusion
 
-Read from the inside out.
+Nested terms are read from the inside out.
 
 # On paper
 

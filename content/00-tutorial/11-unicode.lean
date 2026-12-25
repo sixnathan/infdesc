@@ -8,7 +8,7 @@ title: Typing symbols
 
 # Intro
 
-Backslash, then a name:
+Symbols such as `→` and `₁` are typed as a backslash followed by a name; the editor replaces them as you type.
 
 | type | get |
 |---|---|
@@ -36,7 +36,7 @@ theorem tutorial_unicode (P Q R : Prop) (h₁ : Q → R) (h₂ : P → Q) : P �
 /-!
 # Conclusion
 
-Implication is transitive.
+Implication is *transitive*: $P \Rightarrow Q$ and $Q \Rightarrow R$ give $P \Rightarrow R$.
 
 # On paper
 

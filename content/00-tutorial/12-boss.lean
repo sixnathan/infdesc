@@ -8,7 +8,7 @@ title: "Sharing an assumption"
 
 # Intro
 
-Everything so far. Brackets group the hypotheses.
+This level combines `intro`, `apply` and `exact`. Brackets in the goal group the statements to be assumed.
 -/
 
 
@@ -33,7 +33,7 @@ theorem tutorial_sharing_assumption (P Q R : Prop) : (P → Q → R) → (P → 
 /-!
 # Conclusion
 
-Next: and, or, not.
+The next world adds "and", "or" and "not".
 
 # On paper
 

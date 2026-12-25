@@ -112,6 +112,19 @@
   the terms (tools/extract.mjs, glossary; first definition to claim a word keeps it; PROSE lists words
   never linked). So italics in a Definition paragraph are only for the term being defined.
 
+## Writing (Dec 2026)
+In the voice of *Theorem Proving in Lean 4* and *Functional Programming in Lean*, but short.
+- State general facts and definitions: "Lines above `⊢` are *hypotheses*, and the statement next to `⊢`
+  is the *goal*." Never narrate the level ("here", "in this level", "which is exactly what the goal
+  asks for") and never steer toward the answer.
+- Full, plain sentences, few of them: one short paragraph and at most one example per intro. No clipped
+  fragments, no metaphors, no lecturing.
+- A new term in italics once, defined in plain words, then always the same word (*hypothesis*, never
+  "assumption" or "given").
+- Examples use other names than the level, so the intro never contains the proof.
+- Conclusion: one sentence adding a fact (a name for what was done, a second way); not a recap.
+- Hints may be terse questions; the last hidden hint may give the line.
+
 ## Content direction (Dec 2026)
 - More proofs, and the same concept in changed contexts, so that it has to be recognised: 89-gym-images (20,
   abstract) and 990-gym-var-5 (24: four ideas in six contexts each, most without a visible function).

@@ -9,7 +9,7 @@ new_tactics: intro
 
 # Intro
 
-Goal `A → B`? `intro ha`: assume `A`, show `B`.
+To prove `A → B`, one assumes `A` and proves `B`. The tactic `intro h` does this: it adds `h : A` to the hypotheses and leaves `B` as the goal.
 -/
 
 
@@ -26,7 +26,7 @@ theorem tutorial_intro (P Q : Prop) (hq : Q) : P → Q := by
 /-!
 # Conclusion
 
-`intro`: "suppose that…".
+`intro` is the "suppose that" of a written proof.
 
 # On paper
 

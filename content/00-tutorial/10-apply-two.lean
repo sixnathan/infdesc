@@ -8,7 +8,7 @@ title: Two things to show
 
 # Intro
 
-`apply h` with `h : A → B → C`: two goals, `A` and `B`. Tactics act on the first.
+If `h : A → B → C`, then `apply h` turns the goal `C` into two goals, `A` and `B`. Tactics act on the first goal, and the proof is complete when every goal is closed.
 -/
 
 
@@ -28,7 +28,7 @@ theorem tutorial_apply_two (P Q R : Prop) (hp : P) (hq : Q) (h : P → Q → R) 
 /-!
 # Conclusion
 
-Forwards: `exact h hp hq`.
+A function of two inputs takes them in order, separated by spaces: `h ha hb`.
 
 # On paper
 

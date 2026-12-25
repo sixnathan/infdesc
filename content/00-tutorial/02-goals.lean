@@ -8,7 +8,7 @@ title: Pick the right one
 
 # Intro
 
-Several hypotheses; one matches.
+Each hypothesis has a name before the colon and a statement after it. A proof need not use every hypothesis.
 -/
 
 
@@ -23,7 +23,7 @@ theorem tutorial_goals (Sunny Warm Windy : Prop) (hs : Sunny) (hw : Warm) (hwi :
 /-!
 # Conclusion
 
-Unused hypotheses are fine.
+Names are only labels; Lean accepts any name.
 
 # On paper
 

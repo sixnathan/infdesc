@@ -7,6 +7,9 @@ title: Hello, hypothesis
 new_tactics: exact
 ---
 
+# Intro
+
+Lines above `⊢` are *hypotheses*, and the statement next to `⊢` is the *goal*. The tactic `exact h` proves the goal with the hypothesis `h`, when `h` is a proof of the goal.
 -/
 
 
@@ -20,7 +23,7 @@ theorem tutorial_exact (P : Prop) (hp : P) : P := by
 /-!
 # Conclusion
 
-Proved. Names are just labels.
+A proof is complete when no goals remain.
 
 # On paper
 

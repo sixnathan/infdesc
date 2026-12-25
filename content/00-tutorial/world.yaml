@@ -4,4 +4,4 @@ chapter: "0"
 depends_on: []
 imports: []
 intro: |
-  Three tactics: `exact`, `intro`, `apply`.
+  The goal panel, and the three basic tactics: `exact`, `intro` and `apply`.

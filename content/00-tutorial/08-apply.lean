@@ -9,7 +9,7 @@ new_tactics: apply
 
 # Intro
 
-`apply h` with `h : A → B`: goal `B` becomes `A`.
+`exact` builds a proof from the hypotheses. `apply` works backwards from the goal: if `h : A → B` and the goal is `B`, then `apply h` replaces the goal with `A`.
 -/
 
 
@@ -26,7 +26,7 @@ theorem tutorial_apply (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
 /-!
 # Conclusion
 
-Same as `exact hpq hp`, backwards.
+`apply` followed by `exact` gives the same proof as a single `exact`, read in the other direction.
 
 # On paper
 

@@ -8,7 +8,7 @@ title: Several assumptions
 
 # Intro
 
-`A → B → C`: two assumptions. `intro ha hb`.
+Arrows group to the right: `A → B → C` means `A → (B → C)`, which says the same as "if `A` and `B`, then `C`". `intro` accepts several names, one for each statement it assumes.
 -/
 
 
@@ -25,7 +25,7 @@ theorem tutorial_intro_many (P Q : Prop) : P → Q → P := by
 /-!
 # Conclusion
 
-One name per arrow.
+Each name given to `intro` removes one arrow from the goal.
 
 # On paper
 

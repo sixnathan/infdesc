@@ -8,9 +8,7 @@ title: A chain of reasons
 
 # Intro
 
-One `apply` per link, then `exact`.
-
-`-- text`: a comment, ignored.
+Each `apply` steps back along one implication, so a chain of implications takes one `apply` per link. Text after `--` is a *comment*, which Lean ignores.
 -/
 
 
@@ -34,7 +32,7 @@ theorem tutorial_apply_chain (P Q R S : Prop) (hp : P) (hpq : P → Q) (hqr : Q 
 /-!
 # Conclusion
 
-Or forwards: `exact hrs (hqr (hpq hp))`.
+Backward and forward proofs are equally valid.
 
 # On paper
 

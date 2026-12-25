@@ -8,9 +8,7 @@ title: When Lean says no
 
 # Intro
 
-Wrong step: red underline, reason under *Messages*.
-
-Try `exact hqr hp` first.
+A wrong step is underlined in red, and the problem is explained under *Messages*. A *type mismatch* means that a proof of one statement was given where a proof of another was expected.
 -/
 
 
@@ -24,7 +22,7 @@ theorem tutorial_errors (P Q R : Prop) (hp : P) (hpr : P → R) (hqr : Q → R) 
 /-!
 # Conclusion
 
-The message names the mismatch.
+`Unknown identifier` means a name that does not exist, often a misspelling.
 
 # On paper
 
