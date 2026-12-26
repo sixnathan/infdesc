@@ -26,6 +26,7 @@ export function createInventory(root, { onToggle } = {}) {
 	let level = null;
 	let kind = 'tactics';
 	let category = null; // theorem sub-tab; null = all
+	let catsOpen = false; // all categories shown, or only the chosen one
 	let query = '';
 	let open = null; // item whose docs are shown
 
@@ -108,15 +109,14 @@ export function createInventory(root, { onToggle } = {}) {
 			const cats = [...new Set(items.map(({ item }) => categoryOf(item)))];
 			if (category && !cats.includes(category)) category = null;
 			if (cats.length > 1) {
-				// One line, however many categories: a menu, so the list keeps the panel's height.
-				clear(
-					subtabs,
-					h(
-						'select.inv-cat',
-						{ 'aria-label': t('inv.category'), on: { change: (e) => ((category = e.target.value || null), render()) } },
-						[null, ...cats].map((c) => h('option', { value: c ?? '', selected: c === category }, c ?? t('inv.all')))
-					)
-				);
+				// Folded to one line (All, the chosen category, More) so the list keeps the panel's height.
+				const chip = (c) =>
+					h('button.inv-subtab', { type: 'button', role: 'tab', 'aria-selected': String(c === category), on: { click: () => ((category = c), (catsOpen = false), render()) } }, c ?? t('inv.all'));
+				const shown = catsOpen ? [null, ...cats] : [null, ...(category ? [category] : [])];
+				clear(subtabs, [
+					...shown.map(chip),
+					h('button.inv-subtab.inv-more', { type: 'button', 'aria-expanded': String(catsOpen), on: { click: () => ((catsOpen = !catsOpen), render()) } }, catsOpen ? t('inv.fewer') : t('inv.more', { n: cats.length - (category ? 1 : 0) }))
+				]);
 				if (category) items = items.filter(({ item }) => categoryOf(item) === category);
 			} else subtabs.hidden = true;
 		}
