@@ -20,3 +20,15 @@ CREATE TABLE IF NOT EXISTS proofs (
 	UNIQUE (player, level, kind, digest)
 );
 CREATE INDEX IF NOT EXISTS proofs_level ON proofs (level, at);
+
+-- Players' own ratings (1–10, how hard a level was) and notes on solved levels, sent by
+-- web/collect.js (anonymous: `player` is a random id made in the browser). One row per player and
+-- level, the latest. Read with tools/notes.mjs.
+CREATE TABLE IF NOT EXISTS notes (
+  player TEXT NOT NULL,
+  level  TEXT NOT NULL,
+  rating INTEGER,
+  notes  TEXT NOT NULL DEFAULT '',
+  at     INTEGER NOT NULL,
+  PRIMARY KEY (player, level)
+);
