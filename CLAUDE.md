@@ -33,8 +33,10 @@
   so entering world 1 costs one ~3 s restart from the cache. Logic worlds used a smaller list until Dec 2026; switching meant
   reloading the library. 2571 modules, 0.58 GB gz. Adding Mathlib.FieldTheory.Finite.Basic (or
   NumberTheory.Wilson) to this list made the wasm Lean hold a thread per declaration (129 threads for
-  40 plain theorems, vs 6 without; cause not found), which exhausted the 128-thread pool and stalled
-  levels with many provided theorems. The modular world uses Data.Nat.Totient + Algebra.Field.ZMod
+  40 plain theorems, vs 6 without), which exhausted the 128-thread pool and stalled
+  levels with many provided theorems. Cause (found Dec 2026): once the libraries pass ~2 GiB of wasm memory, new
+  threads live above 2^31, and runtime/lean-worker.js read their addresses back from the Int32Array cleanup
+  queue as negative, so finished threads never went back to the pool. Fixed with `thread >>> 0`. The modular world uses Data.Nat.Totient + Algebra.Field.ZMod
   instead. Test a new import with ?debug (heartbeat "running=") on a file of ~40 declarations.
 
 ## Layout
