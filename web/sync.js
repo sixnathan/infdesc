@@ -3,6 +3,9 @@
 // and can be continued on another device by entering the same code.
 //
 // The code is the only key: anyone who has it can read and change that progress.
+//
+// The first rating or note on a level turns the backup on by itself (a new code), unless the player
+// turned it off in this browser: notes are meant to last.
 
 import { progress, mergeProgress, migrate, on } from './store.js';
 
@@ -137,7 +140,7 @@ export async function enableSync(code) {
 /** Stops syncing in this browser. The cloud copy stays, reachable with the code. */
 export function disableSync() {
 	clearTimeout(timer);
-	state = {};
+	state = { off: true };
 	write();
 	status = { busy: false, error: null };
 	emit();
@@ -153,6 +156,10 @@ export function startSync() {
 		schedule(PUSH_DELAY);
 	});
 	on('solved', () => schedule(SOLVED_DELAY));
+	on('notes', () => {
+		if (!state.code && !state.off) enableSync(newCode());
+		else schedule(SOLVED_DELAY);
+	});
 	// Leaving the page: send what has not been sent (keepalive requests are limited to 64 KB).
 	addEventListener('visibilitychange', () => {
 		if (!state.code) return;

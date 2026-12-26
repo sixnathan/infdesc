@@ -1336,7 +1336,9 @@ body:has(dialog[open]) .proofs-notice { display: none; }
 .rate-row .rate { padding: .3rem 0; font: 600 .85rem var(--mono); text-align: center; }
 .my-notes-text { width: 100%; box-sizing: border-box; resize: vertical; padding: .5rem .6rem; font: .95rem/1.5 var(--sans); background: var(--slot); border: 0; box-shadow: inset 0 0 0 var(--px) var(--slot-edge); color: var(--strong); }
 .my-notes-text:focus { outline: 2px solid var(--focus, var(--leaf)); outline-offset: 0; }
-.my-notes-all { justify-self: end; font-size: .85rem; }
+.my-notes-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem 1rem; font-size: .82rem; color: var(--muted); }
+.my-notes-copy { border: 0; background: none; padding: 0; color: var(--link, inherit); text-decoration: underline; cursor: pointer; font-size: inherit; }
+.my-notes-all { font-size: .85rem; }
 .notebook { display: grid; gap: 1rem; align-content: start; }
 .notebook-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; }
 .notebook-item { display: grid; gap: .4rem; }

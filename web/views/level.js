@@ -20,6 +20,7 @@ import { createGlossary } from '../glossary.js';
 import { levelList, worldNames } from './map.js';
 import { isGym, isMasked, isDrawn, shownTitle, shownName, shownDescription, revealTitle, gymPrev, gymNext, draw, canDraw } from '../gym.js';
 import { confirm, modal, toast } from './modal.js';
+import { syncState, onSync } from '../sync.js';
 
 let editorModule = null;
 const loadEditor = () => (editorModule ??= import('./editor.js').catch((e) => ((editorModule = null), reloadForNewVersion(e))));
@@ -1020,7 +1021,18 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		const later = debounce((v) => setNotes(id, v), 400);
 		const box = h('textarea.my-notes-text', { rows: 4, placeholder: t('notes.placeholder'), 'aria-label': t('notes.label'), on: { input: (e) => later(e.target.value), change: (e) => setNotes(id, e.target.value) } });
 		box.value = p?.notes ?? '';
-		return h('section.my-notes', h('div.my-notes-title', t('notes.mine')), h('div.rate-label', h('span', t('notes.difficulty')), h('span.muted', t('notes.scale'))), row, box, h('a.my-notes-all', { href: href.notes() }, t('notes.all')));
+		// Where the notes are kept: in the cloud backup (on by itself after the first note) or only here.
+		const kept = h('span.my-notes-kept');
+		const paintKept = (s) =>
+			clear(
+				kept,
+				s.code
+					? [t(s.error ? 'notes.cloudPending' : 'notes.cloud'), ' ', h('button.my-notes-copy', { type: 'button', on: { click: () => navigator.clipboard?.writeText(s.code).then(() => toast(t('cloud.copied'))) } }, t('notes.copyCode'))]
+					: t('notes.local')
+			);
+		paintKept(syncState());
+		const stop = onSync((s) => (kept.isConnected ? paintKept(s) : stop()));
+		return h('section.my-notes', h('div.my-notes-title', t('notes.mine')), h('div.rate-label', h('span', t('notes.difficulty')), h('span.muted', t('notes.scale'))), row, box, h('div.my-notes-foot', kept, h('a.my-notes-all', { href: href.notes() }, t('notes.all'))));
 	}
 
 	function renderStatement() {
