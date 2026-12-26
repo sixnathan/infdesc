@@ -108,10 +108,13 @@ export function createInventory(root, { onToggle } = {}) {
 			const cats = [...new Set(items.map(({ item }) => categoryOf(item)))];
 			if (category && !cats.includes(category)) category = null;
 			if (cats.length > 1) {
+				// One line, however many categories: a menu, so the list keeps the panel's height.
 				clear(
 					subtabs,
-					[null, ...cats].map((c) =>
-						h('button.inv-subtab', { type: 'button', role: 'tab', 'aria-selected': String(c === category), on: { click: () => ((category = c), render()) } }, c ?? t('inv.all'))
+					h(
+						'select.inv-cat',
+						{ 'aria-label': t('inv.category'), on: { change: (e) => ((category = e.target.value || null), render()) } },
+						[null, ...cats].map((c) => h('option', { value: c ?? '', selected: c === category }, c ?? t('inv.all')))
 					)
 				);
 				if (category) items = items.filter(({ item }) => categoryOf(item) === category);

@@ -1323,3 +1323,8 @@ body:has(dialog[open]) .proofs-notice { display: none; }
 .goal-label { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #8a7a62); margin: .1rem 0 .2rem; }
 .goal .hyps + .goal-label { margin-top: .5rem; }
 .goals-body .goal:not(.goal-later) .hyps + .goal-label + .target { border-top: 0; padding-top: 0; }
+
+/* Theorem categories: one menu instead of rows of chips. */
+.inv-subtabs { flex-wrap: nowrap; }
+.inv-cat { width: 100%; font: 600 .85rem/1.4 var(--sans); color: var(--ink, inherit); background: var(--slot, var(--bg)); border: 0; box-shadow: inset 0 0 0 2px var(--slot-edge, var(--border)); padding: .3rem .5rem; border-radius: 0; cursor: pointer; }
+.inv-cat:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }

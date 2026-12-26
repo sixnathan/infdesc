@@ -186,6 +186,7 @@ const en = {
 	'inv.unlock': 'Unlock',
 	'inv.noDoc': 'No docs yet.',
 	'inv.other': 'Other',
+	'inv.category': 'Category',
 	'inv.all': 'All',
 	'inv.categories': 'Categories',
 	'inv.proven': 'proven',
