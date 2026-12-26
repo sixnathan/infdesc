@@ -6,7 +6,7 @@
 import { reloadForNewVersion } from '../reload.js';
 import { h, icon, clear, debounce } from '../dom.js';
 import { t } from '../i18n.js';
-import { settings, setSetting, progress, levelProgress, saveProof, restoreProof, replacedByMerge, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
+import { settings, setSetting, progress, levelProgress, saveProof, setNotes, setRating, restoreProof, replacedByMerge, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
 import { game, inventoryStates, isSolved, needsRecheck, prevLevel, nextLevel, worldRecommended, missingPrereqs, childWorlds, worldImports } from '../game.js';
 import { href, go } from '../router.js';
 import { renderMarkdown, highlightLean } from '../markdown.js';
@@ -991,15 +991,36 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 	}
 	// After solving: the conclusion, and the same proof as a mathematician would write it.
 	function renderGuideConclusion(show) {
-		conclusionBox.hidden = !show || (!level.conclusion && !level.paper);
+		conclusionBox.hidden = !show;
 		if (conclusionBox.hidden) return delete conclusionBox.dataset.level, clear(conclusionBox);
 		if (conclusionBox.dataset.level === level.id) return;
 		conclusionBox.dataset.level = level.id;
 		clear(
 			conclusionBox,
 			level.conclusion ? md(level.conclusion) : null,
-			level.paper ? h('details.on-paper', { open: true }, h('summary', t('level.onPaper')), md(level.paper)) : null
+			level.paper ? h('details.on-paper', { open: true }, h('summary', t('level.onPaper')), md(level.paper)) : null,
+			notesCard(level.id)
 		);
+	}
+
+	// The player's own record of a solved level: how hard it was (1–10) and notes. Kept with the
+	// progress, so the cloud backup carries it to other devices.
+	function notesCard(id) {
+		const p = levelProgress(id);
+		let rating = p?.rating ?? null;
+		const row = h('div.rate-row', { role: 'group', 'aria-label': t('notes.difficulty') });
+		const paint = () =>
+			clear(
+				row,
+				Array.from({ length: 10 }, (_, i) =>
+					h(`button.gym-chip.rate${i + 1 === rating ? '.is-active' : ''}`, { type: 'button', 'aria-pressed': String(i + 1 === rating), on: { click: () => (setRating(id, (rating = rating === i + 1 ? null : i + 1)), paint()) } }, String(i + 1))
+				)
+			);
+		paint();
+		const later = debounce((v) => setNotes(id, v), 400);
+		const box = h('textarea.my-notes-text', { rows: 4, placeholder: t('notes.placeholder'), 'aria-label': t('notes.label'), on: { input: (e) => later(e.target.value), change: (e) => setNotes(id, e.target.value) } });
+		box.value = p?.notes ?? '';
+		return h('section.my-notes', h('div.my-notes-title', t('notes.mine')), h('div.rate-label', h('span', t('notes.difficulty')), h('span.muted', t('notes.scale'))), row, box, h('a.my-notes-all', { href: href.notes() }, t('notes.all')));
 	}
 
 	function renderStatement() {

@@ -2,7 +2,8 @@
 //
 // Progress is keyed by stable level ids, so content updates never lose it:
 //   { schema: 2, levels: { [levelId]: { proof, solved, hash, solvedAt, updatedAt, help, reveal,
-//                                       solvedProof, history: [{ proof, at }], notes, notesAt } },
+//                                       solvedProof, history: [{ proof, at }], notes, notesAt,
+//                                       rating, ratingAt } },  (rating: the player's 1–10 difficulty)
 //     worlds: { [worldId]: { readIntro } }, last: levelId }
 // `hash` is the level's content hash the proof was solved against. When the game's hash for that
 // level differs, the level "needs re-check": it still counts as solved for unlocking, and the
@@ -120,7 +121,9 @@ export function migrate(raw) {
 			solvedProof: typeof v.solvedProof === 'string' ? v.solvedProof : v.solved && typeof v.proof === 'string' && v.proof ? v.proof : null,
 			history: cleanHistory(v.history),
 			notes: typeof v.notes === 'string' ? v.notes : '',
-			notesAt: Number.isFinite(v.notesAt) ? v.notesAt : null
+			notesAt: Number.isFinite(v.notesAt) ? v.notesAt : null,
+			rating: Number.isInteger(v.rating) && v.rating >= 1 && v.rating <= 10 ? v.rating : null,
+			ratingAt: Number.isFinite(v.ratingAt) ? v.ratingAt : null
 		};
 	}
 	for (const [id, v] of Object.entries(p.worlds ?? {})) if (v && typeof v === 'object') out.worlds[id] = { readIntro: !!v.readIntro, goAhead: !!v.goAhead };
@@ -143,7 +146,7 @@ globalThis.addEventListener?.('pagehide', () => save(true));
 export const levelProgress = (id) => progress.levels[id];
 
 function entry(id) {
-	return (progress.levels[id] ??= { proof: '', solved: false, hash: null, solvedAt: null, updatedAt: null, help: 0, reveal: {}, solvedProof: null, history: [], notes: '', notesAt: null });
+	return (progress.levels[id] ??= { proof: '', solved: false, hash: null, solvedAt: null, updatedAt: null, help: 0, reveal: {}, solvedProof: null, history: [], notes: '', notesAt: null, rating: null, ratingAt: null });
 }
 
 // Earlier versions of a level's proof, newest first: one is kept each time the proof changes after a
@@ -188,6 +191,17 @@ export function setNotes(id, text) {
 	e.notes = text;
 	e.notesAt = Date.now();
 	save();
+	emit('notes', { id });
+}
+
+/** The player's own difficulty rating of a level, 1–10, or null to clear it. */
+export function setRating(id, n) {
+	const e = entry(id);
+	if ((e.rating ?? null) === n) return;
+	e.rating = n;
+	e.ratingAt = Date.now();
+	save();
+	emit('notes', { id });
 }
 
 /** Replaces the level's proof with an earlier version, keeping the current one in the history. */
@@ -330,6 +344,11 @@ export function mergeProgress(incoming, { quiet = false } = {}) {
 		if (v.notes && v.notes !== e.notes && (!e.notes || (v.notesAt ?? 0) > (e.notesAt ?? 0))) {
 			e.notes = v.notes;
 			e.notesAt = v.notesAt;
+			changed = true;
+		}
+		if (v.ratingAt && (v.ratingAt ?? 0) > (e.ratingAt ?? 0) && v.rating !== e.rating) {
+			e.rating = v.rating;
+			e.ratingAt = v.ratingAt;
 			changed = true;
 		}
 		e.help = Math.max(e.help ?? 0, v.help ?? 0);

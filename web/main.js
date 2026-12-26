@@ -17,6 +17,7 @@ import { renderLanding } from './views/landing.js';
 import { renderMap } from './views/map.js';
 import { renderGym } from './views/gym.js';
 import { renderLesson } from './views/lesson.js';
+import { renderNotebook } from './views/notebook.js';
 import { createScene } from './scene.js';
 
 applyAppearance();
@@ -91,7 +92,8 @@ function buildHeader() {
 			[
 				{ label: t('nav.home'), href: href.home() },
 				{ label: t('nav.map'), href: href.map() },
-				{ label: t('nav.gym'), href: href.gym() }
+				{ label: t('nav.gym'), href: href.gym() },
+				{ label: t('notes.title'), href: href.notes() }
 			],
 			[
 				{ label: t('nav.shortcuts'), run: openShortcuts },
@@ -143,6 +145,7 @@ async function show(route) {
 	main.className = `page-${route.name}`;
 	if (route.name === 'home') current = { name: 'home', view: renderLanding(main, { setCrumbs }) };
 	else if (route.name === 'gym') current = { name: 'gym', view: renderGym(main, route.id, { setCrumbs }) };
+	else if (route.name === 'notes') current = { name: 'notes', view: renderNotebook(main, { setCrumbs }) };
 	else if (route.name === 'lesson') current = { name: 'lesson', view: renderLesson(main, route.id, { setCrumbs }) };
 	else if (route.name === 'map' || route.name === 'world') current = { name: 'map', view: renderMap(main, route.name === 'world' ? route.id : null, { setCrumbs }) };
 	else {
@@ -150,7 +153,7 @@ async function show(route) {
 		clear(main, h('section.notfound', h('h1', t('nf.title')), h('p', t('nf.body')), h('a.btn.primary', { href: href.home() }, t('nav.home'))));
 		current = { name: 'notfound' };
 	}
-	document.title = route.name === 'gym' ? `${t('gym.title')} · ${t('app.title')}` : route.name === 'lesson' ? `${game.worldById.get(route.id)?.title ?? ''} · ${t('app.title')}` : route.name === 'home' ? `${t('app.title')}: ${t('app.subtitle')}` : `${route.name === 'world' ? (game.worldById.get(route.id)?.title ?? t('map.title')) : t('map.title')} · ${t('app.title')}`;
+	document.title = route.name === 'gym' ? `${t('gym.title')} · ${t('app.title')}` : route.name === 'notes' ? `${t('notes.title')} · ${t('app.title')}` : route.name === 'lesson' ? `${game.worldById.get(route.id)?.title ?? ''} · ${t('app.title')}` : route.name === 'home' ? `${t('app.title')}: ${t('app.subtitle')}` : `${route.name === 'world' ? (game.worldById.get(route.id)?.title ?? t('map.title')) : t('map.title')} · ${t('app.title')}`;
 }
 
 function unmount() {

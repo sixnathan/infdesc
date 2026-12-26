@@ -930,7 +930,7 @@ body.dragging { user-select: none; }
 .pill { background: var(--card); border-radius: 0; }
 
 /* Pages that scroll do so around their panel, so the landscape stays put. */
-.page-home, .page-gym, .page-lesson, .page-notfound { overflow-y: auto; padding: 1.5rem 1rem 0; }
+.page-home, .page-gym, .page-lesson, .page-notes, .page-notfound { overflow-y: auto; padding: 1.5rem 1rem 0; }
 .landing { margin-top: 1rem; padding: 2rem 2.2rem 2.2rem; }
 .gym, .lesson { overflow: visible; flex: none; padding: 1.8rem 2.2rem 2.2rem; }
 .gym { margin-bottom: 3rem; } .lesson { margin-bottom: 3rem; }
@@ -1190,7 +1190,7 @@ kbd { border-radius: 0; }
 @media (max-width: 700px) {
   /* On a phone the proof page needs the room; home is in the menu. */
   .topbar:has(~ .page-level) .brand { display: none; }
-  .page-home, .page-gym, .page-lesson { padding: .5rem .4rem 0; }
+  .page-home, .page-gym, .page-lesson, .page-notes { padding: .5rem .4rem 0; }
   .landing, .gym, .lesson { padding: 1.1rem .9rem; }
   .signpost { justify-content: center; padding-right: 0; }
   .world-panel { border-left-width: 12px; margin-top: 0; }
@@ -1326,3 +1326,21 @@ body:has(dialog[open]) .proofs-notice { display: none; }
 
 /* Theorem categories: folded to one line until More is pressed. */
 .inv-more { font-style: italic; }
+
+/* The player's own notes on a solved level, and the notebook that lists them. */
+.my-notes { margin-top: 1.2rem; border-top: 1px solid var(--rule); padding-top: .8rem; display: grid; gap: .5rem; }
+.my-notes-title { font: 600 .68rem var(--sans); letter-spacing: .11em; text-transform: uppercase; color: var(--muted); }
+.rate-label { display: flex; justify-content: space-between; gap: .6rem; font-size: .88rem; }
+.rate-label .muted { font-size: .78rem; }
+.rate-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.rate-row .rate { padding: .3rem 0; font: 600 .85rem var(--mono); text-align: center; }
+.my-notes-text { width: 100%; box-sizing: border-box; resize: vertical; padding: .5rem .6rem; font: .95rem/1.5 var(--sans); background: var(--slot); border: 0; box-shadow: inset 0 0 0 var(--px) var(--slot-edge); color: var(--strong); }
+.my-notes-text:focus { outline: 2px solid var(--focus, var(--leaf)); outline-offset: 0; }
+.my-notes-all { justify-self: end; font-size: .85rem; }
+.notebook { display: grid; gap: 1rem; align-content: start; }
+.notebook-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; }
+.notebook-item { display: grid; gap: .4rem; }
+.notebook-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; }
+.notebook-head a { font-weight: 600; }
+.notebook-head .muted { font-size: .85rem; }
+.rate-badge { margin-left: auto; font: 700 .85rem var(--mono); color: var(--strong); }
