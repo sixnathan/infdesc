@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: finite-sets.union-bound
 title: Sizes of unions
 new_theorems: Finset.card_union_le
+goal_form: intro hs ht
 ---
 
 # Intro
@@ -48,8 +49,11 @@ Finset.card_union_le (s t : Finset α) : (s ∪ t).card ≤ s.card + t.card
 -/
 
 /-- If $|s| = 3$ and $|t| = 4$, then $|s \cup t| \le 7$. -/
-theorem finite_sets_union_bound (s t : Finset ℕ) (hs : s.card = 3) (ht : t.card = 4) :
-    (s ∪ t).card ≤ 7 := by
+theorem finite_sets_union_bound (s t : Finset ℕ) :
+    s.card = 3 → t.card = 4 → (s ∪ t).card ≤ 7 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hs ht`."
+  intro hs ht
   hint "Which theorem bounds the size of a union?"
   hint (hidden := true) "Try `have h := Finset.card_union_le s t`."
   have h := Finset.card_union_le s t

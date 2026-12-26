@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-drills.sum-closed-form-quadratic-3-5-6
 title: The sum of 3i^2 + 5i + 6 for i below n
-difficulty: 3
+difficulty: 1
 tags: induction sums
+needs: counting
 ---
 -/
 

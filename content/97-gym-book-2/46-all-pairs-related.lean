@@ -37,6 +37,7 @@ id: gym-book-2.all-pairs-related
 title: Relating sets when all pairs are related
 difficulty: 2
 tags: relations equivalence-relations
+needs: equivalence-relations cardinality
 ---
 
 # Intro

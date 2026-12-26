@@ -36,14 +36,18 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.fix-or-swap
 title: "An involution fixes or swaps"
 difficulty: 1
-tags: combinatorics involutions
+tags: fixed-points
 disabled_tactics: tauto
+needs: numbers
+goal_form: intro hh a
 ---
 -/
 
 /-- Let $h : X \to X$ be an involution and $a \in X$. Then $h$ fixes $a$, or swaps it with another element: $h(a) = b$ and $h(b) = a$ for some $b \neq a$. (Book, Exercise 8.2.9) -/
-theorem book3_fix_or_swap {X : Type} (h : X → X) (hh : ∀ x, h (h x) = x) (a : X) :
-    h a = a ∨ ∃ b, b ≠ a ∧ h a = b ∧ h b = a := by
+theorem book3_fix_or_swap {X : Type} (h : X → X) :
+    (∀ x, h (h x) = x) → ∀ a : X, (h a = a ∨ ∃ b, b ≠ a ∧ h a = b ∧ h b = a) := by
+  hint (hidden := true) "Try `intro hh a`."
+  intro hh a
   hint (hidden := true) "Either $h(a) = a$, or take $b = h(a)$."
   hint (hidden := true) "`by_cases ha : h a = a`; in the second case the witness is `h a`, and `hh a` is the last part."
   hint (hidden := true) "Try `by_cases ha : h a = a`."

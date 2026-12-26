@@ -37,6 +37,7 @@ id: gym-book-4.fourth-powers
 title: "Fourth powers and the pairwise products"
 difficulty: 2
 tags: inequalities
+needs: numbers
 ---
 
 # Intro

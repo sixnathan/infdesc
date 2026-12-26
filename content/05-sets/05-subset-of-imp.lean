@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: sets.subset-of-imp
 title: Subsets from implications
 disabled_tactics: tauto
+goal_form: intro h
 ---
 
 # Intro
@@ -45,8 +46,11 @@ of Chapter 1 to the sets of Chapter 2.
 -/
 
 /-- If $P(x) \Rightarrow Q(x)$ for all $x$, then $\{x \mid P(x)\} \subseteq \{x \mid Q(x)\}$. -/
-theorem sets_subset_of_imp {α : Type} (P Q : α → Prop) (h : ∀ x, P x → Q x) :
-    {x | P x} ⊆ {x | Q x} := by
+theorem sets_subset_of_imp {α : Type} (P Q : α → Prop) :
+    (∀ x, P x → Q x) → {x | P x} ⊆ {x | Q x} := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Take an element of the left-hand set."
   hint (hidden := true) "Try `intro x hx`."
   intro x hx

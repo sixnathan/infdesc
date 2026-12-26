@@ -36,13 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-images.images-of-images-of-images
 title: "Images of images of images"
 difficulty: 2
-tags: functions images induction iteration
+tags: images iteration induction
+needs: functions peano
+goal_form: intro h0 hS n
 ---
 -/
 
 /-- Let $f : X \to X$, $S_0 = X$ and $S_{n+1} = f[S_n]$. Then $S_{n+1} \subseteq S_n$ for all $n \in \mathbb{N}$. -/
-theorem gym_images_images_of_images_of_images {X : Type} (f : X → X) (S : ℕ → Set X) (h0 : S 0 = Set.univ)
-    (hS : ∀ n, S (n + 1) = f '' S n) (n : ℕ) : S (n + 1) ⊆ S n := by
+theorem gym_images_images_of_images_of_images {X : Type} (f : X → X) (S : ℕ → Set X) :
+    S 0 = Set.univ → (∀ n, S (n + 1) = f '' S n) → ∀ n : ℕ, S (n + 1) ⊆ S n := by
+  hint (hidden := true) "Try `intro h0 hS n`."
+  intro h0 hS n
   hint (hidden := true) "Induct on $n$. The case $n = 0$ is about all of $X$."
   hint (hidden := true) "In the step, a point of $S_{k+2}$ is $f(x)$ with $x \\in S_{k+1}$. Where does the hypothesis put $x$?"
   hint (hidden := true) "Try `induction n with`. In the step: `intro y hy`, `rw [hS (k + 1)] at hy`, `rw [hS k]`."

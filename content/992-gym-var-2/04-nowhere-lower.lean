@@ -35,9 +35,11 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-var-2.nowhere-lower
 title: Flat or not the lowest
-difficulty: 3
+difficulty: 2
 family: Descent
-tags: functions relations sets
+tags: well-ordering relations
+needs: sets strong-induction
+goal_form: intro hW hX hf
 ---
 
 # Intro
@@ -50,11 +52,10 @@ $N(x, y)$ means "there is a step from $x$ to $y$"; $<$ is any relation on $W$. N
 (2) a nonempty $S \subseteq X$ such that $x \in S$ and $N(x, y)$ imply $y \in S$ is all of $X$;
 (3) for each $x \in X$, either $f(y) = f(x)$ whenever $N(x, y)$, or $f(y) < f(x)$ for some $y \in X$.
 Then $f$ is constant. -/
-theorem gym_var2_nowhere_lower {X W : Type*} [LT W] (N : X → X → Prop) (f : X → W)
-    (hW : ∀ T : Set W, T.Nonempty → ∃ m ∈ T, ∀ t ∈ T, ¬ t < m)
-    (hX : ∀ S : Set X, S.Nonempty → (∀ x ∈ S, ∀ y, N x y → y ∈ S) → ∀ x, x ∈ S)
-    (hf : ∀ x, (∀ y, N x y → f y = f x) ∨ ∃ y, f y < f x) :
-    ∀ x y, f x = f y := by
+theorem gym_var2_nowhere_lower {X W : Type*} [LT W] (N : X → X → Prop) (f : X → W) :
+    (∀ T : Set W, T.Nonempty → ∃ m ∈ T, ∀ t ∈ T, ¬ t < m) → (∀ S : Set X, S.Nonempty → (∀ x ∈ S, ∀ y, N x y → y ∈ S) → ∀ x, x ∈ S) → (∀ x, (∀ y, N x y → f y = f x) ∨ ∃ y, f y < f x) → ∀ x y, f x = f y := by
+  hint (hidden := true) "Try `intro hW hX hf`."
+  intro hW hX hf
   hint (hidden := true) "Hypotheses (1) and (2) are about all subsets. Which subset of W, and which subset of X, would be useful?"
   hint (hidden := true) "Apply (1) to the set of values of f, to get a value m = f(a) with nothing below it. What does (3) say at a point with value m?"
   hint (hidden := true) "Apply (2) to S = {x | f x = m}."

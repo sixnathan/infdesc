@@ -38,6 +38,7 @@ title: Conditional probability
 new_theorems: prob_union_le div_mul_cancel₀
 new_definitions: condProb
 disabled_tactics: field_simp
+goal_form: intro h
 ---
 
 # Intro
@@ -148,8 +149,11 @@ lemma prob_union_le {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) 
   linarith
 
 /-- If $\mathbb{P}[B] \ne 0$ then $\mathbb{P}[A \mid B]\,\mathbb{P}[B] = \mathbb{P}[A \cap B]$. -/
-theorem probability_conditional {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (h : prob B ≠ 0) :
-    condProb A B * prob B = prob (A ∩ B) := by
+theorem probability_conditional {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) :
+    prob B ≠ 0 → condProb A B * prob B = prob (A ∩ B) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Look inside `condProb`."
   hint (hidden := true) "Try `unfold condProb`."
   unfold condProb

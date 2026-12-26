@@ -36,13 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.left-inverse-surjective
 title: "Left inverses are surjective"
 difficulty: 1
-tags: functions inverses
+tags: inverses
+needs: injections
+goal_form: intro h
 ---
 -/
 
 /-- If $g \circ f = \mathrm{id}_X$ for $f : X \to Y$, $g : Y \to X$, then $g$ is surjective and $f$ is injective: every left inverse is surjective and every right inverse is injective. (Book, Exercises 3.2.28 and 3.E.36) -/
-theorem book1_left_inverse_surjective {X Y : Type} (f : X → Y) (g : Y → X) (h : g ∘ f = id) :
-    Function.Surjective g ∧ Function.Injective f := by
+theorem book1_left_inverse_surjective {X Y : Type} (f : X → Y) (g : Y → X) :
+    g ∘ f = id → Function.Surjective g ∧ Function.Injective f := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "Every $x$ is $g(f(x))$. And $f(a) = f(b)$ gives $a = g(f(a)) = g(f(b)) = b$."
   hint (hidden := true) "`congrFun h x : (g ∘ f) x = id x`; `simp only [Function.comp_apply, id]` tidies it."
   hint (hidden := true) "Try `constructor`."

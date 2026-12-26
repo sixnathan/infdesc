@@ -38,6 +38,7 @@ title: "Complement of a complement"
 difficulty: 2
 tags: sets complement
 disabled_tactics: simp norm_num
+needs: set-operations
 ---
 -/
 

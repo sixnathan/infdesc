@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: propositional.boss
 title: "De Morgan's law"
+goal_form: intro h
 ---
 
 # Intro
@@ -44,7 +45,11 @@ and $q$ are not both true, then at least one of them is false.
 -/
 
 /-- De Morgan's law: $\neg(p \wedge q)$ implies $\neg p \vee \neg q$. -/
-theorem propositional_de_morgan (p q : Prop) (h : ¬(p ∧ q)) : ¬p ∨ ¬q := by
+theorem propositional_de_morgan (p q : Prop) :
+    ¬(p ∧ q) → ¬p ∨ ¬q := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Can you tell yet which side of the goal to prove?"
   hint (hidden := true) "That depends on whether `p` holds. Split into cases."
   hint (hidden := true) "Try `by_cases hp : p`."

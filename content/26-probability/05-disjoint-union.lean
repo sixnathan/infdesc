@@ -37,6 +37,7 @@ id: probability.disjoint-union
 title: Adding disjoint events
 new_theorems: prob_le_one add_div
 disabled_tactics: simp norm_num field_simp
+goal_form: intro h
 ---
 
 # Intro
@@ -81,8 +82,11 @@ lemma prob_le_one {Ω : Type} [Fintype Ω] (A : Finset Ω) : prob A ≤ 1 := by
   · positivity
 
 /-- If $A$ and $B$ are disjoint then $\mathbb{P}[A \cup B] = \mathbb{P}[A] + \mathbb{P}[B]$. -/
-theorem probability_disjoint_union {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (h : Disjoint A B) :
-    prob (A ∪ B) = prob A + prob B := by
+theorem probability_disjoint_union {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) :
+    Disjoint A B → prob (A ∪ B) = prob A + prob B := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Look inside `prob`. How many outcomes does `A ∪ B` have?"
   hint (hidden := true) "Unfold `prob`, then use `Finset.card_union_of_disjoint {h}`."
   hint (hidden := true) "Try `unfold prob`, then `rw [Finset.card_union_of_disjoint {h}]`."

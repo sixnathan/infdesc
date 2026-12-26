@@ -38,6 +38,7 @@ title: Primes and powers
 new_theorems: pow_zero Nat.Prime.dvd_of_dvd_pow
 disabled_theorems: Nat.Prime.dvd_of_dvd_pow
 blocked_theorems: Prime.dvd_of_dvd_pow
+goal_form: intro hp h
 ---
 
 # Intro
@@ -51,7 +52,11 @@ Nat.Prime.dvd_mul hp : p ∣ m * n ↔ p ∣ m ∨ p ∣ n
 -/
 
 /-- If $p$ is prime and $p \mid a^n$ then $p \mid a$. -/
-theorem primes_prime_dvd_pow (p a n : ℕ) (hp : Nat.Prime p) (h : p ∣ a ^ n) : p ∣ a := by
+theorem primes_prime_dvd_pow (p a n : ℕ) :
+    Nat.Prime p → p ∣ a ^ n → p ∣ a := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp h`."
+  intro hp h
   hint "Which lemma peels one factor off `a ^ n` at a time?"
   hint (hidden := true) "Euclid's lemma, once per factor. Induct on `n`."
   hint (hidden := true) "Try `induction n with | zero => … | succ n ih => …`."

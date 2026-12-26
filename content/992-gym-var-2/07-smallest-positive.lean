@@ -37,18 +37,21 @@ id: gym-var-2.smallest-positive
 title: The smallest positive value
 difficulty: 2
 family: Combining two numbers
-tags: number-theory integers gcd
+tags: gcd division number-theory integers
+needs: division
+goal_form: intro hd hform hmin
 ---
 -/
 
 /-- Let $a, b \in \mathbb{Z}$, and let $d$ be the smallest positive number of the form $ax + by$ with $x, y \in \mathbb{Z}$. Then $d$ divides $a$ and $b$, and every common divisor of $a$ and $b$ divides $d$. -/
-theorem gym_var2_smallest_positive (a b d : ℤ) (hd : 0 < d) (hform : ∃ x y, a * x + b * y = d)
-    (hmin : ∀ x y, 0 < a * x + b * y → d ≤ a * x + b * y) :
-    d ∣ a ∧ d ∣ b ∧ ∀ e, e ∣ a → e ∣ b → e ∣ d := by
-  hint (hidden := true) "How could d fail to divide a? What would be left over?"
+theorem gym_var2_smallest_positive (a b d : ℤ) :
+    0 < d → (∃ x y, a * x + b * y = d) → (∀ x y, 0 < a * x + b * y → d ≤ a * x + b * y) → (d ∣ a ∧ d ∣ b ∧ ∀ e, e ∣ a → e ∣ b → e ∣ d) := by
+  hint (hidden := true) "Try `intro hd hform hmin`."
+  intro hd hform hmin
+  hint (hidden := true) "How could d fail to divide a? What would be left over? Division with remainder in ℤ: `Int.emod_nonneg n (h : d ≠ 0) : 0 ≤ n % d`, `Int.emod_lt_of_pos n (h : 0 < d) : n % d < d`, `Int.emod_add_mul_ediv n d : n % d + d * (n / d) = n` and `Int.dvd_of_emod_eq_zero : n % d = 0 → d ∣ n`."
   hint (hidden := true) "Divide a by d. The remainder r satisfies 0 ≤ r < d. Is r itself of the form ax + by?"
   hint (hidden := true) "Prove more: d divides every number au + bv. Its remainder is a(u - qx) + b(v - qy), so it can't be positive."
-  hint (hidden := true) "Try `obtain ⟨x, y, hxy⟩ := hform`, then `have key : ∀ u v, d ∣ a * u + b * v`. Useful: `Int.emod_nonneg`, `Int.emod_lt_of_pos`, `Int.emod_add_mul_ediv`."
+  hint (hidden := true) "Try `obtain ⟨x, y, hxy⟩ := hform`, then `have key : ∀ u v, d ∣ a * u + b * v`."
   obtain ⟨x, y, hxy⟩ := hform
   have key : ∀ u v, d ∣ a * u + b * v := by
     intro u v

@@ -37,6 +37,7 @@ id: gym-number-theory.forty-two-divides
 title: "Forty-two"
 difficulty: 3
 tags: fermat modular
+needs: modular finite-sets
 ---
 -/
 

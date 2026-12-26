@@ -37,6 +37,7 @@ id: gym-book-1.preimage-odd
 title: "A preimage in the integers"
 difficulty: 1
 tags: functions preimages parity
+needs: functions
 ---
 -/
 

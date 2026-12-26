@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.one-from-each-pair
 title: "One from each pair"
 difficulty: 2
-tags: sets diagonal
+tags: diagonal sets
 family: Diagonal arguments
+needs: countable
 ---
 -/
 

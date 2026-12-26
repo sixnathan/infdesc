@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.surjection-then-injection
 title: "Every function factors through its image"
 difficulty: 2
-tags: functions injective surjective
+tags: surjective injective
+needs: cardinality
 ---
 
 # Intro

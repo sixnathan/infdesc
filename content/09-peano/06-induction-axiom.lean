@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: peano.induction-axiom
 title: The induction axiom
 new_tactics: induction
+goal_form: intro h0 hs n
 ---
 
 # Intro
@@ -55,8 +56,11 @@ In the `succ` case, `hb : P b` is the *induction hypothesis*.
 
 /-- If $P(0)$ holds and $P(n) \Rightarrow P(n+1)$ for every $n$, then $P(n)$ holds for every
 natural number $n$. -/
-theorem peano_induction_axiom (P : ℕ → Prop) (h0 : P 0) (hs : ∀ k, P k → P (k + 1)) (n : ℕ) :
-    P n := by
+theorem peano_induction_axiom (P : ℕ → Prop) :
+    P 0 → (∀ k, P k → P (k + 1)) → ∀ n : ℕ, P n := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h0 hs n`."
+  intro h0 hs n
   hint "The goal is about an arbitrary `n`. Use the new tactic."
   hint (hidden := true) "Try `induction n with | zero => ... | succ k ih => ...`."
   induction n with

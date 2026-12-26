@@ -35,29 +35,26 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-1.nonnegative-integers
 title: "The nonnegative integers"
-difficulty: 2
+difficulty: 3
 tags: sets integers casts
+needs: finite-sets
 ---
-
-# Intro
-
-Inside $\mathbb{R}$, the integers are `Set.range (fun n : ℤ ↦ (n : ℝ))` and the naturals `Set.range (fun n : ℕ ↦ (n : ℝ))`. `Set.Ici 0` is $[0, \infty)$.
 -/
 
-/-- $[0, \infty) \cap \mathbb{Z} = \mathbb{N}$. (Book, Exercise 2.2.4) -/
-theorem book1_nonnegative_integers : Set.Ici (0 : ℝ) ∩ Set.range (fun n : ℤ ↦ (n : ℝ)) = Set.range (fun n : ℕ ↦ (n : ℝ)) := by
-  hint (hidden := true) "A nonnegative integer is a natural number: `Int.eq_ofNat_of_zero_le` turns $0 ≤ n$ into $n = ↑m$ with $m : ℕ$."
+/-- $[0, \infty) \cap \mathbb{Z} = \mathbb{N}$, as sets of real numbers. (Book, Exercise 2.2.4) -/
+theorem book1_nonnegative_integers :
+    {x : ℝ | 0 ≤ x ∧ ∃ n : ℤ, x = n} = {x : ℝ | ∃ m : ℕ, x = m} := by
+  hint (hidden := true) "A nonnegative integer is a natural number: `Int.eq_ofNat_of_zero_le : 0 ≤ a → ∃ n : ℕ, a = n` turns $0 ≤ n$ into $n = ↑m$ with $m : ℕ$."
   hint (hidden := true) "`exact_mod_cast` moves $0 ≤ (n : ℝ)$ down to $0 ≤ n$ in $\\mathbb{Z}$; `positivity` shows a natural number cast is $≥ 0$."
   hint (hidden := true) "Try `ext x`, then `constructor`."
   ext x
   constructor
   · rintro ⟨hx, n, rfl⟩
-    have hx' : (0 : ℝ) ≤ n := hx
-    have hn : (0 : ℤ) ≤ n := by exact_mod_cast hx'
+    have hn : (0 : ℤ) ≤ n := by exact_mod_cast hx
     obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hn
     exact ⟨m, by norm_cast⟩
-  · rintro ⟨n, rfl⟩
-    exact ⟨show (0 : ℝ) ≤ n by positivity, n, by norm_cast⟩
+  · rintro ⟨m, rfl⟩
+    exact ⟨by positivity, m, by norm_cast⟩
 
 /-!
 # On paper

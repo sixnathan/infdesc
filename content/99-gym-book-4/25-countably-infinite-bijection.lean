@@ -37,20 +37,23 @@ id: gym-book-4.countably-infinite-bijection
 title: "Countably infinite sets are in bijection"
 difficulty: 1
 tags: cardinality countability
+needs: cardinality
+goal_form: intro hf g hg f' hf' g' hg'
 ---
 -/
 
-open Cardinal
-
-/-- If $X$ and $Y$ are both countably infinite, there is a bijection $X \to Y$. (Book, Exercise 10.E.36) -/
-theorem book4_countably_infinite_bijection (α β : Type) [Countable α] [Infinite α] [Countable β]
-    [Infinite β] : Nonempty (α ≃ β) := by
-  hint (hidden := true) "Both have cardinality $\\aleph_0$, and equal cardinalities mean a bijection exists."
-  hint (hidden := true) "`Cardinal.eq : #α = #β ↔ Nonempty (α ≃ β)` and `mk_eq_aleph0`."
-  hint (hidden := true) "Try `rw [← Cardinal.eq, mk_eq_aleph0, mk_eq_aleph0]`."
-  rw [← Cardinal.eq, mk_eq_aleph0, mk_eq_aleph0]
+/-- Let $X$ and $Y$ be countably infinite: each injects into $\mathbb{N}$ (it is countable), and $\mathbb{N}$ injects into each (it is infinite). Then there is a bijection $X \to Y$. (Book, Exercise 10.E.36) -/
+theorem book4_countably_infinite_bijection {α β : Type} (f : α → ℕ) :
+    Function.Injective f → ∀ (g : ℕ → α), Function.Injective g → ∀ (f' : β → ℕ), Function.Injective f' → ∀ (g' : ℕ → β), Function.Injective g' → ∃ h : α → β, Function.Bijective h := by
+  hint (hidden := true) "Try `intro hf g hg f' hf' g' hg'`."
+  intro hf g hg f' hf' g' hg'
+  hint (hidden := true) "Cantor–Schröder–Bernstein needs an injection $X \\to Y$ and one $Y \\to X$. Pass through $\\mathbb{N}$."
+  hint (hidden := true) "$g' \\circ f : X \\to Y$ and $g \\circ f' : Y \\to X$ are composites of injections."
+  hint (hidden := true) "Try `exact Function.Embedding.schroeder_bernstein (Function.Injective.comp hg' hf) (Function.Injective.comp hg hf')`."
+  exact Function.Embedding.schroeder_bernstein (Function.Injective.comp hg' hf)
+    (Function.Injective.comp hg hf')
 
 /-!
 # On paper
-A countably infinite set $X$ admits a bijection $f : \mathbb{N} \to X$, and likewise there is a bijection $g : \mathbb{N} \to Y$. Then $g \circ f^{-1} : X \to Y$ is a composite of bijections, hence a bijection. (In cardinal terms: $|X| = \aleph_0 = |Y|$.)
+Let $f : X \to \mathbb{N}$, $g : \mathbb{N} \to X$, $f' : Y \to \mathbb{N}$ and $g' : \mathbb{N} \to Y$ be injections. A composite of injections is injective, so $g' \circ f : X \to Y$ and $g \circ f' : Y \to X$ are injections. By the Cantor–Schröder–Bernstein theorem there is a bijection $X \to Y$.
 -/

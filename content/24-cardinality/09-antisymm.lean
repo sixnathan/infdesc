@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: cardinality.antisymm
 title: Injections both ways
+goal_form: intro hf hg
 ---
 
 # Intro
@@ -48,8 +49,11 @@ For cardinals this says `≤` is *antisymmetric*.
 open Cardinal
 
 /-- Injections in both directions give equal cardinalities. -/
-theorem cardinality_antisymm {α β : Type} (f : α → β) (g : β → α) (hf : Function.Injective f)
-    (hg : Function.Injective g) : #α = #β := by
+theorem cardinality_antisymm {α β : Type} (f : α → β) (g : β → α) :
+    Function.Injective f → Function.Injective g → #α = #β := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hf hg`."
+  intro hf hg
   hint "Which theorem turns injections both ways into a bijection?"
   hint (hidden := true) "Unpack the existence statement with `obtain`."
   hint (hidden := true) "Try `obtain ⟨h, hh⟩ := Function.Embedding.schroeder_bernstein hf hg`."

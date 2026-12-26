@@ -6,13 +6,17 @@
 // thresholds and closed forms are computed here, set identities and tautologies are checked by
 // truth table. Each problem gets a sample solution, hidden hints and an `# On paper` proof.
 //
+// The committed drills were edited by hand after generating (restated for a general `a`, reviewed
+// Dec 2026): regenerating would lose those edits, so edit content/95-gym-drills directly. The review
+// file tools/gym-drills-review.json keeps the drops and the review's tags, difficulty and needs.
+//
 // Regenerate (deterministic for a given seed; the default seed is 127):
 //   node tools/gen-gym-drills.mjs [--seed N]
 // The output directory is wiped and rewritten. Check the result with
 //   node tools/check-content.mjs -j 4 gym-drills
 // (compiles every level natively and checks the solutions and hints).
 
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -692,6 +696,11 @@ const IMPORTS = [
 
 const problems = [];
 for (const [tmpl, diffs] of PLAN) diffs.forEach((d, v) => problems.push(tmpl(d, v)));
+// The review (tools/gym-drills-review.json): drills it dropped, and its topic, difficulty and needs.
+const review = JSON.parse(readFileSync(new URL('./gym-drills-review.json', import.meta.url), 'utf8'));
+for (let i = problems.length - 1; i >= 0; i--) if (review.dropped.includes(problems[i].slug)) problems.splice(i, 1);
+for (const p of problems) Object.assign(p, review.levels[p.slug] ?? {});
+
 // Order by difficulty, keeping the template order within a difficulty.
 const ordered = problems.map((p, i) => [p, i]).sort((x, y) => x[0].difficulty - y[0].difficulty || x[1] - y[1]).map((x) => x[0]);
 const slugs = new Set();
@@ -727,7 +736,7 @@ ordered.forEach((p, i) => {
 id: gym-drills.${p.slug}
 title: ${p.title}
 difficulty: ${p.difficulty}
-tags: ${p.tags}
+tags: ${p.tags}${p.needs ? `\nneeds: ${p.needs}` : ''}
 ---
 -/
 

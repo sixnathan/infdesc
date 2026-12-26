@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.only-the-length
 title: "Only the length"
 difficulty: 2
-tags: strings words counterexamples
+tags: words quantifiers counterexamples
 family: Only what the map can see
+needs: inductive-sets
 ---
 -/
 

@@ -37,15 +37,19 @@ id: gym-var-4.the-best-constant
 title: "The best constant"
 family: Squares are never negative
 difficulty: 3
-tags: squares sums sharpness
+tags: inequalities squares sharpness
 blocked_theorems: sq_sum_le_card_mul_sum_sq Finset.sum_mul_sq_le_sq_mul_sq Finset.sum_sq_le_sum_mul_sum_of_sq_eq_mul sum_div_card_sq_le_sum_sq_div_card inner_mul_le_norm_mul_norm inner_le_nnorm_mul_nnorm
+needs: counting
+goal_form: intro hn C
 ---
 -/
 
 /-- Let $n \ge 1$ and let $C$ be a real number. The inequality $\left(\sum_{i<n} x_i\right)^2 \le C \sum_{i<n} x_i^2$ holds for all real numbers $x_0, \dots, x_{n-1}$ if and only if $C \ge n$. -/
-theorem gym_var_4_the_best_constant (n : ℕ) (hn : 1 ≤ n) (C : ℝ) :
-    (∀ x : ℕ → ℝ, (∑ i ∈ Finset.range n, x i) ^ 2 ≤ C * ∑ i ∈ Finset.range n, x i ^ 2)
-      ↔ (n : ℝ) ≤ C := by
+theorem gym_var_4_the_best_constant (n : ℕ) :
+    1 ≤ n → ∀ C : ℝ, ((∀ x : ℕ → ℝ, (∑ i ∈ Finset.range n, x i) ^ 2 ≤ C * ∑ i ∈ Finset.range n, x i ^ 2)
+      ↔ (n : ℝ) ≤ C) := by
+  hint (hidden := true) "Try `intro hn C`."
+  intro hn C
   hint (hidden := true) "One direction asks for a good choice of $x$. For the other you must prove the inequality with $C = n$. When would it be an equality?"
   hint (hidden := true) "All $x_i$ equal gives $n^2 ≤ Cn$. Conversely, measure how far the $x_i$ are from being equal: with $S = ∑ x_i$, look at $∑ (n x_i - S)^2 ≥ 0$."
   hint (hidden := true) "$∑ (n x_i - S)^2 = n (n ∑ x_i^2 - S^2)$."

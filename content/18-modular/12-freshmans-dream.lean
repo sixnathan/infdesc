@@ -38,6 +38,7 @@ title: The freshman's dream
 new_theorems: Finset.dvd_sum Finset.mem_Ioo
 provides: true
 blocked_theorems: add_pow_prime_eq exists_add_pow_prime_eq add_pow_char add_pow_char_of_commute Int.ModEq.pow_prime_eq_self ZMod.pow_card
+goal_form: intro hp a b
 ---
 
 # Intro
@@ -77,8 +78,11 @@ theorem binomial_split (a b : ℤ) (n : ℕ) (hn : 0 < n) :
   ring
 
 /-- If $p$ is prime, then $(a+b)^p \equiv a^p + b^p \pmod p$. -/
-theorem freshmans_dream (p : ℕ) (hp : Nat.Prime p) (a b : ℤ) :
-    (a + b) ^ p ≡ a ^ p + b ^ p [ZMOD p] := by
+theorem freshmans_dream (p : ℕ) :
+    Nat.Prime p → ∀ (a b : ℤ), (a + b) ^ p ≡ a ^ p + b ^ p [ZMOD p] := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp a b`."
+  intro hp a b
   hint "Expand `(a + b) ^ p` with `binomial_split`, then use divisibility."
   hint (hidden := true) "Rewrite with `binomial_split a b p hp.pos`, then `Int.modEq_iff_dvd`."
   hint (hidden := true) "Try `rw [binomial_split a b p hp.pos, Int.modEq_iff_dvd]`."

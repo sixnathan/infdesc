@@ -36,13 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-2.average-of-neighbours
 title: Each term the average of its neighbours
 difficulty: 2
-tags: induction sequences
+tags: induction recurrences
+needs: finite-sets
+goal_form: intro h0 h1 h
 ---
 -/
 
 /-- Let $a, b \in \mathbb{R}$ and let $(x_n)$ satisfy $x_0 = a$, $x_1 = b$ and $x_n = \frac{x_{n-1} + x_{n+1}}{2}$ for all $n \ge 1$. Then $x_n = a + (b - a)n$ for all $n$. (Book, Exercise 4.E.13) -/
-theorem gym_book2_average_of_neighbours (x : ℕ → ℝ) (a b : ℝ) (h0 : x 0 = a) (h1 : x 1 = b)
-    (h : ∀ n ≥ 1, x n = (x (n - 1) + x (n + 1)) / 2) : ∀ n : ℕ, x n = a + (b - a) * n := by
+theorem gym_book2_average_of_neighbours (x : ℕ → ℝ) (a b : ℝ) :
+    x 0 = a → x 1 = b → (∀ n ≥ 1, x n = (x (n - 1) + x (n + 1)) / 2) → ∀ n : ℕ, x n = a + (b - a) * n := by
+  hint (hidden := true) "Try `intro h0 h1 h`."
+  intro h0 h1 h
   hint (hidden := true) "The condition says $x_{n+1} = 2x_n - x_{n-1}$. Induct, carrying the formula for two consecutive terms."
   hint (hidden := true) "Prove `∀ n, x n = a + (b - a) * n ∧ x (n + 1) = a + (b - a) * (n + 1)` by induction; in the step use `h (k + 1)`."
   hint (hidden := true) "Try `have key : ∀ n : ℕ, x n = a + (b - a) * n ∧ x (n + 1) = a + (b - a) * (n + 1)`."

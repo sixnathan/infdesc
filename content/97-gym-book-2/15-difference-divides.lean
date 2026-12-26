@@ -37,6 +37,7 @@ id: gym-book-2.difference-divides
 title: b − a divides bⁿ − aⁿ
 difficulty: 2
 tags: induction divisibility
+needs: induction division
 ---
 -/
 

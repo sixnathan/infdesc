@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-2.injective-classes
 title: Injective means singleton classes
-difficulty: 1
-tags: relations equivalence-relations injections
+difficulty: 2
+tags: injective equivalence-relations
+needs: injections
 ---
 -/
 

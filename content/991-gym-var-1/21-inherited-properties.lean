@@ -36,17 +36,19 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.inherited-properties
 title: "Inherited properties"
 difficulty: 3
-tags: relations equivalence
+tags: equivalence-relations relations
 family: The smallest closed set
+needs: equivalence-relations
+goal_form: intro hsymm hsome hT
 ---
 -/
 
 /-- Let $R$ be a symmetric relation on $X$ such that every $x \in X$ is related to at least one element. Let $T(a,b)$ mean that $S(a,b)$ holds for every transitive relation $S$ on $X$ with $R \subseteq S$. Then $T$ is an equivalence relation. -/
-theorem gym_var1_inherited {X : Type} (R T : X → X → Prop)
-    (hsymm : ∀ a b, R a b → R b a) (hsome : ∀ a, ∃ b, R a b)
-    (hT : ∀ a b, T a b ↔ ∀ S : X → X → Prop, (∀ x y z, S x y → S y z → S x z) →
-      (∀ x y, R x y → S x y) → S a b) :
-    Equivalence T := by
+theorem gym_var1_inherited {X : Type} (R T : X → X → Prop) :
+    (∀ a b, R a b → R b a) → (∀ a, ∃ b, R a b) → (∀ a b, T a b ↔ ∀ S : X → X → Prop, (∀ x y z, S x y → S y z → S x z) →
+      (∀ x y, R x y → S x y) → S a b) → Equivalence T := by
+  hint (hidden := true) "Try `intro hsymm hsome hT`."
+  intro hsymm hsome hT
   hint (hidden := true) "Of the three properties, which needs a real idea? You have no description of $T$ by chains, only its definition. What does that definition let you do?"
   hint (hidden := true) "To show that $T(a,b)$ implies something about $a$ and $b$, phrase the something as a transitive relation containing $R$."
   hint (hidden := true) "Symmetry: use $S(x,y) :\\Leftrightarrow T(y,x)$. Is it transitive? Does it contain $R$? Do transitivity of $T$ and $R \\subseteq T$ first."

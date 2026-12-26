@@ -37,11 +37,16 @@ id: gym-book-1.difference-equals-set
 title: "When X minus A is A"
 difficulty: 2
 tags: sets difference
+needs: set-operations
+goal_form: intro h
 ---
 -/
 
 /-- For all sets $A$ and $X$: if $X \setminus A = A$, then $A = \emptyset$. (Book, Exercise 2.E.5(c)) -/
-theorem book1_difference_equals_set {α : Type} (X A : Set α) (h : X \ A = A) : A = ∅ := by
+theorem book1_difference_equals_set {α : Type} (X A : Set α) :
+    X \ A = A → A = ∅ := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "If $x \\in A$, then $x \\in X \\setminus A$ (rewrite with the hypothesis), so $x \\notin A$."
   hint (hidden := true) "Try `ext x`, then `constructor`."
   ext x

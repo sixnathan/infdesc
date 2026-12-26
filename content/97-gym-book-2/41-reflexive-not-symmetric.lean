@@ -37,6 +37,7 @@ id: gym-book-2.reflexive-not-symmetric
 title: Reflexive but not symmetric
 difficulty: 1
 tags: relations true-false
+needs: relations
 ---
 -/
 

@@ -37,6 +37,7 @@ id: gym-book-2.fifth-powers
 title: When is n⁵ less than 5ⁿ?
 difficulty: 3
 tags: induction inequalities
+needs: strong-induction
 ---
 
 # Intro

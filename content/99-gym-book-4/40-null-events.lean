@@ -37,6 +37,7 @@ id: gym-book-4.null-events
 title: "Must a null event be empty?"
 difficulty: 2
 tags: probability
+needs: probability
 ---
 
 # Intro

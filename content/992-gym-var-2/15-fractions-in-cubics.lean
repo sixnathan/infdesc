@@ -37,7 +37,9 @@ id: gym-var-2.fractions-in-cubics
 title: Fractional solutions of a cubic
 difficulty: 3
 family: Cancelling in a product
-tags: number-theory polynomials rationals divisibility
+tags: divisibility number-theory polynomials rationals
+needs: countable division
+goal_form: intro h
 ---
 
 # Intro
@@ -46,9 +48,11 @@ A rational $r$ in lowest terms: numerator `r.num` in ℤ, denominator `r.den` in
 -/
 
 /-- Let $a, b, c \in \mathbb{Z}$ and let $r \in \mathbb{Q}$ satisfy $r^3 + ar^2 + br + c = 0$. Then $r$ is an integer, and it divides $c$. -/
-theorem gym_var2_fractions_in_cubics (a b c : ℤ) (r : ℚ)
-    (h : r ^ 3 + a * r ^ 2 + b * r + c = 0) : ∃ n : ℤ, r = n ∧ n ∣ c := by
-  hint (hidden := true) "Write r in lowest terms and clear denominators. Which terms are divisible by the denominator?"
+theorem gym_var2_fractions_in_cubics (a b c : ℤ) (r : ℚ) :
+    r ^ 3 + a * r ^ 2 + b * r + c = 0 → ∃ n : ℤ, r = n ∧ n ∣ c := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
+  hint (hidden := true) "Write r in lowest terms and clear denominators. Which terms are divisible by the denominator? Useful: `Nat.Coprime.pow_right k : Nat.Coprime m n → Nat.Coprime m (n ^ k)`, `Int.natAbs_pow n k : (n ^ k).natAbs = n.natAbs ^ k` and `Int.natCast_dvd : (m : ℤ) ∣ n ↔ m ∣ n.natAbs`."
   hint (hidden := true) "With r = p/q: p³ + ap²q + bpq² + cq³ = 0, so q divides p³. But q is coprime to p."
   hint (hidden := true) "So q divides 1, q = 1 and r = p. For the second claim, look at which terms p divides."
   hint (hidden := true) "Start with `have hZ : r.num ^ 3 + a * r.num ^ 2 * r.den + b * r.num * r.den ^ 2 + c * r.den ^ 3 = 0`: prove it in ℚ from `Rat.mul_den_eq_num` and move it to ℤ with `exact_mod_cast`. `r.reduced` says numerator and denominator are coprime."

@@ -36,12 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-induction.factorial-vs-power
 title: Factorials beat powers of two
 difficulty: 2
-tags: inequalities induction
+tags: induction inequalities
+needs: induction
+goal_form: intro hn
 ---
 -/
 
 /-- For every $n \ge 4$, $2^n \le n!$. -/
-theorem gym_induction_factorial_vs_power (n : ℕ) (hn : 4 ≤ n) : 2 ^ n ≤ n.factorial := by
+theorem gym_induction_factorial_vs_power (n : ℕ) :
+    4 ≤ n → 2 ^ n ≤ n.factorial := by
+  hint (hidden := true) "Try `intro hn`."
+  intro hn
   hint (hidden := true) "Induct from $4$: $(k+1)! = (k+1) \\cdot k!$, and $k + 1 \\ge 2$."
   hint (hidden := true) "Use `Nat.le_induction`, then `Nat.factorial_succ` and `pow_succ`."
   hint (hidden := true) "Try `induction n, hn using Nat.le_induction with | base => decide | succ k hk ih => ...`."

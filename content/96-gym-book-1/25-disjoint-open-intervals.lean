@@ -37,12 +37,16 @@ id: gym-book-1.disjoint-open-intervals
 title: "Disjoint open intervals"
 difficulty: 3
 tags: sets intervals
+needs: sets numbers
+goal_form: intro hab hcd
 ---
 -/
 
 /-- Let $a < b$ and $c < d$ be reals. The open intervals $(a, b)$ and $(c, d)$ are disjoint if and only if $b \le c$ or $d \le a$. (Book, Exercise 2.2.12) -/
-theorem book1_disjoint_open_intervals (a b c d : ℝ) (hab : a < b) (hcd : c < d) :
-    Set.Ioo a b ∩ Set.Ioo c d = ∅ ↔ b ≤ c ∨ d ≤ a := by
+theorem book1_disjoint_open_intervals (a b c d : ℝ) :
+    a < b → c < d → (Set.Ioo a b ∩ Set.Ioo c d = ∅ ↔ b ≤ c ∨ d ≤ a) := by
+  hint (hidden := true) "Try `intro hab hcd`."
+  intro hab hcd
   hint (hidden := true) "($\\Rightarrow$) If $c < b$ and $a < d$, then $\\max(a, c) < \\min(b, d)$ and their midpoint lies in both intervals."
   hint (hidden := true) "`max_lt_iff` and `lt_min_iff` turn $\\max(a,c) < \\min(b,d)$ into four inequalities; `le_max_left` etc. give the rest to `linarith`."
   hint (hidden := true) "Try `constructor`, then in the first part `intro h`, `by_contra hc`, `push Not at hc`."

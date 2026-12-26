@@ -38,6 +38,7 @@ title: Euler's totient function
 new_definitions: Nat.totient
 new_theorems: Nat.totient_eq_card_coprime Finset.card_erase_of_mem
 blocked_theorems: Nat.totient_prime Nat.totient_eq_iff_prime ZMod.card_units
+goal_form: intro hp
 ---
 
 # Intro
@@ -59,7 +60,11 @@ Type `\phi` for φ.
 open scoped Nat
 
 /-- If $p$ is prime, then $\varphi(p) = p - 1$. -/
-theorem modular_totient (p : ℕ) (hp : Nat.Prime p) : φ p = p - 1 := by
+theorem modular_totient (p : ℕ) :
+    Nat.Prime p → φ p = p - 1 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp`."
+  intro hp
   hint "Turn `φ p` into the size of a finite set."
   hint (hidden := true) "Try `rw [Nat.totient_eq_card_coprime]`."
   rw [Nat.totient_eq_card_coprime]

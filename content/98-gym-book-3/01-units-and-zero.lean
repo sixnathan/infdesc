@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-3.units-and-zero
 title: "Divisibility by 1, −1 and 0"
-difficulty: 1
-tags: number-theory divisibility
+difficulty: 2
+tags: divisibility number-theory
+needs: division
 ---
 -/
 
@@ -44,8 +45,8 @@ tags: number-theory divisibility
 theorem book3_units_and_zero :
     (∀ a : ℤ, 1 ∣ a ∧ -1 ∣ a ∧ a ∣ 0) ∧ (∀ a : ℤ, a ∣ 1 ↔ a = 1 ∨ a = -1) ∧
       (∀ a : ℤ, 0 ∣ a ↔ a = 0) := by
+  hint (hidden := true) "A fact not met in the story: `Int.eq_one_or_neg_one_of_mul_eq_one : z * w = 1 → z = 1 ∨ z = -1`."
   hint (hidden := true) "Give a witness for each divisibility: $a = 1 \\cdot a = (-1)(-a)$ and $0 = a \\cdot 0$. If $a \\mid 1$ then $ak = 1$, so $a$ is $\\pm 1$; if $0 \\mid a$ then $a = 0 \\cdot k$."
-  hint (hidden := true) "`Int.eq_one_or_neg_one_of_mul_eq_one` turns `a * k = 1` into `a = 1 ∨ a = -1`."
   hint (hidden := true) "Try `refine ⟨fun a => ⟨⟨a, by ring⟩, ⟨-a, by ring⟩, ⟨0, by ring⟩⟩, fun a => ⟨fun h => ?_, fun h => ?_⟩, fun a => ⟨fun h => ?_, fun h => ⟨0, by rw [h]; ring⟩⟩⟩`."
   refine ⟨fun a => ⟨⟨a, by ring⟩, ⟨-a, by ring⟩, ⟨0, by ring⟩⟩, fun a => ⟨fun h => ?_, fun h => ?_⟩,
     fun a => ⟨fun h => ?_, fun h => ⟨0, by rw [h]; ring⟩⟩⟩

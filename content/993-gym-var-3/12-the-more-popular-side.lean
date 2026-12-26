@@ -36,20 +36,23 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-3.the-more-popular-side
 title: The more popular side
 difficulty: 3
-tags: counting sums inequalities relations
+tags: double-counting inequalities
 family: Counting in two ways
+needs: counting series inequalities
+goal_form: intro hpos hdeg
 ---
 -/
 
 /-- Let $R$ be a relation between finite sets $A$ and $B$ in which every $a \in A$ is related to some $b \in B$. Let $d(a)$ be the number of elements of $B$ related to $a$, and $e(b)$ the number of elements of $A$ related to $b$. If $d(a) \ge e(b)$ whenever $a \mathrel{R} b$, then $|A| \le |B|$. -/
-theorem var3_the_more_popular_side {α β : Type*} [Fintype α] [Fintype β] (R : α → β → Prop)
-    [∀ a b, Decidable (R a b)] (hpos : ∀ a, ∃ b, R a b)
-    (hdeg : ∀ a b, R a b → (Finset.univ.filter (fun a' => R a' b)).card
-      ≤ (Finset.univ.filter (fun b' => R a b')).card) :
-    Fintype.card α ≤ Fintype.card β := by
+theorem var3_the_more_popular_side {α β : Type*} [Fintype α] [Fintype β] (R : α → β → Prop) [∀ a b, Decidable (R a b)] :
+    (∀ a, ∃ b, R a b) → (∀ a b, R a b → (Finset.univ.filter (fun a' => R a' b)).card
+      ≤ (Finset.univ.filter (fun b' => R a b')).card) → Fintype.card α ≤ Fintype.card β := by
+  hint (hidden := true) "Try `intro hpos hdeg`."
+  intro hpos hdeg
+  hint (hidden := true) "Library facts you may need: `Finset.sum_comm : ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y`, `Finset.sum_filter p f : ∑ a ∈ s with p a, f a = ∑ a ∈ s, if p a then f a else 0`, `Finset.card_pos : 0 < s.card ↔ s.Nonempty`, `nsmul_eq_mul : n • a = n * a`, `div_self_le_one a : a / a ≤ 1` and `one_div_le_one_div_of_le : 0 < a → a ≤ b → 1 / b ≤ 1 / a`."
   hint (hidden := true) "Counting the pairs themselves compares $\\sum d(a)$ with $\\sum e(b)$, which says nothing about $|A|$. Could the pairs carry weights, so that each $a$ contributes exactly $1$?"
   hint (hidden := true) "Give the pair $(a, b)$ the weight $1/d(a)$. Adding over all pairs gives $|A|$. Now compare with the weight $1/e(b)$."
-  hint (hidden := true) "Work in ℚ. Show three facts: `∑ b, (if R a b then 1 / d a else 0) = 1` for each `a`, the same sum over `a` with `1 / e b` is `≤ 1` for each `b`, and the first weight is `≤` the second (`one_div_le_one_div_of_le`). Then `Finset.sum_le_sum` and `Finset.sum_comm`."
+  hint (hidden := true) "Work in ℚ. Show three facts: `∑ b, (if R a b then 1 / d a else 0) = 1` for each `a`, the same sum over `a` with `1 / e b` is `≤ 1` for each `b`, and the first weight is `≤` the second. Then `Finset.sum_le_sum` and `Finset.sum_comm`."
   hint (hidden := true) "Try `have hA : ∀ a, (∑ b, if R a b then (1 : ℚ) / (Finset.univ.filter (fun b' => R a b')).card else 0) = 1`."
   have hA : ∀ a, (∑ b, if R a b then
       (1 : ℚ) / (Finset.univ.filter (fun b' => R a b')).card else 0) = 1 := by

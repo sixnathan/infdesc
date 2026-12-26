@@ -38,12 +38,16 @@ title: "The only suspect"
 difficulty: 3
 tags: quantifiers logic
 family: One witness for both
+needs: equivalence
+goal_form: intro hR
 ---
 -/
 
 /-- Let $R$ be a property that at least one element of $X$ has. The following are equivalent: (a) for all properties $P$ and $Q$: if some $x$ has $R$ and $P$, and some $x$ has $R$ and $Q$, then some $x$ has $R$, $P$ and $Q$; (b) exactly one element of $X$ has $R$. -/
-theorem var5_the_only_suspect {X : Type} (R : X → Prop) (hR : ∃ x, R x) :
-    (∀ P Q : X → Prop, (∃ x, R x ∧ P x) → (∃ x, R x ∧ Q x) → ∃ x, R x ∧ P x ∧ Q x) ↔ ∃! x, R x := by
+theorem var5_the_only_suspect {X : Type} (R : X → Prop) :
+    (∃ x, R x) → ((∀ P Q : X → Prop, (∃ x, R x ∧ P x) → (∃ x, R x ∧ Q x) → ∃ x, R x ∧ P x ∧ Q x) ↔ ∃! x, R x) := by
+  hint (hidden := true) "Try `intro hR`."
+  intro hR
   hint (hidden := true) "(a) $\\Rightarrow$ (b): suppose $a$ and $b$ both have $R$. Which $P$ and $Q$ would show that they are the same?"
   hint (hidden := true) "$P(x)$: $x = a$. $Q(x)$: $x = b$."
   hint (hidden := true) "Try `constructor`, `intro h`, `obtain ⟨a, ha⟩ := hR`, `refine ⟨a, ha, ?_⟩`, `intro b hb`."

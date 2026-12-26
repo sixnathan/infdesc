@@ -37,6 +37,7 @@ id: gym-book-2.generated-subsets
 title: Generating from ⊆
 difficulty: 1
 tags: relations equivalence-relations sets
+needs: relations functions strong-induction
 ---
 
 # Intro

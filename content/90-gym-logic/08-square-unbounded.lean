@@ -37,6 +37,7 @@ id: gym-logic.square-unbounded
 title: No upper bound for squares
 difficulty: 2
 tags: quantifiers negation reals
+needs: numbers
 ---
 -/
 

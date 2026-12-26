@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.room-in-the-middle
 title: "Room in the middle"
 difficulty: 2
-tags: relations composition quantifiers
+tags: quantifiers
 family: There is, inside there is
+needs: numbers
 ---
 -/
 

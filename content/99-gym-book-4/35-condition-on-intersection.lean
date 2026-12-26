@@ -37,6 +37,7 @@ id: gym-book-4.condition-on-intersection
 title: "Conditioning on B twice"
 difficulty: 1
 tags: probability
+needs: probability
 ---
 
 # Intro

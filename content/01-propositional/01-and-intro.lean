@@ -37,6 +37,7 @@ id: propositional.and-intro
 title: Proving "and"
 new_tactics: constructor
 new_definitions: And
+goal_form: intro hp hq
 ---
 
 # Intro
@@ -55,7 +56,11 @@ Type `\and` for ∧.
 -/
 
 /-- If $p$ is true and $q$ is true, then $p \wedge q$ is true. -/
-theorem propositional_and_intro (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
+theorem propositional_and_intro (p q : Prop) :
+    p → q → p ∧ q := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp hq`."
+  intro hp hq
   hint "The goal is a conjunction. What does proving one take?"
   hint (hidden := true) "Split it in two. Try `constructor`."
   constructor

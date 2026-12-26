@@ -38,6 +38,7 @@ title: "Growing is not enough"
 difficulty: 3
 tags: sets counterexample
 family: The smallest closed set
+needs: functions
 ---
 -/
 

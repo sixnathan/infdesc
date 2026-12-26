@@ -38,12 +38,16 @@ title: "The record so far"
 family: The past fades
 difficulty: 3
 tags: limits bounds
+needs: convergence peano
+goal_form: intro h
 ---
 -/
 
 /-- A real sequence $(a_n)$ *grows slowly*: for every $\varepsilon > 0$, $a_n \le \varepsilon n$ for all large $n$. Then its running maximum $\max(a_0, \dots, a_n)$ grows slowly as well: for every $\varepsilon > 0$ there is $N$ such that for all $n \ge N$ and all $i \le n$, $a_i \le \varepsilon n$. -/
-theorem gym_var_4_the_record_so_far (a : ℕ → ℝ) (h : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, a n ≤ ε * n) :
-    ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ i ≤ n, a i ≤ ε * n := by
+theorem gym_var_4_the_record_so_far (a : ℕ → ℝ) :
+    (∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, a n ≤ ε * n) → ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ i ≤ n, a i ≤ ε * n := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "The record may have been set long ago or recently. Which of the two cases does the hypothesis say something about?"
   hint (hidden := true) "With the $N$ of the hypothesis: if $i ≥ N$, then $a_i ≤ ε i ≤ ε n$. The finitely many $a_i$ with $i < N$ have an upper bound $C$, and $ε n ≥ C$ for large $n$."
   hint (hidden := true) "Show `∀ m : ℕ, ∃ C : ℝ, ∀ i < m, a i ≤ C` by induction on `m`, with `max` in the step."

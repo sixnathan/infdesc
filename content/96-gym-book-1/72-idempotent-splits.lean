@@ -37,6 +37,8 @@ id: gym-book-1.idempotent-splits
 title: "Idempotents split"
 difficulty: 2
 tags: functions composition
+needs: cardinality
+goal_form: intro he
 ---
 
 # Intro
@@ -45,8 +47,10 @@ For `S : Set X`, elements of the type `S` are pairs `⟨x, h⟩` with `h : x ∈
 -/
 
 /-- Let $e : X \to X$ with $e \circ e = e$. Then there are a set $Y$ and functions $f : X \to Y$, $g : Y \to X$ with $g \circ f = e$ and $f \circ g = \mathrm{id}_Y$. (Book, Exercise 3.E.28) -/
-theorem book1_idempotent_splits {X : Type} (e : X → X) (he : e ∘ e = e) :
-    ∃ (Y : Type) (f : X → Y) (g : Y → X), g ∘ f = e ∧ f ∘ g = id := by
+theorem book1_idempotent_splits {X : Type} (e : X → X) :
+    e ∘ e = e → ∃ (Y : Type) (f : X → Y) (g : Y → X), g ∘ f = e ∧ f ∘ g = id := by
+  hint (hidden := true) "Try `intro he`."
+  intro he
   hint (hidden := true) "Take $Y = e[X]$, $f(x) = e(x)$ and $g$ the inclusion. On $Y$, $e$ is the identity because $e(e(x)) = e(x)$."
   hint (hidden := true) "After `funext y` and `obtain ⟨y, x, rfl⟩ := y`, use `Subtype.ext` and `congrFun he x`."
   hint (hidden := true) "Try `refine ⟨Set.range e, fun x ↦ ⟨e x, x, rfl⟩, Subtype.val, rfl, ?_⟩`."

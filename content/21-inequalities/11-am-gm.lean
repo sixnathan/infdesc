@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: inequalities.am-gm
 title: Arithmetic and geometric means
 disabled_tactics: nlinarith positivity
+goal_form: intro hx hy
 ---
 
 # Intro
@@ -54,8 +55,11 @@ sq_nonneg a : 0 ≤ a ^ 2
 
 /-- **AM–GM for two terms.** If $x = u^2$ and $y = v^2$, then $uv \le \frac{x + y}{2}$, which for
 $u, v \ge 0$ says $\sqrt{xy} \le \frac{x+y}{2}$. -/
-theorem inequalities_am_gm (x y u v : ℝ) (hx : x = u ^ 2) (hy : y = v ^ 2) :
-    u * v ≤ (x + y) / 2 := by
+theorem inequalities_am_gm (x y u v : ℝ) :
+    x = u ^ 2 → y = v ^ 2 → u * v ≤ (x + y) / 2 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hx hy`."
+  intro hx hy
   hint "Get rid of `x` and `y`."
   hint (hidden := true) "Try `rw [{hx}, {hy}]`."
   rw [hx, hy]

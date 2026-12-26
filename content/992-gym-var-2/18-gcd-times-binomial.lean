@@ -37,19 +37,20 @@ id: gym-var-2.gcd-times-binomial
 title: What divides a binomial coefficient
 difficulty: 3
 family: Cancelling in a product
-tags: number-theory counting
+tags: gcd binomial number-theory
+needs: finite-sets division
 ---
 -/
 
 /-- For all $n, k \in \mathbb{N}$, $n$ divides $\gcd(n, k)\binom{n}{k}$. (Inspired by MIT 18.A34.) -/
 theorem gym_var2_gcd_times_binomial (n k : ℕ) : n ∣ Nat.gcd n k * n.choose k := by
-  hint (hidden := true) "Start with coprime n and k. Is there another product involving the binomial coefficient that n clearly divides?"
+  hint (hidden := true) "Start with coprime n and k. Is there another product involving the binomial coefficient that n clearly divides? Useful: `Nat.add_one_mul_choose_eq n k : (n + 1) * n.choose k = (n + 1).choose (k + 1) * (k + 1)` and `Nat.choose_zero_succ k : Nat.choose 0 (k + 1) = 0`."
   hint (hidden := true) "Absorption: for n, k ≥ 1, k·C(n, k) = n·C(n-1, k-1). So n divides k·C(n, k), and of course n·C(n, k)."
   hint (hidden := true) "If n divides kC and nC, it divides every combination (nu + kv)C. Which combination do you want?"
-  hint (hidden := true) "Try `have h1 : n ∣ k * n.choose k`, by cases on n and k with `Nat.add_one_mul_choose_eq`. Then go to ℤ with `Int.natCast_dvd_natCast.mp` and use `Nat.gcd_eq_gcd_ab`."
+  hint (hidden := true) "Try `have h1 : n ∣ k * n.choose k`, by cases on k and n. Then go to ℤ with `Int.natCast_dvd_natCast.mp` and use `Nat.gcd_eq_gcd_ab`."
   have h1 : n ∣ k * n.choose k := by
     cases k with
-    | zero => rw [zero_mul]; exact Dvd.intro 0 rfl
+    | zero => rw [zero_mul]; exact ⟨0, by ring⟩
     | succ k =>
       cases n with
       | zero => rw [Nat.choose_zero_succ, mul_zero]

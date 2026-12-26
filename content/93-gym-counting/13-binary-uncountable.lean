@@ -36,6 +36,7 @@ id: gym-counting.binary-uncountable
 title: Binary sequences are uncountable
 difficulty: 2
 tags: countability diagonal
+needs: countable
 ---
 -/
 

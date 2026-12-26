@@ -37,6 +37,7 @@ id: gym-book-2.two-power-pairing
 title: A pairing via powers of two
 difficulty: 3
 tags: countability bijections
+needs: strong-induction injections
 ---
 -/
 

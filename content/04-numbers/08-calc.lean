@@ -37,6 +37,7 @@ id: numbers.calc
 title: Step by step
 new_tactics: calc
 disabled_tactics: linarith nlinarith
+goal_form: intro h
 ---
 
 # Intro
@@ -53,7 +54,11 @@ calc x * (y + 1) = x * y + x := by ring
 -/
 
 /-- If $a - b = 3$, then $a^2 - b^2 = 3(a + b)$. -/
-theorem numbers_calc (a b : ℤ) (h : a - b = 3) : a ^ 2 - b ^ 2 = 3 * (a + b) := by
+theorem numbers_calc (a b : ℤ) :
+    a - b = 3 → a ^ 2 - b ^ 2 = 3 * (a + b) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Neither `ring` nor `rw [h]` works alone. How could `a - b` appear?"
   hint (hidden := true) "Factorise `a ^ 2 - b ^ 2` by `ring`, then use `h`."
   hint (hidden := true) "Try `calc a ^ 2 - b ^ 2 = (a - b) * (a + b) := by ring`, then on a new line `_ = 3 * (a + b) := by rw [h]`."

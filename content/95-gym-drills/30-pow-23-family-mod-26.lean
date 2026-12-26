@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-drills.pow-23-family-mod-26
 title: 23 to the power 6n + 3 modulo 26
-difficulty: 3
-tags: number-theory congruences
+difficulty: 2
+tags: congruences number-theory
+needs: modular
 ---
 -/
 

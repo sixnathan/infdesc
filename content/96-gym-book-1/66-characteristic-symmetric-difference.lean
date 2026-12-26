@@ -37,6 +37,7 @@ id: gym-book-1.characteristic-symmetric-difference
 title: "Characteristic function of a symmetric difference"
 difficulty: 2
 tags: functions characteristic-functions symmetric-difference
+needs: functions
 ---
 
 # Intro

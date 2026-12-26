@@ -36,26 +36,30 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.prime-not-coprime-to-all
 title: "A prime is not coprime to everything else"
 difficulty: 1
-tags: number-theory primes gcd
+tags: primes gcd number-theory
+needs: primes
+goal_form: intro hp
 ---
-
-# Intro
-`Prime p` is Mathlib's ring-theoretic primality, the book's Definition 7.2.1.
 -/
 
-/-- A prime $p \in \mathbb{Z}$ is not coprime to every integer $a \neq p$. (Book, Exercise 7.E.27) -/
-theorem book3_prime_not_coprime_to_all (p : ℤ) (hp : Prime p) :
-    ¬ ∀ a : ℤ, a ≠ p → Int.gcd p a = 1 := by
-  hint (hidden := true) "Try $a = 0$: $\\gcd(p, 0) = |p| \\neq 1$ since a prime is not a unit, and $0 \\neq p$ since primes are nonzero."
-  hint (hidden := true) "`Prime.ne_zero hp`, `Int.gcd_zero_right`, `Prime.not_isUnit hp` and `Int.isUnit_iff_natAbs_eq`."
-  hint (hidden := true) "Try `intro h`."
+/-- A prime $p$ is not coprime to every natural number $a \neq p$. (Book, Exercise 7.E.27, for natural numbers) -/
+theorem book3_prime_not_coprime_to_all (p : ℕ) :
+    p.Prime → (¬ ∀ a : ℕ, a ≠ p → Nat.Coprime p a) := by
+  hint (hidden := true) "Try `intro hp`."
+  intro hp
+  hint (hidden := true) "Which number $a \\neq p$ has $\\gcd(p, a) = p$?"
+  hint (hidden := true) "Try $a = 0$: $\\gcd(p, 0) = p \\neq 1$, and $0 \\neq p$ since $p \\geq 2$."
+  hint (hidden := true) "Try `intro h`, then `have h0 := h 0 (by have := hp.two_le; omega)`."
   intro h
-  have := h 0 (Prime.ne_zero hp).symm
-  rw [Int.gcd_zero_right] at this
-  exact Prime.not_isUnit hp (Int.isUnit_iff_natAbs_eq.mpr this)
+  have h0 := h 0 (by have := hp.two_le; omega)
+  hint (hidden := true) "Try `unfold Nat.Coprime at h0`, then `simp at h0`."
+  unfold Nat.Coprime at h0
+  simp at h0
+  hint (hidden := true) "Try `have := hp.two_le`, then `omega`."
+  have := hp.two_le
+  omega
 
 /-!
 # On paper
-Primes are nonzero, so $0 \neq p$. But $\gcd(p, 0) = |p|$, and $|p| \neq 1$ because a prime is not a unit. So $p$ is not
-coprime to $0$; since this works for every prime $p$, the conclusion never holds.
+Take $a = 0$. Since $p \geq 2$, $0 \neq p$. But $\gcd(p, 0) = p \neq 1$, so $p$ is not coprime to $0$.
 -/

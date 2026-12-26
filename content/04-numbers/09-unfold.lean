@@ -38,6 +38,7 @@ title: Odd numbers
 new_tactics: unfold
 new_definitions: Odd Even
 blocked_theorems: odd_add_two
+goal_form: intro h
 ---
 
 # Intro
@@ -57,7 +58,11 @@ Type `\|-` for ⊢.
 -/
 
 /-- If $n$ is odd, then $n + 2$ is odd. -/
-theorem numbers_unfold (n : ℤ) (h : Odd n) : Odd (n + 2) := by
+theorem numbers_unfold (n : ℤ) :
+    Odd n → Odd (n + 2) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "`Odd` hides its meaning. Can you make it visible?"
   hint (hidden := true) "Try `unfold Odd at h ⊢`."
   unfold Odd at h ⊢

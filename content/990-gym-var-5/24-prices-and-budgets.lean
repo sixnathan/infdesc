@@ -36,14 +36,18 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.prices-and-budgets
 title: "Prices and budgets"
 difficulty: 3
-tags: orders functions inverses
+tags: orders
 family: Undoing a step
+needs: numbers
+goal_form: intro h
 ---
 -/
 
 /-- $q$ tickets cost $p(q)$ euros, and $b(n)$ is the number of tickets you can afford with $n$ euros. So for all $q, n \in \mathbb{N}$: $p(q) \le n$ if and only if $q \le b(n)$. Then (1) with more money you can afford at least as many tickets, and (2) $b(p(b(n))) = b(n)$ for all $n$. -/
-theorem var5_prices_and_budgets (p b : ℕ → ℕ) (h : ∀ q n, p q ≤ n ↔ q ≤ b n) :
-    (∀ m n, m ≤ n → b m ≤ b n) ∧ ∀ n, b (p (b n)) = b n := by
+theorem var5_prices_and_budgets (p b : ℕ → ℕ) :
+    (∀ q n, p q ≤ n ↔ q ≤ b n) → ((∀ m n, m ≤ n → b m ≤ b n) ∧ ∀ n, b (p (b n)) = b n) := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "The only thing you know is $h$. Put something into it that makes one side obviously true."
   hint (hidden := true) "$b(n) \\le b(n)$ gives $p(b(n)) \\le n$. $p(q) \\le p(q)$ gives $q \\le b(p(q))$."
   hint (hidden := true) "Try `have down : ∀ n, p (b n) ≤ n := fun n ↦ (h _ n).mpr le_rfl` and `have up : ∀ q, q ≤ b (p q) := fun q ↦ (h q _).mp le_rfl`."

@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.unique-one-divisor
 title: "Exactly one positive divisor"
 difficulty: 2
-tags: logic uniqueness divisibility
+tags: logic divisibility uniqueness
+needs: division
 ---
 -/
 

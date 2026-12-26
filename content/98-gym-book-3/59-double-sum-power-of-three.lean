@@ -36,19 +36,23 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.double-sum-power-of-three
 title: "A double sum equal to n·3ⁿ⁻¹"
 difficulty: 3
-tags: combinatorics binomial double-counting
+tags: binomial double-counting
+needs: counting
+goal_form: intro habs hbin
 ---
 -/
 
 open Finset
 
-/-- For all $n \in \mathbb{N}$: $\sum_{k=1}^{n} \sum_{\ell=0}^{n-k} k\binom{n}{k}\binom{n-k}{\ell} = n \cdot 3^{n-1}$. (Book, Exercise 8.E.14) -/
+/-- Suppose $(k+1)\binom{m+1}{k+1} = (m+1)\binom{m}{k}$ and $\sum_{k=0}^{m} \binom{m}{k} 2^{m-k} = 3^m$ for all $m, k \in \mathbb{N}$. Then for all $n \in \mathbb{N}$: $\sum_{k=0}^{n} \sum_{\ell=0}^{n-k} k\binom{n}{k}\binom{n-k}{\ell} = n \cdot 3^{n-1}$. The book's sum starts at $k = 1$; the term $k = 0$ is $0$. (Book, Exercise 8.E.14) -/
 theorem book3_double_sum_power_of_three (n : ℕ) :
-    ∑ k ∈ Icc 1 n, ∑ l ∈ range (n - k + 1), k * n.choose k * (n - k).choose l = n * 3 ^ (n - 1) := by
-  hint (hidden := true) "Both sides count pairs ($x \\in [n]$, a colouring of the other $n - 1$ elements in three colours), seen as: a set $A$ of size $k$ with a marked $x$, and a set $B$ disjoint from $A$. Algebraically: the inner sum is $k\\binom{n}{k}2^{n-k}$; then $k\\binom{n}{k} = n\\binom{n-1}{k-1}$ and the binomial theorem gives $(1 + 2)^{n-1}$."
-  hint (hidden := true) "`Finset.mul_sum` and `Nat.sum_range_choose` for the inner sum; for $n = m + 1$ reindex `Icc 1 (m + 1)` by `Finset.Ico_add_one_right_eq_Icc` and `Finset.sum_Ico_eq_sum_range`, use `Nat.add_one_mul_choose_eq`, and `add_pow 1 2 m`."
-  hint (hidden := true) "Try `have inner : ∀ k ∈ Icc 1 n, ∑ l ∈ range (n - k + 1), k * n.choose k * (n - k).choose l = k * n.choose k * 2 ^ (n - k) := by`."
-  have inner : ∀ k ∈ Icc 1 n, ∑ l ∈ range (n - k + 1), k * n.choose k * (n - k).choose l
+    (∀ m k : ℕ, (k + 1) * (m + 1).choose (k + 1) = (m + 1) * m.choose k) → (∀ m : ℕ, ∑ k ∈ range (m + 1), m.choose k * 2 ^ (m - k) = 3 ^ m) → (∑ k ∈ range (n + 1), ∑ l ∈ range (n - k + 1), k * n.choose k * (n - k).choose l = n * 3 ^ (n - 1)) := by
+  hint (hidden := true) "Try `intro habs hbin`."
+  intro habs hbin
+  hint (hidden := true) "`Finset.sum_range_succ' f n : ∑ i ∈ range (n + 1), f i = ∑ i ∈ range n, f (i + 1) + f 0` splits off the term $k = 0$."
+  hint (hidden := true) "The inner sum is $k\\binom{n}{k}2^{n-k}$ (`Finset.mul_sum`, `Nat.sum_range_choose`). For $n = m + 1$, split off $k = 0$; then `habs` makes the sum $(m+1)$ times the sum in `hbin`."
+  hint (hidden := true) "Try `have inner : ∀ k ∈ range (n + 1), ∑ l ∈ range (n - k + 1), k * n.choose k * (n - k).choose l = k * n.choose k * 2 ^ (n - k) := by`."
+  have inner : ∀ k ∈ range (n + 1), ∑ l ∈ range (n - k + 1), k * n.choose k * (n - k).choose l
       = k * n.choose k * 2 ^ (n - k) := by
     intro k _
     rw [← Finset.mul_sum, Nat.sum_range_choose]
@@ -56,27 +60,18 @@ theorem book3_double_sum_power_of_three (n : ℕ) :
   cases n with
   | zero => simp
   | succ m =>
-    rw [← Finset.Ico_add_one_right_eq_Icc, Finset.sum_Ico_eq_sum_range,
-      show m + 1 + 1 - 1 = m + 1 by omega]
-    have e : ∀ j ∈ range (m + 1), (1 + j) * (m + 1).choose (1 + j) * 2 ^ (m + 1 - (1 + j))
+    rw [Finset.sum_range_succ']
+    have e : ∀ j ∈ range (m + 1), (j + 1) * (m + 1).choose (j + 1) * 2 ^ (m + 1 - (j + 1))
         = (m + 1) * (m.choose j * 2 ^ (m - j)) := by
       intro j _
-      have h := Nat.add_one_mul_choose_eq m j
-      rw [show m + 1 - (1 + j) = m - j by omega, add_comm 1 j, mul_comm (j + 1), ← h]
+      rw [habs m j, show m + 1 - (j + 1) = m - j by omega]
       ring
-    rw [Finset.sum_congr rfl e, ← Finset.mul_sum, show m + 1 - 1 = m by omega]
-    have h3 := add_pow (1 : ℕ) 2 m
-    rw [show (1 : ℕ) + 2 = 3 by norm_num] at h3
-    simp only [Nat.cast_id, one_pow, one_mul] at h3
-    rw [h3]
-    have e2 : ∀ j ∈ range (m + 1), m.choose j * 2 ^ (m - j) = 2 ^ (m - j) * m.choose j := by
-      intro j _
-      ring
-    rw [Finset.sum_congr rfl e2]
+    rw [Finset.sum_congr rfl e, ← Finset.mul_sum, hbin m, show m + 1 - 1 = m by omega]
+    simp
 
 /-!
 # On paper
-Count triples $(x, A, B)$ with $A, B \subseteq [n]$ disjoint, $x \in A$. Choosing $|A| = k \geq 1$, then $x \in A$, then
+Count triples $(x, A, B)$ with $A, B \subseteq [n]$ disjoint, $x \in A$. Choosing $|A| = k$, then $x \in A$, then
 $B \subseteq [n] \setminus A$ of size $\ell$ gives the double sum. Alternatively choose $x$ ($n$ ways), then for each of the other $n - 1$
 elements decide whether it is in $A$, in $B$, or in neither ($3^{n-1}$ ways). Hence the sum is $n \cdot 3^{n-1}$.
 -/

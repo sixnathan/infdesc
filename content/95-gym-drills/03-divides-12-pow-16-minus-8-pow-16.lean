@@ -36,13 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-drills.divides-12-pow-16-minus-8-pow-16
 title: Sixteenth powers modulo 4
 difficulty: 1
-tags: number-theory divisibility
+tags: congruences divisibility number-theory
+needs: modular
+goal_form: intro ha hb
 ---
 -/
 
 /-- If $a \equiv 12$ and $b \equiv 8 \pmod{4}$, then $4 \mid a^{16} - b^{16}$. -/
-theorem drill_divides_12_pow_16_minus_8_pow_16 (a b : ℤ) (ha : a ≡ 12 [ZMOD 4]) (hb : b ≡ 8 [ZMOD 4]) :
-    4 ∣ a ^ 16 - b ^ 16 := by
+theorem drill_divides_12_pow_16_minus_8_pow_16 (a b : ℤ) :
+    a ≡ 12 [ZMOD 4] → b ≡ 8 [ZMOD 4] → 4 ∣ a ^ 16 - b ^ 16 := by
+  hint (hidden := true) "Try `intro ha hb`."
+  intro ha hb
   hint (hidden := true) "Show first that $a \\equiv b \\pmod 4$: chain `ha`, a small computation, and `hb` backwards."
   have h : a ≡ b [ZMOD 4] := ha.trans ((by decide : (12 : ℤ) ≡ 8 [ZMOD 4]).trans hb.symm)
   hint (hidden := true) "Congruences can be raised to powers (`Int.ModEq.pow`), and `Int.ModEq.dvd` turns $x \\equiv y$ into $n \\mid y - x$."

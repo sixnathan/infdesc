@@ -36,6 +36,7 @@ id: gym-counting.odd-parts
 title: Pairs into naturals
 difficulty: 3
 tags: countability induction
+needs: injections peano
 ---
 -/
 

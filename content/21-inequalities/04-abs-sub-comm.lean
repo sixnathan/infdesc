@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: inequalities.abs-sub-comm
 title: Distance is symmetric
 new_theorems: abs_sub_comm
+goal_form: intro h
 ---
 
 # Intro
@@ -51,7 +52,11 @@ one Lean finds.
 -/
 
 /-- If the distance from $x$ to $y$ is less than $1$, so is the distance from $y$ to $x$. -/
-theorem inequalities_abs_sub_comm (x y : ℝ) (h : |x - y| < 1) : |y - x| < 1 := by
+theorem inequalities_abs_sub_comm (x y : ℝ) :
+    |x - y| < 1 → |y - x| < 1 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "`{h}` measures the same distance as the goal, the other way round."
   hint (hidden := true) "Flip the goal with `abs_sub_comm`; then it is `{h}`."
   hint (hidden := true) "Try `rw [abs_sub_comm y x]`."

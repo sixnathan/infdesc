@@ -38,6 +38,7 @@ title: Counting subsets
 new_theorems: Finset.card_powerset
 new_definitions: Finset.powerset
 disabled_tactics: simp norm_num decide
+goal_form: intro h
 ---
 
 # Intro
@@ -53,7 +54,11 @@ Finset.card_powerset : s.powerset.card = 2 ^ s.card
 -/
 
 /-- A 3-element set has 8 subsets. -/
-theorem counting_powerset (s : Finset ℕ) (h : s.card = 3) : s.powerset.card = 8 := by
+theorem counting_powerset (s : Finset ℕ) :
+    s.card = 3 → s.powerset.card = 8 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Express the number of subsets in terms of `s.card`."
   hint (hidden := true) "Rewrite with `Finset.card_powerset`, then with `{h}`."
   hint (hidden := true) "Try `rw [Finset.card_powerset, {h}]`."

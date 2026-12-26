@@ -38,6 +38,7 @@ title: "Negating implications and conjunctions"
 difficulty: 1
 tags: logic equivalence
 disabled_tactics: simp norm_num tauto
+needs: equivalence
 ---
 -/
 

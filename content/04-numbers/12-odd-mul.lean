@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: numbers.odd-mul
 title: Odd times odd
 blocked_theorems: Odd.mul Int.odd_mul
+goal_form: intro hm hn
 ---
 
 # Intro
@@ -44,7 +45,11 @@ Everything from the last few levels, combined.
 -/
 
 /-- If $m$ and $n$ are odd, then $mn$ is odd. -/
-theorem numbers_odd_mul (m n : ℤ) (hm : Odd m) (hn : Odd n) : Odd (m * n) := by
+theorem numbers_odd_mul (m n : ℤ) :
+    Odd m → Odd n → Odd (m * n) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hm hn`."
+  intro hm hn
   hint "Name the integers that make `m` and `n` odd."
   hint (hidden := true) "Try `obtain ⟨k, hk⟩ := hm` and `obtain ⟨l, hl⟩ := hn`."
   obtain ⟨k, hk⟩ := hm

@@ -36,6 +36,7 @@ id: gym-counting.reflection
 title: A reflection of the integers
 difficulty: 1
 tags: bijection
+needs: injections
 ---
 -/
 

@@ -38,6 +38,8 @@ title: "Every algorithm"
 family: What a single move does
 difficulty: 3
 tags: processes termination strong-induction
+needs: strong-induction
+goal_form: intro hR s hs
 ---
 
 # Intro
@@ -51,10 +53,11 @@ inductive Reaches {α : Type} (R : α → α → Prop) : α → α → Prop
   | step {s x t : α} : R s x → Reaches R x t → Reaches R s t
 
 /-- Let $R$ be a relation on a set of states ($R(x, y)$: the system can step from $x$ to $y$), $I$ a property of states, and $\mu$ a function from states to $\mathbb{N}$. Suppose that every step from a state with $I$ leads to a state with $I$ and a smaller value of $\mu$. Then from every state $s$ with $I$: (1) some state $t$ with $I$ can be reached in which no step is possible; (2) no infinite sequence of steps starts at $s$. -/
-theorem gym_var_4_every_algorithm {α : Type} (R : α → α → Prop) (I : α → Prop) (μ : α → ℕ)
-    (hR : ∀ x y, I x → R x y → I y ∧ μ y < μ x) (s : α) (hs : I s) :
-    (∃ t, Reaches R s t ∧ I t ∧ ∀ y, ¬ R t y) ∧
-      ¬ ∃ w : ℕ → α, w 0 = s ∧ ∀ n, R (w n) (w (n + 1)) := by
+theorem gym_var_4_every_algorithm {α : Type} (R : α → α → Prop) (I : α → Prop) (μ : α → ℕ) :
+    (∀ x y, I x → R x y → I y ∧ μ y < μ x) → ∀ s : α, I s → ((∃ t, Reaches R s t ∧ I t ∧ ∀ y, ¬ R t y) ∧
+      ¬ ∃ w : ℕ → α, w 0 = s ∧ ∀ n, R (w n) (w (n + 1))) := by
+  hint (hidden := true) "Try `intro hR s hs`."
+  intro hR s hs
   hint (hidden := true) "For (1), run the system from $s$ until it stops. What makes this a proof rather than a hope?"
   hint (hidden := true) "For (1) use strong induction on the value of $μ(s)$, for all $s$ at once. If no step is possible from $s$, take $t = s$; otherwise make one step. For (2), $I(w_n)$ and $μ(w_n) + n ≤ μ(s)$ for all $n$."
   hint (hidden := true) "State (1) as `∀ m s, μ s = m → I s → ∃ t, …`, and do `induction m using Nat.strong_induction_on`."

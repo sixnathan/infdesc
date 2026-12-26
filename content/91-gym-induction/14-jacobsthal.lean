@@ -37,6 +37,7 @@ id: gym-induction.jacobsthal
 title: A two-step recurrence
 difficulty: 2
 tags: recurrences strong-induction
+needs: strong-induction
 ---
 
 # Intro

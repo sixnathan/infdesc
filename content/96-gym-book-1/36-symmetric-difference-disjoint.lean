@@ -37,6 +37,7 @@ id: gym-book-1.symmetric-difference-disjoint
 title: "Disjoint iff symmetric difference is the union"
 difficulty: 2
 tags: sets symmetric-difference disjoint
+needs: set-operations
 ---
 
 # Intro

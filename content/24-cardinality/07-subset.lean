@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: cardinality.subset
 title: Subsets and chains of inequalities
 new_theorems: Cardinal.mk_le_mk_of_subset
+goal_form: intro h₁ h₂
 ---
 
 # Intro
@@ -57,8 +58,11 @@ calc #s ≤ #t := proof1
 open Cardinal
 
 /-- If $s \subseteq t$ and $|t| \le |u|$, then $|s| \le |u|$. -/
-theorem cardinality_subset {α : Type} (s t u : Set α) (h₁ : s ⊆ t) (h₂ : #t ≤ #u) :
-    #s ≤ #u := by
+theorem cardinality_subset {α : Type} (s t u : Set α) :
+    s ⊆ t → #t ≤ #u → #s ≤ #u := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h₁ h₂`."
+  intro h₁ h₂
   hint "Go from `#s` to `#u` through an intermediate cardinal."
   hint (hidden := true) "Chain `h₁` (via `Cardinal.mk_le_mk_of_subset`) and `h₂` with `calc`."
   hint (hidden := true) "Try `calc #s ≤ #t := Cardinal.mk_le_mk_of_subset h₁`, then `_ ≤ #u := h₂`."

@@ -37,6 +37,7 @@ id: gym-book-2.three-and-five
 title: Coins of 3 and 5
 difficulty: 2
 tags: induction frobenius
+needs: numbers
 ---
 -/
 

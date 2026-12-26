@@ -36,13 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.symmetric-difference-finite
 title: "Finite symmetric differences"
 difficulty: 2
-tags: finite-sets
+tags: sets finite-sets
+needs: countable
+goal_form: intro h1 h2
 ---
 -/
 
 /-- Let $A, B, C$ be sets. If $A \mathbin{\triangle} B$ and $B \mathbin{\triangle} C$ are finite, then $A \mathbin{\triangle} C$ is finite, where $A \mathbin{\triangle} B = (A \setminus B) \cup (B \setminus A)$. (Book, Exercise 8.E.3) -/
-theorem book3_symmetric_difference_finite {α : Type} (A B C : Set α)
-    (h1 : (A \ B ∪ B \ A).Finite) (h2 : (B \ C ∪ C \ B).Finite) : (A \ C ∪ C \ A).Finite := by
+theorem book3_symmetric_difference_finite {α : Type} (A B C : Set α) :
+    (A \ B ∪ B \ A).Finite → (B \ C ∪ C \ B).Finite → (A \ C ∪ C \ A).Finite := by
+  hint (hidden := true) "Try `intro h1 h2`."
+  intro h1 h2
   hint (hidden := true) "$A \\mathbin{\\triangle} C \\subseteq (A \\mathbin{\\triangle} B) \\cup (B \\mathbin{\\triangle} C)$: split on whether $x \\in B$. Subsets of finite sets are finite."
   hint (hidden := true) "`(h1.union h2).subset` leaves the inclusion; after `simp only [Set.mem_union, Set.mem_sdiff]`, `by_cases hB : x ∈ B <;> tauto`."
   hint (hidden := true) "Try `apply (h1.union h2).subset`."

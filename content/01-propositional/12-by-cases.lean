@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: propositional.by-cases
 title: The law of excluded middle
 new_tactics: by_cases
+goal_form: intro h1 h2
 ---
 
 # Intro
@@ -51,7 +52,11 @@ gives two goals, one with `ha : a` and one with `ha : ¬a`.
 -/
 
 /-- If $q$ follows from $p$ and also from $\neg p$, then $q$ is true. -/
-theorem propositional_by_cases (p q : Prop) (h1 : p → q) (h2 : ¬p → q) : q := by
+theorem propositional_by_cases (p q : Prop) :
+    (p → q) → (¬p → q) → q := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h1 h2`."
+  intro h1 h2
   hint "Both hypotheses need something about `p`. What do you know about it?"
   hint (hidden := true) "Split into cases: `p` true or `p` false."
   hint (hidden := true) "Try `by_cases hp : p`."
@@ -67,7 +72,7 @@ theorem propositional_by_cases (p q : Prop) (h1 : p → q) (h2 : ¬p → q) : q 
 # Conclusion
 
 `rcases` splits an `∨` you already have. `by_cases` splits on any proposition, with no
-hypothesis needed.
+hypothesis needed. `t <;> u` runs `u` on every goal that `t` leaves.
 
 # On paper
 

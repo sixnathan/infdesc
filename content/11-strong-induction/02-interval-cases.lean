@@ -37,6 +37,7 @@ id: strong-induction.interval-cases
 title: Checking finitely many cases
 new_tactics: interval_cases
 disabled_tactics: nlinarith
+goal_form: intro h h2
 ---
 
 # Intro
@@ -52,7 +53,11 @@ interval_cases a <;> norm_num
 -/
 
 /-- If $n < 4$ and $n^2 = 9$, then $n = 3$. -/
-theorem strong_interval_cases (n : ℕ) (h : n < 4) (h2 : n * n = 9) : n = 3 := by
+theorem strong_interval_cases (n : ℕ) :
+    n < 4 → n * n = 9 → n = 3 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h h2`."
+  intro h h2
   hint "`n` has only a few possible values."
   hint (hidden := true) "Split with `interval_cases n`, and close every case with `<;>`."
   hint (hidden := true) "Try `interval_cases n <;> omega`."

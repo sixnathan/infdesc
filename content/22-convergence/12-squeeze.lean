@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: convergence.squeeze
 title: The squeeze theorem
+goal_form: intro hab hbc ha hc
 ---
 
 # Intro
@@ -48,9 +49,11 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- Squeeze theorem: if $a_n \le b_n \le c_n$ for all $n$ and $a_n \to L$, $c_n \to L$, then $b_n \to L$. -/
-theorem convergence_squeeze (a b c : ℕ → ℝ) (L : ℝ) (hab : ∀ n, a n ≤ b n)
-    (hbc : ∀ n, b n ≤ c n) (ha : ConvergesTo a L) (hc : ConvergesTo c L) :
-    ConvergesTo b L := by
+theorem convergence_squeeze (a b c : ℕ → ℝ) (L : ℝ) :
+    (∀ n, a n ≤ b n) → (∀ n, b n ≤ c n) → ConvergesTo a L → ConvergesTo c L → ConvergesTo b L := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hab hbc ha hc`."
+  intro hab hbc ha hc
   hint "`|b n - L| < ε` is two inequalities. Which hypothesis gives each?"
   hint (hidden := true) "Use `ε` itself, no halving, for `{ha}` and `{hc}`."
   hint (hidden := true) "Try `intro ε hε`, then `obtain ⟨N₁, h1⟩ := {ha} ε {hε}`, and likewise for `{hc}`."

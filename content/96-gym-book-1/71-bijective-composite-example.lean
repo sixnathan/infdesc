@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.bijective-composite-example
 title: "A bijective composite of non-bijections"
 difficulty: 2
-tags: functions bijective counterexample
+tags: bijective injective surjective counterexample
 disabled_tactics: decide
+needs: injections
 ---
 
 # Intro

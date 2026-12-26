@@ -37,6 +37,7 @@ id: counting.complement
 title: Counting what is left
 new_theorems: Finset.card_sdiff_of_subset
 disabled_tactics: simp norm_num decide
+goal_form: intro hAB hB hA
 ---
 
 # Intro
@@ -52,8 +53,11 @@ Type `\\` for the `\` in `B \ A`.
 -/
 
 /-- If $A \subseteq B$, $|B| = 10$ and $|A| = 3$, then $|B \setminus A| = 7$. -/
-theorem counting_complement (A B : Finset ℕ) (hAB : A ⊆ B) (hB : B.card = 10) (hA : A.card = 3) :
-    (B \ A).card = 7 := by
+theorem counting_complement (A B : Finset ℕ) :
+    A ⊆ B → B.card = 10 → A.card = 3 → (B \ A).card = 7 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hAB hB hA`."
+  intro hAB hB hA
   hint "With `{hAB} : A ⊆ B`, the size of `B \\ A` follows from sizes you know."
   hint (hidden := true) "Rewrite with `Finset.card_sdiff_of_subset {hAB}`, then `{hB}` and `{hA}`."
   hint (hidden := true) "Try `rw [Finset.card_sdiff_of_subset {hAB}, {hB}, {hA}]`."

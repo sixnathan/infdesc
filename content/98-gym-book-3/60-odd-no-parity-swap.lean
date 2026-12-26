@@ -36,7 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.odd-no-parity-swap
 title: "No parity-swapping involution on an odd set"
 difficulty: 2
-tags: combinatorics involutions parity
+tags: involutions parity
+needs: counting
+goal_form: intro hodd par h hinv
 ---
 
 # Intro
@@ -46,10 +48,12 @@ A partition into "even" and "odd" parts is encoded by a function `par : X → Bo
 open Finset
 
 /-- If $X$ is finite and $|X|$ is odd, then there is no parity-swapping involution $X \to X$. (Book, Exercise 8.E.17) -/
-theorem book3_odd_no_parity_swap {X : Type} [Fintype X] (hodd : Fintype.card X % 2 = 1)
-    (par : X → Bool) (h : X → X) (hinv : ∀ x, h (h x) = x) : ¬ ∀ x, par (h x) ≠ par x := by
-  hint (hidden := true) "A parity-swapping involution restricts to a bijection from $X^+$ to $X^-$, so $|X^+| = |X^-|$ and $|X| = 2|X^+|$ is even."
-  hint (hidden := true) "`Finset.card_nbij' h h` shows the two filters have equal size; `Finset.card_filter_add_card_filter_not` adds them up to the size of `univ`."
+theorem book3_odd_no_parity_swap {X : Type} [Fintype X] :
+    Fintype.card X % 2 = 1 → ∀ (par : X → Bool), ∀ (h : X → X), (∀ x, h (h x) = x) → (¬ ∀ x, par (h x) ≠ par x) := by
+  hint (hidden := true) "Try `intro hodd par h hinv`."
+  intro hodd par h hinv
+  hint (hidden := true) "`Finset.card_nbij' i j hi hj hl hr : s.card = t.card` when `i` maps `s` into `t` (`hi`), `j` maps `t` into `s` (`hj`), and `∀ a ∈ s, j (i a) = a` (`hl`) and `∀ b ∈ t, i (j b) = b` (`hr`)."
+  hint (hidden := true) "A parity-swapping involution restricts to a bijection from $X^+$ to $X^-$ (`Finset.card_nbij' h h`), so $|X^+| = |X^-|$; with `Finset.card_filter_add_card_filter_not`, $|X| = 2|X^+|$ is even."
   hint (hidden := true) "Try `intro hswap`."
   intro hswap
   have hsplit := Finset.card_filter_add_card_filter_not (s := (univ : Finset X)) (fun x => par x = true)

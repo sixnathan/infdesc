@@ -37,8 +37,9 @@ id: gym-var-2.returning
 title: Times of return
 difficulty: 3
 family: Combining two numbers
-tags: functions
+tags: iteration divisibility
 blocked_theorems: Function.isPeriodicPt_iff_minimalPeriod_dvd Function.IsPeriodicPt.minimalPeriod_dvd Function.IsPeriodicPt.gcd
+needs: functions strong-induction division
 ---
 
 # Intro

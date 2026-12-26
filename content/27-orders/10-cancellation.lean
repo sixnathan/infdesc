@@ -37,6 +37,7 @@ id: orders.cancellation
 title: Cancellation
 disabled_tactics: simp
 blocked_theorems: eq_of_inf_eq_sup_eq
+goal_form: intro h1 h2
 ---
 
 # Intro
@@ -52,8 +53,11 @@ calc x = y := by ...
 -/
 
 /-- In a distributive lattice, if $a \sqcap b = a \sqcap c$ and $a \sqcup b = a \sqcup c$ then $b = c$. -/
-theorem orders_cancellation {α : Type} [DistribLattice α] (a b c : α) (h1 : a ⊓ b = a ⊓ c)
-    (h2 : a ⊔ b = a ⊔ c) : b = c := by
+theorem orders_cancellation {α : Type} [DistribLattice α] (a b c : α) :
+    a ⊓ b = a ⊓ c → a ⊔ b = a ⊔ c → b = c := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h1 h2`."
+  intro h1 h2
   hint "Chain from `b` to `c` with `calc`. How can absorption bring in `a`?"
   hint (hidden := true) "The chain: `b = b ⊓ (a ⊔ b) = b ⊓ (a ⊔ c) = (b ⊓ a) ⊔ (b ⊓ c) = (a ⊓ c) ⊔ (b ⊓ c) = (a ⊔ b) ⊓ c = (a ⊔ c) ⊓ c = c`."
   hint (hidden := true) "Try `calc b = b ⊓ (a ⊔ b) := by ...`, one step per line."

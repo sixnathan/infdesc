@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-drills.bezout-72-15
 title: 72x + 15y = 3
 difficulty: 1
-tags: number-theory gcd
+tags: gcd diophantine number-theory
+needs: division
 ---
 -/
 

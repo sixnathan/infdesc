@@ -37,6 +37,7 @@ id: equivalence.contrapose
 title: The contrapositive
 new_tactics: contrapose!
 disabled_tactics: tauto
+goal_form: intro h
 ---
 
 # Intro
@@ -55,7 +56,11 @@ inside, as `push Not` does.
 variable (p q : Prop)
 
 /-- If $\neg q \Rightarrow \neg p$, then $p \Rightarrow q$. -/
-theorem equivalence_contrapose (h : ¬q → ¬p) : p → q := by
+theorem equivalence_contrapose :
+    (¬q → ¬p) → (p → q) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "The goal is an implication. What may you assume?"
   hint (hidden := true) "Try `intro hp`."
   intro hp

@@ -38,12 +38,16 @@ title: "Growing ever more slowly"
 difficulty: 2
 tags: induction inequalities
 family: Strengthening the induction hypothesis
+needs: induction inequalities
+goal_form: intro h0 hs
 ---
 -/
 
 /-- Let $x_0 = 1$ and $x_{n+1} = x_n \left(1 + \frac{1}{2^{n+1}}\right)$ in $\mathbb{Q}$. Then $x_n < 3$ for every $n \in \mathbb{N}$. -/
-theorem gym_var1_slowing_growth (x : ℕ → ℚ) (h0 : x 0 = 1)
-    (hs : ∀ n, x (n + 1) = x n * (1 + 1 / 2 ^ (n + 1))) : ∀ n, x n < 3 := by
+theorem gym_var1_slowing_growth (x : ℕ → ℚ) :
+    x 0 = 1 → (∀ n, x (n + 1) = x n * (1 + 1 / 2 ^ (n + 1))) → ∀ n, x n < 3 := by
+  hint (hidden := true) "Try `intro h0 hs`."
+  intro h0 hs
   hint (hidden := true) "What goes wrong if you assume $x_n < 3$ and try to conclude $x_{n+1} < 3$? What would you like to know about the distance from $x_n$ to $3$?"
   hint (hidden := true) "Prove more: a bound smaller than $3$ which creeps up to $3$ as $n$ grows. Compute $x_1, x_2, x_3$ and compare the gap with $1/2^n$."
   hint (hidden := true) "For $n \\geq 1$: $x_n \\leq 3(1 - 1/2^n)$. With $t = 1/2^{n+1}$, the step is $(1-t)(1 + t/2) \\leq 1 - t/2$."

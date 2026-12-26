@@ -36,12 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.even-sum-parities
 title: "An even sum"
 difficulty: 2
-tags: logic disjunction parity
+tags: logic cases disjunction parity
+needs: numbers
+goal_form: intro h
 ---
 -/
 
 /-- If two integers sum to an even number, then either both are even or both are odd. (Book, Exercise 1.3.23) -/
-theorem book1_even_sum_parities (a b : ℤ) (h : Even (a + b)) : (Even a ∧ Even b) ∨ (Odd a ∧ Odd b) := by
+theorem book1_even_sum_parities (a b : ℤ) :
+    Even (a + b) → (Even a ∧ Even b) ∨ (Odd a ∧ Odd b) := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "Split on the parity of $a$; then $b = (a + b) - a$ has the same parity."
   hint (hidden := true) "`Int.even_or_odd a` gives the two cases; `omega` checks the witnesses."
   hint (hidden := true) "Try `obtain ⟨r, hr⟩ := h`."

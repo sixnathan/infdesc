@@ -37,6 +37,7 @@ id: finite-sets.exact-mod-cast
 title: Exact, up to casts
 new_tactics: exact_mod_cast
 disabled_tactics: omega linarith nlinarith
+goal_form: intro h
 ---
 
 # Intro
@@ -51,8 +52,11 @@ is `exact hab` up to casts. It normalises the casts in `hab` and the goal, then 
 -/
 
 /-- If $|s| + 1 < |t|$ in $\mathbb{N}$, then the same holds in $\mathbb{Z}$. -/
-theorem finite_sets_exact_mod_cast (s t : Finset ℕ) (h : s.card + 1 < t.card) :
-    (s.card : ℤ) + 1 < t.card := by
+theorem finite_sets_exact_mod_cast (s t : Finset ℕ) :
+    s.card + 1 < t.card → (s.card : ℤ) + 1 < t.card := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Compare the hypothesis `h` with the goal."
   hint (hidden := true) "`h` is the goal without casts."
   hint (hidden := true) "Try `exact_mod_cast h`."

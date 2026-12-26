@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: cardinality.schroeder-bernstein
 title: Cantor–Schröder–Bernstein
 new_theorems: Function.Embedding.schroeder_bernstein
+goal_form: intro hf hg
 ---
 
 # Intro
@@ -53,9 +54,11 @@ Function.Embedding.schroeder_bernstein (hf : Function.Injective f)
 open Cardinal
 
 /-- Injections $\alpha \to \beta$ and $\beta \to \alpha$ give a bijection $\alpha \to \beta$. -/
-theorem cardinality_schroeder_bernstein {α β : Type} (f : α → β) (g : β → α)
-    (hf : Function.Injective f) (hg : Function.Injective g) :
-    ∃ h : α → β, Function.Bijective h := by
+theorem cardinality_schroeder_bernstein {α β : Type} (f : α → β) (g : β → α) :
+    Function.Injective f → Function.Injective g → ∃ h : α → β, Function.Bijective h := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hf hg`."
+  intro hf hg
   hint "Apply the theorem to `hf` and `hg`."
   hint (hidden := true) "Try `exact Function.Embedding.schroeder_bernstein hf hg`."
   exact Function.Embedding.schroeder_bernstein hf hg

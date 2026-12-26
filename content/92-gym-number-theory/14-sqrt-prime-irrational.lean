@@ -36,13 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-number-theory.sqrt-prime-irrational
 title: "Square roots of primes"
 difficulty: 3
-tags: irrationality primes induction
+tags: primes descent irrationality
+needs: primes strong-induction
+goal_form: intro hp
 ---
 -/
 
 /-- If $p$ is prime, there are no $a, b \in \mathbb{N}$ with $b > 0$ and $a^2 = p b^2$. (So $\sqrt p$ is irrational.) -/
-theorem gym_nt_sqrt_prime_irrational (p : ℕ) (hp : p.Prime) :
-    ¬ ∃ a b : ℕ, 0 < b ∧ a ^ 2 = p * b ^ 2 := by
+theorem gym_nt_sqrt_prime_irrational (p : ℕ) :
+    p.Prime → (¬ ∃ a b : ℕ, 0 < b ∧ a ^ 2 = p * b ^ 2) := by
+  hint (hidden := true) "Try `intro hp`."
+  intro hp
   hint (hidden := true) "Infinite descent: from a solution $(a, b)$ build one with a smaller $b$. Then $p \\mid a$, $a = pc$, $pc^2 = b^2$, so $p \\mid b$, $b = pd$ and $c^2 = pd^2$."
   hint (hidden := true) "Strong induction on `b`, keeping `a` general. Cancel a factor `p` with `Nat.eq_of_mul_eq_mul_left hp.pos`."
   hint (hidden := true) "Try `rintro ⟨a, b, hb, h⟩`, then `induction b using Nat.strong_induction_on generalizing a with | _ b ih => …`."

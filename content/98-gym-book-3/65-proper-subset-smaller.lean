@@ -35,21 +35,46 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-3.proper-subset-smaller
 title: "Proper subsets are smaller"
-difficulty: 1
+difficulty: 2
 tags: finite-sets
+needs: finite-sets
+blocked_theorems: Finset.card_lt_card Finset.eq_of_subset_of_card_le Finset.card_strictMono
+goal_form: intro hsub hne
 ---
 -/
 
-/-- For a finite set $X$, no proper subset $U \subsetneq X$ has $|U| = |X|$. (Book, Exercise 8.E.27) -/
-theorem book3_proper_subset_smaller {α : Type} (X U : Finset α) (h : U ⊂ X) : U.card ≠ X.card := by
-  hint (hidden := true) "$X$ contains an element $a \\notin U$, so $U \\subseteq X \\setminus \\{a\\}$, which has $|X| - 1$ elements."
-  hint (hidden := true) "`Finset.card_lt_card h`."
-  hint (hidden := true) "Try `have := Finset.card_lt_card h`."
-  have := Finset.card_lt_card h
+/-- For a finite set $X$, no proper subset $U$ of $X$ (that is, $U \subseteq X$ and $U \neq X$) has $|U| = |X|$. (Book, Exercise 8.E.27) -/
+theorem book3_proper_subset_smaller {α : Type} [DecidableEq α] (X U : Finset α) :
+    U ⊆ X → U ≠ X → U.card ≠ X.card := by
+  hint (hidden := true) "Try `intro hsub hne`."
+  intro hsub hne
+  hint (hidden := true) "Since $U \\neq X$, some $a \\in X$ is not in $U$: otherwise $U = X$ by `ext`."
+  hint (hidden := true) "Then `insert a U ⊆ X`, and `Finset.card_insert_of_notMem` with `Finset.card_le_card` gives $|U| + 1 \\leq |X|$."
+  hint (hidden := true) "Try `have ha : ∃ a ∈ X, a ∉ U := by`."
+  have ha : ∃ a ∈ X, a ∉ U := by
+    by_contra H
+    push Not at H
+    apply hne
+    ext x
+    constructor
+    · intro hx
+      exact hsub hx
+    · intro hx
+      exact H x hx
+  obtain ⟨a, haX, haU⟩ := ha
+  have h1 : insert a U ⊆ X := by
+    intro x hx
+    rw [Finset.mem_insert] at hx
+    rcases hx with hx | hx
+    · rw [hx]
+      exact haX
+    · exact hsub hx
+  have h2 := Finset.card_le_card h1
+  rw [Finset.card_insert_of_notMem haU] at h2
   omega
 
 /-!
 # On paper
-Since $U \subsetneq X$, there is $a \in X \setminus U$. Then $U \subseteq X \setminus \{a\}$, so $|U| \leq |X \setminus \{a\}| = |X| - 1 < |X|$.
-So no proper subset of a finite set has the same size.
+Since $U \subseteq X$ and $U \neq X$, there is $a \in X \setminus U$. Then $U \cup \{a\} \subseteq X$, so $|U| + 1 = |U \cup \{a\}| \leq |X|$, and
+$|U| < |X|$. So no proper subset of a finite set has the same size.
 -/

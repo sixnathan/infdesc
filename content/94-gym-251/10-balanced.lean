@@ -38,6 +38,8 @@ id: gym-251.balanced
 title: Balanced parentheses
 difficulty: 2
 tags: strings inductive-sets invariants
+needs: inductive-sets
+goal_form: intro h
 ---
 -/
 
@@ -53,7 +55,10 @@ def weight : List Bool → ℤ
   | b :: bs => (if b then 1 else -1) + weight bs
 
 /-- Balanced strings of brackets: $\varepsilon$ is balanced; if $w$ is, so is $(w)$; if $u$ and $v$ are, so is $uv$. Counting $($ as $+1$ and $)$ as $-1$, every balanced string has total weight $0$. -/
-theorem gym_251_balanced (w : List Bool) (h : Bal w) : weight w = 0 := by
+theorem gym_251_balanced (w : List Bool) :
+    Bal w → weight w = 0 := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "First prove that weight is additive, `weight (u ++ v) = weight u + weight v` (induction on `u`), then induct on `h`."
   hint (hidden := true) "With that, each case is a rewrite: `weight (true :: (w ++ [false])) = 1 + weight w + weight [false]`."
   hint (hidden := true) "Try `have hadd : ∀ u v : List Bool, weight (u ++ v) = weight u + weight v := by`."

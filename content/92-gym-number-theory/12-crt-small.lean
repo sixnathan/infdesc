@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-number-theory.crt-small
 title: "Two congruences"
-difficulty: 2
+difficulty: 1
 tags: modular
+needs: modular
 ---
 -/
 

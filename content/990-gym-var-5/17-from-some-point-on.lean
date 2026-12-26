@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.from-some-point-on
 title: "From some point on"
 difficulty: 2
-tags: quantifiers sequences counterexamples
+tags: quantifiers counterexamples
 family: One witness for both
+needs: numbers
 ---
 -/
 

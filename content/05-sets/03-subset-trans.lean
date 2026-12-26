@@ -39,6 +39,7 @@ new_theorems: Set.Subset.trans
 disabled_theorems: Set.Subset.trans
 blocked_theorems: subset_trans Preorder.le_trans ge_trans le_trans' ge_trans' le_imp_le_of_le_of_le
 disabled_tactics: tauto
+goal_form: intro hAB hBC
 ---
 
 # Intro
@@ -48,7 +49,11 @@ This is modus ponens for the hidden implication. Use it to show that `⊆` is *t
 -/
 
 /-- If $A \subseteq B$ and $B \subseteq C$, then $A \subseteq C$. -/
-theorem sets_subset_trans {α : Type} (A B C : Set α) (hAB : A ⊆ B) (hBC : B ⊆ C) : A ⊆ C := by
+theorem sets_subset_trans {α : Type} (A B C : Set α) :
+    A ⊆ B → B ⊆ C → A ⊆ C := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hAB hBC`."
+  intro hAB hBC
   hint "How do you start a subset proof?"
   hint (hidden := true) "Try `intro x hx`."
   intro x hx

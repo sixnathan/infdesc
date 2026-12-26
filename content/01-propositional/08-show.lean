@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: propositional.show
 title: Saying what you mean
 new_tactics: show
+goal_form: intro hp
 ---
 
 # Intro
@@ -50,7 +51,11 @@ makes the implication visible. It also tells a reader what is proved next.
 -/
 
 /-- If $p$ is true, then $\neg\neg p$ is true. -/
-theorem propositional_show (p : Prop) (hp : p) : ¬¬p := by
+theorem propositional_show (p : Prop) :
+    p → ¬¬p := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp`."
+  intro hp
   hint "The goal hides its structure. What does `¬¬p` mean by definition?"
   hint (hidden := true) "`¬¬p` means `¬p → False`. Restate it with `show`."
   hint (hidden := true) "Try `show ¬p → False`."

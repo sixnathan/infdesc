@@ -36,15 +36,18 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-images.every-way-round
 title: "When the square is full"
 difficulty: 3
-tags: functions images preimages composition
+tags: images preimages composition
+needs: functions
+goal_form: intro h
 ---
 -/
 
 /-- Let $f : X \to Y$, $p : X \to Z$, $q : Y \to W$, $g : Z \to W$ with $q \circ f = g \circ p$. Then $p[f^{-1}[B]] = g^{-1}[q[B]]$ for all $B \subseteq Y$ if and only if: whenever $q(y) = g(z)$, there is $x \in X$ with $f(x) = y$ and $p(x) = z$. -/
-theorem gym_images_every_way_round {X Y Z W : Type} (f : X → Y) (p : X → Z) (q : Y → W) (g : Z → W)
-    (h : q ∘ f = g ∘ p) :
-    (∀ B : Set Y, p '' (f ⁻¹' B) = g ⁻¹' (q '' B)) ↔
-      ∀ y z, q y = g z → ∃ x, f x = y ∧ p x = z := by
+theorem gym_images_every_way_round {X Y Z W : Type} (f : X → Y) (p : X → Z) (q : Y → W) (g : Z → W) :
+    q ∘ f = g ∘ p → ((∀ B : Set Y, p '' (f ⁻¹' B) = g ⁻¹' (q '' B)) ↔
+      ∀ y z, q y = g z → ∃ x, f x = y ∧ p x = z) := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "Unpack both sides of the set equation. The left side says that a certain $x$ exists. The right side says that a certain $y$ exists."
   hint (hidden := true) "For ($\\Rightarrow$) take $B = \\{y\\}$, so that $f(x) \\in B$ says exactly what you need."
   hint (hidden := true) "Try `constructor`, `intro H y z hyz`, `have hz : z ∈ g ⁻¹' (q '' {y}) := ⟨y, rfl, hyz⟩`, `rw [← H] at hz`."

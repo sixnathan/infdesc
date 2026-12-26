@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.missing-permutation
 title: "Listing the permutations"
 difficulty: 3
-tags: functions bijection diagonal
+tags: diagonal bijection
 family: Diagonal arguments
+needs: countable
 ---
 # Intro
 The lemma `exists_on_pairs`, proved above the statement, lets you define a function separately on even and odd numbers.

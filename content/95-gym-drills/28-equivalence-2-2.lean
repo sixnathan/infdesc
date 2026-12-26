@@ -37,7 +37,8 @@ id: gym-drills.equivalence-2-2
 title: An equivalence in 3 propositions (2)
 disabled_tactics: tauto
 difficulty: 2
-tags: logic
+tags: logic equivalence
+needs: equivalence
 ---
 -/
 

@@ -34,24 +34,27 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-counting.weighted-row
 title: A weighted row of Pascal's triangle
-difficulty: 3
+difficulty: 2
 tags: binomial
+needs: counting
+goal_form: intro hc n
 ---
 -/
 
 open Finset
 
-/-- For all $n$: $\sum_{k=0}^{n+1} k\binom{n+1}{k} = (n+1)\,2^n$. -/
-theorem gym_weighted_row (n : ℕ) :
-    ∑ k ∈ range (n + 2), k * (n + 1).choose k = (n + 1) * 2 ^ n := by
-  hint (hidden := true) "Drop the $k = 0$ term, then rewrite each $(k+1)\\binom{n+1}{k+1}$ as $(n+1)\\binom{n}{k}$ and use $\\sum_k \\binom{n}{k} = 2^n$."
-  hint (hidden := true) "`Finset.sum_range_succ'` splits off the first term; `Nat.sum_range_choose` (backwards) and `Finset.mul_sum` bring the right side to a sum; then `Finset.sum_congr rfl` and `Nat.add_one_mul_choose_eq`."
+/-- Using $(k+1)\binom{n+1}{k+1} = (n+1)\binom{n}{k}$ for all $n, k$: for all $n$, $\sum_{k=0}^{n+1} k\binom{n+1}{k} = (n+1)\,2^n$. -/
+theorem gym_weighted_row :
+    (∀ n k : ℕ, (k + 1) * (n + 1).choose (k + 1) = (n + 1) * n.choose k) → ∀ n : ℕ, (∑ k ∈ range (n + 2), k * (n + 1).choose k = (n + 1) * 2 ^ n) := by
+  hint (hidden := true) "Try `intro hc n`."
+  intro hc n
+  hint (hidden := true) "Drop the $k = 0$ term and shift the index, then rewrite each $(k+1)\\binom{n+1}{k+1}$ with `hc` and use $\\sum_k \\binom{n}{k} = 2^n$. The shift: `Finset.sum_range_succ' f n : ∑ i ∈ range (n + 1), f i = ∑ i ∈ range n, f (i + 1) + f 0`."
+  hint (hidden := true) "`Nat.sum_range_choose` (backwards) and `Finset.mul_sum` bring the right side to a sum; then `Finset.sum_congr rfl` and `hc`."
   hint (hidden := true) "Try `rw [sum_range_succ', zero_mul, add_zero, ← Nat.sum_range_choose, mul_sum]`."
   rw [sum_range_succ', zero_mul, add_zero, ← Nat.sum_range_choose, mul_sum]
   apply sum_congr rfl
   intro k _
-  have h := Nat.add_one_mul_choose_eq n k
-  linarith
+  exact hc n k
 
 /-!
 # On paper

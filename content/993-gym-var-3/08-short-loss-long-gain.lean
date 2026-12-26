@@ -35,9 +35,10 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-var-3.short-loss-long-gain
 title: Short-term loss, long-term gain
-difficulty: 2
-tags: counting sums sequences
+difficulty: 3
+tags: double-counting
 family: Counting in two ways
+needs: counting
 ---
 -/
 
@@ -45,11 +46,13 @@ family: Counting in two ways
 theorem var3_short_loss_long_gain :
     ¬ ∃ a : ℕ → ℤ, (∀ i, i + 5 ≤ 12 → ∑ k ∈ Finset.range 5, a (i + k) < 0) ∧
       (∀ i, i + 8 ≤ 12 → 0 < ∑ k ∈ Finset.range 8, a (i + k)) := by
+  hint (hidden := true) "Library facts you may need: `Finset.sum_comm : ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y` and `Finset.sum_lt_sum_of_nonempty : s.Nonempty → (∀ i ∈ s, f i < g i) → ∑ i ∈ s, f i < ∑ i ∈ s, g i`."
   hint (hidden := true) "There are eight blocks of five and five blocks of eight. Can you arrange the twelve numbers, with repetitions, so that you see all of them at once?"
   hint (hidden := true) "Write the $8 \\times 5$ table with entry $a_{i+k}$ in row $i$, column $k$. What are its rows? What are its columns?"
-  hint (hidden := true) "Each row sum is negative and each column sum is positive. `Finset.sum_comm` says the two totals are equal; `Finset.sum_lt_sum_of_nonempty` compares each with a sum of zeros."
+  hint (hidden := true) "Each row sum is negative and each column sum is positive, and the two totals are equal. Compare each total with a sum of zeros."
   hint (hidden := true) "Try `rintro ⟨a, h5, h8⟩`."
   rintro ⟨a, h5, h8⟩
+  hint (hidden := true) "Try `have h1 : ∑ i ∈ Finset.range 8, ∑ k ∈ Finset.range 5, a (i + k) < ∑ i ∈ Finset.range 8, 0`, with `apply Finset.sum_lt_sum_of_nonempty`."
   have h1 : ∑ i ∈ Finset.range 8, ∑ k ∈ Finset.range 5, a (i + k) < ∑ i ∈ Finset.range 8, 0 := by
     apply Finset.sum_lt_sum_of_nonempty (by simp)
     intro i hi

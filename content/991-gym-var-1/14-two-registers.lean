@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.two-registers
 title: "Two registers"
 difficulty: 2
-tags: recursion induction fibonacci
+tags: recursion fibonacci induction
 family: Strengthening the induction hypothesis
+needs: strong-induction
 ---
 -/
 

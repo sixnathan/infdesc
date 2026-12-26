@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-2.unit-interval-descent
 title: The unit interval descends
 difficulty: 1
-tags: induction descent
+tags: quantifiers
+needs: numbers
 ---
 
 # Intro

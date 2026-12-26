@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-number-theory.infinitely-many-three-mod-four
 title: "Infinitely many primes 3 mod 4"
 difficulty: 3
-tags: primes induction
+tags: primes strong-induction
+needs: primes strong-induction
 ---
 -/
 

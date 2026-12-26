@@ -37,6 +37,7 @@ id: injections.choose
 title: The axiom of choice
 new_tactics: choose
 blocked_theorems: Function.Surjective.hasRightInverse Function.surjective_iff_hasRightInverse
+goal_form: intro hf
 ---
 
 # Intro
@@ -52,8 +53,11 @@ gives a function `k` and `hk : ∀ a, P a (k a)`.
 -/
 
 /-- Every surjection has a right inverse. -/
-theorem injections_choose {X Y : Type} (f : X → Y) (hf : Function.Surjective f) :
-    ∃ g : Y → X, Function.RightInverse g f := by
+theorem injections_choose {X Y : Type} (f : X → Y) :
+    Function.Surjective f → ∃ g : Y → X, Function.RightInverse g f := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hf`."
+  intro hf
   hint "`hf` gives one preimage per `y`. You need all at once."
   hint (hidden := true) "Apply `choose` to `hf : ∀ y, ∃ x, f x = y`."
   hint (hidden := true) "Try `choose g hg using hf`."

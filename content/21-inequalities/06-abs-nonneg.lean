@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: inequalities.abs-nonneg
 title: Magnitudes are never negative
 new_theorems: abs_nonneg abs_eq_zero
+goal_form: intro h
 ---
 
 # Intro
@@ -49,7 +50,11 @@ abs_eq_zero : |a| = 0 ↔ a = 0
 -/
 
 /-- If $|x| + |y| = 0$ then $x = 0$. -/
-theorem inequalities_abs_nonneg (x y : ℝ) (h : |x| + |y| = 0) : x = 0 := by
+theorem inequalities_abs_nonneg (x y : ℝ) :
+    |x| + |y| = 0 → x = 0 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "What do you know about the signs of `|x|` and `|y|`?"
   hint (hidden := true) "Both are non-negative. Record that as hypotheses."
   hint (hidden := true) "Try `have hx := abs_nonneg x` and `have hy := abs_nonneg y`."

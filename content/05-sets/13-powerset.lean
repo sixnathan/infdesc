@@ -39,6 +39,7 @@ new_theorems: Set.mem_powerset_iff
 new_definitions: Set.powerset
 disabled_tactics: simp tauto
 blocked_theorems: Set.powerset_mono
+goal_form: intro h
 ---
 
 # Intro
@@ -56,7 +57,11 @@ Type `\powerset` for 𝒫.
 -/
 
 /-- If $A \subseteq B$ then $\mathcal{P}(A) \subseteq \mathcal{P}(B)$. -/
-theorem sets_powerset_mono {α : Type} (A B : Set α) (h : A ⊆ B) : 𝒫 A ⊆ 𝒫 B := by
+theorem sets_powerset_mono {α : Type} (A B : Set α) :
+    A ⊆ B → 𝒫 A ⊆ 𝒫 B := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Elements of `𝒫 A` are sets. How does a subset proof start?"
   hint (hidden := true) "Try `intro X hX`."
   intro X hX

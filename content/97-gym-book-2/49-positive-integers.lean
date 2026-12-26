@@ -37,6 +37,7 @@ id: gym-book-2.positive-integers
 title: The positive integers are countably infinite
 difficulty: 1
 tags: countability bijections
+needs: cardinality
 ---
 
 # Intro
@@ -46,17 +47,18 @@ A set is *countably infinite* if there is a bijection from $\mathbb{N}$ to it. T
 
 /-- The set of positive integers is countably infinite. (Book, Exercise 6.2.4) -/
 theorem gym_book2_positive_integers : ∃ f : ℕ → {z : ℤ // 0 < z}, Function.Bijective f := by
-  hint (hidden := true) "Shift by one: $n \\mapsto n + 1$, with inverse $z \\mapsto z - 1$."
-  hint (hidden := true) "Two elements of a subtype are equal when their values are: `Subtype.ext`. `Int.toNat` turns a nonnegative integer into a natural."
-  hint (hidden := true) "Try `refine ⟨fun n => ⟨n + 1, by positivity⟩, ?_, ?_⟩`."
-  refine ⟨fun n => ⟨n + 1, by positivity⟩, ?_, ?_⟩
+  hint (hidden := true) "Shift by one: $n \\mapsto n + 1$, with inverse $z \\mapsto z - 1$. `(z - 1).toNat` is $z - 1$ as a natural number when $z \\ge 1$."
+  hint (hidden := true) "Try `use fun n => ⟨n + 1, by positivity⟩`, then `constructor`. For injectivity, `intro m n h` and `simp at h`."
+  hint (hidden := true) "For surjectivity, `rintro ⟨z, hz⟩`, `use (z - 1).toNat`, then `ext`, `dsimp` and `omega`."
+  use fun n => ⟨n + 1, by positivity⟩
+  constructor
   · intro m n h
-    have h1 := congrArg Subtype.val h
-    simp at h1
-    exact h1
+    simp at h
+    exact h
   · rintro ⟨z, hz⟩
-    refine ⟨(z - 1).toNat, Subtype.ext ?_⟩
-    simp only
+    use (z - 1).toNat
+    ext
+    dsimp
     omega
 
 /-!

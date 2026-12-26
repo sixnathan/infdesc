@@ -35,13 +35,18 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-drills.pow-3-beats-43-n-squared
 title: 3^n is at least 43n^2 from 7 on
-difficulty: 3
+difficulty: 2
 tags: induction inequalities
+needs: induction
+goal_form: intro hn
 ---
 -/
 
 /-- For every natural number $n \ge 7$, $43n^2 \le 3^n$. -/
-theorem drill_pow_3_beats_43_n_squared (n : ℕ) (hn : 7 ≤ n) : 43 * n ^ 2 ≤ 3 ^ n := by
+theorem drill_pow_3_beats_43_n_squared (n : ℕ) :
+    7 ≤ n → 43 * n ^ 2 ≤ 3 ^ n := by
+  hint (hidden := true) "Try `intro hn`."
+  intro hn
   hint (hidden := true) "Induct from $7$. In the step, $3^{k+1} = 3 \\cdot 3^k \\ge 3 \\cdot 43k^2$, and $2k^2 \\ge 2k + 1$ because $k \\ge 3$."
   hint (hidden := true) "After `rw [pow_succ (3 : ℕ) k]`, `nlinarith` needs `ih`, `hk` and the product `Nat.mul_le_mul hk hk`."
   hint (hidden := true) "Try `induction n, hn using Nat.le_induction with | base => norm_num | succ k hk ih => ...`."

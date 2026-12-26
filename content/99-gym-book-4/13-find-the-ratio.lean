@@ -37,6 +37,8 @@ id: gym-book-4.find-the-ratio
 title: "Equality in Cauchy–Schwarz"
 difficulty: 3
 tags: inequalities
+needs: inequalities
+goal_form: intro h1 h2 h3 h4
 ---
 
 # Intro
@@ -45,8 +47,10 @@ The book asks for the value of the ratio; it is $\frac35$. We add $c + 2d \ne 0$
 -/
 
 /-- Let $a, b, c, d \in \mathbb{R}$ with $a^2 + b^2 = 9$, $c^2 + d^2 = 25$, $ac + bd = 15$ and $c + 2d \ne 0$. Then $\dfrac{a + 2b}{c + 2d} = \dfrac35$. (Book, Exercise 9.E.5) -/
-theorem book4_find_the_ratio (a b c d : ℝ) (h1 : a ^ 2 + b ^ 2 = 9) (h2 : c ^ 2 + d ^ 2 = 25)
-    (h3 : a * c + b * d = 15) (h4 : c + 2 * d ≠ 0) : (a + 2 * b) / (c + 2 * d) = 3 / 5 := by
+theorem book4_find_the_ratio (a b c d : ℝ) :
+    a ^ 2 + b ^ 2 = 9 → c ^ 2 + d ^ 2 = 25 → a * c + b * d = 15 → c + 2 * d ≠ 0 → (a + 2 * b) / (c + 2 * d) = 3 / 5 := by
+  hint (hidden := true) "Try `intro h1 h2 h3 h4`."
+  intro h1 h2 h3 h4
   hint (hidden := true) "This is the equality case of Cauchy–Schwarz ($15 = 3 \\cdot 5$). Expand $(5a - 3c)^2 + (5b - 3d)^2$ using the three hypotheses."
   hint (hidden := true) "That sum is $25 \\cdot 9 - 30 \\cdot 15 + 9 \\cdot 25 = 0$, so $5a = 3c$ and $5b = 3d$. Then `div_eq_iff h4` and `linarith`."
   hint (hidden := true) "Try `have h : (5 * a - 3 * c) ^ 2 + (5 * b - 3 * d) ^ 2 = 0` and prove it with a `calc`."

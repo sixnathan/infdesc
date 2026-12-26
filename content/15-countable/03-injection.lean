@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: countable.injection
 title: Injecting into a countable set
 new_theorems: Function.Injective.countable
+goal_form: intro hf
 ---
 
 # Intro
@@ -52,8 +53,11 @@ with `Function.Injective`, `hf.countable` works too.
 -/
 
 /-- If $f : \alpha \to \beta$ is injective and $\beta$ is countable, then $\alpha$ is countable. -/
-theorem countable_injection {α β : Type} [Countable β] (f : α → β) (hf : Function.Injective f) :
-    Countable α := by
+theorem countable_injection {α β : Type} [Countable β] (f : α → β) :
+    Function.Injective f → Countable α := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hf`."
+  intro hf
   hint "Which theorem in your inventory matches this goal exactly?"
   hint (hidden := true) "`Function.Injective.countable` applies to `hf`."
   hint (hidden := true) "Try `exact hf.countable`."

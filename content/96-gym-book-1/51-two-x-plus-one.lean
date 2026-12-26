@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.two-x-plus-one
 title: "Is 2x + 1 surjective?"
 difficulty: 2
-tags: functions surjective
+tags: surjective
+needs: injections
 ---
 
 # Intro

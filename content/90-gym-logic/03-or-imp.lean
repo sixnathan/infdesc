@@ -38,6 +38,7 @@ title: Proof by cases, as a law
 difficulty: 1
 tags: logic
 disabled_tactics: tauto
+needs: propositional
 ---
 -/
 

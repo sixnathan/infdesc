@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: quantifiers.exists-unique
 title: Exactly one
 disabled_tactics: tauto
+goal_form: intro h a ha
 ---
 
 # Intro
@@ -58,8 +59,11 @@ variable (α : Type) (P : α → Prop)
 
 /-- If any two objects satisfying $P$ are equal, and $P(a)$ holds, then there is a unique
 $x$ satisfying $P(x)$. -/
-theorem quantifiers_exists_unique (h : ∀ x y, P x → P y → x = y) (a : α) (ha : P a) :
-    ∃ x, P x ∧ ∀ y, P y → y = x := by
+theorem quantifiers_exists_unique :
+    (∀ x y, P x → P y → x = y) → ∀ a : α, P a → ∃ x, P x ∧ ∀ y, P y → y = x := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h a ha`."
+  intro h a ha
   hint "Witness, existence, uniqueness. Which can you supply right away?"
   hint (hidden := true) "Supply `a` and `ha`, and leave uniqueness as a hole."
   hint (hidden := true) "Try `refine ⟨a, ha, ?_⟩`."

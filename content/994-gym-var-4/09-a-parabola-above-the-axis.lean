@@ -37,13 +37,17 @@ id: gym-var-4.a-parabola-above-the-axis
 title: "A parabola above the axis"
 family: Squares are never negative
 difficulty: 3
-tags: squares quadratics cases
+tags: inequalities squares quadratics
+needs: inequalities
+goal_form: intro h
 ---
 -/
 
 /-- Let $A, B, C$ be real numbers with $At^2 + 2Bt + C \ge 0$ for every real $t$. Then $B^2 \le AC$. (Nothing is assumed about the sign of $A$, and $A = 0$ is allowed.) -/
-theorem gym_var_4_a_parabola_above_the_axis (A B C : ℝ)
-    (h : ∀ t : ℝ, 0 ≤ A * t ^ 2 + 2 * B * t + C) : B ^ 2 ≤ A * C := by
+theorem gym_var_4_a_parabola_above_the_axis (A B C : ℝ) :
+    (∀ t : ℝ, 0 ≤ A * t ^ 2 + 2 * B * t + C) → B ^ 2 ≤ A * C := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "You choose $t$. Where is the parabola lowest? Does it always have a lowest point?"
   hint (hidden := true) "If $A > 0$, use $t = -B/A$. If $A = 0$, the graph is a line. If $A < 0$, the parabola opens downwards. The last two must be dealt with separately."
   hint (hidden := true) "$A = 0$: if $B ≠ 0$, then $t = -(C + 1)/(2B)$ gives the value $-1$. $A < 0$: add the inequalities for $t$ and $-t$ with $t = 1 + C/(-A)$."

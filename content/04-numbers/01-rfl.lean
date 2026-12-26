@@ -56,7 +56,8 @@ theorem numbers_rfl : (2 : ℕ) + 3 = 5 := by
 # Conclusion
 
 `(2 : ℕ)` picks the number system: a bare `2` could be natural, integer, rational or real.
-`rfl` cannot prove `x + y = y + x`. That needs an argument.
+`rfl` cannot prove `x + y = y + x`. That needs an argument. An equation turns around with
+`.symm`: from `h : a = b`, `h.symm : b = a`.
 
 # On paper
 Both sides denote the same natural number: computing $2 + 3$ gives $5$. Hence $2 + 3 = 5$.

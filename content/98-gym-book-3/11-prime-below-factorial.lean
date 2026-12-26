@@ -36,7 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.prime-below-factorial
 title: "A prime between n and n!"
 difficulty: 2
-tags: number-theory primes factorial
+tags: primes number-theory factorial
+needs: primes
+goal_form: intro hn
 ---
 
 # Intro
@@ -46,7 +48,10 @@ Stated for natural $n$ and $k$ (for $n > 2$ only positive $k$ can lie in the ran
 open Nat
 
 /-- Let $n > 2$. Then some prime $k$ satisfies $n < k < n!$. (Book, Exercise 7.2.23) -/
-theorem book3_prime_below_factorial (n : ℕ) (hn : 2 < n) : ∃ k, n < k ∧ k < n ! ∧ k.Prime := by
+theorem book3_prime_below_factorial (n : ℕ) :
+    2 < n → ∃ k, n < k ∧ k < n ! ∧ k.Prime := by
+  hint (hidden := true) "Try `intro hn`."
+  intro hn
   hint (hidden := true) "Take a prime divisor $q$ of $n! - 1 \\geq 5$. If $q \\leq n$ then $q \\mid n!$, so $q \\mid 1$. And $q \\leq n! - 1$."
   hint (hidden := true) "`Nat.factorial_le` gives `3 ! ≤ n !`; `Nat.exists_prime_and_dvd`, `Nat.dvd_factorial`, `Nat.dvd_sub` and `Nat.le_of_dvd` do the rest."
   hint (hidden := true) "Try `have h6 : 3 ! ≤ n ! := Nat.factorial_le (by omega)`."

@@ -36,12 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-drills.pow-13-25-mod-5
 title: A 25th power modulo 5
 difficulty: 1
-tags: number-theory congruences
+tags: congruences fermat number-theory
+needs: modular
+goal_form: intro ha
 ---
 -/
 
 /-- If $a \equiv 13 \pmod{5}$, then $a^{25} \equiv 3 \pmod{5}$. -/
-theorem drill_pow_13_25_mod_5 (a : ℕ) (ha : a ≡ 13 [MOD 5]) : a ^ 25 ≡ 3 [MOD 5] := by
+theorem drill_pow_13_25_mod_5 (a : ℕ) :
+    a ≡ 13 [MOD 5] → a ^ 25 ≡ 3 [MOD 5] := by
+  hint (hidden := true) "Try `intro ha`."
+  intro ha
   hint (hidden := true) "Reduce first: $13 \\equiv 3$. Which power of $3$ is $1$ modulo $5$?"
   have h3 : a ≡ 3 [MOD 5] := ha.trans (by decide)
   hint (hidden := true) "Raise `h3` to that power with `Nat.ModEq.pow`, then compute the small remainder."

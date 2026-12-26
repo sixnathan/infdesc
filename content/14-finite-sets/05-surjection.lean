@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: finite-sets.surjection
 title: Surjections can only shrink
 new_theorems: Fintype.card_le_of_surjective
+goal_form: intro hf
 ---
 
 # Intro
@@ -52,8 +53,11 @@ The inequality points the other way from the injective version.
 -/
 
 /-- If there is a surjection $[m] \to [n]$, then $n \le m$. -/
-theorem finite_sets_surjection (m n : ℕ) (f : Fin m → Fin n) (hf : Function.Surjective f) :
-    n ≤ m := by
+theorem finite_sets_surjection (m n : ℕ) (f : Fin m → Fin n) :
+    Function.Surjective f → n ≤ m := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hf`."
+  intro hf
   hint "This is much like the last level."
   hint (hidden := true) "Compare sizes, then rewrite with `Fintype.card_fin`."
   hint (hidden := true) "Try `have h := Fintype.card_le_of_surjective f hf`, then

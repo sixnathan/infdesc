@@ -37,6 +37,7 @@ id: gym-book-4.proper-subset-same-size
 title: "A proper subset of the same size"
 difficulty: 2
 tags: cardinality
+needs: cardinality
 ---
 -/
 

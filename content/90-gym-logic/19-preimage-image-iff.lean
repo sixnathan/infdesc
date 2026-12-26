@@ -37,6 +37,7 @@ id: gym-logic.preimage-image-iff
 title: When preimage undoes image
 difficulty: 3
 tags: functions images injective
+needs: injections
 ---
 -/
 

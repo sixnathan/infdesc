@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.ones-and-twos
 title: "Only ones and twos"
 difficulty: 3
-tags: induction divisibility digits
+tags: induction divisibility
 family: Strengthening the induction hypothesis
+needs: strong-induction division
 ---
 # Intro
 A number is given by the list of its decimal digits, *last digit first*. The lemma `value_append`, proved above the statement, says what happens when a digit is put in front of the number (at the end of the list).

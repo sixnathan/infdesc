@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.whole-decades
 title: "Whole decades"
 difficulty: 2
-tags: sets preimages equivalence
+tags: preimages sets
 family: Only what the map can see
+needs: functions
 ---
 -/
 

@@ -37,7 +37,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-251.infinite-pigeonhole
 title: Infinite pigeonhole
 difficulty: 2
-tags: pigeonhole quantifiers
+tags: quantifiers pigeonhole
+needs: numbers
 ---
 -/
 

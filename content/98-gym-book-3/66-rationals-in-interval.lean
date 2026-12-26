@@ -37,40 +37,60 @@ id: gym-book-3.rationals-in-interval
 title: "Infinitely many rationals in an interval"
 difficulty: 3
 tags: finite-sets reals
+needs: counting inequalities
+goal_form: intro hab hdense F
 ---
 
 # Intro
-$[a, b] \cap \mathbb{Q}$ is the set of reals in $[a, b]$ that are values of the inclusion $\mathbb{Q} \to \mathbb{R}$.
+A rational `q : ℚ` is cast to the real `(q : ℝ)`. A set is infinite when it is not contained in any finite set, so the statement says that $[a, b] \cap \mathbb{Q}$ is infinite.
 -/
 
-/-- For $a < b$ in $\mathbb{R}$, $[a, b] \cap \mathbb{Q}$ is infinite. (Book, Exercise 8.E.30) -/
-theorem book3_rationals_in_interval (a b : ℝ) (hab : a < b) :
-    (Set.Icc a b ∩ Set.range ((↑) : ℚ → ℝ)).Infinite := by
-  hint (hidden := true) "Suppose it is finite. The elements greater than $a$ form a finite, nonempty set (there is a rational between $a$ and $b$), so they have a least element $m$. A rational strictly between $a$ and $m$ contradicts minimality."
-  hint (hidden := true) "`exists_rat_btwn`, `Set.Finite.subset`, `Set.Finite.mem_toFinset` and `Finset.exists_min_image`."
-  hint (hidden := true) "Try `intro hfin`."
-  intro hfin
-  have hT : (Set.Icc a b ∩ Set.range ((↑) : ℚ → ℝ) ∩ Set.Ioi a).Finite :=
-    hfin.subset Set.inter_subset_left
-  obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn hab
-  have hne : (hT.toFinset).Nonempty := ⟨q, by
-    rw [Set.Finite.mem_toFinset]
-    exact ⟨⟨⟨hq1.le, hq2.le⟩, q, rfl⟩, hq1⟩⟩
-  obtain ⟨m, hm, hmin⟩ := Finset.exists_min_image hT.toFinset id hne
-  rw [Set.Finite.mem_toFinset] at hm
-  obtain ⟨⟨⟨hm1, hm2⟩, _⟩, hma⟩ := hm
-  rw [Set.mem_Ioi] at hma
-  obtain ⟨r, hr1, hr2⟩ := exists_rat_btwn hma
-  have hr : (r : ℝ) ∈ hT.toFinset := by
-    rw [Set.Finite.mem_toFinset]
-    exact ⟨⟨⟨hr1.le, by linarith⟩, r, rfl⟩, hr1⟩
-  have := hmin _ hr
-  simp only [id] at this
-  linarith
+open Finset
+
+/-- Suppose that between any two reals there is a rational. Then for $a < b$ in $\mathbb{R}$ and any finite set $F \subseteq \mathbb{R}$, some rational in $[a, b]$ is not in $F$: $[a, b] \cap \mathbb{Q}$ is infinite. (Book, Exercise 8.E.30) -/
+theorem book3_rationals_in_interval (a b : ℝ) :
+    a < b → (∀ x y : ℝ, x < y → ∃ q : ℚ, x < q ∧ (q : ℝ) < y) → ∀ (F : Finset ℝ), ∃ q : ℚ, a ≤ q ∧ (q : ℝ) ≤ b ∧ (q : ℝ) ∉ F := by
+  hint (hidden := true) "Try `intro hab hdense F`."
+  intro hab hdense F
+  hint (hidden := true) "Cut $[a, b]$ into $|F| + 1$ intervals of the same length $d$ and take a rational in each. These rationals are all different, so they cannot all lie in $F$."
+  hint (hidden := true) "`choose` the rationals `q i` from `hdense`. If all of them were in `F`, the pigeonhole principle on `range (F.card + 1)` would give `q i = q j` with `i ≠ j`."
+  hint (hidden := true) "Try `have hba : 0 < b - a := by linarith`."
+  have hba : 0 < b - a := by linarith
+  obtain ⟨d, hd, hdN⟩ : ∃ d : ℝ, 0 < d ∧ (F.card + 1) * d = b - a :=
+    ⟨(b - a) / (F.card + 1), by positivity, by field_simp⟩
+  have hI : ∀ i : ℕ, ∃ q : ℚ, a + i * d < q ∧ (q : ℝ) < a + (i + 1) * d := by
+    intro i
+    apply hdense
+    nlinarith
+  choose q hq using hI
+  by_contra H
+  push Not at H
+  obtain ⟨i, hi, j, hj, hij, hqij⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to
+    (s := range (F.card + 1)) (t := F) (f := fun i => (q i : ℝ)) (by rw [Finset.card_range]; omega) (by
+      intro i hi
+      simp only [Finset.coe_range, Set.mem_Iio] at hi
+      have h1 := hq i
+      have h2 : (i : ℝ) + 1 ≤ F.card + 1 := by exact_mod_cast hi
+      have h3 : ((i : ℝ) + 1) * d ≤ (F.card + 1) * d := by gcongr
+      have h4 : (0 : ℝ) ≤ i * d := by positivity
+      exact H (q i) (by linarith) (by linarith))
+  have key : ∀ i j : ℕ, i < j → (q i : ℝ) < q j := by
+    intro i j hlt
+    have h1 := hq i
+    have h2 := hq j
+    have h3 : (i : ℝ) + 1 ≤ j := by exact_mod_cast hlt
+    have h4 : ((i : ℝ) + 1) * d ≤ j * d := by gcongr
+    linarith
+  by_cases hlt : i < j
+  · have := key i j hlt
+    linarith
+  · have := key j i (by omega)
+    linarith
 
 /-!
 # On paper
-Suppose $S = [a, b] \cap \mathbb{Q}$ is finite. Between any two reals there is a rational, so $S$ contains some $q$ with $a < q < b$;
-thus $T = \{x \in S \mid x > a\}$ is finite and nonempty and has a least element $m > a$. Choose a rational $r$ with $a < r < m$.
-Then $r \in [a, b]$, so $r \in T$, but $r < m$, contradicting minimality. So $S$ is infinite for all $a < b$.
+Let $N = |F|$ and $d = (b - a)/(N + 1) > 0$. For $i = 0, \dots, N$ choose a rational $q_i$ with $a + id < q_i < a + (i+1)d$. Each $q_i$ lies in
+$[a, b]$, and if $i < j$ then $q_i < a + (i+1)d \leq a + jd < q_j$, so the $q_i$ are $N + 1$ different rationals. If all were in $F$,
+two of them would be equal by the pigeonhole principle, as $|F| = N$. So some $q_i$ is a rational in $[a, b]$ outside $F$. As $F$ was
+any finite set, $[a, b] \cap \mathbb{Q}$ is infinite.
 -/

@@ -38,6 +38,7 @@ title: Set-builder notation
 new_theorems: Set.mem_ofPred_eq
 new_definitions: Set.ofPred
 disabled_tactics: tauto
+goal_form: intro h
 ---
 
 # Intro
@@ -57,7 +58,11 @@ Type `\in` for ∈.
 -/
 
 /-- If `a` has property `P`, then `a ∈ {x | P x}`. -/
-theorem sets_mem_ofPred {α : Type} (P : α → Prop) (a : α) (h : P a) : a ∈ {x | P x} := by
+theorem sets_mem_ofPred {α : Type} (P : α → Prop) (a : α) :
+    P a → a ∈ {x | P x} := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Which theorem unfolds membership in `{x | P x}`?"
   hint (hidden := true) "Rewrite the goal with `Set.mem_ofPred_eq`."
   hint (hidden := true) "Try `rw [Set.mem_ofPred_eq]`."

@@ -36,13 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.involution-bijective
 title: "Involutions are bijections"
 difficulty: 1
-tags: combinatorics involutions functions
+tags: bijective involutions
+needs: injections
+goal_form: intro hh
 ---
 -/
 
 /-- Every involution $h : X \to X$ (that is, $h(h(x)) = x$ for all $x$) is a bijection. (Book, Exercise 8.2.8) -/
-theorem book3_involution_bijective {X : Type} (h : X → X) (hh : ∀ x, h (h x) = x) :
-    Function.Bijective h := by
+theorem book3_involution_bijective {X : Type} (h : X → X) :
+    (∀ x, h (h x) = x) → Function.Bijective h := by
+  hint (hidden := true) "Try `intro hh`."
+  intro hh
   hint (hidden := true) "$h$ is its own inverse. Injective: apply $h$ to $h(x) = h(y)$. Surjective: $y = h(h(y))$."
   hint (hidden := true) "For injectivity rewrite `x` as `h (h x)` with `← hh x`."
   hint (hidden := true) "Try `constructor`."

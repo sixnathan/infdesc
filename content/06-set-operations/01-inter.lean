@@ -39,6 +39,7 @@ new_theorems: Set.mem_inter_iff
 new_definitions: Set.inter
 disabled_tactics: simp tauto
 blocked_theorems: Set.mem_inter
+goal_form: intro ha hb
 ---
 
 # Intro
@@ -55,8 +56,11 @@ Type `\cap` or `\inter` for ∩.
 -/
 
 /-- If $x \in A$ and $x \in B$, then $x \in A \cap B$. -/
-theorem setops_mem_inter {α : Type} (A B : Set α) (x : α) (ha : x ∈ A) (hb : x ∈ B) :
-    x ∈ A ∩ B := by
+theorem setops_mem_inter {α : Type} (A B : Set α) (x : α) :
+    x ∈ A → x ∈ B → x ∈ A ∩ B := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro ha hb`."
+  intro ha hb
   hint "What does `x ∈ A ∩ B` mean? Which theorem says?"
   hint (hidden := true) "Rewrite the goal with `Set.mem_inter_iff`."
   hint (hidden := true) "Try `rw [Set.mem_inter_iff]`."

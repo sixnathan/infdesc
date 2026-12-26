@@ -37,6 +37,7 @@ id: gym-induction.fibonacci-squares
 title: Squares of Fibonacci numbers
 difficulty: 2
 tags: fibonacci sums
+needs: strong-induction
 ---
 
 # Intro
@@ -56,14 +57,23 @@ lemma fib_one : fib 1 = 1 := rfl
 
 lemma fib_add_two (n : ℕ) : fib (n + 2) = fib n + fib (n + 1) := rfl
 
+/-- `sumBelow f n` is `f 0 + f 1 + ⋯ + f (n - 1)`, defined by recursion on `n`. -/
+def sumBelow (f : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => sumBelow f n + f n
+
+lemma sumBelow_zero (f : ℕ → ℕ) : sumBelow f 0 = 0 := rfl
+
+lemma sumBelow_succ (f : ℕ → ℕ) (n : ℕ) : sumBelow f (n + 1) = sumBelow f n + f n := rfl
+
 /-- For every $n$, $\sum_{i=0}^{n} F_i^2 = F_n F_{n+1}$. -/
-theorem gym_induction_fibonacci_squares (n : ℕ) : ∑ i ∈ Finset.range (n + 1), fib i ^ 2 = fib n * fib (n + 1) := by
+theorem gym_induction_fibonacci_squares (n : ℕ) : sumBelow (fun i ↦ fib i ^ 2) (n + 1) = fib n * fib (n + 1) := by
   hint (hidden := true) "Induct on $n$. In the step, $F_kF_{k+1} + F_{k+1}^2 = F_{k+1}(F_k + F_{k+1})$."
   hint (hidden := true) "Try `induction n with | zero => rfl | succ k ih => ...`."
   induction n with
   | zero => rfl
   | succ k ih =>
-    rw [Finset.sum_range_succ, ih, fib_add_two]
+    rw [sumBelow_succ, ih, fib_add_two]
     ring
 
 /-!

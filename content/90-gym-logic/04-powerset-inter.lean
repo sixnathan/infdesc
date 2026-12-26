@@ -37,6 +37,7 @@ id: gym-logic.powerset-inter
 title: Power set of an intersection
 difficulty: 1
 tags: sets powerset
+needs: set-operations
 ---
 -/
 

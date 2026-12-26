@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: finite-sets.boss
 title: "No room for both"
 new_theorems: Finset.union_subset Finset.card_range
+goal_form: intro hs ht hs6 ht6
 ---
 
 # Intro
@@ -49,8 +50,11 @@ Finset.card_range n : (Finset.range n).card = n
 -/
 
 /-- Two $6$-element subsets of $\{0, 1, \ldots, 9\}$ cannot be disjoint. -/
-theorem finite_sets_no_room_for_both (s t : Finset ℕ) (hs : s ⊆ Finset.range 10) (ht : t ⊆ Finset.range 10)
-    (hs6 : s.card = 6) (ht6 : t.card = 6) : ¬ Disjoint s t := by
+theorem finite_sets_no_room_for_both (s t : Finset ℕ) :
+    s ⊆ Finset.range 10 → t ⊆ Finset.range 10 → s.card = 6 → t.card = 6 → ¬ Disjoint s t := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hs ht hs6 ht6`."
+  intro hs ht hs6 ht6
   hint "The goal is a negation. What can you assume?"
   hint (hidden := true) "Suppose they are disjoint, and look for a contradiction."
   hint (hidden := true) "Try `intro hd`."

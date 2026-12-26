@@ -37,6 +37,7 @@ id: finite-sets.push-cast
 title: Pushing casts inwards
 new_tactics: push_cast
 new_theorems: Finset.card_insert_of_notMem
+goal_form: intro ha
 ---
 
 # Intro
@@ -52,8 +53,11 @@ friends: `↑(m + 1)` becomes `↑m + 1`.
 -/
 
 /-- If $a \notin s$ then $|\{a\} \cup s| - 1 = |s|$ (computed in $\mathbb{Z}$). -/
-theorem finite_sets_push_cast (s : Finset ℕ) (a : ℕ) (ha : a ∉ s) :
-    ((insert a s).card : ℤ) - 1 = s.card := by
+theorem finite_sets_push_cast (s : Finset ℕ) (a : ℕ) :
+    a ∉ s → ((insert a s).card : ℤ) - 1 = s.card := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro ha`."
+  intro ha
   hint "What is the size of `insert a s`?"
   hint (hidden := true) "`Finset.card_insert_of_notMem ha` computes it."
   hint (hidden := true) "Try `rw [Finset.card_insert_of_notMem ha]`."

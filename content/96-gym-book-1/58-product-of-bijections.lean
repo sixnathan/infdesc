@@ -36,13 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.product-of-bijections
 title: "Products of bijections"
 difficulty: 2
-tags: functions bijective products
+tags: bijective products
+needs: injections
+goal_form: intro hf hg
 ---
 -/
 
 /-- If $f : X \to A$ and $g : Y \to B$ are bijections, then $(x, y) \mapsto (f(x), g(y))$ is a bijection $X \times Y \to A \times B$. (Book, Exercise 3.2.47) -/
-theorem book1_product_of_bijections {X A Y B : Type} (f : X → A) (g : Y → B) (hf : Function.Bijective f) (hg : Function.Bijective g) :
-    Function.Bijective (fun p : X × Y ↦ (f p.1, g p.2)) := by
+theorem book1_product_of_bijections {X A Y B : Type} (f : X → A) (g : Y → B) :
+    Function.Bijective f → Function.Bijective g → Function.Bijective (fun p : X × Y ↦ (f p.1, g p.2)) := by
+  hint (hidden := true) "Try `intro hf hg`."
+  intro hf hg
   hint (hidden := true) "Injectivity and surjectivity work componentwise. Its inverse is $(a, b) \\mapsto (f^{-1}(a), g^{-1}(b))$."
   hint (hidden := true) "`Prod.mk.injEq` splits an equation of pairs; `hf.1` is injectivity and `hf.2` surjectivity."
   hint (hidden := true) "Try `constructor`, then `rintro ⟨x, y⟩ ⟨x', y'⟩ h`."

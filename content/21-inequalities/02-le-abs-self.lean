@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: inequalities.le-abs-self
 title: A number is at most its magnitude
 new_theorems: le_abs_self neg_abs_le
+goal_form: intro h
 ---
 
 # Intro
@@ -51,7 +52,11 @@ Feed such facts straight to `linarith`, as in `linarith [le_abs_self a, neg_abs_
 -/
 
 /-- If $|x| < 3$, then $x < 3$. -/
-theorem inequalities_le_abs_self (x : ℝ) (h : |x| < 3) : x < 3 := by
+theorem inequalities_le_abs_self (x : ℝ) :
+    |x| < 3 → x < 3 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "How does `x` compare with `|x|`?"
   hint (hidden := true) "Chain `le_abs_self x` with `{h}`, using `linarith`."
   hint (hidden := true) "Try `linarith [le_abs_self x]`."

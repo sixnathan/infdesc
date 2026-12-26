@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: alternating-sums.union
 title: Inclusion–exclusion for two sets
 new_theorems: Finset.card_union_add_card_inter
+goal_form: intro hA hB hAB
 ---
 
 # Intro
@@ -50,8 +51,11 @@ Finset.card_union_add_card_inter s t : (s ∪ t).card + (s ∩ t).card = s.card 
 -/
 
 /-- If $|A| = 10$, $|B| = 7$ and $|A \cap B| = 3$ then $|A \cup B| = 14$. -/
-theorem alternating_sums_union (A B : Finset ℕ) (hA : A.card = 10) (hB : B.card = 7)
-    (hAB : (A ∩ B).card = 3) : (A ∪ B).card = 14 := by
+theorem alternating_sums_union (A B : Finset ℕ) :
+    A.card = 10 → B.card = 7 → (A ∩ B).card = 3 → (A ∪ B).card = 14 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hA hB hAB`."
+  intro hA hB hAB
   hint "Inclusion–exclusion relates four sizes, and you know three of them."
   hint (hidden := true) "Record it for `A` and `B` with `Finset.card_union_add_card_inter`."
   hint (hidden := true) "Try `have h := Finset.card_union_add_card_inter A B`."

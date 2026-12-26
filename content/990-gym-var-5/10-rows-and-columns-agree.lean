@@ -35,16 +35,19 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-var-5.rows-and-columns-agree
 title: "Rows and columns"
-difficulty: 3
-tags: sets cases
+difficulty: 2
+tags: sets
 family: Only what the map can see
+needs: set-operations
+goal_form: intro h1 h2
 ---
 -/
 
 /-- Let $S \subseteq X \times Y$. Whether $(x, y) \in S$ does not depend on $y$, and it does not depend on $x$ either. Then $S = \emptyset$ or $S = X \times Y$. -/
-theorem var5_rows_and_columns_agree {X Y : Type} (S : Set (X × Y))
-    (h1 : ∀ x y y', (x, y) ∈ S → (x, y') ∈ S) (h2 : ∀ x x' y, (x, y) ∈ S → (x', y) ∈ S) :
-    S = ∅ ∨ S = Set.univ := by
+theorem var5_rows_and_columns_agree {X Y : Type} (S : Set (X × Y)) :
+    (∀ x y y', (x, y) ∈ S → (x, y') ∈ S) → (∀ x x' y, (x, y) ∈ S → (x', y) ∈ S) → S = ∅ ∨ S = Set.univ := by
+  hint (hidden := true) "Try `intro h1 h2`."
+  intro h1 h2
   hint (hidden := true) "Suppose that $S$ has one element $(a, b)$. How do you get from there to any $(x, y)$?"
   hint (hidden := true) "Change one coordinate at a time: $(a, b)$, then $(a, y)$, then $(x, y)$."
   hint (hidden := true) "Try `by_cases h : ∃ p, p ∈ S`, and in the first case `right`, `obtain ⟨⟨a, b⟩, hp⟩ := h`, `ext ⟨x, y⟩`."

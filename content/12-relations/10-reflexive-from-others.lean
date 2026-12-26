@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: relations.reflexive-from-others
 title: Is reflexivity redundant?
+goal_form: intro hs ht h
 ---
 
 # Intro
@@ -60,8 +61,11 @@ def IsIrreflexive {α : Type*} (R : α → α → Prop) : Prop := ∀ x, ¬ R x 
 
 /-- If $R$ is symmetric and transitive, and every $x$ is related to some $y$, then $R$ is
 reflexive. -/
-theorem relations_reflexive_from_others {X : Type*} (R : X → X → Prop) (hs : IsSymmetric R)
-    (ht : IsTransitive R) (h : ∀ x, ∃ y, R x y) : IsReflexive R := by
+theorem relations_reflexive_from_others {X : Type*} (R : X → X → Prop) :
+    IsSymmetric R → IsTransitive R → (∀ x, ∃ y, R x y) → IsReflexive R := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hs ht h`."
+  intro hs ht h
   hint "Take an arbitrary `x`."
   hint (hidden := true) "Try `intro x`."
   intro x

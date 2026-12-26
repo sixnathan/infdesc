@@ -36,14 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.inverse-of-composite
 title: "The inverse of a composite"
 difficulty: 1
-tags: functions inverses composition
+tags: composition inverses
+needs: functions
+goal_form: intro hf hg
 ---
 -/
 
 /-- If $f'$ is an inverse of $f : X \to Y$ and $g'$ is an inverse of $g : Y \to Z$, then $f' \circ g'$ is an inverse of $g \circ f$: $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$. (Book, Exercise 3.2.46) -/
-theorem book1_inverse_of_composite {X Y Z : Type} (f : X → Y) (g : Y → Z) (f' : Y → X) (g' : Z → Y)
-    (hf : f' ∘ f = id ∧ f ∘ f' = id) (hg : g' ∘ g = id ∧ g ∘ g' = id) :
-    (f' ∘ g') ∘ (g ∘ f) = id ∧ (g ∘ f) ∘ (f' ∘ g') = id := by
+theorem book1_inverse_of_composite {X Y Z : Type} (f : X → Y) (g : Y → Z) (f' : Y → X) (g' : Z → Y) :
+    f' ∘ f = id ∧ f ∘ f' = id → g' ∘ g = id ∧ g ∘ g' = id → (f' ∘ g') ∘ (g ∘ f) = id ∧ (g ∘ f) ∘ (f' ∘ g') = id := by
+  hint (hidden := true) "Try `intro hf hg`."
+  intro hf hg
   hint (hidden := true) "Inner functions cancel first: $f'(g'(g(f(x)))) = f'(f(x)) = x$, and symmetrically."
   hint (hidden := true) "Take values of the hypotheses with `congrFun`, e.g. `congrFun hg.1 (f x)`, and rewrite."
   hint (hidden := true) "Try `constructor`, then `funext x`."

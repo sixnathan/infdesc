@@ -38,6 +38,7 @@ title: Adding congruences
 new_theorems: Int.ModEq.add Int.ModEq.add_right Int.ModEq.add_left
 disabled_theorems: Int.ModEq.add Int.ModEq.add_right Int.ModEq.add_left
 disabled_tactics: simp
+goal_form: intro h1 h2
 ---
 
 # Intro
@@ -46,8 +47,11 @@ Congruences can be added, like equations.
 -/
 
 /-- If $a \equiv b$ and $c \equiv d \pmod n$, then $a + c \equiv b + d \pmod n$. -/
-theorem modular_modeq_add (n a b c d : ℤ) (h1 : a ≡ b [ZMOD n]) (h2 : c ≡ d [ZMOD n]) :
-    a + c ≡ b + d [ZMOD n] := by
+theorem modular_modeq_add (n a b c d : ℤ) :
+    a ≡ b [ZMOD n] → c ≡ d [ZMOD n] → a + c ≡ b + d [ZMOD n] := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h1 h2`."
+  intro h1 h2
   hint "Use the divisibility form of every congruence in sight."
   hint (hidden := true) "Try `rw [Int.modEq_iff_dvd] at *`."
   rw [Int.modEq_iff_dvd] at *

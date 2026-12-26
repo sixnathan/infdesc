@@ -37,6 +37,7 @@ id: quantifiers.not-exists
 title: Nothing exists
 disabled_tactics: tauto
 blocked_theorems: forall_not_of_not_exists not_exists
+goal_form: intro h
 ---
 
 # Intro
@@ -48,7 +49,11 @@ If *no* $x$ satisfies $P(x)$, then every $x$ fails to. As before, `¬ P x` means
 variable (α : Type) (P : α → Prop)
 
 /-- If no $x$ satisfies $P(x)$, then $\neg P(x)$ for all $x$. -/
-theorem quantifiers_not_exists (h : ¬ ∃ x, P x) : ∀ x, ¬ P x := by
+theorem quantifiers_not_exists :
+    (¬ ∃ x, P x) → ∀ x, ¬ P x := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "`¬ P x` is an implication too. What can you introduce?"
   hint (hidden := true) "An arbitrary `x`, then the assumption `P x`."
   hint (hidden := true) "Try `intro x hx`."

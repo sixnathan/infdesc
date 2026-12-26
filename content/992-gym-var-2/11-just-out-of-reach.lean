@@ -35,16 +35,20 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-var-2.just-out-of-reach
 title: Just out of reach
-difficulty: 3
+difficulty: 2
 family: Combining two numbers
-tags: number-theory gcd frobenius
+tags: frobenius gcd number-theory
 blocked_theorems: Nat.Coprime.mul_add_mul_ne_mul
+needs: division
+goal_form: intro ha hb hab
 ---
 -/
 
 /-- Let $a, b \in \mathbb{N}$ be positive and coprime, so that every integer is $ax + by$ for some integers $x, y$. The number $ab - a - b$ is *not* of this form with $x, y \in \mathbb{N}$: there are no $x, y \in \mathbb{N}$ with $ax + by + a + b = ab$. (Inspired by MIT 18.781.) -/
-theorem gym_var2_just_out_of_reach (a b : ℕ) (ha : 0 < a) (hb : 0 < b) (hab : Nat.Coprime a b) :
-    ¬ ∃ x y : ℕ, a * x + b * y + a + b = a * b := by
+theorem gym_var2_just_out_of_reach (a b : ℕ) :
+    0 < a → 0 < b → Nat.Coprime a b → (¬ ∃ x y : ℕ, a * x + b * y + a + b = a * b) := by
+  hint (hidden := true) "Try `intro ha hb hab`."
+  intro ha hb hab
   hint (hidden := true) "Try a = 5, b = 7, so ab - a - b = 23. Why can't 5x + 7y be 23? Group the terms of the equation by their factors a and b."
   hint (hidden := true) "a(x + 1) + b(y + 1) = ab. What does a divide? What does b divide?"
   hint (hidden := true) "Since a and b are coprime, a ∣ y + 1 and b ∣ x + 1. These are positive, so x + 1 ≥ b and y + 1 ≥ a. Compare sizes."

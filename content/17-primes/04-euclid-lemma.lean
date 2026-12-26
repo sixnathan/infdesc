@@ -38,6 +38,7 @@ title: Euclid's lemma
 new_theorems: Nat.Prime.coprime_iff_not_dvd Nat.Prime.dvd_mul
 disabled_theorems: Nat.Prime.dvd_mul
 blocked_theorems: Nat.Prime.dvd_or_dvd Prime.dvd_or_dvd Prime.dvd_mul
+goal_form: intro hp h
 ---
 
 # Intro
@@ -51,8 +52,11 @@ Nat.Coprime.dvd_of_dvd_mul_left : Nat.Coprime k m → k ∣ m * n → k ∣ n
 -/
 
 /-- If $p$ is prime and $p \mid ab$ then $p \mid a$ or $p \mid b$. -/
-theorem primes_euclid_lemma (p a b : ℕ) (hp : Nat.Prime p) (h : p ∣ a * b) :
-    p ∣ a ∨ p ∣ b := by
+theorem primes_euclid_lemma (p a b : ℕ) :
+    Nat.Prime p → p ∣ a * b → p ∣ a ∨ p ∣ b := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp h`."
+  intro hp h
   hint "Either `p ∣ a` or not. One case is easy."
   hint (hidden := true) "Try `by_cases ha : p ∣ a`."
   by_cases ha : p ∣ a

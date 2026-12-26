@@ -37,33 +37,45 @@ id: gym-var-4.jumps-allowed
 title: "Jumps allowed"
 family: The largest point that moves up
 difficulty: 3
-tags: suprema monotone reals
+tags: suprema fixed-points monotone reals
+needs: orders numbers
+goal_form: intro hlub f hmaps hmono
 ---
 
 # Intro
 
-`f` may jump, so the intermediate value theorem is no help. `IsLUB S p` means that `p` is the least upper bound of `S`; `Real.exists_isLUB` provides it for a nonempty bounded set.
+`f` may jump, so the intermediate value theorem is no help. The hypothesis `hlub` is the completeness of ℝ: every inhabited set of reals with an upper bound has a least upper bound.
 -/
 
 /-- Let $f : \mathbb{R} \to \mathbb{R}$ map the interval $[0, 1]$ into itself, and let $f$ be monotone on $[0, 1]$: $f(x) \le f(y)$ for $0 \le x \le y \le 1$. Then $f(p) = p$ for some $p \in [0, 1]$, although $f$ need not be continuous. -/
-theorem gym_var_4_jumps_allowed (f : ℝ → ℝ) (hmaps : ∀ x, 0 ≤ x → x ≤ 1 → 0 ≤ f x ∧ f x ≤ 1)
-    (hmono : ∀ x y, 0 ≤ x → x ≤ y → y ≤ 1 → f x ≤ f y) : ∃ p, 0 ≤ p ∧ p ≤ 1 ∧ f p = p := by
+theorem gym_var_4_jumps_allowed :
+    (∀ S : Set ℝ, (∃ x, x ∈ S) → (∃ b, ∀ x ∈ S, x ≤ b) →
+      ∃ p, (∀ x ∈ S, x ≤ p) ∧ ∀ b, (∀ x ∈ S, x ≤ b) → p ≤ b) → ∀ (f : ℝ → ℝ), (∀ x, 0 ≤ x → x ≤ 1 → 0 ≤ f x ∧ f x ≤ 1) → (∀ x y, 0 ≤ x → x ≤ y → y ≤ 1 → f x ≤ f y) → ∃ p, 0 ≤ p ∧ p ≤ 1 ∧ f p = p := by
+  hint (hidden := true) "Try `intro hlub f hmaps hmono`."
+  intro hlub f hmaps hmono
   hint (hidden := true) "Which points of the graph lie on or above the diagonal? Is there a last one?"
   hint (hidden := true) "Let $S$ be the set of $x ∈ [0, 1]$ with $x ≤ f(x)$, and $p$ its least upper bound. Prove $p ≤ f(p)$ first."
   hint (hidden := true) "For $x ∈ S$: $x ≤ f(x) ≤ f(p)$, so $f(p)$ is an upper bound of $S$ and $p ≤ f(p)$. Then $f(p) ≤ f(f(p))$, so $f(p) ∈ S$ and $f(p) ≤ p$."
-  hint (hidden := true) "Try `obtain ⟨p, hup, hleast⟩ := Real.exists_isLUB (s := {x : ℝ | 0 ≤ x ∧ x ≤ 1 ∧ x ≤ f x}) ⟨0, le_rfl, by norm_num, (hmaps 0 le_rfl (by norm_num)).1⟩ ⟨1, fun x hx => hx.2.1⟩`."
-  obtain ⟨p, hup, hleast⟩ := Real.exists_isLUB (s := {x : ℝ | 0 ≤ x ∧ x ≤ 1 ∧ x ≤ f x})
-    ⟨0, le_rfl, by norm_num, (hmaps 0 le_rfl (by norm_num)).1⟩ ⟨1, fun x hx => hx.2.1⟩
-  have hp0 : 0 ≤ p := hup ⟨le_rfl, by norm_num, (hmaps 0 le_rfl (by norm_num)).1⟩
-  have hp1 : p ≤ 1 := hleast fun x hx => hx.2.1
+  hint (hidden := true) "Try `have h0 : (0 : ℝ) ∈ {x : ℝ | 0 ≤ x ∧ x ≤ 1 ∧ x ≤ f x}`, then `obtain ⟨p, hup, hleast⟩ := hlub {x : ℝ | 0 ≤ x ∧ x ≤ 1 ∧ x ≤ f x} ⟨0, h0⟩ ⟨1, fun x hx => hx.2.1⟩`."
+  have h0 : (0 : ℝ) ∈ {x : ℝ | 0 ≤ x ∧ x ≤ 1 ∧ x ≤ f x} := by
+    have := hmaps 0 (by norm_num) (by norm_num)
+    exact ⟨by norm_num, by norm_num, this.1⟩
+  obtain ⟨p, hup, hleast⟩ := hlub {x : ℝ | 0 ≤ x ∧ x ≤ 1 ∧ x ≤ f x} ⟨0, h0⟩ ⟨1, fun x hx => hx.2.1⟩
+  have hp0 : 0 ≤ p := hup 0 h0
+  have hp1 : p ≤ 1 := hleast 1 (fun x hx => hx.2.1)
   have h1 : p ≤ f p := by
     apply hleast
     intro x hx
-    have := hmono x p hx.1 (hup hx) hp1
+    have := hmono x p hx.1 (hup x hx) hp1
     linarith [hx.2.2]
   have hfp := hmaps p hp0 hp1
-  have h2 : f p ≤ p := hup ⟨hfp.1, hfp.2, hmono p (f p) hp0 h1 hfp.2⟩
-  exact ⟨p, hp0, hp1, le_antisymm h2 h1⟩
+  have h2 : f p ≤ p := hup (f p) ⟨hfp.1, hfp.2, hmono p (f p) hp0 h1 hfp.2⟩
+  use p
+  constructor
+  · exact hp0
+  · constructor
+    · exact hp1
+    · linarith
 
 /-!
 # Conclusion

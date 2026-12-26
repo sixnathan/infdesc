@@ -37,7 +37,8 @@ id: gym-var-4.a-quartic-with-two-solutions
 title: "A quartic equation in two unknowns"
 family: Squares are never negative
 difficulty: 2
-tags: squares equations
+tags: inequalities squares
+needs: numbers
 ---
 -/
 

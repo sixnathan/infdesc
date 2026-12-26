@@ -37,6 +37,7 @@ id: gym-book-1.powerset-difference
 title: "Power set of a difference"
 difficulty: 2
 tags: sets powerset
+needs: set-operations
 ---
 -/
 

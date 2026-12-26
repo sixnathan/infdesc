@@ -39,6 +39,7 @@ new_theorems: Set.mem_image Set.mem_image_of_mem
 disabled_theorems: Set.mem_image_of_mem
 new_definitions: Set.image
 disabled_tactics: simp tauto
+goal_form: intro ha
 ---
 
 # Intro
@@ -56,8 +57,11 @@ The lemma `Set.mem_image` turns `y ∈ f '' A` into `∃ x ∈ A, f x = y`.
 -/
 
 /-- If $a \in A$ then $f(a) \in f[A]$. -/
-theorem functions_mem_image {X Y : Type} (f : X → Y) (A : Set X) (a : X) (ha : a ∈ A) :
-    f a ∈ f '' A := by
+theorem functions_mem_image {X Y : Type} (f : X → Y) (A : Set X) (a : X) :
+    a ∈ A → f a ∈ f '' A := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro ha`."
+  intro ha
   hint "What does membership of an image mean?"
   hint (hidden := true) "See the `∃` behind the membership."
   hint (hidden := true) "Try `rw [Set.mem_image]`."

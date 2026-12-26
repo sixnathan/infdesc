@@ -37,12 +37,16 @@ id: gym-logic.image-preimage-surjective
 title: Image of a preimage
 difficulty: 2
 tags: functions images surjective
+needs: injections
+goal_form: intro hf B
 ---
 -/
 
 /-- If $f : X \to Y$ is surjective, then $f[f^{-1}[B]] = B$ for every $B \subseteq Y$. -/
-theorem gym_image_preimage_surjective {X Y : Type} (f : X → Y) (hf : Function.Surjective f)
-    (B : Set Y) : f '' (f ⁻¹' B) = B := by
+theorem gym_image_preimage_surjective {X Y : Type} (f : X → Y) :
+    Function.Surjective f → ∀ (B : Set Y), f '' (f ⁻¹' B) = B := by
+  hint (hidden := true) "Try `intro hf B`."
+  intro hf B
   hint (hidden := true) "$\\subseteq$ holds for every function. For $\\supseteq$, surjectivity writes $y \\in B$ as $f(x)$, and that $x$ lies in $f^{-1}[B]$."
   hint (hidden := true) "Try `ext y`, then `constructor`."
   ext y

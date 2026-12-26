@@ -37,30 +37,42 @@ id: gym-var-4.a-staircase-meets-the-diagonal
 title: "A staircase meets the diagonal"
 family: The largest point that moves up
 difficulty: 2
-tags: orders monotone well-ordering
+tags: induction fixed-points monotone
+needs: peano
+goal_form: intro hf n hn
 ---
 -/
 
 /-- Let $f : \mathbb{N} \to \mathbb{N}$ be monotone ($x \le y$ implies $f(x) \le f(y)$), and suppose that $f(n) \le n$ for some $n$. Then there is $k \le n$ with $f(k) = k$. -/
-theorem gym_var_4_a_staircase_meets_the_diagonal (f : ℕ → ℕ) (hf : Monotone f) (n : ℕ)
-    (hn : f n ≤ n) : ∃ k ≤ n, f k = k := by
-  hint (hidden := true) "Draw the graph of $f$ and the diagonal. At $n$ the graph is on or below the diagonal. Walk to the left: which point do you want?"
-  hint (hidden := true) "Take the *least* $k$ with $f(k) ≤ k$. Find another number with the same property, and use that $k$ is the least."
-  hint (hidden := true) "From $f(k) ≤ k$ and monotonicity, $f(f(k)) ≤ f(k)$. So $f(k)$ has the property too, hence $k ≤ f(k)$. In Lean: `Nat.find`, `Nat.find_spec`, `Nat.find_min'`."
-  hint (hidden := true) "Try `have hex : ∃ k, f k ≤ k := ⟨n, hn⟩`, then `have h1 := Nat.find_spec hex`."
-  have hex : ∃ k, f k ≤ k := ⟨n, hn⟩
-  have h1 := Nat.find_spec hex
-  have h2 : Nat.find hex ≤ f (Nat.find hex) := Nat.find_min' hex (hf h1)
-  exact ⟨Nat.find hex, Nat.find_min' hex hn, le_antisymm h1 h2⟩
+theorem gym_var_4_a_staircase_meets_the_diagonal (f : ℕ → ℕ) :
+    (∀ x y, x ≤ y → f x ≤ f y) → ∀ n : ℕ, f n ≤ n → ∃ k ≤ n, f k = k := by
+  hint (hidden := true) "Try `intro hf n hn`."
+  intro hf n hn
+  hint (hidden := true) "Draw the graph of $f$ and the diagonal. At $n$ the graph is on or below the diagonal. Walk to the left: what happens one step before?"
+  hint (hidden := true) "Induction on $n$. If $f(n + 1) = n + 1$, you are done. Otherwise $f(n + 1) \\le n$, and monotonicity brings $f(n)$ down too."
+  hint (hidden := true) "Try `induction n with`, then in the step `by_cases h : f (m + 1) = m + 1`."
+  induction n with
+  | zero =>
+    use 0
+    constructor
+    · omega
+    · omega
+  | succ m ih =>
+    by_cases h : f (m + 1) = m + 1
+    · use m + 1
+    · have h1 : f m ≤ f (m + 1) := hf m (m + 1) (by omega)
+      obtain ⟨k, hk, hfk⟩ := ih (by omega)
+      use k
+      constructor
+      · omega
+      · exact hfk
 
 /-!
 # Conclusion
-The whole family is in this picture: take an extreme point among those that $f$ moves in one direction, apply $f$ once more, and compare. Here the natural numbers supplied the extreme point.
+The whole family is in this picture: start where $f$ does not move up and follow $f$ down towards the diagonal. Here each step down could be taken one number at a time.
 
 # On paper
-Let $P = \{k \in \mathbb{N} : f(k) \le k\}$. It contains $n$, so it is not empty, and by the well-ordering principle it has a least element $k$. In particular $k \le n$.
+By induction on $n$. If $n = 0$, then $f(0) \le 0$, so $f(0) = 0$ and $k = 0$ works.
 
-Since $k \in P$, $f(k) \le k$. Apply the monotone function $f$ to both sides: $f(f(k)) \le f(k)$. This says that the number $f(k)$ also belongs to $P$. As $k$ is the least element of $P$, $k \le f(k)$.
-
-Together, $f(k) \le k$ and $k \le f(k)$, so $f(k) = k$ with $k \le n$.
+Suppose the claim holds for $n$, and let $f(n + 1) \le n + 1$. If $f(n + 1) = n + 1$, take $k = n + 1$. Otherwise $f(n + 1) \le n$, and as $f$ is monotone, $f(n) \le f(n + 1) \le n$. By the induction hypothesis there is $k \le n$ with $f(k) = k$, and $k \le n + 1$.
 -/

@@ -37,6 +37,7 @@ id: gym-book-2.unique-reflexive-symmetric-antisymmetric
 title: Only equality is all three
 difficulty: 2
 tags: relations true-false
+needs: relations functions
 ---
 -/
 

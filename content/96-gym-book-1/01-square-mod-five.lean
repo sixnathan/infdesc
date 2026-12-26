@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.square-mod-five
 title: "Squares modulo 5"
 difficulty: 2
-tags: logic cases integers
+tags: modular integers
+needs: strong-induction
 ---
 -/
 

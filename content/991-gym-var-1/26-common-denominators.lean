@@ -35,20 +35,21 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-var-1.common-denominators
 title: "Common denominators"
-difficulty: 2
-tags: quantifiers rationals induction
+difficulty: 3
+tags: quantifiers induction rationals
 family: The order of the quantifiers
+needs: countable
 ---
 -/
 
-/-- Let $q_0, q_1, q_2, \dots$ be rational numbers. (1) For every $k \in \mathbb{N}$ there is one integer $d > 0$ such that $d\,q_i$ is an integer for all $i < k$. (2) For some sequence $q$ there is no integer $d > 0$ such that $d\,q_i$ is an integer for all $i \in \mathbb{N}$. -/
+/-- Let $q_0, q_1, q_2, \dots$ be rational numbers. (1) For every $k \in \mathbb{N}$ there is one natural number $d > 0$ such that $d\,q_i$ is an integer for all $i < k$. (2) For some sequence $q$ there is no natural number $d > 0$ such that $d\,q_i$ is an integer for all $i \in \mathbb{N}$. -/
 theorem gym_var1_common_denominators :
-    (∀ (q : ℕ → ℚ) (k : ℕ), ∃ d : ℤ, 0 < d ∧ ∀ i < k, ∃ z : ℤ, d * q i = z) ∧
-    ∃ q : ℕ → ℚ, ¬ ∃ d : ℤ, 0 < d ∧ ∀ i, ∃ z : ℤ, d * q i = z := by
-  hint (hidden := true) "Each $q_i$ has its own denominator. How do you get one number that serves two of them? And infinitely many?"
+    (∀ (q : ℕ → ℚ) (k : ℕ), ∃ d : ℕ, 0 < d ∧ ∀ i < k, ∃ z : ℤ, (d : ℚ) * q i = z) ∧
+    ∃ q : ℕ → ℚ, ¬ ∃ d : ℕ, 0 < d ∧ ∀ i, ∃ z : ℤ, (d : ℚ) * q i = z := by
+  hint (hidden := true) "Each $q_i$ has its own denominator. How do you get one number that serves two of them? And infinitely many? Useful: `Rat.den_pos q : 0 < q.den` and `Rat.mul_den_eq_num q : q * q.den = q.num`."
   hint (hidden := true) "(1) Induct on $k$: multiply the number you have by the denominator of $q_k$. (2) You need denominators larger than any given $d$."
   hint (hidden := true) "(2) Let $q_i = \\frac{1}{i+1}$ and look at $i = d$: $\\frac{d}{d+1}$ lies strictly between $0$ and $1$."
-  hint (hidden := true) "Try `constructor`, `intro q k`, `induction k with`. Useful: `Rat.mul_den_eq_num` says that `q * q.den = q.num`."
+  hint (hidden := true) "Try `constructor`, `intro q k`, `induction k with`."
   constructor
   · intro q k
     induction k with
@@ -62,8 +63,7 @@ theorem gym_var1_common_denominators :
       obtain ⟨d, hd, hdi⟩ := ih
       use d * (q k).den
       constructor
-      · have hden : 0 < (q k).den := (q k).den_pos
-        positivity
+      · exact Nat.mul_pos hd (Rat.den_pos (q k))
       · intro i hi
         by_cases hik : i < k
         · obtain ⟨z, hz⟩ := hdi i hik
@@ -79,17 +79,11 @@ theorem gym_var1_common_denominators :
           ring
   · use fun i => 1 / ((i : ℚ) + 1)
     rintro ⟨d, hd, h⟩
-    obtain ⟨z, hz⟩ := h d.toNat
-    have hcast : ((d.toNat : ℕ) : ℚ) = (d : ℚ) := by
-      have h1 : ((d.toNat : ℕ) : ℤ) = d := Int.toNat_of_nonneg (by omega)
-      exact_mod_cast h1
-    have hd' : (0 : ℚ) < d := by exact_mod_cast hd
-    have hz1 : (d : ℚ) * (1 / ((d.toNat : ℕ) + 1)) = z := hz
-    rw [hcast] at hz1
+    obtain ⟨z, hz⟩ := h d
+    have hz1 : (d : ℚ) * (1 / ((d : ℚ) + 1)) = z := hz
     field_simp at hz1
-    have hz' : d = z * (d + 1) := by
-      have h2 : (d : ℚ) = z * (d + 1) := by linarith
-      exact_mod_cast h2
+    have hz' : (d : ℤ) = (d + 1) * z := by exact_mod_cast hz1
+    have hd' : (0 : ℤ) < d := by exact_mod_cast hd
     by_cases hz0 : z ≤ 0
     · nlinarith
     · have hz1 : 1 ≤ z := by omega
@@ -102,5 +96,5 @@ Every $q_i$ has a denominator; the question is whether one denominator serves al
 # On paper
 (1) Induction on $k$. For $k = 0$ take $d = 1$; there is nothing to check. Suppose $d > 0$ works for $q_0, \dots, q_{k-1}$, and write $q_k = \frac{a}{b}$ with $a, b \in \mathbb{Z}$, $b > 0$. Then $d' = db > 0$ works for $q_0, \dots, q_k$: for $i < k$, $d' q_i = b\,(d q_i)$ is an integer, and $d' q_k = da$ is an integer.
 
-(2) Let $q_i = \frac{1}{i+1}$, and suppose $d > 0$ is an integer such that every $d q_i$ is an integer. Take $i = d$: then $\frac{d}{d+1}$ is an integer. But $0 < d < d + 1$, so $0 < \frac{d}{d+1} < 1$, and there is no integer strictly between $0$ and $1$. Contradiction.
+(2) Let $q_i = \frac{1}{i+1}$, and suppose $d > 0$ is a natural number such that every $d q_i$ is an integer. Take $i = d$: then $\frac{d}{d+1}$ is an integer. But $0 < d < d + 1$, so $0 < \frac{d}{d+1} < 1$, and there is no integer strictly between $0$ and $1$. Contradiction.
 -/

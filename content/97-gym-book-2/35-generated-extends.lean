@@ -37,6 +37,8 @@ id: gym-book-2.generated-extends
 title: The generated relation extends R
 difficulty: 1
 tags: relations equivalence-relations
+needs: relations functions
+goal_form: intro h
 ---
 
 # Intro
@@ -49,8 +51,10 @@ def Gen {X : Type*} (R : X → X → Prop) (x y : X) : Prop :=
   ∃ k : ℕ, ∃ a : ℕ → X, a 0 = x ∧ a k = y ∧ ∀ i < k, R (a i) (a (i + 1)) ∨ R (a (i + 1)) (a i)
 
 /-- For all $x, y \in X$: if $x \mathrel{R} y$ then $x \sim_R y$. (Book, Exercise 5.E.11) -/
-theorem gym_book2_generated_extends {X : Type*} (R : X → X → Prop) (x y : X) (h : R x y) :
-    Gen R x y := by
+theorem gym_book2_generated_extends {X : Type*} (R : X → X → Prop) (x y : X) :
+    R x y → Gen R x y := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "A chain of length $1$: $a_0 = x$, $a_1 = y$."
   hint (hidden := true) "Try `refine ⟨1, fun i => if i = 0 then x else y, rfl, rfl, ?_⟩`."
   refine ⟨1, fun i => if i = 0 then x else y, rfl, rfl, ?_⟩

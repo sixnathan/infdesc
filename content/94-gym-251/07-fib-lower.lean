@@ -38,6 +38,7 @@ id: gym-251.fib-lower
 title: Fibonacci grows exponentially
 difficulty: 2
 tags: recurrences induction
+needs: induction
 ---
 -/
 

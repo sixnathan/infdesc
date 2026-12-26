@@ -36,16 +36,18 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.infinitely-many-coins
 title: "Infinitely many coins"
 difficulty: 3
-tags: sequences sets quantifiers
+tags: sets quantifiers
 family: Only what the map can see
+needs: functions
+goal_form: intro h1 h2
 ---
 -/
 
 /-- Let $A$ be a set of sequences $s : \mathbb{N} \to \{0, 1\}$. Suppose that (1) if $s \in A$ and $t$ agrees with $s$ from some point on, then $t \in A$; and (2) there is $N$ such that if $s \in A$ and $t$ agrees with $s$ in the first $N$ terms, then $t \in A$. Then $A$ is empty or contains every sequence. -/
-theorem var5_infinitely_many_coins (A : Set (ℕ → Bool))
-    (h1 : ∀ s ∈ A, ∀ t : ℕ → Bool, (∃ N, ∀ n ≥ N, s n = t n) → t ∈ A)
-    (h2 : ∃ N, ∀ s ∈ A, ∀ t : ℕ → Bool, (∀ n < N, s n = t n) → t ∈ A) :
-    A = ∅ ∨ A = Set.univ := by
+theorem var5_infinitely_many_coins (A : Set (ℕ → Bool)) :
+    (∀ s ∈ A, ∀ t : ℕ → Bool, (∃ N, ∀ n ≥ N, s n = t n) → t ∈ A) → (∃ N, ∀ s ∈ A, ∀ t : ℕ → Bool, (∀ n < N, s n = t n) → t ∈ A) → A = ∅ ∨ A = Set.univ := by
+  hint (hidden := true) "Try `intro h1 h2`."
+  intro h1 h2
   hint (hidden := true) "Take one $s \\in A$ and any $t$. Can you get from $s$ to $t$ in two steps, one for each assumption?"
   hint (hidden := true) "Build a sequence that starts like $s$ and continues like $t$."
   hint (hidden := true) "The sequence is `fun n ↦ if n < N then s n else t n`. `ite_eq_left h` and `ite_eq_right h` evaluate the `if`."

@@ -37,6 +37,7 @@ id: gym-book-2.linear-recurrence
 title: A two-term recurrence
 difficulty: 2
 tags: induction recurrences
+needs: strong-induction
 ---
 -/
 

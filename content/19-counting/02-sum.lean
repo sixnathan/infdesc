@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: counting.sum
 title: The sum principle
 disabled_tactics: simp norm_num decide
+goal_form: intro h hA hB
 ---
 
 # Intro
@@ -51,8 +52,11 @@ rw [Finset.card_union_of_disjoint hXY]
 -/
 
 /-- If $A$ and $B$ are disjoint with $|A| = 3$ and $|B| = 4$, then $|A \cup B| = 7$. -/
-theorem counting_sum (A B : Finset ℕ) (h : Disjoint A B) (hA : A.card = 3) (hB : B.card = 4) :
-    (A ∪ B).card = 7 := by
+theorem counting_sum (A B : Finset ℕ) :
+    Disjoint A B → A.card = 3 → B.card = 4 → (A ∪ B).card = 7 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h hA hB`."
+  intro h hA hB
   hint "`A` and `B` don't overlap. What does that say about `A ∪ B`?"
   hint (hidden := true) "Use the sum principle with `{h}`."
   hint (hidden := true) "Try `rw [Finset.card_union_of_disjoint {h}]`."

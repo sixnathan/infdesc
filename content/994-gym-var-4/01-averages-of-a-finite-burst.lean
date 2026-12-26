@@ -37,7 +37,9 @@ id: gym-var-4.averages-of-a-finite-burst
 title: "Averages of a finite burst"
 family: The past fades
 difficulty: 2
-tags: limits sums
+tags: limits
+needs: series inequalities
+goal_form: intro h
 ---
 
 # Intro
@@ -49,8 +51,10 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- Let $(a_n)$ be a real sequence with $a_n = 0$ for all $n \ge M$. Then the averages $\frac{1}{n}\sum_{i=0}^{n-1} a_i$ converge to $0$. -/
-theorem gym_var_4_averages_of_a_finite_burst (a : ℕ → ℝ) (M : ℕ) (h : ∀ n ≥ M, a n = 0) :
-    ConvergesTo (fun n => (∑ i ∈ Finset.range n, a i) / n) 0 := by
+theorem gym_var_4_averages_of_a_finite_burst (a : ℕ → ℝ) (M : ℕ) :
+    (∀ n ≥ M, a n = 0) → ConvergesTo (fun n => (∑ i ∈ Finset.range n, a i) / n) 0 := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "What does the numerator do once $n$ is past $M$?"
   hint (hidden := true) "For $n ≥ M$ the sum is one fixed number $C$. How large must $n$ be for $|C| / n < ε$?"
   hint (hidden := true) "Show `∀ k, ∑ i ∈ Finset.range (M + k), a i = ∑ i ∈ Finset.range M, a i` by induction on `k`, with `Finset.sum_range_succ`. `exists_nat_gt` gives the bound `N`."

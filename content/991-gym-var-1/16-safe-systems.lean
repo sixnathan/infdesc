@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.safe-systems
 title: "When nothing bad ever happens"
 difficulty: 3
-tags: induction relations general
+tags: invariants induction general
 family: Strengthening the induction hypothesis
+needs: functions peano
 ---
 -/
 

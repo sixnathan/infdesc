@@ -37,6 +37,7 @@ id: gym-induction.cassini
 title: Cassini's identity
 difficulty: 3
 tags: fibonacci recurrences
+needs: finite-sets
 ---
 
 # Intro

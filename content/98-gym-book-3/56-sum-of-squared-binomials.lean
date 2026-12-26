@@ -35,40 +35,22 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-3.sum-of-squared-binomials
 title: "The sum of the squares of a row"
-difficulty: 3
-tags: combinatorics binomial double-counting
+difficulty: 1
+tags: binomial double-counting
+needs: counting
 ---
 -/
 
 open Finset
 
-/-- For all $n \in \mathbb{N}$: $\sum_{k=0}^{n} \binom{n}{k}^2 = \binom{2n}{n}$. (Book, Exercise 8.E.11) -/
-theorem book3_sum_of_squared_binomials (n : ℕ) :
+/-- Suppose $\sum_{i=0}^{r} \binom{m}{i}\binom{p}{r-i} = \binom{m+p}{r}$ for all $m, p, r \in \mathbb{N}$ (Vandermonde's identity). Then for all $n \in \mathbb{N}$: $\sum_{k=0}^{n} \binom{n}{k}^2 = \binom{2n}{n}$. (Book, Exercise 8.E.11) -/
+theorem book3_sum_of_squared_binomials (n : ℕ)
+    (vand : ∀ m p r : ℕ, ∑ i ∈ range (r + 1), m.choose i * p.choose (r - i) = (m + p).choose r) :
     ∑ k ∈ range (n + 1), (n.choose k) ^ 2 = (2 * n).choose n := by
-  hint (hidden := true) "Vandermonde: $\\sum_{i + j = r} \\binom{m}{i}\\binom{p}{j} = \\binom{m+p}{r}$ (choose $r$ people from $m$ women and $p$ men). Prove it by induction on $m$ using Pascal's rule, then take $m = p = r = n$ and $\\binom{n}{n-k} = \\binom{n}{k}$."
-  hint (hidden := true) "State Vandermonde over `antidiagonal r`; `Finset.Nat.sum_antidiagonal_succ` peels off the pair `(0, r + 1)`, and `Finset.Nat.sum_antidiagonal_eq_sum_range_succ` converts back to a sum over `range`. `Nat.choose_symm` at the end."
-  hint (hidden := true) "Try `have vand : ∀ m p r : ℕ, ∑ ij ∈ antidiagonal r, m.choose ij.1 * p.choose ij.2 = (m + p).choose r := by`."
-  have vand : ∀ m p r : ℕ, ∑ ij ∈ antidiagonal r, m.choose ij.1 * p.choose ij.2 = (m + p).choose r := by
-    intro m p
-    induction m with
-    | zero =>
-      intro r
-      rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => (0 : ℕ).choose i * p.choose j),
-        Finset.sum_range_succ']
-      simp
-    | succ m ih =>
-      intro r
-      cases r with
-      | zero => simp
-      | succ r =>
-        rw [Finset.Nat.sum_antidiagonal_succ]
-        simp only [Nat.choose_succ_succ', add_mul, Finset.sum_add_distrib]
-        rw [ih r, show m + 1 + p = (m + p) + 1 by ring, Nat.choose_succ_succ', ← ih (r + 1),
-          Finset.Nat.sum_antidiagonal_succ]
-        simp only [Nat.choose_zero_right]
-        ring
-  rw [two_mul, ← vand n n n,
-    Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => n.choose i * n.choose j)]
+  hint (hidden := true) "Take $m = p = r = n$ in `vand`, and use $\\binom{n}{n-k} = \\binom{n}{k}$ (`Nat.choose_symm`)."
+  hint (hidden := true) "Try `rw [two_mul, ← vand n n n]`."
+  rw [two_mul, ← vand n n n]
+  hint (hidden := true) "Compare the sums term by term: try `apply Finset.sum_congr rfl`."
   apply Finset.sum_congr rfl
   intro k hk
   rw [Finset.mem_range] at hk

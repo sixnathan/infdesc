@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: convergence.const-mul
 title: Constant multiples
 new_theorems: lt_div_iff₀
+goal_form: intro ha
 ---
 
 # Intro
@@ -52,8 +53,11 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- If $a_n \to L$, then $c\,a_n \to cL$. -/
-theorem convergence_const_mul (a : ℕ → ℝ) (L c : ℝ) (ha : ConvergesTo a L) :
-    ConvergesTo (fun n => c * a n) (c * L) := by
+theorem convergence_const_mul (a : ℕ → ℝ) (L c : ℝ) :
+    ConvergesTo a L → ConvergesTo (fun n => c * a n) (c * L) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro ha`."
+  intro ha
   hint "Scratch work: how does `|c * a n - c * L|` relate to `|a n - L|`?"
   hint (hidden := true) "Aim for `|a n - L| < ε / (|c| + 1)`. Try `intro ε hε`."
   intro ε hε

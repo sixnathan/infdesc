@@ -37,6 +37,7 @@ id: equivalence.contrapose-quant
 title: Contraposition with quantifiers
 disabled_tactics: tauto
 blocked_theorems: forall_not_of_not_exists not_exists
+goal_form: intro h
 ---
 
 # Intro
@@ -49,7 +50,11 @@ variable (α : Type) (P : α → Prop) (q : Prop)
 
 /-- If the existence of an $x$ with $P(x)$ implies $q$, then $\neg q$ implies that $\neg P(x)$
 for all $x$. -/
-theorem equivalence_contrapose_quant (h : (∃ x, P x) → q) : ¬q → ∀ x, ¬ P x := by
+theorem equivalence_contrapose_quant :
+    ((∃ x, P x) → q) → (¬q → ∀ x, ¬ P x) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "The goal is an implication. What may you assume?"
   hint (hidden := true) "Try `intro hnq`."
   intro hnq

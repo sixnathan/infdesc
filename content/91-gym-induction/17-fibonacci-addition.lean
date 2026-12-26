@@ -37,6 +37,7 @@ id: gym-induction.fibonacci-addition
 title: The Fibonacci addition formula
 difficulty: 3
 tags: fibonacci induction
+needs: strong-induction division
 ---
 
 # Intro

@@ -36,10 +36,11 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.a-cipher
 title: "A cipher"
 difficulty: 1
-tags: functions inverses modular injective
+tags: injective inverses
 family: Undoing a step
 disabled_tactics: decide omega interval_cases
 blocked_theorems: of_decide_eq_true decide_eq_true_iff true_eq_decide_iff Bool.of_decide_true Bool.decide_iff
+needs: injections
 ---
 -/
 

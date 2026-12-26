@@ -38,6 +38,7 @@ title: What countable means
 new_definitions: Countable
 new_theorems: countable_iff_exists_injective
 disabled_tactics: tauto omega
+goal_form: intro hf
 ---
 
 # Intro
@@ -57,8 +58,11 @@ unfolds it.
 -/
 
 /-- If $\alpha$ injects into $\mathbb{N}$, then $\alpha$ is countable. -/
-theorem countable_countable_def {α : Type} (f : α → ℕ) (hf : Function.Injective f) :
-    Countable α := by
+theorem countable_countable_def {α : Type} (f : α → ℕ) :
+    Function.Injective f → Countable α := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hf`."
+  intro hf
   hint "Which theorem says what `Countable α` means?"
   hint (hidden := true) "Rewrite with `countable_iff_exists_injective`."
   hint (hidden := true) "Try `rw [countable_iff_exists_injective]`."

@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-logic.cantor-diagonal
 title: The diagonal set
 difficulty: 2
-tags: sets functions diagonal
+tags: diagonal sets
 disabled_theorems: Function.cantor_surjective Cardinal.cantor
+needs: sets
 ---
 -/
 

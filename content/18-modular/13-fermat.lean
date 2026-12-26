@@ -38,6 +38,7 @@ title: Fermat's little theorem
 new_theorems: Nat.cast_succ Nat.cast_zero zero_pow one_pow Nat.Prime.ne_zero
 provides: true
 blocked_theorems: Int.ModEq.pow_prime_eq_self ZMod.pow_card FiniteField.pow_card ZMod.pow_card_sub_one_eq_one ZMod.pow_card_sub_one Int.ModEq.pow_card_sub_one_eq_one Nat.ModEq.pow_card_sub_one_eq_one
+goal_form: intro hp a
 ---
 
 # Intro
@@ -56,7 +57,11 @@ hp.ne_zero : p ≠ 0              -- for hp : Nat.Prime p
 -/
 
 /-- Fermat: if $p$ is prime, then $a^p \equiv a \pmod p$ for every $a \in \mathbb{N}$. -/
-theorem fermat_little (p : ℕ) (hp : Nat.Prime p) (a : ℕ) : (a : ℤ) ^ p ≡ a [ZMOD p] := by
+theorem fermat_little (p : ℕ) :
+    Nat.Prime p → ∀ a : ℕ, (a : ℤ) ^ p ≡ a [ZMOD p] := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp a`."
+  intro hp a
   hint "Prove it for `0`, then pass from `a` to `a + 1`."
   hint (hidden := true) "Try `induction a with | zero => … | succ a ih => …`."
   induction a with

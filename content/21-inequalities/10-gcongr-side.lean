@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: inequalities.gcongr-side
 title: Side goals
 disabled_tactics: nlinarith
+goal_form: intro ha hc hab hcd
 ---
 
 # Intro
@@ -46,8 +47,11 @@ goals one at a time.
 -/
 
 /-- If $0 \le a \le b$ and $0 \le c \le d$, then $ac \le bd$. -/
-theorem inequalities_gcongr_side (a b c d : ℝ) (ha : 0 ≤ a) (hc : 0 ≤ c) (hab : a ≤ b)
-    (hcd : c ≤ d) : a * c ≤ b * d := by
+theorem inequalities_gcongr_side (a b c d : ℝ) :
+    0 ≤ a → 0 ≤ c → a ≤ b → c ≤ d → a * c ≤ b * d := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro ha hc hab hcd`."
+  intro ha hc hab hcd
   hint "Both sides are products of corresponding factors."
   hint (hidden := true) "Try `gcongr`, then look at what remains."
   gcongr

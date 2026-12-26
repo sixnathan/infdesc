@@ -35,26 +35,52 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-3.gcd-basic-facts
 title: "Three facts about gcds"
-difficulty: 1
-tags: number-theory gcd
+difficulty: 2
+tags: gcd number-theory
+needs: division inequalities
 ---
 -/
 
-/-- For all $a, b \in \mathbb{Z}$: (a) $\gcd(a, b) = \gcd(|a|, |b|)$; (b) $\gcd(a, b) = \gcd(b, a)$; (c) $\gcd(a, 0) = |a|$. (Book, Exercise 7.1.20) -/
+/-- For all $a, b \in \mathbb{Z}$: (a) $a, b$ have the same common divisors as $|a|, |b|$, so $\gcd(a, b) = \gcd(|a|, |b|)$; (b) the same common divisors as $b, a$, so $\gcd(a, b) = \gcd(b, a)$; (c) $|a|$ divides $a$ and $0$, and every common divisor of $a$ and $0$ divides $|a|$, so $\gcd(a, 0) = |a|$. (Book, Exercise 7.1.20) -/
 theorem book3_gcd_basic_facts (a b : ℤ) :
-    Int.gcd a b = Int.gcd |a| |b| ∧ Int.gcd a b = Int.gcd b a ∧ (Int.gcd a 0 : ℤ) = |a| := by
-  hint (hidden := true) "A number and its negative have the same divisors, the definition of gcd is symmetric in $a$ and $b$, and every integer divides $0$."
-  hint (hidden := true) "In Lean `Int.gcd a b` is the gcd of the absolute values `a.natAbs` and `b.natAbs`; `Int.natAbs_abs` and `Int.gcd_comm` help, and `simp` knows `Int.gcd a 0`."
-  hint (hidden := true) "Try `refine ⟨?_, Int.gcd_comm a b, ?_⟩`."
-  refine ⟨?_, Int.gcd_comm a b, ?_⟩
-  · unfold Int.gcd
-    rw [Int.natAbs_abs, Int.natAbs_abs]
-  · simp
+    (∀ d : ℤ, (d ∣ a ∧ d ∣ b) ↔ (d ∣ |a| ∧ d ∣ |b|)) ∧
+      (∀ d : ℤ, (d ∣ a ∧ d ∣ b) ↔ (d ∣ b ∧ d ∣ a)) ∧
+      (|a| ∣ a ∧ |a| ∣ 0 ∧ ∀ c : ℤ, c ∣ a → c ∣ 0 → c ∣ |a|) := by
+  hint (hidden := true) "Everything follows from one fact: `d ∣ x ↔ d ∣ |x|`. Prove it first, by cases on the sign of `x`."
+  hint (hidden := true) "Try `have key : ∀ d x : ℤ, d ∣ x ↔ d ∣ |x| := by`."
+  have key : ∀ d x : ℤ, d ∣ x ↔ d ∣ |x| := by
+    intro d x
+    hint (hidden := true) "Try `by_cases hx : 0 ≤ x`."
+    by_cases hx : 0 ≤ x
+    · hint (hidden := true) "Try `rw [abs_of_nonneg hx]`."
+      rw [abs_of_nonneg hx]
+    · hint (hidden := true) "Try `rw [abs_of_neg (by linarith)]`; then a witness `k` for one side gives `-k` for the other."
+      rw [abs_of_neg (by linarith)]
+      constructor
+      · rintro ⟨k, hk⟩
+        exact ⟨-k, by rw [hk]; ring⟩
+      · rintro ⟨k, hk⟩
+        exact ⟨-k, by linarith⟩
+  refine ⟨?_, ?_, ?_⟩
+  · hint (hidden := true) "Try `intro d`, then `rw [← key d a, ← key d b]`."
+    intro d
+    rw [← key d a, ← key d b]
+  · hint (hidden := true) "Try `intro d`, then `constructor` and swap the two parts."
+    intro d
+    constructor
+    · rintro ⟨h1, h2⟩
+      exact ⟨h2, h1⟩
+    · rintro ⟨h1, h2⟩
+      exact ⟨h2, h1⟩
+  · hint (hidden := true) "`|a| ∣ |a|`, every number divides `0`, and `key` moves between `a` and `|a|`."
+    refine ⟨(key |a| a).mpr (dvd_refl _), ⟨0, by ring⟩, ?_⟩
+    intro c hc _
+    exact (key c a).mp hc
 
 /-!
 # On paper
-(a) $d \mid a$ iff $d \mid -a$, so $a$ and $|a|$ have the same divisors, likewise $b$ and $|b|$; hence the pairs
-$(a, b)$ and $(|a|, |b|)$ have the same common divisors and the same non-negative gcd. (b) The conditions
-"$d \mid a$, $d \mid b$, every common divisor divides $d$" are symmetric in $a, b$. (c) $|a|$ divides $a$ and $0$,
-and any common divisor of $a$ and $0$ divides $a$, hence $|a|$; and $|a| \geq 0$.
+First, $d \mid x$ iff $d \mid |x|$: if $x \ge 0$ then $|x| = x$, and if $x < 0$ then $|x| = -x$, and $x = dk$ iff $-x = d(-k)$.
+(a) So $a$ and $|a|$ have the same divisors, likewise $b$ and $|b|$; hence the pairs $(a, b)$ and $(|a|, |b|)$ have
+the same common divisors and the same non-negative gcd. (b) "$d \mid a$ and $d \mid b$" is symmetric in $a, b$.
+(c) $|a|$ divides $a$ and $0$, and any common divisor of $a$ and $0$ divides $a$, hence $|a|$; and $|a| \geq 0$.
 -/

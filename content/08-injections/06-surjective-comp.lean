@@ -38,6 +38,7 @@ title: Composing surjections
 new_theorems: Function.Surjective.comp
 disabled_theorems: Function.Surjective.comp
 blocked_theorems: Function.Surjective.of_comp_iff
+goal_form: intro hf hg
 ---
 
 # Intro
@@ -46,9 +47,11 @@ Work backwards from an element of `Z`: first through `g`, then through `f`.
 -/
 
 /-- If $f$ and $g$ are surjective, so is $g \circ f$. -/
-theorem injections_surjective_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
-    (hf : Function.Surjective f) (hg : Function.Surjective g) :
-    Function.Surjective (g ∘ f) := by
+theorem injections_surjective_comp {X Y Z : Type} (f : X → Y) (g : Y → Z) :
+    Function.Surjective f → Function.Surjective g → Function.Surjective (g ∘ f) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hf hg`."
+  intro hf hg
   hint "Take an arbitrary element of `Z`."
   hint (hidden := true) "Try `intro z`."
   intro z

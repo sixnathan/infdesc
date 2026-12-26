@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.in-one-but-not-both
 title: "In one but not both"
 difficulty: 2
-tags: sets inverses injective
+tags: sets
 family: Undoing a step
+needs: set-operations
 ---
 -/
 

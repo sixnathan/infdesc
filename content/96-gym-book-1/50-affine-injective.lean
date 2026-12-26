@@ -36,12 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.affine-injective
 title: "Affine maps are injective"
 difficulty: 1
-tags: functions injective
+tags: injective
+needs: injections
+goal_form: intro hb
 ---
 -/
 
 /-- Let $a, b \in \mathbb{R}$ with $b \ne 0$. Then $f : \mathbb{R} \to \mathbb{R}$, $f(t) = a + bt$ is injective. (Book, Exercise 3.2.8) -/
-theorem book1_affine_injective (a b : ℝ) (hb : b ≠ 0) : Function.Injective (fun t : ℝ ↦ a + b * t) := by
+theorem book1_affine_injective (a b : ℝ) :
+    b ≠ 0 → Function.Injective (fun t : ℝ ↦ a + b * t) := by
+  hint (hidden := true) "Try `intro hb`."
+  intro hb
   hint (hidden := true) "From $a + bs = a + bt$ get $b(s - t) = 0$, and $b \\ne 0$."
   hint (hidden := true) "`mul_eq_zero.mp` splits $b(s - t) = 0$ into two cases."
   hint (hidden := true) "Try `intro s t h`."

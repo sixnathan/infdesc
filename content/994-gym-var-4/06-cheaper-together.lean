@@ -37,7 +37,9 @@ id: gym-var-4.cheaper-together
 title: "Cheaper together"
 family: The past fades
 difficulty: 3
-tags: limits division subadditive
+tags: limits subadditive
+needs: convergence inequalities division
+goal_form: intro hsub hlow hinf
 ---
 
 # Intro
@@ -49,9 +51,10 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- Let $(a_n)$ be a real sequence with $a_{m+n} \le a_m + a_n$ for all $m, n$. Let $L$ be the infimum of the prices per item $\frac{a_n}{n}$, $n \ge 1$: that is, $L n \le a_n$ for all $n \ge 1$, and for every $\varepsilon > 0$ some $m \ge 1$ has $a_m < (L + \varepsilon) m$. Then $\frac{a_n}{n}$ converges to $L$. -/
-theorem gym_var_4_cheaper_together (a : ℕ → ℝ) (L : ℝ) (hsub : ∀ m n, a (m + n) ≤ a m + a n)
-    (hlow : ∀ n ≥ 1, L * n ≤ a n) (hinf : ∀ ε > 0, ∃ m ≥ 1, a m < (L + ε) * m) :
-    ConvergesTo (fun n => a n / n) L := by
+theorem gym_var_4_cheaper_together (a : ℕ → ℝ) (L : ℝ) :
+    (∀ m n, a (m + n) ≤ a m + a n) → (∀ n ≥ 1, L * n ≤ a n) → (∀ ε > 0, ∃ m ≥ 1, a m < (L + ε) * m) → ConvergesTo (fun n => a n / n) L := by
+  hint (hidden := true) "Try `intro hsub hlow hinf`."
+  intro hsub hlow hinf
   hint (hidden := true) "One bundle size $m$ has a good price per item. How can you use it to buy a huge number $n$ of items?"
   hint (hidden := true) "Divide: $n = mq + r$ with $r < m$. Buy $q$ good bundles and $r$ extra items. The extra costs at most a constant, whatever $n$ is."
   hint (hidden := true) "Show `∀ q r : ℕ, a (m * q + r) ≤ q * a m + a r` by induction on `q`, and bound $a_0, …, a_{m-1}$ by some $C$. Then $a_n ≤ n(L + ε/2) + C + m|L + ε/2|$."

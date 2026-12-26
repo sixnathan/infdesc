@@ -36,39 +36,49 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-logic.surjective-iff-cancel
 title: Surjective means right-cancellable
 difficulty: 3
-tags: functions surjective composition
+tags: surjective composition
+needs: injections
 ---
-
-# Intro
-
-Here the test functions $g, h : Y \to \mathrm{Prop}$ assign a truth value to each element of $Y$;
-think of them as functions into $\{\text{true}, \text{false}\}$.
 -/
 
-/-- $f : X \to Y$ is surjective if and only if for all $g, h : Y \to \{\text{true}, \text{false}\}$, $g \circ f = h \circ f$ implies $g = h$. -/
+open Classical in
+/-- The characteristic function of a set `A`: `1` on `A` and `0` elsewhere. -/
+noncomputable def χ {X : Type} (A : Set X) (x : X) : ℕ := if x ∈ A then 1 else 0
+
+/-- $f : X \to Y$ is surjective if and only if for all $g, h : Y \to \mathbb{N}$, $g \circ f = h \circ f$ implies $g = h$. -/
 theorem gym_surjective_iff_cancel {X Y : Type} (f : X → Y) :
-    Function.Surjective f ↔ ∀ g h : Y → Prop, g ∘ f = h ∘ f → g = h := by
-  hint (hidden := true) "($\\Leftarrow$) Take $g(y) =$ \"$y$ is a value of $f$\" and $h(y) =$ true. They agree on every $f(x)$, so they agree everywhere."
+    Function.Surjective f ↔ ∀ g h : Y → ℕ, g ∘ f = h ∘ f → g = h := by
+  hint (hidden := true) "($\\Leftarrow$) Find two functions that agree on every value $f(x)$ but differ at any $y$ that is not a value."
+  hint (hidden := true) "Take $g = \\chi_{f[X]}$, the characteristic function of the set of values, and $h(y) = 1$."
   hint (hidden := true) "Try `constructor`."
   constructor
   · intro hf g h hgh
     funext y
     obtain ⟨x, rfl⟩ := hf y
-    exact congrFun hgh x
+    show (g ∘ f) x = (h ∘ f) x
+    rw [hgh]
   · intro hc y
-    have key : (fun y => ∃ x, f x = y) = (fun _ => True) := by
+    have key : χ {y | ∃ x, f x = y} = (fun _ ↦ 1) := by
       apply hc
       funext x
-      hint (hidden := true) "`eq_true` turns a proof of `p` into `p = True`, and `of_eq_true` goes back."
-      exact eq_true ⟨x, rfl⟩
-    exact of_eq_true (congrFun key y)
+      dsimp
+      unfold χ
+      have hx : f x ∈ {y | ∃ x, f x = y} := ⟨x, rfl⟩
+      rw [ite_eq_left hx]
+    have k : χ {y | ∃ x, f x = y} y = 1 := by
+      rw [key]
+    unfold χ at k
+    by_contra hy
+    have hy' : y ∉ {y | ∃ x, f x = y} := hy
+    rw [ite_eq_right hy'] at k
+    norm_num at k
 
 /-!
 # On paper
 ($\Rightarrow$) Suppose $f$ is surjective and $g \circ f = h \circ f$. Each $y \in Y$ is $f(x)$ for
 some $x$, so $g(y) = g(f(x)) = h(f(x)) = h(y)$; hence $g = h$.
 
-($\Leftarrow$) Let $g(y)$ be the statement "$y = f(x)$ for some $x$" and let $h(y)$ be "true". For
-every $x$, $g(f(x))$ is true, so $g \circ f = h \circ f$, hence $g = h$. So $g(y)$ is true for every
-$y$: $f$ is surjective.
+($\Leftarrow$) Let $g = \chi_{f[X]}$, which is $1$ at the values of $f$ and $0$ elsewhere, and let
+$h(y) = 1$ for all $y$. For every $x$, $g(f(x)) = 1 = h(f(x))$, so $g \circ f = h \circ f$, hence
+$g = h$. So $g(y) = 1$ for every $y$: every $y$ is a value of $f$, and $f$ is surjective.
 -/

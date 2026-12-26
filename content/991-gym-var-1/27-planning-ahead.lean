@@ -35,9 +35,10 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-var-1.planning-ahead
 title: "Bob plans ahead"
-difficulty: 3
-tags: quantifiers choice logic games
+difficulty: 2
+tags: quantifiers negation choice
 family: The order of the quantifiers
+needs: injections
 ---
 -/
 

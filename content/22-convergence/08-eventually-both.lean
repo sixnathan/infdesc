@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: convergence.eventually-both
 title: Eventually, both
 new_theorems: le_max_left le_max_right max_le_iff
+goal_form: intro h1 h2
 ---
 
 # Intro
@@ -52,8 +53,11 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- If $P(n)$ holds for $n \ge N_1$ and $Q(n)$ for $n \ge N_2$, then eventually both hold. -/
-theorem convergence_eventually_both (P Q : ℕ → Prop) (N₁ N₂ : ℕ) (h1 : ∀ n ≥ N₁, P n)
-    (h2 : ∀ n ≥ N₂, Q n) : ∃ N, ∀ n ≥ N, P n ∧ Q n := by
+theorem convergence_eventually_both (P Q : ℕ → Prop) (N₁ N₂ : ℕ) :
+    (∀ n ≥ N₁, P n) → (∀ n ≥ N₂, Q n) → ∃ N, ∀ n ≥ N, P n ∧ Q n := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h1 h2`."
+  intro h1 h2
   hint "Which `N` is late enough for both `{h1}` and `{h2}`?"
   hint (hidden := true) "The larger one. Try `use max N₁ N₂`."
   use max N₁ N₂

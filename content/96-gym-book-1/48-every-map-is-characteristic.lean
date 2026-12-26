@@ -36,7 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.every-map-is-characteristic
 title: "Every map to {0, 1} is a characteristic function"
 difficulty: 2
-tags: functions characteristic-functions preimages
+tags: functions preimages characteristic-functions
+needs: functions
+goal_form: intro hf
 ---
 
 # Intro
@@ -49,7 +51,10 @@ open Classical in
 noncomputable def χ {X : Type} (A : Set X) (x : X) : ℕ := if x ∈ A then 1 else 0
 
 /-- Every function $f : X \to \{0, 1\}$ is the characteristic function of $f^{-1}[\{1\}]$. (Book, Exercise 3.1.41) -/
-theorem book1_every_map_is_characteristic {X : Type} (f : X → ℕ) (hf : ∀ x, f x = 0 ∨ f x = 1) : f = χ (f ⁻¹' {1}) := by
+theorem book1_every_map_is_characteristic {X : Type} (f : X → ℕ) :
+    (∀ x, f x = 0 ∨ f x = 1) → f = χ (f ⁻¹' {1}) := by
+  hint (hidden := true) "Try `intro hf`."
+  intro hf
   hint (hidden := true) "Compare $f(x)$ and $\\chi(x)$ in the two cases $f(x) = 0$ and $f(x) = 1$."
   hint (hidden := true) "`x ∈ f ⁻¹' {1}` is by definition `f x = 1`, so `have hx : x ∈ f ⁻¹' {1} := h` works."
   hint (hidden := true) "Try `funext x`, then `unfold χ` and `rcases hf x with h | h`."

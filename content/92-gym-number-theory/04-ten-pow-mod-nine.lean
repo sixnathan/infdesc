@@ -37,6 +37,7 @@ id: gym-number-theory.ten-pow-mod-nine
 title: "Powers of ten modulo nine"
 difficulty: 1
 tags: modular
+needs: modular
 ---
 -/
 

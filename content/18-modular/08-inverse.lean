@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: modular.inverse
 title: Inverses modulo n
 disabled_tactics: simp
+goal_form: intro h
 ---
 
 # Intro
@@ -48,7 +49,11 @@ Bézout.
 -/
 
 /-- If $ua + vn = 1$ then $u$ is an inverse of $a$ modulo $n$. -/
-theorem modular_inverse (a n u v : ℤ) (h : u * a + v * n = 1) : a * u ≡ 1 [ZMOD n] := by
+theorem modular_inverse (a n u v : ℤ) :
+    u * a + v * n = 1 → a * u ≡ 1 [ZMOD n] := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Use the divisibility form."
   hint (hidden := true) "Try `rw [Int.modEq_iff_dvd]`."
   rw [Int.modEq_iff_dvd]

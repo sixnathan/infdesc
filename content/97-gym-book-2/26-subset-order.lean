@@ -37,6 +37,7 @@ id: gym-book-2.subset-order
 title: ⊆ is antisymmetric and transitive
 difficulty: 1
 tags: relations sets
+needs: relations
 ---
 -/
 

@@ -38,6 +38,8 @@ id: gym-251.palindromes
 title: Palindromes
 difficulty: 2
 tags: strings inductive-sets
+needs: inductive-sets
+goal_form: intro h
 ---
 -/
 
@@ -48,7 +50,10 @@ inductive Pal {α : Type} : List α → Prop
   | wrap (a : α) {l : List α} : Pal l → Pal (a :: (l ++ [a]))
 
 /-- Define palindromes inductively: $\varepsilon$ and every single symbol $a$ are palindromes, and if $w$ is one, so is $a w a$. Every palindrome equals its reverse. -/
-theorem gym_251_palindromes {α : Type} (l : List α) (h : Pal l) : l.reverse = l := by
+theorem gym_251_palindromes {α : Type} (l : List α) :
+    Pal l → l.reverse = l := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "Induct on the derivation `h`. In the `wrap` case, reverse $a w a$ piece by piece."
   hint (hidden := true) "In the `wrap` case use `List.reverse_cons`, `List.reverse_append` and `ih`."
   hint (hidden := true) "Try `induction h with`, then `| nil => rfl`, `| single a => rfl`, `| wrap a _ ih => ...`."

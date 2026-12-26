@@ -38,6 +38,7 @@ title: "The binomial coefficients at the edges"
 difficulty: 1
 tags: combinatorics binomial
 disabled_tactics: simp norm_num
+needs: counting
 ---
 
 # Intro

@@ -38,6 +38,7 @@ title: Every number has a prime factor
 new_theorems: Nat.exists_dvd_of_not_prime2 dvd_trans
 new_definitions: Nat.Prime
 blocked_theorems: Nat.minFac_prime Nat.minFac_dvd
+goal_form: intro hn
 ---
 
 # Intro
@@ -53,7 +54,11 @@ Type `\mid` for ∣.
 -/
 
 /-- Every natural number $n \geq 2$ is divisible by some prime. -/
-theorem strong_prime_factor (n : ℕ) (hn : 2 ≤ n) : ∃ p, Nat.Prime p ∧ p ∣ n := by
+theorem strong_prime_factor (n : ℕ) :
+    2 ≤ n → ∃ p, Nat.Prime p ∧ p ∣ n := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hn`."
+  intro hn
   hint "The smaller number you need isn't `n - 1`. Which induction fits?"
   hint (hidden := true) "Strong induction on `n`."
   hint (hidden := true) "Try `induction n using Nat.strong_induction_on with`, then `| _ n ih =>`."

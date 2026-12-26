@@ -37,11 +37,16 @@ id: gym-induction.odd-part
 title: A power of two times an odd number
 difficulty: 2
 tags: strong-induction
+needs: strong-induction
+goal_form: intro hn
 ---
 -/
 
 /-- Every $n \ge 1$ can be written as $n = 2^k(2m+1)$ for some $k, m \in \mathbb{N}$. -/
-theorem gym_induction_odd_part (n : ℕ) (hn : 1 ≤ n) : ∃ k m : ℕ, n = 2 ^ k * (2 * m + 1) := by
+theorem gym_induction_odd_part (n : ℕ) :
+    1 ≤ n → ∃ k m : ℕ, n = 2 ^ k * (2 * m + 1) := by
+  hint (hidden := true) "Try `intro hn`."
+  intro hn
   hint (hidden := true) "Strong induction: if $n$ is even, $n = 2a$ with $1 \\le a < n$; if $n$ is odd, take $k = 0$."
   hint (hidden := true) "Inside the induction, split with `Nat.even_or_odd n`."
   hint (hidden := true) "Try `induction n using Nat.strong_induction_on with | _ n ih => ...`."

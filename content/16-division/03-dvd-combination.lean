@@ -37,6 +37,7 @@ id: division.dvd-combination
 title: Linear combinations
 new_theorems: dvd_add dvd_sub dvd_refl
 disabled_theorems: dvd_add dvd_sub
+goal_form: intro hb hc
 ---
 
 # Intro
@@ -46,8 +47,11 @@ drives the Euclidean algorithm, Bézout's lemma and the linear equations at the 
 -/
 
 /-- If $a \mid b$ and $a \mid c$, then $a \mid bx + cy$ for all integers $x, y$. -/
-theorem division_dvd_combination (a b c x y : ℤ) (hb : a ∣ b) (hc : a ∣ c) :
-    a ∣ b * x + c * y := by
+theorem division_dvd_combination (a b c x y : ℤ) :
+    a ∣ b → a ∣ c → a ∣ b * x + c * y := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hb hc`."
+  intro hb hc
   hint "The pattern from the last level works again."
   hint (hidden := true) "Unpack both hypotheses, then name the multiplier."
   hint (hidden := true) "Try `obtain ⟨k, rfl⟩ := hb` and `obtain ⟨l, rfl⟩ := hc`."

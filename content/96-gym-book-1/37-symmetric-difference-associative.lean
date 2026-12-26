@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-1.symmetric-difference-associative
 title: "Symmetric difference is associative"
-difficulty: 2
+difficulty: 1
 tags: sets symmetric-difference
+needs: set-operations
 ---
 
 # Intro

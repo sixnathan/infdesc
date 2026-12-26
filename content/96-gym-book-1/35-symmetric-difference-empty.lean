@@ -38,6 +38,7 @@ title: "Equal sets have empty symmetric difference"
 disabled_tactics: simp norm_num
 difficulty: 2
 tags: sets symmetric-difference
+needs: set-operations
 ---
 
 # Intro

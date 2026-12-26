@@ -36,24 +36,29 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.new-prime-outside
 title: "A prime outside any finite set of primes"
 difficulty: 2
-tags: number-theory primes
+tags: primes number-theory
+needs: primes finite-sets
+goal_form: intro hP
 ---
-
-# Intro
-The book also assumes $P$ is inhabited; the statement holds without that (the empty product is $1$).
 -/
 
 open Finset
 
-/-- Let $P$ be a finite set of positive primes and $m$ the product of its elements. Then $m + 1$ has a positive prime divisor that is not in $P$. (Book, Exercise 7.2.21) -/
-theorem book3_new_prime_outside (P : Finset ℕ) (hP : ∀ p ∈ P, p.Prime) :
-    ∃ q, q.Prime ∧ q ∣ (∏ p ∈ P, p) + 1 ∧ q ∉ P := by
+/-- Let $P$ be a finite set of positive primes and $m$ the product of its elements (the empty product is $1$). Then $m + 1$ has a positive prime divisor that is not in $P$. (Book, Exercise 7.2.21) -/
+theorem book3_new_prime_outside (P : Finset ℕ) :
+    (∀ p ∈ P, p.Prime) → ∃ q, q.Prime ∧ q ∣ (∏ p ∈ P, p) + 1 ∧ q ∉ P := by
+  hint (hidden := true) "Try `intro hP`."
+  intro hP
+  hint (hidden := true) "Facts not met in the story: `Finset.prod_pos : (∀ i ∈ s, 0 < f i) → 0 < ∏ i ∈ s, f i` and `Finset.dvd_prod_of_mem f : a ∈ s → f a ∣ ∏ i ∈ s, f i`."
   hint (hidden := true) "$m + 1 \\geq 2$ has a prime divisor $q$. If $q \\in P$ then $q \\mid m$, so $q \\mid (m + 1) - m = 1$."
-  hint (hidden := true) "`Nat.exists_prime_and_dvd` gives the prime divisor (it needs `m + 1 ≠ 1`, i.e. `0 < m`: `Finset.prod_pos`); `Finset.dvd_prod_of_mem` and `Nat.dvd_add_right` finish."
   hint (hidden := true) "Try `have hpos : 0 < ∏ p ∈ P, p := Finset.prod_pos (fun p hp => (hP p hp).pos)`."
   have hpos : 0 < ∏ p ∈ P, p := Finset.prod_pos (fun p hp => (hP p hp).pos)
-  obtain ⟨q, hq, hqd⟩ := Nat.exists_prime_and_dvd (n := (∏ p ∈ P, p) + 1) (by omega)
+  hint (hidden := true) "`Nat.exists_prime_and_dvd` needs `(∏ p ∈ P, p) + 1 ≠ 1`. Try `have hne : (∏ p ∈ P, p) + 1 ≠ 1 := by omega`."
+  have hne : (∏ p ∈ P, p) + 1 ≠ 1 := by omega
+  hint (hidden := true) "Try `obtain ⟨q, hq, hqd⟩ := Nat.exists_prime_and_dvd hne`."
+  obtain ⟨q, hq, hqd⟩ := Nat.exists_prime_and_dvd hne
   refine ⟨q, hq, hqd, fun hqP => ?_⟩
+  hint (hidden := true) "Try `have h1 : q ∣ ∏ p ∈ P, p := Finset.dvd_prod_of_mem _ hqP`, then cancel it with `Nat.dvd_add_right`."
   have h1 : q ∣ ∏ p ∈ P, p := Finset.dvd_prod_of_mem _ hqP
   have h2 : q ∣ 1 := (Nat.dvd_add_right h1).mp hqd
   exact hq.one_lt.ne' (Nat.dvd_one.mp h2)

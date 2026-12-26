@@ -37,6 +37,8 @@ id: gym-book-4.power-diverges
 title: "Powers of a large ratio diverge"
 difficulty: 3
 tags: sequences convergence
+needs: convergence inequalities
+goal_form: intro hr
 ---
 
 # Intro
@@ -48,7 +50,10 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- If $|r| > 1$ then the sequence $(r^n)$ diverges. (Book, Exercise 9.2.24) -/
-theorem book4_power_diverges (r : ℝ) (hr : 1 < |r|) : ¬ ∃ L, ConvergesTo (fun n => r ^ n) L := by
+theorem book4_power_diverges (r : ℝ) :
+    1 < |r| → (¬ ∃ L, ConvergesTo (fun n => r ^ n) L) := by
+  hint (hidden := true) "Try `intro hr`."
+  intro hr
   hint (hidden := true) "A convergent sequence is eventually within $1$ of its limit, so eventually $|r^n| < |L| + 1$. Bernoulli: $|r|^n \\ge 1 + n(|r| - 1)$, which is unbounded."
   hint (hidden := true) "`one_add_mul_le_pow (a := |r| - 1)` is Bernoulli's inequality; `abs_pow` and `exists_nat_gt ((|L| + 1) / (|r| - 1))` give a large index."
   hint (hidden := true) "Try `rintro ⟨L, h⟩` then `obtain ⟨N, hN⟩ := h 1 one_pos`."

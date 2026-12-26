@@ -38,6 +38,7 @@ id: gym-251.miu
 title: The MU puzzle
 difficulty: 3
 tags: invariants strings inductive-sets
+needs: inductive-sets
 ---
 
 # Intro

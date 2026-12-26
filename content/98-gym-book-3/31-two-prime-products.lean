@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.two-prime-products
 title: "pq = rs for primes"
 difficulty: 2
-tags: number-theory primes
+tags: primes number-theory
+needs: primes
 ---
 
 # Intro

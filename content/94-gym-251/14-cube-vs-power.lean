@@ -36,13 +36,18 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-251.cube-vs-power
 title: Cubes against powers of two
-difficulty: 3
-tags: asymptotics induction
+difficulty: 2
+tags: induction asymptotics
+needs: induction
+goal_form: intro hn
 ---
 -/
 
 /-- For every $n \ge 10$, $n^3 \le 2^n$. -/
-theorem gym_251_cube_vs_power (n : ℕ) (hn : 10 ≤ n) : n ^ 3 ≤ 2 ^ n := by
+theorem gym_251_cube_vs_power (n : ℕ) :
+    10 ≤ n → n ^ 3 ≤ 2 ^ n := by
+  hint (hidden := true) "Try `intro hn`."
+  intro hn
   hint (hidden := true) "Induct from $10$ ($1000 ≤ 1024$). The step needs $(k+1)^3 ≤ 2k^3$, i.e. $3k^2 + 3k + 1 ≤ k^3$, true since $k ≥ 10$."
   hint (hidden := true) "Prove `3 * k ^ 2 + 3 * k + 1 ≤ k ^ 3` with `nlinarith`, rewrite `2 ^ (k + 1)` with `pow_succ 2 k`, then `nlinarith`."
   hint (hidden := true) "Try `induction n, hn using Nat.le_induction with`."

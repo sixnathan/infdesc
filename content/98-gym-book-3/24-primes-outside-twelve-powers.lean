@@ -36,7 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.primes-outside-twelve-powers
 title: "Primes dividing no 12^k − 1"
 difficulty: 3
-tags: number-theory primes fermat
+tags: fermat primes number-theory
+needs: modular
+goal_form: intro hp
 ---
 
 # Intro
@@ -44,8 +46,10 @@ Only positive primes are considered: the book's set $A$ lies in $\mathbb{N}$, so
 -/
 
 /-- Let $A = \{n \in \mathbb{N} \mid \exists k > 0,\ n \mid 12^k - 1\}$. The positive primes not in $A$ are exactly $2$ and $3$. (Book, Exercise 7.E.14) -/
-theorem book3_primes_outside_twelve_powers (p : ℕ) (hp : p.Prime) :
-    (∀ k : ℕ, 0 < k → ¬ p ∣ 12 ^ k - 1) ↔ p = 2 ∨ p = 3 := by
+theorem book3_primes_outside_twelve_powers (p : ℕ) :
+    p.Prime → ((∀ k : ℕ, 0 < k → ¬ p ∣ 12 ^ k - 1) ↔ p = 2 ∨ p = 3) := by
+  hint (hidden := true) "Try `intro hp`."
+  intro hp
   hint (hidden := true) "$12^k - 1$ is odd and $\\equiv 2 \\pmod 3$, so $2, 3 \\notin A$. Any other prime $p$ does not divide $12 = 2^2 \\cdot 3$, and Fermat gives $p \\mid 12^p - 12 = 12(12^{p-1} - 1)$, so $p \\mid 12^{p-1} - 1$."
   hint (hidden := true) "For the direction \"2 or 3\": write `k = j + 1`, rewrite `pow_succ`, and `omega` handles `12 ^ j * 12 - 1`. For the other: `fermat_little p hp 12`, `Int.natCast_dvd_natCast` and `Nat.Prime.dvd_mul`."
   hint (hidden := true) "Try `constructor`."

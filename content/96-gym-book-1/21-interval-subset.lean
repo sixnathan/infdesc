@@ -37,6 +37,8 @@ id: gym-book-1.interval-subset
 title: "When one interval contains another"
 difficulty: 2
 tags: sets intervals
+needs: sets numbers
+goal_form: intro hab
 ---
 
 # Intro
@@ -45,8 +47,10 @@ tags: sets intervals
 -/
 
 /-- Let $a, b, c, d \in \mathbb{R}$ with $a < b$. Then $[a, b) \subseteq (c, d]$ if and only if $a > c$ and $b \le d$. (Book, Exercise 2.1.10) -/
-theorem book1_interval_subset (a b c d : ℝ) (hab : a < b) :
-    Set.Ico a b ⊆ Set.Ioc c d ↔ a > c ∧ b ≤ d := by
+theorem book1_interval_subset (a b c d : ℝ) :
+    a < b → (Set.Ico a b ⊆ Set.Ioc c d ↔ a > c ∧ b ≤ d) := by
+  hint (hidden := true) "Try `intro hab`."
+  intro hab
   hint (hidden := true) "($\\Rightarrow$) $a \\in [a, b)$ gives $c < a \\le d$. If $b > d$, the midpoint of $d$ and $b$ is in $[a, b)$ but not in $(c, d]$."
   hint (hidden := true) "Membership in an interval is a pair of inequalities: `⟨_, _⟩` builds it and `.1`, `.2` take it apart."
   hint (hidden := true) "Try `constructor`."

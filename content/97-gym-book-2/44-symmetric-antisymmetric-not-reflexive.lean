@@ -37,6 +37,7 @@ id: gym-book-2.symmetric-antisymmetric-not-reflexive
 title: Symmetric and antisymmetric, not reflexive
 difficulty: 1
 tags: relations true-false
+needs: relations
 ---
 -/
 

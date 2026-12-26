@@ -38,6 +38,7 @@ title: "The Euclidean step"
 difficulty: 2
 tags: gcd divisibility
 disabled_tactics: simp norm_num
+needs: division
 ---
 -/
 

@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: propositional.and-elim
 title: Using "and"
 new_tactics: obtain
+goal_form: intro h
 ---
 
 # Intro
@@ -46,13 +47,18 @@ From $p \wedge q$ you may use $p$, and you may use $q$.
 obtain ⟨ha, hb⟩ := hab
 ```
 
-splits `hab : a ∧ b` into `ha : a` and `hb : b`. The names are yours to choose.
+splits `hab : a ∧ b` into `ha : a` and `hb : b`. The names are yours to choose. Without
+splitting, `hab.1 : a` and `hab.2 : b` name the two halves.
 
 Type `\<` `\>` for ⟨ ⟩.
 -/
 
 /-- Conjunction is symmetric: if $p \wedge q$ then $q \wedge p$. -/
-theorem propositional_and_elim (p q : Prop) (h : p ∧ q) : q ∧ p := by
+theorem propositional_and_elim (p q : Prop) :
+    p ∧ q → q ∧ p := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "What does the hypothesis `h` give you?"
   hint (hidden := true) "Take `h` apart into its two halves."
   hint (hidden := true) "Try `obtain ⟨hp, hq⟩ := h`."

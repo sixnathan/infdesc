@@ -35,16 +35,20 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-4.sandwiched-set
 title: "A set squeezed between equinumerous sets"
-difficulty: 2
+difficulty: 1
 tags: cardinality
+needs: cardinality
+goal_form: intro hXZ hXY hYZ
 ---
 -/
 
 open Cardinal
 
 /-- Let $X \subseteq Y \subseteq Z$ with $|X| = |Z|$. Then $|X| = |Y| = |Z|$. (Book, Exercise 10.1.23) -/
-theorem book4_sandwiched_set {α : Type} (X Y Z : Set α) (hXZ : #X = #Z) (hXY : X ⊆ Y)
-    (hYZ : Y ⊆ Z) : #X = #Y ∧ #Y = #Z := by
+theorem book4_sandwiched_set {α : Type} (X Y Z : Set α) :
+    #X = #Z → X ⊆ Y → Y ⊆ Z → #X = #Y ∧ #Y = #Z := by
+  hint (hidden := true) "Try `intro hXZ hXY hYZ`."
+  intro hXZ hXY hYZ
   hint (hidden := true) "Inclusions give $|X| \\le |Y| \\le |Z|$; with $|X| = |Z|$, antisymmetry (Cantor–Schröder–Bernstein) closes both equalities."
   hint (hidden := true) "`mk_le_mk_of_subset : s ⊆ t → #s ≤ #t` and `le_antisymm`."
   hint (hidden := true) "Try `have h1 : #X ≤ #Y := mk_le_mk_of_subset hXY`."

@@ -37,6 +37,8 @@ id: gym-book-2.tribonacci
 title: Tribonacci numbers
 difficulty: 2
 tags: induction recurrences
+needs: strong-induction
+goal_form: intro hn
 ---
 -/
 
@@ -50,7 +52,10 @@ def trib : ℕ → ℕ
 lemma trib_add_three (n : ℕ) : trib (n + 3) = trib (n + 2) + trib (n + 1) + trib n := rfl
 
 /-- Let $t_0 = 0$, $t_1 = 0$, $t_2 = 1$ and $t_n = t_{n-1} + t_{n-2} + t_{n-3}$ for $n \ge 3$. Then $t_n \le 2^{n-3}$ for all $n \ge 3$. (Book, Exercise 4.3.9) -/
-theorem gym_book2_tribonacci (n : ℕ) (hn : 3 ≤ n) : trib n ≤ 2 ^ (n - 3) := by
+theorem gym_book2_tribonacci (n : ℕ) :
+    3 ≤ n → trib n ≤ 2 ^ (n - 3) := by
+  hint (hidden := true) "Try `intro hn`."
+  intro hn
   hint (hidden := true) "Strong induction with three base cases $n = 3, 4, 5$; then $t_n \\le 2^{n-4} + 2^{n-5} + 2^{n-6} \\le 2^{n-3}$."
   hint (hidden := true) "Prove `∀ m, trib (m + 3) ≤ 2 ^ m ∧ trib (m + 4) ≤ 2 ^ (m + 1) ∧ trib (m + 5) ≤ 2 ^ (m + 2)` by induction on `m`."
   hint (hidden := true) "Try `have h : ∀ m, trib (m + 3) ≤ 2 ^ m ∧ trib (m + 4) ≤ 2 ^ (m + 1) ∧ trib (m + 5) ≤ 2 ^ (m + 2)`."

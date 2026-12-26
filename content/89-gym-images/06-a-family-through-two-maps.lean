@@ -36,9 +36,10 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-images.a-family-through-two-maps
 title: "A family through two maps"
 difficulty: 2
-tags: functions images composition indexed-families
+tags: images composition
 blocked_theorems: Set.image_iUnion Set.image_iUnion₂
 disabled_theorems: Set.image_comp
+needs: functions
 ---
 -/
 

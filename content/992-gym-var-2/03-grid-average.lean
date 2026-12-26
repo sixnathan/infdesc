@@ -37,15 +37,18 @@ id: gym-var-2.grid-average
 title: Numbers on a grid
 difficulty: 3
 family: Descent
-tags: functions integers
+tags: well-ordering descent integers
+needs: strong-induction
+goal_form: intro h
 ---
 -/
 
 /-- A natural number $f(x, y)$ is written at every point $(x, y) \in \mathbb{Z}^2$, and each number is the average of its four neighbours. Then all the numbers are equal. -/
-theorem gym_var2_grid_average (f : ℤ → ℤ → ℕ)
-    (h : ∀ x y, 4 * f x y = f (x + 1) y + f (x - 1) y + f x (y + 1) + f x (y - 1)) :
-    ∀ x y u v, f x y = f u v := by
-  hint (hidden := true) "The grid is infinite, but the numbers written on it are natural numbers. Which point would you look at first?"
+theorem gym_var2_grid_average (f : ℤ → ℤ → ℕ) :
+    (∀ x y, 4 * f x y = f (x + 1) y + f (x - 1) y + f x (y + 1) + f x (y - 1)) → ∀ x y u v, f x y = f u v := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
+  hint (hidden := true) "The grid is infinite, but the numbers written on it are natural numbers. Which point would you look at first? Useful: `z.toNat : ℕ` is the integer `z` as a natural number when `z ≥ 0` (and `0` otherwise); `omega` knows this, for instance `a + ((x - a).toNat : ℤ) = x` when `a ≤ x`."
   hint (hidden := true) "Some point carries the smallest number m. What can its neighbours carry, if none is below m and their average is m?"
   hint (hidden := true) "The neighbours of an m are all m. Walk from the minimal point to any other point, one step at a time (induction on the number of steps, in each direction)."
   hint (hidden := true) "Try `have hmin : ∃ a b, ∀ x y, f a b ≤ f x y`. To get it, prove by strong induction on n that if n = f a b for some a, b then a minimum exists."

@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.endless-chains
 title: "Endless chains"
 difficulty: 3
-tags: relations sequences logic
+tags: logic quantifiers
 family: Diagonal arguments
+needs: functions
 ---
 -/
 

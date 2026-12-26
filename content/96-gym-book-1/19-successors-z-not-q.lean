@@ -37,6 +37,7 @@ id: gym-book-1.successors-z-not-q
 title: "Immediate successors"
 difficulty: 2
 tags: logic quantifiers integers rationals
+needs: numbers
 ---
 -/
 

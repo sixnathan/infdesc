@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.twice-each
 title: "Twice each"
 difficulty: 2
-tags: lists recursion induction injective inverses
+tags: lists injective inverses
 family: Undoing a step
+needs: inductive-sets
 ---
 -/
 

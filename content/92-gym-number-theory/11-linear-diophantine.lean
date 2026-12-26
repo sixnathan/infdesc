@@ -37,6 +37,7 @@ id: gym-number-theory.linear-diophantine
 title: "All solutions of 3x + 5y = 1"
 difficulty: 2
 tags: diophantine
+needs: division
 ---
 -/
 

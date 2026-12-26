@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: series.comparison-test
 title: The comparison test
 new_theorems: monotone_convergence le_limit_of_monotone monotone_nat_of_le_succ
+goal_form: intro ha hab hb
 ---
 
 # Intro
@@ -79,8 +80,11 @@ theorem le_limit_of_monotone (s : ℕ → ℝ) (L : ℝ) (hmono : ∀ m n, m ≤
   linarith
 
 /-- Comparison test: if $0 \le a_k \le b_k$ for all $k$ and $\sum b_k$ converges, then $\sum a_k$ converges. -/
-theorem series_comparison_test (a b : ℕ → ℝ) (M : ℝ) (ha : ∀ k, 0 ≤ a k) (hab : ∀ k, a k ≤ b k)
-    (hb : ConvergesTo (partialSum b) M) : ∃ L, ConvergesTo (partialSum a) L := by
+theorem series_comparison_test (a b : ℕ → ℝ) (M : ℝ) :
+    (∀ k, 0 ≤ a k) → (∀ k, a k ≤ b k) → ConvergesTo (partialSum b) M → ∃ L, ConvergesTo (partialSum a) L := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro ha hab hb`."
+  intro ha hab hb
   hint "Plan: monotone convergence for the partial sums of `a`, bounded by `M`."
   hint (hidden := true) "Try `apply monotone_convergence (partialSum a) M`."
   apply monotone_convergence (partialSum a) M

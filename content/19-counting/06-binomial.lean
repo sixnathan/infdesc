@@ -38,6 +38,7 @@ title: Binomial coefficients count subsets
 new_theorems: Finset.card_powersetCard
 new_definitions: Finset.powersetCard
 disabled_tactics: simp norm_num decide
+goal_form: intro h
 ---
 
 # Intro
@@ -53,7 +54,11 @@ Finset.card_powersetCard : (Finset.powersetCard k s).card = s.card.choose k
 -/
 
 /-- A 5-element set has 10 two-element subsets. -/
-theorem counting_binomial (s : Finset ℕ) (h : s.card = 5) : (Finset.powersetCard 2 s).card = 10 := by
+theorem counting_binomial (s : Finset ℕ) :
+    s.card = 5 → (Finset.powersetCard 2 s).card = 10 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Turn the count into a binomial coefficient, then use `{h}`."
   hint (hidden := true) "`Finset.card_powersetCard` turns it into `s.card.choose 2`."
   hint (hidden := true) "Try `rw [Finset.card_powersetCard, {h}]`."

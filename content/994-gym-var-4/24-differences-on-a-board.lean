@@ -38,6 +38,8 @@ title: "Differences on a board"
 family: What a single move does
 difficulty: 3
 tags: processes divisibility gcd
+needs: inductive-sets division
+goal_form: intro ha hb S h hend n
 ---
 
 # Intro
@@ -51,9 +53,10 @@ inductive Board (a b : ℕ) : Set ℕ → Prop
   | write {S : Set ℕ} {x y : ℕ} : Board a b S → x ∈ S → y ∈ S → y < x → Board a b (insert (x - y) S)
 
 /-- Two positive integers $a, b$ are on a board. A move: choose two different numbers on the board and write down their difference (the larger minus the smaller). Suppose that no move can add a new number any more. Then, however the game was played, the numbers on the board are exactly the positive multiples of $\gcd(a, b)$ up to $\max(a, b)$. (Inspired by MIT 6.042J.) -/
-theorem gym_var_4_differences_on_a_board (a b : ℕ) (ha : 0 < a) (hb : 0 < b) (S : Set ℕ)
-    (h : Board a b S) (hend : ∀ x ∈ S, ∀ y ∈ S, y < x → x - y ∈ S) (n : ℕ) :
-    n ∈ S ↔ 0 < n ∧ n ≤ max a b ∧ Nat.gcd a b ∣ n := by
+theorem gym_var_4_differences_on_a_board (a b : ℕ) :
+    0 < a → 0 < b → ∀ (S : Set ℕ), Board a b S → (∀ x ∈ S, ∀ y ∈ S, y < x → x - y ∈ S) → ∀ n : ℕ, (n ∈ S ↔ 0 < n ∧ n ≤ max a b ∧ Nat.gcd a b ∣ n) := by
+  hint (hidden := true) "Try `intro ha hb S h hend n`."
+  intro ha hb S h hend n
   hint (hidden := true) "One direction is true at every moment of the game. The other needs that the game is over. Which numbers must be there at the end?"
   hint (hidden := true) "Invariant: $a, b ∈ S$, and every number in $S$ is positive, at most $\\max(a, b)$ and divisible by $g = \\gcd(a, b)$. At the end, look at the smallest number $d$ in $S$: subtract it again and again."
   hint (hidden := true) "Every $x ∈ S$ is a multiple of $d$ (strong induction: $x - d ∈ S$ if $x ≠ d$). So $d$ divides $a$ and $b$, hence $d = g$. Then go down from $\\max(a, b)$ in steps of $g$."

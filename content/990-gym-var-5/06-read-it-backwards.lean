@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.read-it-backwards
 title: "Read it backwards"
 difficulty: 3
-tags: strings images composition words
+tags: strings images
 family: There is, inside there is
+needs: inductive-sets functions
 ---
 # Intro
 Words are lists. `joined L M` is $LM$.

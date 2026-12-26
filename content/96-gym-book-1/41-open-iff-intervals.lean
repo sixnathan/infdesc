@@ -37,6 +37,7 @@ id: gym-book-1.open-iff-intervals
 title: "Open sets with arbitrary intervals"
 difficulty: 2
 tags: sets open-sets
+needs: sets numbers
 ---
 
 # Intro

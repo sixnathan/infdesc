@@ -38,6 +38,7 @@ title: "Words that grow"
 family: What a single move does
 difficulty: 3
 tags: processes words termination
+needs: inductive-sets
 ---
 
 # Intro

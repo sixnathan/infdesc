@@ -38,6 +38,7 @@ id: gym-251.chameleons
 title: Chameleons
 difficulty: 2
 tags: invariants modular
+needs: inductive-sets
 ---
 -/
 

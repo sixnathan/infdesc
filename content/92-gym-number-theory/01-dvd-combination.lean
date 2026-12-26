@@ -37,11 +37,16 @@ id: gym-number-theory.dvd-combination
 title: "A common divisor divides combinations"
 difficulty: 1
 tags: divisibility
+needs: division
+goal_form: intro ha hb
 ---
 -/
 
 /-- If $d \mid a$ and $d \mid b$ then $d \mid 3a - 5b$ (in $\mathbb{Z}$). -/
-theorem gym_nt_dvd_combination (d a b : ℤ) (ha : d ∣ a) (hb : d ∣ b) : d ∣ 3 * a - 5 * b := by
+theorem gym_nt_dvd_combination (d a b : ℤ) :
+    d ∣ a → d ∣ b → d ∣ 3 * a - 5 * b := by
+  hint (hidden := true) "Try `intro ha hb`."
+  intro ha hb
   hint (hidden := true) "Write $a = dk$ and $b = dl$; then $3a - 5b$ is $d$ times something."
   hint (hidden := true) "Try `obtain ⟨k, rfl⟩ := ha`."
   obtain ⟨k, rfl⟩ := ha

@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.fours-and-sixes
 title: "Fours and sixes"
 difficulty: 1
-tags: divisibility sets
+tags: divisibility lcm sets
 family: One witness for both
+needs: sets numbers
 ---
 -/
 

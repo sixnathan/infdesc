@@ -35,8 +35,10 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-1.disjoint-iff-subset-difference
 title: "Disjointness as a subset"
-difficulty: 1
+difficulty: 2
 tags: sets disjoint
+needs: set-operations
+goal_form: intro hU
 ---
 
 # Intro
@@ -45,7 +47,10 @@ Disjoint means $U \cap V = \emptyset$. (The book also assumes $V \subseteq X$; i
 -/
 
 /-- Let $X$ be a set and $U \subseteq X$. Then $U$ and $V$ are disjoint if and only if $U \subseteq X \setminus V$. (Book, Exercise 2.E.4) -/
-theorem book1_disjoint_iff_subset_difference {α : Type} (X U V : Set α) (hU : U ⊆ X) : U ∩ V = ∅ ↔ U ⊆ X \ V := by
+theorem book1_disjoint_iff_subset_difference {α : Type} (X U V : Set α) :
+    U ⊆ X → (U ∩ V = ∅ ↔ U ⊆ X \ V) := by
+  hint (hidden := true) "Try `intro hU`."
+  intro hU
   hint (hidden := true) "($\\Rightarrow$) $x \\in U$ lies in $X$, and $x \\in V$ would put $x$ in $U \\cap V = \\emptyset$. ($\\Leftarrow$) An element of $U \\cap V$ would be in $V$ and in $X \\setminus V$."
   hint (hidden := true) "Try `constructor`."
   constructor

@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: finite-sets.subset
 title: Subsets are smaller
 new_theorems: Finset.card_le_card
+goal_form: intro h ht
 ---
 
 # Intro
@@ -48,7 +49,11 @@ Finset.card_le_card : s ⊆ t → s.card ≤ t.card
 -/
 
 /-- If $s \subseteq t$ and $|t| \le 5$, then $|s| \le 5$. -/
-theorem finite_sets_subset (s t : Finset ℕ) (h : s ⊆ t) (ht : t.card ≤ 5) : s.card ≤ 5 := by
+theorem finite_sets_subset (s t : Finset ℕ) :
+    s ⊆ t → t.card ≤ 5 → s.card ≤ 5 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h ht`."
+  intro h ht
   hint "How does `s.card` compare with `t.card`?"
   hint (hidden := true) "Record `Finset.card_le_card h` with `have`."
   hint (hidden := true) "Try `have h2 := Finset.card_le_card h`."

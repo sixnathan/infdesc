@@ -34,36 +34,40 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: gym-book-2.negative-greatest
-title: Negative integers have a greatest
+title: Sets of negative integers
 difficulty: 2
-tags: induction well-ordering true-false
+tags: well-ordering induction
+needs: strong-induction
+goal_form: intro hneg k₀ hk₀
 ---
 -/
 
-/-- Every inhabited subset of $\mathbb{Z}^-$ (the negative integers) has a greatest element. (Book, Exercise 4.E.32) -/
-theorem gym_book2_negative_greatest :
-    ∀ S : Set ℤ, (∀ z ∈ S, z < 0) → S.Nonempty → ∃ m ∈ S, ∀ s ∈ S, s ≤ m := by
-  hint (hidden := true) "Negate: $\\{k \\in \\mathbb{N} \\mid -k \\in S\\}$ is an inhabited set of naturals, so it has a least element $k$; then $-k$ is greatest in $S$."
-  hint (hidden := true) "`(wellFounded_lt (α := ℕ)).has_min T hT` gives a `k ∈ T` with no element of `T` below it. Relate `s` and `-s` with `Int.natAbs`."
-  hint (hidden := true) "Try `intro S hneg hne` and then `obtain ⟨z0, hz0⟩ := hne`."
-  intro S hneg hne
-  obtain ⟨z0, hz0⟩ := hne
-  have habs : ∀ z ∈ S, ((z.natAbs : ℕ) : ℤ) = -z := by
-    intro z hz
-    have := hneg z hz
-    omega
-  have hT : ∃ k : ℕ, k ∈ {k : ℕ | -(k : ℤ) ∈ S} := ⟨z0.natAbs, by
-    show -((z0.natAbs : ℕ) : ℤ) ∈ S
-    rw [habs z0 hz0, neg_neg]
-    exact hz0⟩
-  obtain ⟨k, hk, hmin⟩ := (wellFounded_lt (α := ℕ)).has_min _ hT
-  refine ⟨-(k : ℤ), hk, fun s hs => ?_⟩
-  have h0 := hmin s.natAbs (show -((s.natAbs : ℕ) : ℤ) ∈ S by rw [habs s hs, neg_neg]; exact hs)
-  have h1 : ((k : ℕ) : ℤ) ≤ s.natAbs := by exact_mod_cast not_lt.mp h0
-  have h2 := habs s hs
-  linarith
+/-- Let $S$ be a set of negative integers, inhabited by $-k_0$ for some $k_0 \in \mathbb{N}$. Then $S$ has a greatest element. (Book, Exercise 4.E.32) -/
+theorem gym_book2_negative_greatest (S : Set ℤ) :
+    (∀ z ∈ S, z < 0) → ∀ k₀ : ℕ, -(k₀ : ℤ) ∈ S → ∃ m ∈ S, ∀ s ∈ S, s ≤ m := by
+  hint (hidden := true) "Try `intro hneg k₀ hk₀`."
+  intro hneg k₀ hk₀
+  hint (hidden := true) "Suppose there is no greatest element. Show by induction on $k \\in \\mathbb{N}$ that every $z \\in S$ has $z < -k$; then $-k_0 < -k_0$."
+  hint (hidden := true) "Try `by_contra hne`, `push Not at hne`, then `have key : ∀ k : ℕ, ∀ z ∈ S, z < -(k : ℤ)`."
+  hint (hidden := true) "In the step, some $s \\in S$ lies above $z$, and $s < -k$. Take `obtain ⟨s, hs, hzs⟩ := hne z hz`, then `have hs' := ih s hs` and `omega`."
+  by_contra hne
+  push Not at hne
+  have key : ∀ k : ℕ, ∀ z ∈ S, z < -(k : ℤ) := by
+    intro k
+    induction k with
+    | zero =>
+      intro z hz
+      have h := hneg z hz
+      omega
+    | succ k ih =>
+      intro z hz
+      obtain ⟨s, hs, hzs⟩ := hne z hz
+      have hs' := ih s hs
+      omega
+  have h := key k₀ (-(k₀ : ℤ)) hk₀
+  omega
 
 /-!
 # On paper
-True. Let $S$ be an inhabited set of negative integers and $T = \{k \in \mathbb{N} \mid -k \in S\}$. If $z \in S$ then $-z \in T$, so $T$ is inhabited; by well-ordering it has a least element $k$. Then $-k \in S$, and for any $s \in S$ we have $-s \in T$, so $k \le -s$, that is, $s \le -k$. Hence $-k$ is the greatest element of $S$.
+Suppose $S$ has no greatest element: every $z \in S$ has some $s \in S$ with $z < s$. We show by induction on $k \in \mathbb{N}$ that every $z \in S$ satisfies $z < -k$. For $k = 0$ this says the elements of $S$ are negative. Suppose every element of $S$ is below $-k$, so at most $-k - 1$, and let $z \in S$. Some $s \in S$ has $z < s \le -k - 1$, so $z < -(k + 1)$. Taking $k = k_0$ and $z = -k_0 \in S$ gives $-k_0 < -k_0$, a contradiction. This is the well-ordering principle turned upside down.
 -/

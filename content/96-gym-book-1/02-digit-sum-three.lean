@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.digit-sum-three
 title: "Divisibility by 3 and digit sums"
 difficulty: 3
-tags: logic divisibility induction
+tags: strong-induction divisibility
+needs: strong-induction functions
 ---
 
 # Intro

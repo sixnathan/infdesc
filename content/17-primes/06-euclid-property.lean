@@ -37,6 +37,7 @@ id: primes.euclid-property
 title: Irreducible versus prime
 new_theorems: Nat.eq_of_mul_eq_mul_right
 blocked_theorems: Nat.prime_iff
+goal_form: intro hp h
 ---
 
 # Intro
@@ -51,8 +52,11 @@ Nat.eq_of_mul_eq_mul_right : 0 < m → n * m = k * m → n = k
 -/
 
 /-- If $p \ge 2$ and $p \mid ab \Rightarrow p \mid a \lor p \mid b$ for all $a, b$, then $p$ is prime (irreducible). -/
-theorem primes_euclid_property (p : ℕ) (hp : 2 ≤ p)
-    (h : ∀ a b, p ∣ a * b → p ∣ a ∨ p ∣ b) : Nat.Prime p := by
+theorem primes_euclid_property (p : ℕ) :
+    2 ≤ p → (∀ a b, p ∣ a * b → p ∣ a ∨ p ∣ b) → Nat.Prime p := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp h`."
+  intro hp h
   hint "Which characterisation of `Nat.Prime` talks about all divisors?"
   hint (hidden := true) "Rewrite with `Nat.prime_def`, then dispose of `2 ≤ p`."
   hint (hidden := true) "Try `rw [Nat.prime_def]`, then `refine ⟨hp, ?_⟩`."

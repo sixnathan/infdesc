@@ -37,6 +37,7 @@ id: gym-book-1.unique-sum-of-squares
 title: "A unique parameter"
 difficulty: 2
 tags: logic uniqueness reals
+needs: numbers
 ---
 -/
 

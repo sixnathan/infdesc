@@ -37,6 +37,7 @@ id: gym-book-4.alternating-ones-diverge
 title: "The series 1 − 1 + 1 − 1 + ⋯ diverges"
 difficulty: 2
 tags: series
+needs: series inequalities
 ---
 
 # Intro

@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.middle-not-injective
 title: "Injective composite, non-injective middle"
 difficulty: 2
-tags: functions injective counterexample
+tags: injective counterexample
+needs: injections
 ---
 -/
 

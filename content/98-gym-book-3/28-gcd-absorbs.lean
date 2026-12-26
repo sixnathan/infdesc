@@ -36,22 +36,25 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.gcd-absorbs
 title: "gcd(a, gcd(a, b)) = gcd(a, b)"
 difficulty: 1
-tags: number-theory gcd
+tags: gcd number-theory
 disabled_tactics: simp norm_num
+needs: division
 ---
 -/
 
-/-- For $a, b \in \mathbb{Z}$, $\gcd(a, b) = \gcd(a, \gcd(a, b))$. (Book, Exercise 7.E.24) -/
-theorem book3_gcd_absorbs (a b : ℤ) : Int.gcd a (Int.gcd a b) = Int.gcd a b := by
-  hint (hidden := true) "If $g \\mid a$, then $\\gcd(a, g) = |g|$. Here $g = \\gcd(a, b) \\geq 0$ divides $a$."
-  hint (hidden := true) "Unfold `Int.gcd` to `Nat.gcd` of absolute values; then `Int.natAbs_natCast` and `Nat.gcd_eq_right (Nat.gcd_dvd_left _ _)`."
-  hint (hidden := true) "Try `unfold Int.gcd`."
-  unfold Int.gcd
-  rw [Int.natAbs_natCast]
-  exact Nat.gcd_eq_right (Nat.gcd_dvd_left _ _)
+/-- For $a, b \in \mathbb{N}$, $\gcd(a, b) = \gcd(a, \gcd(a, b))$. (Book, Exercise 7.E.24, for natural numbers) -/
+theorem book3_gcd_absorbs (a b : ℕ) : Nat.gcd a (Nat.gcd a b) = Nat.gcd a b := by
+  hint (hidden := true) "Show that each side divides the other."
+  hint (hidden := true) "`dvd_antisymm`; for one direction `Nat.gcd_dvd_right`, for the other `Nat.dvd_gcd`."
+  hint (hidden := true) "Try `apply dvd_antisymm`."
+  apply dvd_antisymm
+  · hint (hidden := true) "Try `exact Nat.gcd_dvd_right a (Nat.gcd a b)`."
+    exact Nat.gcd_dvd_right a (Nat.gcd a b)
+  · hint (hidden := true) "Try `exact Nat.dvd_gcd (Nat.gcd_dvd_left a b) (dvd_refl _)`."
+    exact Nat.dvd_gcd (Nat.gcd_dvd_left a b) (dvd_refl _)
 
 /-!
 # On paper
-Let $g = \gcd(a, b) \geq 0$. Then $g \mid a$ and $g \mid g$, so $g$ is a common divisor of $a$ and $g$; and every common divisor
-of $a$ and $g$ divides $g$. So $g$ is a non-negative greatest common divisor of $a$ and $g$, i.e. $\gcd(a, g) = g$.
+Let $g = \gcd(a, b)$. Then $\gcd(a, g)$ divides $g$. Conversely $g \mid a$ and $g \mid g$, so $g$ is a common divisor
+of $a$ and $g$ and divides $\gcd(a, g)$. Two natural numbers that divide each other are equal.
 -/

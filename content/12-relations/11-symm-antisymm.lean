@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: relations.symm-antisymm
 title: Symmetric and antisymmetric
 disabled_tactics: tauto
+goal_form: intro hs ha x y h
 ---
 
 # Intro
@@ -60,8 +61,11 @@ def IsAntisymmetric {α : Type*} (R : α → α → Prop) : Prop := ∀ x y, R x
 def IsIrreflexive {α : Type*} (R : α → α → Prop) : Prop := ∀ x, ¬ R x x
 
 /-- A relation that is both symmetric and antisymmetric only relates equal elements. -/
-theorem relations_symm_antisymm {X : Type*} (R : X → X → Prop) (hs : IsSymmetric R)
-    (ha : IsAntisymmetric R) (x y : X) (h : R x y) : x = y := by
+theorem relations_symm_antisymm {X : Type*} (R : X → X → Prop) :
+    IsSymmetric R → IsAntisymmetric R → ∀ (x y : X), R x y → x = y := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hs ha x y h`."
+  intro hs ha x y h
   hint "Which hypothesis can conclude `x = y`?"
   hint (hidden := true) "Antisymmetry also needs `R y x`. Symmetry gives it."
   hint (hidden := true) "Try `exact ha x y h (hs x y h)`."

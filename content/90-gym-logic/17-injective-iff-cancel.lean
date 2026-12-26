@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-logic.injective-iff-cancel
 title: Injective means left-cancellable
 difficulty: 3
-tags: functions injective composition
+tags: injective composition
+needs: injections
 ---
 -/
 

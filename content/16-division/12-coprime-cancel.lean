@@ -38,6 +38,7 @@ title: Cancelling a coprime factor
 new_theorems: Nat.Coprime.dvd_of_dvd_mul_left
 disabled_theorems: Nat.Coprime.dvd_of_dvd_mul_left
 blocked_theorems: IsCoprime.dvd_of_dvd_mul_left IsCoprime.dvd_of_dvd_mul_right
+goal_form: intro h hbc
 ---
 
 # Intro
@@ -47,8 +48,11 @@ factor" means `u * a + v * b = 1` for some integers `u`, `v`, which is the form 
 -/
 
 /-- If $ua + vb = 1$ and $a \mid bc$, then $a \mid c$. -/
-theorem division_coprime_cancel (a b c u v : ℤ) (h : u * a + v * b = 1) (hbc : a ∣ b * c) :
-    a ∣ c := by
+theorem division_coprime_cancel (a b c u v : ℤ) :
+    u * a + v * b = 1 → a ∣ b * c → a ∣ c := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h hbc`."
+  intro h hbc
   hint "What does `hbc` give you?"
   hint (hidden := true) "Try `obtain ⟨k, hk⟩ := hbc`."
   obtain ⟨k, hk⟩ := hbc

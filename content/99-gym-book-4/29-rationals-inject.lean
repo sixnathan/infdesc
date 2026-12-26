@@ -36,13 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-4.rationals-inject
 title: "Room for ℕ means room for ℚ"
 difficulty: 1
-tags: cardinality countability
+tags: countability injective
+needs: countable
+goal_form: intro hf
 ---
 -/
 
 /-- If there is an injection $\mathbb{N} \to X$, then there is an injection $\mathbb{Q} \to X$. (Book, Exercise 10.E.47) -/
-theorem book4_rationals_inject (α : Type) (f : ℕ → α) (hf : Function.Injective f) :
-    ∃ g : ℚ → α, Function.Injective g := by
+theorem book4_rationals_inject (α : Type) (f : ℕ → α) :
+    Function.Injective f → ∃ g : ℚ → α, Function.Injective g := by
+  hint (hidden := true) "Try `intro hf`."
+  intro hf
   hint (hidden := true) "$\\mathbb{Q}$ is countable, so it injects into $\\mathbb{N}$; compose with $f$."
   hint (hidden := true) "`Countable.exists_injective_nat ℚ` and `Function.Injective.comp`."
   hint (hidden := true) "Try `obtain ⟨e, he⟩ := Countable.exists_injective_nat ℚ`."

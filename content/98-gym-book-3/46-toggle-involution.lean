@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.toggle-involution
 title: "Toggling is an involution"
 difficulty: 1
-tags: combinatorics involutions
+tags: involutions finite-sets
+needs: finite-sets
 ---
 
 # Intro

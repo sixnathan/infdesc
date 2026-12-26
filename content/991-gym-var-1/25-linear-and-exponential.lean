@@ -35,9 +35,10 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-var-1.linear-and-exponential
 title: "Linear against exponential"
-difficulty: 2
-tags: quantifiers induction inequalities
+difficulty: 3
+tags: induction quantifiers
 family: The order of the quantifiers
+needs: induction
 ---
 -/
 

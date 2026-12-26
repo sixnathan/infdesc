@@ -37,6 +37,7 @@ id: finite-sets.disjoint-union
 title: The addition principle
 new_definitions: Disjoint
 new_theorems: Finset.card_union_of_disjoint
+goal_form: intro h hs ht
 ---
 
 # Intro
@@ -52,8 +53,11 @@ This is the *addition principle*.
 -/
 
 /-- If $s$ and $t$ are disjoint with $|s| = 3$ and $|t| = 4$, then $|s \cup t| = 7$. -/
-theorem finite_sets_disjoint_union (s t : Finset ℕ) (h : Disjoint s t) (hs : s.card = 3)
-    (ht : t.card = 4) : (s ∪ t).card = 7 := by
+theorem finite_sets_disjoint_union (s t : Finset ℕ) :
+    Disjoint s t → s.card = 3 → t.card = 4 → (s ∪ t).card = 7 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h hs ht`."
+  intro h hs ht
   hint "What does disjointness say about the size of the union?"
   hint (hidden := true) "Rewrite with `Finset.card_union_of_disjoint h`."
   hint (hidden := true) "Try `rw [Finset.card_union_of_disjoint h]`."

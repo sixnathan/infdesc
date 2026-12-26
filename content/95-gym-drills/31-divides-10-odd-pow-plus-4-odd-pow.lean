@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-drills.divides-10-odd-pow-plus-4-odd-pow
 title: 14 divides 10^(2n+1) + 4^(2n+1)
-difficulty: 3
-tags: number-theory induction divisibility
+difficulty: 2
+tags: divisibility induction number-theory
+needs: induction
 ---
 -/
 

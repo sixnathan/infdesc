@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.linear-injective-iff-surjective
 title: "Linear maps of the plane"
 difficulty: 3
-tags: functions injective surjective linear-algebra
+tags: injective surjective linear-algebra
+needs: injections inequalities
 ---
 -/
 

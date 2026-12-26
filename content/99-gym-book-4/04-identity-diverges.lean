@@ -37,6 +37,7 @@ id: gym-book-4.identity-diverges
 title: "The sequence 0, 1, 2, 3, … diverges"
 difficulty: 2
 tags: sequences convergence
+needs: convergence inequalities
 ---
 
 # Intro

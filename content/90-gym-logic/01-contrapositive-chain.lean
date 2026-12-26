@@ -38,11 +38,16 @@ title: A chain of implications
 difficulty: 1
 tags: logic
 disabled_tactics: tauto
+needs: propositional
+goal_form: intro hpq hqr hnr
 ---
 -/
 
 /-- If $p \to q$ and $q \to r$, and $r$ fails, then $p$ fails. -/
-theorem gym_contrapositive_chain (p q r : Prop) (hpq : p → q) (hqr : q → r) (hnr : ¬r) : ¬p := by
+theorem gym_contrapositive_chain (p q r : Prop) :
+    (p → q) → (q → r) → ¬r → ¬p := by
+  hint (hidden := true) "Try `intro hpq hqr hnr`."
+  intro hpq hqr hnr
   hint (hidden := true) "Assume `p` and aim for a contradiction."
   intro hp
   hint (hidden := true) "Try `exact hnr (hqr (hpq hp))`."

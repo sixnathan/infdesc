@@ -37,17 +37,27 @@ id: gym-induction.sum-of-cubes
 title: Sum of cubes
 difficulty: 1
 tags: induction sums
+needs: induction
 ---
 -/
 
+/-- `sumBelow f n` is `f 0 + f 1 + ⋯ + f (n - 1)`, defined by recursion on `n`. -/
+def sumBelow (f : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => sumBelow f n + f n
+
+lemma sumBelow_zero (f : ℕ → ℕ) : sumBelow f 0 = 0 := rfl
+
+lemma sumBelow_succ (f : ℕ → ℕ) (n : ℕ) : sumBelow f (n + 1) = sumBelow f n + f n := rfl
+
 /-- For every $n$, $4\sum_{i=0}^{n} i^3 = n^2(n+1)^2$. -/
-theorem gym_induction_sum_of_cubes (n : ℕ) : 4 * ∑ i ∈ Finset.range (n + 1), i ^ 3 = n ^ 2 * (n + 1) ^ 2 := by
+theorem gym_induction_sum_of_cubes (n : ℕ) : 4 * sumBelow (fun i ↦ i ^ 3) (n + 1) = n ^ 2 * (n + 1) ^ 2 := by
   hint (hidden := true) "Induct on $n$. In the step, split off the last term, distribute the $4$ and use the hypothesis."
   hint (hidden := true) "Try `induction n with | zero => rfl | succ k ih => ...`."
   induction n with
   | zero => rfl
   | succ k ih =>
-    rw [Finset.sum_range_succ, mul_add, ih]
+    rw [sumBelow_succ, mul_add, ih]
     ring
 
 /-!

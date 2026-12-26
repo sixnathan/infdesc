@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.a-set-that-stays
 title: "A set that stays where it is"
 difficulty: 3
-tags: sets general fixed-points
+tags: sets fixed-points general
 family: The smallest closed set
+needs: sets
 ---
 -/
 

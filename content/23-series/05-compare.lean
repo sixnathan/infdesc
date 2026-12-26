@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: series.compare
 title: Term-by-term comparison
 new_theorems: Finset.sum_le_sum
+goal_form: intro h n
 ---
 
 # Intro
@@ -51,8 +52,11 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
 def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a k
 
 /-- If $a_k \le b_k$ for all $k$, then $\sum_{k<n} a_k \le \sum_{k<n} b_k$. -/
-theorem series_compare (a b : ℕ → ℝ) (h : ∀ k, a k ≤ b k) (n : ℕ) :
-    partialSum a n ≤ partialSum b n := by
+theorem series_compare (a b : ℕ → ℝ) :
+    (∀ k, a k ≤ b k) → ∀ n : ℕ, partialSum a n ≤ partialSum b n := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h n`."
+  intro h n
   hint "Once the sums are visible, which lemma compares them term by term?"
   hint (hidden := true) "Try `unfold partialSum`, then `apply Finset.sum_le_sum`."
   unfold partialSum

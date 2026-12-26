@@ -37,7 +37,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-251.binary-strings
 title: All binary strings
 difficulty: 1
-tags: strings counting induction
+tags: strings induction
+needs: inductive-sets
 ---
 -/
 

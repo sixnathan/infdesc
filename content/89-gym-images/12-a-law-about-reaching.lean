@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-images.a-law-about-reaching
 title: "Pulling back first"
 difficulty: 3
-tags: functions images preimages composition surjective
+tags: images preimages surjective
+needs: injections
 ---
 -/
 

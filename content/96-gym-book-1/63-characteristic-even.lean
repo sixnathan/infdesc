@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.characteristic-even
 title: "Even characteristic functions"
 difficulty: 3
-tags: functions characteristic-functions images
+tags: functions images characteristic-functions
+needs: functions
 ---
 
 # Intro

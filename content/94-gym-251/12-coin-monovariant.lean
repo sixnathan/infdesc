@@ -38,6 +38,8 @@ id: gym-251.coin-monovariant
 title: A process that stops
 difficulty: 2
 tags: monovariants invariants
+needs: inductive-sets
+goal_form: intro h
 ---
 -/
 
@@ -49,7 +51,10 @@ inductive Run (a₀ b₀ : ℕ) : ℕ → ℕ → ℕ → Prop
   | change {k a b : ℕ} : Run a₀ b₀ k (a + 1) b → Run a₀ b₀ (k + 1) a (b + 10)
 
 /-- A jar starts with $a_0$ gold and $b_0$ silver coins. Each step either removes a silver coin, or swaps a gold coin for ten silver coins. Any run of $k$ steps has $k \le 11 a_0 + b_0$: the process always stops. -/
-theorem gym_251_coin_monovariant (a₀ b₀ k a b : ℕ) (h : Run a₀ b₀ k a b) : k ≤ 11 * a₀ + b₀ := by
+theorem gym_251_coin_monovariant (a₀ b₀ k a b : ℕ) :
+    Run a₀ b₀ k a b → k ≤ 11 * a₀ + b₀ := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "Find a quantity of the jar that drops by at least $1$ at each step. Gold should count for more than ten silver."
   hint (hidden := true) "Prove `k + 11 * a + b ≤ 11 * a₀ + b₀` by induction on `h`; each case is `omega`."
   hint (hidden := true) "Try `have key : k + 11 * a + b ≤ 11 * a₀ + b₀ := by`."

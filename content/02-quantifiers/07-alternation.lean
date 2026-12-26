@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: quantifiers.alternation
 title: Swapping quantifiers
 disabled_tactics: tauto
+goal_form: intro h
 ---
 
 # Intro
@@ -50,7 +51,11 @@ variable (α β : Type) (R : α → β → Prop)
 
 /-- If some $x$ satisfies $R(x, y)$ for all $y$, then for every $y$ there is an $x$ with
 $R(x, y)$. -/
-theorem quantifiers_alternation (h : ∃ x, ∀ y, R x y) : ∀ y, ∃ x, R x y := by
+theorem quantifiers_alternation :
+    (∃ x, ∀ y, R x y) → ∀ y, ∃ x, R x y := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "`h` is an existential hypothesis. What can you get out of it?"
   hint (hidden := true) "Name the special `x` that `h` provides."
   hint (hidden := true) "Try `obtain ⟨x, hx⟩ := h`."

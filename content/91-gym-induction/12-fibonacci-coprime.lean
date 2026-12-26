@@ -36,7 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-induction.fibonacci-coprime
 title: Neighbours share no factor
 difficulty: 2
-tags: fibonacci divisibility
+tags: fibonacci gcd
+needs: division strong-induction
+blocked_theorems: Nat.coprime_add_self_right Nat.coprime_self_add_right
 ---
 
 # Intro
@@ -59,13 +61,23 @@ lemma fib_add_two (n : ℕ) : fib (n + 2) = fib n + fib (n + 1) := rfl
 /-- For every $n$, $\gcd(F_n, F_{n+1}) = 1$. -/
 theorem gym_induction_fibonacci_coprime (n : ℕ) : Nat.Coprime (fib n) (fib (n + 1)) := by
   hint (hidden := true) "Induct on $n$. A common divisor of $F_{k+1}$ and $F_k + F_{k+1}$ also divides $F_k$."
-  hint (hidden := true) "In the step, `Nat.coprime_add_self_right` removes the added $F_{k+1}$."
+  hint (hidden := true) "In the step, after `rw [fib_add_two]` and `unfold Nat.Coprime at ih ⊢`, show that the new gcd divides the old one with `Nat.dvd_gcd`, then use `ih` and `Nat.dvd_one`."
   hint (hidden := true) "Try `induction n with | zero => rfl | succ k ih => ...`."
   induction n with
   | zero => rfl
   | succ k ih =>
-    rw [fib_add_two, Nat.coprime_add_self_right]
-    exact ih.symm
+    rw [fib_add_two]
+    unfold Nat.Coprime at ih ⊢
+    have hd : Nat.gcd (fib (k + 1)) (fib k + fib (k + 1)) ∣ Nat.gcd (fib k) (fib (k + 1)) := by
+      apply Nat.dvd_gcd
+      · have h1 : Nat.gcd (fib (k + 1)) (fib k + fib (k + 1)) ∣ fib (k + 1) + fib k := by
+          have e : fib (k + 1) + fib k = fib k + fib (k + 1) := by omega
+          rw [e]
+          exact Nat.gcd_dvd_right _ _
+        exact (Nat.dvd_add_right (Nat.gcd_dvd_left _ _)).mp h1
+      · exact Nat.gcd_dvd_left _ _
+    rw [ih] at hd
+    exact Nat.dvd_one.mp hd
 
 /-!
 # On paper

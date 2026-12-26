@@ -4,6 +4,7 @@ import GameKit
 ---
 id: tutorial.unicode
 title: Typing symbols
+goal_form: intro h₁ h₂
 ---
 
 # Intro
@@ -19,7 +20,11 @@ Symbols such as `→` and `₁` are typed as a backslash followed by a name; the
 
 
 /-- If $Q \Rightarrow R$ and $P \Rightarrow Q$ hold, then $P \Rightarrow R$ holds. -/
-theorem tutorial_unicode (P Q R : Prop) (h₁ : Q → R) (h₂ : P → Q) : P → R := by
+theorem tutorial_unicode (P Q R : Prop) :
+    (Q → R) → (P → Q) → (P → R) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h₁ h₂`."
+  intro h₁ h₂
   hint "Assume first."
   hint (hidden := true) "Assume `P`."
   hint (hidden := true) "Try `intro hp`."

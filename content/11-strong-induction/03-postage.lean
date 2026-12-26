@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: strong-induction.postage
 title: Stamps (several base cases)
+goal_form: intro hn
 ---
 
 # Intro
@@ -51,7 +52,11 @@ use a, b
 -/
 
 /-- Every amount of at least $12$ can be paid with stamps of $4$ and $5$. -/
-theorem strong_postage (n : ℕ) (hn : 12 ≤ n) : ∃ a b, n = 4 * a + 5 * b := by
+theorem strong_postage (n : ℕ) :
+    12 ≤ n → ∃ a b, n = 4 * a + 5 * b := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hn`."
+  intro hn
   hint "Which kind of induction lets you step back further than one?"
   hint (hidden := true) "Strong induction on `n`."
   hint (hidden := true) "Try `induction n using Nat.strong_induction_on with`, then `| _ n ih =>`."

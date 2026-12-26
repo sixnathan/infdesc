@@ -37,6 +37,7 @@ id: series.geometric-sum
 title: The geometric sum formula
 new_theorems: eq_div_iff
 blocked_theorems: geom_sum_eq
+goal_form: intro hx n h
 ---
 
 # Intro
@@ -58,9 +59,11 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
 def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a k
 
 /-- For $x \ne 1$, $\sum_{k<n} x^k = \frac{x^n - 1}{x - 1}$. -/
-theorem series_geometric_sum (x : ℝ) (hx : x ≠ 1) (n : ℕ)
-    (h : partialSum (fun k => x ^ k) n * (x - 1) = x ^ n - 1) :
-    partialSum (fun k => x ^ k) n = (x ^ n - 1) / (x - 1) := by
+theorem series_geometric_sum (x : ℝ) :
+    x ≠ 1 → ∀ n : ℕ, partialSum (fun k => x ^ k) n * (x - 1) = x ^ n - 1 → partialSum (fun k => x ^ k) n = (x ^ n - 1) / (x - 1) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hx n h`."
+  intro hx n h
   hint "To clear the division, you need a non-zero denominator."
   hint (hidden := true) "`sub_ne_zero` turns `{hx}` into `x - 1 ≠ 0`."
   hint (hidden := true) "Try `have hx' : x - 1 ≠ 0 := sub_ne_zero.mpr {hx}`."

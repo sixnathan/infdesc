@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.triangle-count
 title: "Counting a triangle of pairs"
 difficulty: 2
-tags: combinatorics double-counting
+tags: double-counting
+needs: counting
 ---
 
 # Intro
@@ -48,8 +49,8 @@ open Finset
 /-- Let $X = \{(k, i) \mid k \in [n],\ i \leq k\}$. Then $|X| = \sum_{k=0}^{n} k$. (Book, Exercise 8.2.30(a)) -/
 theorem book3_triangle_count (n : ℕ) :
     ((range n ×ˢ range n).filter (fun p => p.2 ≤ p.1)).card = ∑ k ∈ range (n + 1), k := by
-  hint (hidden := true) "Count row by row: for each $k < n$ there are $k + 1$ values of $i$. And $\\sum_{k<n} (k+1) = \\sum_{k \\leq n} k$."
-  hint (hidden := true) "`Finset.card_filter` and `Finset.sum_product` turn the size into a double sum; the inner filter `(range n).filter (· ≤ k)` is `range (k + 1)`; finish with `Finset.sum_range_succ'`."
+  hint (hidden := true) "`Finset.card_filter p s : (s.filter p).card = ∑ i ∈ s, if p i then 1 else 0` and `Finset.sum_product s t f : ∑ x ∈ s ×ˢ t, f x = ∑ x ∈ s, ∑ y ∈ t, f (x, y)` turn the size into a double sum."
+  hint (hidden := true) "Count row by row: for each $k < n$ the inner filter `(range n).filter (· ≤ k)` is `range (k + 1)`. Then $\\sum_{k<n} (k+1) = \\sum_{k \\leq n} k$ by `Finset.sum_range_succ' f n : ∑ i ∈ range (n + 1), f i = ∑ i ∈ range n, f (i + 1) + f 0`."
   hint (hidden := true) "Try `rw [Finset.card_filter, Finset.sum_product]`."
   rw [Finset.card_filter, Finset.sum_product]
   have e : ∀ k ∈ range n, ∑ i ∈ range n, (if i ≤ k then 1 else 0) = k + 1 := by

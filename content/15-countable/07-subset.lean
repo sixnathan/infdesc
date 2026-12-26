@@ -37,6 +37,7 @@ id: countable.subset
 title: Countable subsets
 new_definitions: Set.Countable
 new_theorems: Set.Countable.mono
+goal_form: intro ht h
 ---
 
 # Intro
@@ -52,8 +53,11 @@ Set.Countable.mono (h : s ⊆ t) (ht : t.Countable) : s.Countable
 -/
 
 /-- A subset of a countable set is countable. -/
-theorem countable_subset {α : Type} (s t : Set α) (ht : t.Countable) (h : s ⊆ t) :
-    s.Countable := by
+theorem countable_subset {α : Type} (s t : Set α) :
+    t.Countable → s ⊆ t → s.Countable := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro ht h`."
+  intro ht h
   hint "`s` sits inside a countable set. Which closure property fits?"
   hint (hidden := true) "`Set.Countable.mono` takes the inclusion first, then the countable set."
   hint (hidden := true) "Try `exact Set.Countable.mono h ht`."

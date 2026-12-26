@@ -37,7 +37,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-251.barber
 title: The barber
 difficulty: 1
-tags: diagonalization logic
+tags: logic diagonalization
+needs: quantifiers
 ---
 -/
 

@@ -35,8 +35,10 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-4.complements-unique
 title: "Complements are unique"
-difficulty: 2
+difficulty: 1
 tags: orders lattices
+needs: orders
+goal_form: intro hy₁ hy₂ hz₁ hz₂
 ---
 
 # Intro
@@ -45,8 +47,10 @@ In a bounded lattice, $y$ is a complement of $x$ when $x \wedge y = \bot$ and $x
 -/
 
 /-- In a distributive lattice with $\top$ and $\bot$, if $y$ and $z$ are both complements of $x$, then $y = z$. (Book, Exercise 12.1.28) -/
-theorem book4_complements_unique {α : Type} [DistribLattice α] [BoundedOrder α] (x y z : α)
-    (hy₁ : x ⊓ y = ⊥) (hy₂ : x ⊔ y = ⊤) (hz₁ : x ⊓ z = ⊥) (hz₂ : x ⊔ z = ⊤) : y = z := by
+theorem book4_complements_unique {α : Type} [DistribLattice α] [BoundedOrder α] (x y z : α) :
+    x ⊓ y = ⊥ → x ⊔ y = ⊤ → x ⊓ z = ⊥ → x ⊔ z = ⊤ → y = z := by
+  hint (hidden := true) "Try `intro hy₁ hy₂ hz₁ hz₂`."
+  intro hy₁ hy₂ hz₁ hz₂
   hint (hidden := true) "$y = y \\wedge \\top = y \\wedge (x \\vee z) = (y \\wedge x) \\vee (y \\wedge z) = \\bot \\vee (y \\wedge z)$, and symmetrically $z = \\bot \\vee (z \\wedge y)$."
   hint (hidden := true) "A `calc` chain with `inf_top_eq`, `inf_sup_left` (distributivity) and `inf_comm`."
   hint (hidden := true) "Try `calc y = y ⊓ ⊤ := by rw [inf_top_eq]`."

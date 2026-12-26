@@ -37,6 +37,7 @@ id: modular.wilson-converse
 title: Wilson's theorem, the converse
 new_theorems: Nat.eq_zero_of_zero_dvd
 blocked_theorems: Nat.prime_iff_fac_equiv_neg_one Nat.prime_of_fac_equiv_neg_one
+goal_form: intro hn h
 ---
 
 # Intro
@@ -48,8 +49,11 @@ direction paired each of `1, …, p - 1` with its inverse modulo `p`. Now the co
 open scoped Nat
 
 /-- If $n \ge 2$ and $n \mid (n-1)! + 1$, then $n$ is prime. -/
-theorem modular_wilson_converse (n : ℕ) (hn : 2 ≤ n) (h : n ∣ (n - 1)! + 1) :
-    Nat.Prime n := by
+theorem modular_wilson_converse (n : ℕ) :
+    2 ≤ n → n ∣ (n - 1)! + 1 → Nat.Prime n := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hn h`."
+  intro hn h
   hint "Describe primality through the divisors `m < n`."
   hint (hidden := true) "Try `rw [Nat.prime_def_lt]`, `refine ⟨hn, ?_⟩`, `intro m hm hmn`."
   rw [Nat.prime_def_lt]

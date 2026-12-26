@@ -37,6 +37,7 @@ id: gym-book-1.image-intersection-fails
 title: "Images do not preserve intersections"
 difficulty: 2
 tags: functions images counterexample
+needs: functions
 ---
 -/
 

@@ -1,0 +1,159 @@
+{
+ "note": "Applied by gen-gym-drills.mjs after generating: the Dec 2026 review of topic, difficulty and needs, and the drills it dropped (duplicates with changed numbers).",
+ "dropped": [
+  "bezout-42-25",
+  "divides-14-pow-n-minus-6-pow-n",
+  "only-solution-21x-4-mod-31",
+  "pow-10-27-mod-7",
+  "pow-2-beats-1-n-squared",
+  "pow-2-beats-9-n-squared",
+  "pow-3-beats-3-n-squared",
+  "pow-3-beats-5-n-squared",
+  "pow-42-150-mod-23",
+  "solve-5x-3-mod-11",
+  "sum-closed-form-linear-3-6",
+  "sum-closed-form-linear-9-2"
+ ],
+ "levels": {
+  "pow-13-25-mod-5": {
+   "difficulty": 1,
+   "tags": "congruences fermat number-theory",
+   "needs": "modular"
+  },
+  "divides-12-pow-16-minus-8-pow-16": {
+   "difficulty": 1,
+   "tags": "congruences divisibility number-theory",
+   "needs": "modular"
+  },
+  "divides-15-pow-22-minus-7-pow-22": {
+   "difficulty": 2,
+   "tags": "congruences divisibility number-theory",
+   "needs": "modular"
+  },
+  "sum-closed-form-linear-6-10": {
+   "difficulty": 1,
+   "tags": "induction sums",
+   "needs": "counting"
+  },
+  "solve-6x-3-mod-11": {
+   "difficulty": 1,
+   "tags": "congruences number-theory",
+   "needs": "modular"
+  },
+  "bezout-72-15": {
+   "difficulty": 1,
+   "tags": "gcd diophantine number-theory",
+   "needs": "division"
+  },
+  "set-identity-1-1": {
+   "difficulty": 1,
+   "tags": "sets",
+   "needs": "set-operations"
+  },
+  "implication-1-1": {
+   "difficulty": 1,
+   "tags": "logic negation",
+   "needs": "propositional"
+  },
+  "pow-51-179-mod-23": {
+   "difficulty": 2,
+   "tags": "congruences fermat number-theory",
+   "needs": "modular"
+  },
+  "divides-8-pow-n-minus-4-pow-n": {
+   "difficulty": 2,
+   "tags": "divisibility induction number-theory",
+   "needs": "induction"
+  },
+  "sum-closed-form-linear-7-3": {
+   "difficulty": 1,
+   "tags": "induction sums",
+   "needs": "counting"
+  },
+  "only-solution-25x-27-mod-29": {
+   "difficulty": 2,
+   "tags": "congruences number-theory",
+   "needs": "modular"
+  },
+  "bezout-647-119": {
+   "difficulty": 2,
+   "tags": "gcd diophantine number-theory",
+   "needs": "division"
+  },
+  "bezout-625-457-4": {
+   "difficulty": 2,
+   "tags": "gcd diophantine number-theory",
+   "needs": "division"
+  },
+  "set-identity-2-2": {
+   "difficulty": 1,
+   "tags": "sets",
+   "needs": "set-operations"
+  },
+  "set-identity-2-3": {
+   "difficulty": 1,
+   "tags": "sets",
+   "needs": "set-operations"
+  },
+  "equivalence-2-2": {
+   "difficulty": 2,
+   "tags": "logic equivalence",
+   "needs": "equivalence"
+  },
+  "implication-2-3": {
+   "difficulty": 2,
+   "tags": "logic contradiction",
+   "needs": "propositional"
+  },
+  "pow-23-family-mod-26": {
+   "difficulty": 2,
+   "tags": "congruences number-theory",
+   "needs": "modular"
+  },
+  "divides-10-odd-pow-plus-4-odd-pow": {
+   "difficulty": 2,
+   "tags": "divisibility induction number-theory",
+   "needs": "induction"
+  },
+  "sum-closed-form-quadratic-3-5-6": {
+   "difficulty": 1,
+   "tags": "induction sums",
+   "needs": "counting"
+  },
+  "pow-3-beats-43-n-squared": {
+   "difficulty": 2,
+   "tags": "induction inequalities",
+   "needs": "induction"
+  },
+  "all-solutions-12x-24-mod-26": {
+   "difficulty": 2,
+   "tags": "congruences number-theory",
+   "needs": "modular"
+  },
+  "no-solution-822x-702y-19": {
+   "difficulty": 2,
+   "tags": "diophantine gcd number-theory",
+   "needs": "division"
+  },
+  "set-identity-3-4": {
+   "difficulty": 1,
+   "tags": "sets",
+   "needs": "set-operations"
+  },
+  "set-identity-3-5": {
+   "difficulty": 1,
+   "tags": "sets",
+   "needs": "set-operations"
+  },
+  "equivalence-3-4": {
+   "difficulty": 2,
+   "tags": "logic equivalence",
+   "needs": "equivalence"
+  },
+  "implication-3-5": {
+   "difficulty": 1,
+   "tags": "logic",
+   "needs": "propositional"
+  }
+ }
+}

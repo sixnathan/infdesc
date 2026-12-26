@@ -39,6 +39,7 @@ new_theorems: le_trans
 new_definitions: PartialOrder
 disabled_tactics: simp
 blocked_theorems: le_imp_le_of_le_of_le ge_imp_ge_of_le_of_le
+goal_form: intro h1 h2 h3
 ---
 
 # Intro
@@ -54,8 +55,11 @@ So `le_trans h1 h2 : a ≤ c` for `h1 : a ≤ b` and `h2 : b ≤ c`.
 -/
 
 /-- In a partial order, $a \le b \le c \le d$ implies $a \le d$. -/
-theorem orders_transitivity {α : Type} [PartialOrder α] (a b c d : α) (h1 : a ≤ b) (h2 : b ≤ c)
-    (h3 : c ≤ d) : a ≤ d := by
+theorem orders_transitivity {α : Type} [PartialOrder α] (a b c d : α) :
+    a ≤ b → b ≤ c → c ≤ d → a ≤ d := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h1 h2 h3`."
+  intro h1 h2 h3
   hint "Go from `a` to `d` one step at a time."
   hint (hidden := true) "`le_trans {h1} {h2}` proves `a ≤ c`. Chain once more."
   hint (hidden := true) "Try `exact le_trans (le_trans {h1} {h2}) {h3}`."

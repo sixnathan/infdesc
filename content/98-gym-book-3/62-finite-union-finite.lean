@@ -35,14 +35,18 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-3.finite-union-finite
 title: "Finite unions of finite sets"
-difficulty: 1
+difficulty: 2
 tags: finite-sets
+needs: countable
+goal_form: intro h
 ---
 -/
 
 /-- The union of finitely many finite sets is finite. (Book, Exercise 8.E.22) -/
-theorem book3_finite_union_finite {α : Type} (U : ℕ → Set α) (n : ℕ) (h : ∀ i < n, (U i).Finite) :
-    (⋃ i < n, U i).Finite := by
+theorem book3_finite_union_finite {α : Type} (U : ℕ → Set α) (n : ℕ) :
+    (∀ i < n, (U i).Finite) → (⋃ i < n, U i).Finite := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "Induct on $n$: $\\bigcup_{i<n+1} U_i = \\bigcup_{i<n} U_i \\cup U_n$, and a union of two finite sets is finite."
   hint (hidden := true) "Prove the set equation with `ext x` and `simp only [Set.mem_iUnion, Set.mem_union, exists_prop]`; then `Set.Finite.union`."
   hint (hidden := true) "Try `induction n with`."

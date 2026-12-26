@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: inequalities.magnitude
 title: Magnitude
 new_theorems: abs_of_nonneg abs_of_neg abs_of_pos
+goal_form: intro hx
 ---
 
 # Intro
@@ -55,7 +56,11 @@ Type `|` with the ordinary bar key.
 -/
 
 /-- If $x < 5$ then $|x - 5| = 5 - x$. -/
-theorem inequalities_magnitude (x : ℝ) (hx : x < 5) : |x - 5| = 5 - x := by
+theorem inequalities_magnitude (x : ℝ) :
+    x < 5 → |x - 5| = 5 - x := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hx`."
+  intro hx
   hint "Which case are you in? Look at the sign of `x - 5`."
   hint (hidden := true) "`x - 5` is negative. Record that first."
   hint (hidden := true) "Try `have h : x - 5 < 0 := by linarith`."

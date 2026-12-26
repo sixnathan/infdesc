@@ -37,6 +37,7 @@ id: counting.split
 title: Splitting by a property
 new_theorems: Finset.card_filter_add_card_filter_not
 disabled_tactics: simp norm_num decide
+goal_form: intro hs he
 ---
 
 # Intro
@@ -57,8 +58,11 @@ have ht := Finset.card_filter_add_card_filter_not (s := t) (fun y => y < 5)
 -/
 
 /-- A 10-element set with exactly 4 even numbers has exactly 6 odd ones. -/
-theorem counting_split (s : Finset ℕ) (hs : s.card = 10) (he : {x ∈ s | x % 2 = 0}.card = 4) :
-    {x ∈ s | ¬ x % 2 = 0}.card = 6 := by
+theorem counting_split (s : Finset ℕ) :
+    s.card = 10 → {x ∈ s | x % 2 = 0}.card = 4 → {x ∈ s | ¬ x % 2 = 0}.card = 6 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hs he`."
+  intro hs he
   hint "Every element of `s` is even or odd, never both."
   hint (hidden := true) "Record the even/odd split with `Finset.card_filter_add_card_filter_not`."
   hint (hidden := true) "Try

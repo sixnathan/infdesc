@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: convergence.eventually-constant
 title: Eventually constant
+goal_form: intro h
 ---
 
 # Intro
@@ -49,8 +50,11 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- A sequence that equals $5$ from the tenth term on converges to $5$. -/
-theorem convergence_eventually_constant (a : ℕ → ℝ) (h : ∀ n ≥ 10, a n = 5) :
-    ConvergesTo a 5 := by
+theorem convergence_eventually_constant (a : ℕ → ℝ) :
+    (∀ n ≥ 10, a n = 5) → ConvergesTo a 5 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Same skeleton: let `ε > 0` be given."
   hint (hidden := true) "Try `intro ε hε`."
   intro ε hε

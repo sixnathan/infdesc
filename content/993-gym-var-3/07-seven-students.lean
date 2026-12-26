@@ -36,21 +36,25 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-3.seven-students
 title: Seven students, five problems
 difficulty: 2
-tags: counting sums
+tags: double-counting counting
 family: Counting in two ways
+needs: counting series
+goal_form: intro h
 ---
 -/
 
 /-- Seven students sit an exam with five problems, and each student solves exactly three of them. Then some problem is solved by at least five students. (`S i j` means that student $i$ solves problem $j$.) -/
-theorem var3_seven_students (S : Fin 7 → Fin 5 → Prop) [∀ i j, Decidable (S i j)]
-    (h : ∀ i, (Finset.univ.filter (fun j => S i j)).card = 3) :
-    ∃ j, 5 ≤ (Finset.univ.filter (fun i => S i j)).card := by
+theorem var3_seven_students (S : Fin 7 → Fin 5 → Prop) [∀ i j, Decidable (S i j)] :
+    (∀ i, (Finset.univ.filter (fun j => S i j)).card = 3) → ∃ j, 5 ≤ (Finset.univ.filter (fun i => S i j)).card := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
+  hint (hidden := true) "Library facts you may need: `Finset.card_filter p s : (s.filter p).card = ∑ a ∈ s, if p a then 1 else 0` and `Finset.sum_comm : ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y`."
   hint (hidden := true) "How many correct solutions are handed in altogether? Who could count them?"
-  hint (hidden := true) "Counted by student there are $7 \\cdot 3 = 21$ solutions. If every problem had at most four solvers, counting by problem would give at most $20$."
-  hint (hidden := true) "Both totals are $\\sum_i \\sum_j [S(i,j)]$: `Finset.card_filter` writes a count as a sum of 0s and 1s, and `Finset.sum_comm` swaps the two sums."
+  hint (hidden := true) "Counted by student there are $7 \\cdot 3 = 21$ solutions. If every problem had at most four solvers, counting by problem would give at most $20$ (`Finset.sum_le_sum`)."
   hint (hidden := true) "Try `by_contra hno` and then `push Not at hno`."
   by_contra hno
   push Not at hno
+  hint (hidden := true) "Try `have hswap : ∑ i, (Finset.univ.filter (fun j => S i j)).card = ∑ j, (Finset.univ.filter (fun i => S i j)).card`: rewrite both counts with `Finset.card_filter`, then swap."
   have hswap : ∑ i, (Finset.univ.filter (fun j => S i j)).card
       = ∑ j, (Finset.univ.filter (fun i => S i j)).card := by
     simp only [Finset.card_filter]

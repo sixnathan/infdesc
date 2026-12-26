@@ -37,6 +37,7 @@ id: quantifiers.forall-intro
 title: For all
 new_definitions: Forall
 disabled_tactics: tauto
+goal_form: intro h
 ---
 
 # Intro
@@ -59,7 +60,11 @@ Type `\forall` for ∀.
 variable (α : Type) (P Q : α → Prop)
 
 /-- If every $x$ satisfies both $P(x)$ and $Q(x)$, then every $x$ satisfies $Q(x)$. -/
-theorem quantifiers_forall_intro (h : ∀ x, P x ∧ Q x) : ∀ x, Q x := by
+theorem quantifiers_forall_intro :
+    (∀ x, P x ∧ Q x) → ∀ x, Q x := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "How do you prove a statement about every `x`?"
   hint (hidden := true) "Start with an arbitrary `x`."
   hint (hidden := true) "Try `intro x`."

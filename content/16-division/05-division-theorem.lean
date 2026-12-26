@@ -38,6 +38,7 @@ title: The division theorem
 new_theorems: Nat.div_add_mod Nat.mod_lt Nat.dvd_iff_mod_eq_zero
 disabled_theorems: Nat.div_add_mod Nat.mod_lt
 blocked_theorems: Nat.mod_add_div Nat.div_add_mod' Nat.mod_add_div'
+goal_form: intro hb
 ---
 
 # Intro
@@ -49,7 +50,11 @@ blocked_theorems: Nat.mod_add_div Nat.div_add_mod' Nat.mod_add_div'
 -/
 
 /-- For $b > 0$, every $a \in \mathbb{N}$ can be written as $a = qb + r$ with $r < b$. -/
-theorem division_theorem (a b : ℕ) (hb : 0 < b) : ∃ q r, a = q * b + r ∧ r < b := by
+theorem division_theorem (a b : ℕ) :
+    0 < b → ∃ q r, a = q * b + r ∧ r < b := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hb`."
+  intro hb
   hint "How do quotient and remainder of `a + 1` follow from `a`?"
   hint (hidden := true) "Induct on `a`. Raise the remainder, or carry into `q`."
   hint (hidden := true) "Try `induction a with | zero => … | succ a ih => …`."

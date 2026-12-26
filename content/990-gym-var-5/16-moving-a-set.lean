@@ -38,6 +38,7 @@ title: "Moving a set"
 difficulty: 2
 tags: sets counterexamples
 family: One witness for both
+needs: sets numbers
 ---
 # Intro
 `sums A B` is the set $A + B$.

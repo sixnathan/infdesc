@@ -38,6 +38,7 @@ title: "The other side"
 difficulty: 3
 tags: functions images bijective
 blocked_theorems: Set.image_compl_eq Set.image_compl_eq_range_diff_image Set.image_compl_subset Set.subset_image_compl
+needs: injections
 ---
 -/
 

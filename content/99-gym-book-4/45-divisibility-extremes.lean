@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-4.divisibility-extremes
 title: "The bottom and top of divisibility"
-difficulty: 1
-tags: orders divisibility
+difficulty: 2
+tags: divisibility orders
+needs: division
 ---
 -/
 

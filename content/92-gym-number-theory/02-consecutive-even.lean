@@ -37,6 +37,7 @@ id: gym-number-theory.consecutive-even
 title: "Consecutive numbers"
 difficulty: 1
 tags: divisibility parity
+needs: numbers
 ---
 -/
 

@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.injective-unique-preimage
 title: "Injective means unique preimages"
 difficulty: 2
-tags: functions injective uniqueness
+tags: injective uniqueness
+needs: injections
 ---
 -/
 

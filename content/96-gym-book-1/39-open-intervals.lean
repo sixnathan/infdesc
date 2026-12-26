@@ -37,6 +37,7 @@ id: gym-book-1.open-intervals
 title: "Open and half-open intervals"
 difficulty: 2
 tags: sets open-sets intervals
+needs: sets numbers
 ---
 
 # Intro

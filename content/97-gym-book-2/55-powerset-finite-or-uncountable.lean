@@ -34,33 +34,45 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: gym-book-2.powerset-finite-or-uncountable
-title: Power sets are finite or uncountable
-difficulty: 3
-tags: countability finite-sets
+title: Power sets of infinite sets
+difficulty: 2
+tags: countability
+needs: countable
+goal_form: intro he
 ---
 -/
 
-/-- For every set $X$, $\mathcal{P}(X)$ is either finite or uncountable. (Book, Exercise 6.2.25) -/
-theorem gym_book2_powerset_finite_or_uncountable (X : Type) : Finite (Set X) ∨ ¬ Countable (Set X) := by
-  hint (hidden := true) "If $X$ is finite, so is $\\mathcal{P}(X)$. If $X$ is infinite, it contains a copy of $\\mathbb{N}$ (`Infinite.natEmbedding X`), so $U \\mapsto e[U]$ injects $\\mathcal{P}(\\mathbb{N})$ into $\\mathcal{P}(X)$; and $\\mathcal{P}(\\mathbb{N})$ is uncountable by Cantor."
-  hint (hidden := true) "`Set.image_injective.mpr e.injective` makes `fun U => e '' U` injective; `.countable` transfers countability back. For Cantor, use `exists_surjective_nat (Set ℕ)` and the set `{k | k ∉ f k}`."
-  hint (hidden := true) "Try `rcases finite_or_infinite X with hX | hX`."
-  rcases finite_or_infinite X with hX | hX
-  · left
-    exact inferInstance
-  · right
-    intro hc
-    have hinj : Function.Injective (fun U : Set ℕ => (Infinite.natEmbedding X) '' U) :=
-      Set.image_injective.mpr (Infinite.natEmbedding X).injective
-    have hN : Countable (Set ℕ) := hinj.countable
-    obtain ⟨f, hf⟩ := exists_surjective_nat (Set ℕ)
-    obtain ⟨n, hn⟩ := hf {k | k ∉ f k}
-    have h2 : n ∈ f n ↔ n ∈ {k | k ∉ f k} := by rw [hn]
-    by_cases hm : n ∈ f n
-    · exact (h2.mp hm) hm
-    · exact hm (h2.mpr hm)
+/-- If a set $X$ contains a copy of $\mathbb{N}$, that is, there is an injection $e : \mathbb{N} \to X$, then $\mathcal{P}(X)$ is uncountable. So every power set is finite or uncountable. (Book, Exercise 6.2.25) -/
+theorem gym_book2_powerset_finite_or_uncountable (X : Type) (e : ℕ → X) :
+    Function.Injective e → ¬ Countable (Set X) := by
+  hint (hidden := true) "Try `intro he`."
+  intro he
+  hint (hidden := true) "$U \\mapsto e[U]$ injects $\\mathcal{P}(\\mathbb{N})$ into $\\mathcal{P}(X)$, so $\\mathcal{P}(\\mathbb{N})$ would be countable."
+  hint (hidden := true) "Try `intro hc` and `have hinj : Function.Injective (fun U : Set ℕ => e '' U)`. For it, `intro U V hUV`, `ext n`, and pass `e n` through `hUV`."
+  hint (hidden := true) "Then `have hN : Countable (Set ℕ) := hinj.countable`, and finish as for $\\mathcal{P}(\\mathbb{N})$ with `exists_surjective_nat` and `Function.cantor_surjective`."
+  intro hc
+  have hinj : Function.Injective (fun U : Set ℕ => e '' U) := by
+    intro U V hUV
+    dsimp at hUV
+    ext n
+    constructor
+    · intro hn
+      have h1 : e n ∈ e '' U := Set.mem_image_of_mem e hn
+      rw [hUV] at h1
+      obtain ⟨m, hm, hmn⟩ := h1
+      rw [← he hmn]
+      exact hm
+    · intro hn
+      have h1 : e n ∈ e '' V := Set.mem_image_of_mem e hn
+      rw [← hUV] at h1
+      obtain ⟨m, hm, hmn⟩ := h1
+      rw [← he hmn]
+      exact hm
+  have hN : Countable (Set ℕ) := hinj.countable
+  obtain ⟨f, hf⟩ := exists_surjective_nat (Set ℕ)
+  exact Function.cantor_surjective f hf
 
 /-!
 # On paper
-If $X$ is finite with $n$ elements, then $\mathcal{P}(X)$ is finite (it has $2^n$ elements). Suppose $X$ is infinite. Then there is an injection $e : \mathbb{N} \to X$, and $U \mapsto e[U]$ is an injection $\mathcal{P}(\mathbb{N}) \to \mathcal{P}(X)$ (if $e[U] = e[V]$ then $U = V$ since $e$ is injective). If $\mathcal{P}(X)$ were countable, so would $\mathcal{P}(\mathbb{N})$ be, and there would be a surjection $n \mapsto f_n$ from $\mathbb{N}$ onto $\mathcal{P}(\mathbb{N})$. But $D = \{k \mid k \notin f_k\}$ is not $f_n$ for any $n$: $n \in D \iff n \notin f_n$. So $\mathcal{P}(X)$ is uncountable.
+If $X$ is finite with $n$ elements, then $\mathcal{P}(X)$ is finite (it has $2^n$ elements); otherwise there is an injection $e : \mathbb{N} \to X$. Then $U \mapsto e[U]$ is an injection $\mathcal{P}(\mathbb{N}) \to \mathcal{P}(X)$: if $e[U] = e[V]$ and $n \in U$, then $e(n) \in e[V]$, so $e(n) = e(m)$ for some $m \in V$, and $n = m \in V$; symmetrically. If $\mathcal{P}(X)$ were countable, so would $\mathcal{P}(\mathbb{N})$ be, and there would be a surjection $\mathbb{N} \to \mathcal{P}(\mathbb{N})$, contradicting Cantor's theorem. So $\mathcal{P}(X)$ is uncountable.
 -/

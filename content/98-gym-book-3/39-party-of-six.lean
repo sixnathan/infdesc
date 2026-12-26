@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.party-of-six
 title: "Friends and enemies at a party of six"
 difficulty: 3
-tags: combinatorics pigeonhole ramsey
+tags: ramsey pigeonhole
+needs: counting
 ---
 
 # Intro
@@ -49,31 +50,32 @@ open Finset
 theorem book3_party_of_six (R : Fin 6 → Fin 6 → Prop) [DecidableRel R] :
     ∃ a b c : Fin 6, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
       ((R a b ∧ R a c ∧ R b c) ∨ (¬ R a b ∧ ¬ R a c ∧ ¬ R b c)) := by
-  hint (hidden := true) "Person $0$ has $5$ others, so (pigeonhole) at least $3$ of them are all friends of $0$ or all enemies of $0$. Among those three, any friendly pair (resp. hostile pair) forms a triangle with $0$; otherwise the three themselves work."
-  hint (hidden := true) "`Finset.card_filter_add_card_filter_not` splits the $5$ others; `Finset.two_lt_card` extracts three distinct elements from a set with more than $2$."
-  hint (hidden := true) "Try `have hsplit := Finset.card_filter_add_card_filter_not (s := univ.erase (0 : Fin 6)) (R 0)`."
-  have hsplit := Finset.card_filter_add_card_filter_not (s := univ.erase (0 : Fin 6)) (R 0)
-  rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin] at hsplit
-  by_cases hA : 2 < ((univ.erase (0 : Fin 6)).filter (R 0)).card
+  hint (hidden := true) "`Finset.two_lt_card : 2 < s.card ↔ ∃ a ∈ s, ∃ b ∈ s, ∃ c ∈ s, a ≠ b ∧ a ≠ c ∧ b ≠ c` takes three different elements out of a set with more than two."
+  hint (hidden := true) "Person $0$ has $5$ others, so (`Finset.card_filter_add_card_filter_not`) at least $3$ of them are all friends of $0$ or all enemies of $0$. Among those three, a friendly pair (or a hostile pair) forms a triangle with $0$; otherwise the three themselves work."
+  hint (hidden := true) "Try `have hsplit := Finset.card_filter_add_card_filter_not (s := univ.filter (fun x : Fin 6 => x ≠ 0)) (R 0)`."
+  have hsplit := Finset.card_filter_add_card_filter_not (s := univ.filter (fun x : Fin 6 => x ≠ 0)) (R 0)
+  have h5 : (univ.filter (fun x : Fin 6 => x ≠ 0)).card = 5 := by decide
+  rw [h5] at hsplit
+  by_cases hA : 2 < ((univ.filter (fun x : Fin 6 => x ≠ 0)).filter (R 0)).card
   · obtain ⟨x, hx, y, hy, z, hz, hxy, hxz, hyz⟩ := Finset.two_lt_card.mp hA
-    simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_univ, and_true] at hx hy hz
+    simp at hx hy hz
     by_cases hxy' : R x y
-    · exact ⟨0, x, y, hx.1.symm, hy.1.symm, hxy, Or.inl ⟨hx.2, hy.2, hxy'⟩⟩
+    · exact ⟨0, x, y, (by omega), (by omega), hxy, Or.inl ⟨hx.2, hy.2, hxy'⟩⟩
     by_cases hxz' : R x z
-    · exact ⟨0, x, z, hx.1.symm, hz.1.symm, hxz, Or.inl ⟨hx.2, hz.2, hxz'⟩⟩
+    · exact ⟨0, x, z, (by omega), (by omega), hxz, Or.inl ⟨hx.2, hz.2, hxz'⟩⟩
     by_cases hyz' : R y z
-    · exact ⟨0, y, z, hy.1.symm, hz.1.symm, hyz, Or.inl ⟨hy.2, hz.2, hyz'⟩⟩
+    · exact ⟨0, y, z, (by omega), (by omega), hyz, Or.inl ⟨hy.2, hz.2, hyz'⟩⟩
     exact ⟨x, y, z, hxy, hxz, hyz, Or.inr ⟨hxy', hxz', hyz'⟩⟩
-  · have hB : 2 < ((univ.erase (0 : Fin 6)).filter (fun x => ¬ R 0 x)).card := by omega
+  · have hB : 2 < ((univ.filter (fun x : Fin 6 => x ≠ 0)).filter (fun x => ¬ R 0 x)).card := by omega
     obtain ⟨x, hx, y, hy, z, hz, hxy, hxz, hyz⟩ := Finset.two_lt_card.mp hB
-    simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_univ, and_true] at hx hy hz
+    simp at hx hy hz
     by_cases hxy' : R x y
     · by_cases hxz' : R x z
       · by_cases hyz' : R y z
         · exact ⟨x, y, z, hxy, hxz, hyz, Or.inl ⟨hxy', hxz', hyz'⟩⟩
-        · exact ⟨0, y, z, hy.1.symm, hz.1.symm, hyz, Or.inr ⟨hy.2, hz.2, hyz'⟩⟩
-      · exact ⟨0, x, z, hx.1.symm, hz.1.symm, hxz, Or.inr ⟨hx.2, hz.2, hxz'⟩⟩
-    · exact ⟨0, x, y, hx.1.symm, hy.1.symm, hxy, Or.inr ⟨hx.2, hy.2, hxy'⟩⟩
+        · exact ⟨0, y, z, (by omega), (by omega), hyz, Or.inr ⟨hy.2, hz.2, hyz'⟩⟩
+      · exact ⟨0, x, z, (by omega), (by omega), hxz, Or.inr ⟨hx.2, hz.2, hxz'⟩⟩
+    · exact ⟨0, x, y, (by omega), (by omega), hxy, Or.inr ⟨hx.2, hy.2, hxy'⟩⟩
 
 /-!
 # On paper

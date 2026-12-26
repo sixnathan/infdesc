@@ -37,6 +37,8 @@ id: gym-logic.symmdiff-cancel
 title: Cancelling a symmetric difference
 difficulty: 2
 tags: sets
+needs: set-operations
+goal_form: intro h
 ---
 
 # Intro
@@ -46,8 +48,10 @@ the elements in exactly one of them.
 -/
 
 /-- If $A \mathbin{\triangle} C = B \mathbin{\triangle} C$ then $A = B$. -/
-theorem gym_symmdiff_cancel {X : Type} (A B C : Set X)
-    (h : (A \ C) ∪ (C \ A) = (B \ C) ∪ (C \ B)) : A = B := by
+theorem gym_symmdiff_cancel {X : Type} (A B C : Set X) :
+    (A \ C) ∪ (C \ A) = (B \ C) ∪ (C \ B) → A = B := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "Fix $x$. If $x \\notin C$, then $x \\in A \\triangle C \\iff x \\in A$; if $x \\in C$, then $x \\in A \\triangle C \\iff x \\notin A$. Either way, compare."
   hint (hidden := true) "Try `ext x`."
   ext x

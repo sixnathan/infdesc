@@ -36,6 +36,7 @@ id: gym-counting.outgrow-all
 title: Outgrowing a list of sequences
 difficulty: 3
 tags: diagonal
+needs: countable counting
 ---
 -/
 
@@ -44,13 +45,27 @@ open Finset
 /-- Given countably many sequences $f_0, f_1, \ldots : \mathbb{N} \to \mathbb{N}$, there is a sequence $g$ with $f_k(n) < g(n)$ whenever $k \le n$: $g$ eventually beats each $f_k$. -/
 theorem gym_outgrow_all (f : ℕ → ℕ → ℕ) : ∃ g : ℕ → ℕ, ∀ k n, k ≤ n → f k n < g n := by
   hint (hidden := true) "At stage $n$, $g$ only has to beat the finitely many $f_0(n), \\ldots, f_n(n)$: take their sum plus one."
-  hint (hidden := true) "One term is at most the sum: `Finset.single_le_sum (f := fun j => f j n) (fun j _ => Nat.zero_le _) (mem_range.mpr ...)`."
+  hint (hidden := true) "One term of a sum of naturals is at most the sum: prove `∀ m k, k < m → f k n ≤ ∑ j ∈ range m, f j n` by induction on `m`, with `Finset.sum_range_succ`."
   hint (hidden := true) "Try `refine ⟨fun n => ∑ k ∈ range (n + 1), f k n + 1, ?_⟩`."
   refine ⟨fun n => ∑ k ∈ range (n + 1), f k n + 1, ?_⟩
   intro k n hkn
-  have := single_le_sum (f := fun j => f j n) (fun j _ => Nat.zero_le _)
-    (mem_range.mpr (by omega : k < n + 1))
-  dsimp at this ⊢
+  have key : ∀ m k, k < m → f k n ≤ ∑ j ∈ range m, f j n := by
+    intro m
+    induction m with
+    | zero =>
+      intro k hk
+      omega
+    | succ m ih =>
+      intro k hk
+      rw [sum_range_succ]
+      by_cases hkm : k < m
+      · have := ih k hkm
+        omega
+      · have hk' : k = m := by omega
+        rw [hk']
+        omega
+  have := key (n + 1) k (by omega)
+  dsimp
   omega
 
 /-!

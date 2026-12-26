@@ -37,6 +37,7 @@ id: peano.succ-inj
 title: Successors determine their predecessors
 new_theorems: Nat.succ.inj
 disabled_tactics: omega decide norm_num linarith nlinarith positivity simp
+goal_form: intro h
 ---
 
 # Intro
@@ -50,7 +51,11 @@ Nat.succ.inj : m + 1 = n + 1 → m = n
 -/
 
 /-- If $m + 1 = n + 1$ then $m = n$. -/
-theorem peano_succ_inj (m n : ℕ) (h : m + 1 = n + 1) : m = n := by
+theorem peano_succ_inj (m n : ℕ) :
+    m + 1 = n + 1 → m = n := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "`h` equates two successors. Which axiom is about those?"
   hint (hidden := true) "Feed `h` to `Nat.succ.inj`."
   hint (hidden := true) "Try `exact Nat.succ.inj h`."

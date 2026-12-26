@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: series.below-limit
 title: Below the limit
 new_theorems: not_le
+goal_form: intro hmono h n
 ---
 
 # Intro
@@ -55,8 +56,11 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
 def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a k
 
 /-- If $(s_n)$ is increasing and $s_n \to L$, then $s_n \le L$ for every $n$. -/
-theorem series_below_limit (s : ℕ → ℝ) (L : ℝ) (hmono : ∀ m n, m ≤ n → s m ≤ s n)
-    (h : ConvergesTo s L) (n : ℕ) : s n ≤ L := by
+theorem series_below_limit (s : ℕ → ℝ) (L : ℝ) :
+    (∀ m n, m ≤ n → s m ≤ s n) → ConvergesTo s L → ∀ n : ℕ, s n ≤ L := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hmono h n`."
+  intro hmono h n
   hint "If `s n` exceeded `L`, why couldn't later terms approach `L`?"
   hint (hidden := true) "Argue by contradiction; turn the negation into `L < s n`."
   hint (hidden := true) "Try `by_contra hlt`, then `have hlt' : L < s n := not_le.mp {hlt}`."

@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: propositional.contradiction
 title: Spotting a contradiction
 new_tactics: contradiction
+goal_form: intro h
 ---
 
 # Intro
@@ -52,7 +53,11 @@ searches the hypotheses for an obvious clash, such as `ha : a` beside `hna : ¬a
 -/
 
 /-- From $p \wedge \neg p$, any $q$ follows. -/
-theorem propositional_contradiction (p q : Prop) (h : p ∧ ¬p) : q := by
+theorem propositional_contradiction (p q : Prop) :
+    p ∧ ¬p → q := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Look closely at `h`. What is inside it?"
   hint (hidden := true) "The clash hides inside `h`. Take it apart first."
   hint (hidden := true) "Try `obtain ⟨hp, hnp⟩ := h`."

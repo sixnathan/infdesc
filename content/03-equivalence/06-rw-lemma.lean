@@ -37,6 +37,7 @@ id: equivalence.rw-lemma
 title: Library equivalences
 new_theorems: not_or not_not
 disabled_tactics: tauto
+goal_form: intro h
 ---
 
 # Intro
@@ -55,7 +56,11 @@ Lean fills in `p` and `q` when it finds the pattern.
 variable (p q : Prop)
 
 /-- If $\neg(p \vee \neg q)$, then $q \wedge \neg p$. -/
-theorem equivalence_rw_lemma (h : ¬(p ∨ ¬q)) : q ∧ ¬p := by
+theorem equivalence_rw_lemma :
+    ¬(p ∨ ¬q) → q ∧ ¬p := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "`h` negates an `∨`. Which inventory theorem fits that shape?"
   hint (hidden := true) "Rewrite `h` with `not_or`, then with `not_not`."
   hint (hidden := true) "Try `rw [not_or, not_not] at h`."

@@ -36,18 +36,20 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.n-squared-plus-one
 title: "n² + 1 and n⁴ + n² + 1"
 difficulty: 2
-tags: number-theory gcd
+tags: gcd number-theory
+needs: division
 ---
 -/
 
-/-- For $n \in \mathbb{Z}$, $n^2 + 1$ is coprime to $n^4 + n^2 + 1$. (Book, Exercise 7.E.26) -/
-theorem book3_n_squared_plus_one (n : ℤ) : Int.gcd (n ^ 2 + 1) (n ^ 4 + n ^ 2 + 1) = 1 := by
+/-- For $n \in \mathbb{Z}$, $n^2 + 1$ is coprime to $n^4 + n^2 + 1$: every common divisor of them divides $1$. (Book, Exercise 7.E.26) -/
+theorem book3_n_squared_plus_one (n : ℤ) :
+    ∀ c : ℤ, c ∣ n ^ 2 + 1 → c ∣ n ^ 4 + n ^ 2 + 1 → c ∣ 1 := by
   hint (hidden := true) "$n^4 + n^2 + 1 = n^2(n^2 + 1) + 1$."
-  hint (hidden := true) "After `Int.gcd_eq_one_iff`, a common divisor `c` divides `(n ^ 4 + n ^ 2 + 1) - n ^ 2 * (n ^ 2 + 1) = 1`."
-  hint (hidden := true) "Try `rw [Int.gcd_eq_one_iff]`."
-  rw [Int.gcd_eq_one_iff]
+  hint (hidden := true) "A common divisor `c` divides `(n ^ 4 + n ^ 2 + 1) - n ^ 2 * (n ^ 2 + 1) = 1`."
+  hint (hidden := true) "Try `intro c h1 h2`, then `have := dvd_sub h2 (Dvd.dvd.mul_left h1 (n ^ 2))`."
   intro c h1 h2
   have := dvd_sub h2 (Dvd.dvd.mul_left h1 (n ^ 2))
+  hint (hidden := true) "Try `rw [show n ^ 4 + n ^ 2 + 1 - n ^ 2 * (n ^ 2 + 1) = 1 by ring] at this`."
   rw [show n ^ 4 + n ^ 2 + 1 - n ^ 2 * (n ^ 2 + 1) = 1 by ring] at this
   exact this
 

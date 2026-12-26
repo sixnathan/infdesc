@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: equivalence-relations.partition
 title: "Partitions give equivalence relations"
+goal_form: intro hcover hdisj
 ---
 
 # Intro
@@ -51,9 +52,11 @@ takes apart, or builds, `∃ A ∈ P, x ∈ A ∧ y ∈ A`.
 -/
 
 /-- If $P$ covers $X$ and its overlapping members are equal, then lying in a common member of $P$ is an equivalence relation. -/
-theorem eqrel_partition {X : Type*} (P : Set (Set X)) (hcover : ∀ x, ∃ A ∈ P, x ∈ A)
-    (hdisj : ∀ A ∈ P, ∀ B ∈ P, (∃ x, x ∈ A ∧ x ∈ B) → A = B) :
-    Equivalence (fun x y => ∃ A ∈ P, x ∈ A ∧ y ∈ A) := by
+theorem eqrel_partition {X : Type*} (P : Set (Set X)) :
+    (∀ x, ∃ A ∈ P, x ∈ A) → (∀ A ∈ P, ∀ B ∈ P, (∃ x, x ∈ A ∧ x ∈ B) → A = B) → Equivalence (fun x y => ∃ A ∈ P, x ∈ A ∧ y ∈ A) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hcover hdisj`."
+  intro hcover hdisj
   hint "There are three properties to prove."
   hint (hidden := true) "Try `constructor`."
   constructor

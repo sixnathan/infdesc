@@ -36,13 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-images.around-the-square
 title: "Around the square"
 difficulty: 2
-tags: functions images preimages composition
+tags: images preimages composition
+needs: functions
+goal_form: intro h B
 ---
 -/
 
 /-- Let $f : X \to Y$, $p : X \to Z$, $q : Y \to W$, $g : Z \to W$ with $q \circ f = g \circ p$. Then $p[f^{-1}[B]] \subseteq g^{-1}[q[B]]$ for every $B \subseteq Y$. -/
-theorem gym_images_around_the_square {X Y Z W : Type} (f : X → Y) (p : X → Z) (q : Y → W) (g : Z → W)
-    (h : q ∘ f = g ∘ p) (B : Set Y) : p '' (f ⁻¹' B) ⊆ g ⁻¹' (q '' B) := by
+theorem gym_images_around_the_square {X Y Z W : Type} (f : X → Y) (p : X → Z) (q : Y → W) (g : Z → W) :
+    q ∘ f = g ∘ p → ∀ (B : Set Y), p '' (f ⁻¹' B) ⊆ g ⁻¹' (q '' B) := by
+  hint (hidden := true) "Try `intro h B`."
+  intro h B
   hint (hidden := true) "Draw the four sets as a square. Follow one point of $f^{-1}[B]$ along both ways to $W$."
   hint (hidden := true) "For $z = p(x)$ you need a point of $B$ that $q$ sends to $g(p(x))$. You have only one candidate."
   hint (hidden := true) "Try `rintro z ⟨x, hx, rfl⟩`, then `exact ⟨f x, hx, …⟩` with `congrFun h x`."

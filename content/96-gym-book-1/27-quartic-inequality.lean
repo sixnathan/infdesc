@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.quartic-inequality
 title: "A quartic inequality as intervals"
 difficulty: 3
-tags: sets intervals inequalities
+tags: inequalities sets intervals
+needs: set-operations numbers
 ---
 -/
 

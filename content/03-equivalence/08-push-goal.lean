@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: equivalence.push-goal
 title: Disproving a universal statement
 disabled_tactics: tauto
+goal_form: intro h a hqa
 ---
 
 # Intro
@@ -48,7 +49,11 @@ variable (α : Type) (P Q : α → Prop)
 
 /-- If $P(x) \Rightarrow Q(x)$ for all $x$ and $Q(a)$ is false, then not every $x$ satisfies
 $P(x)$. -/
-theorem equivalence_push_goal (h : ∀ x, P x → Q x) (a : α) (hqa : ¬ Q a) : ¬ ∀ x, P x := by
+theorem equivalence_push_goal :
+    (∀ x, P x → Q x) → ∀ a : α, ¬ Q a → (¬ ∀ x, P x) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h a hqa`."
+  intro h a hqa
   hint "The goal is a negated `∀`. What could it become?"
   hint (hidden := true) "Push the negation in the goal inside."
   hint (hidden := true) "Try `push Not`."

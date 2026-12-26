@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.four-set-inclusion-exclusion
 title: "Inclusion–exclusion for four sets"
 difficulty: 3
-tags: combinatorics inclusion-exclusion
+tags: inclusion-exclusion combinatorics
+needs: alternating-sums
 ---
 -/
 

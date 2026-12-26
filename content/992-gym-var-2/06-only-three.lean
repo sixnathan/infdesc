@@ -37,7 +37,8 @@ id: gym-var-2.only-three
 title: The only possible ratio
 difficulty: 3
 family: Descent
-tags: number-theory equations
+tags: descent diophantine number-theory
+needs: strong-induction division
 ---
 -/
 

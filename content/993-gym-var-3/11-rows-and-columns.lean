@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-3.rows-and-columns
 title: Rows and columns
 difficulty: 3
-tags: counting sums infinite-sets counterexample
+tags: series double-counting counterexample
 family: Counting in two ways
+needs: series
 ---
 -/
 
@@ -46,9 +47,10 @@ theorem var3_rows_and_columns :
     ∃ w : ℕ → ℕ → ℤ,
       (∀ i, ∃ N, ∀ n ≥ N, ∑ j ∈ Finset.range n, w i j = 0) ∧
       (∀ j, ∃ N, ∀ n ≥ N, ∑ i ∈ Finset.range n, w i j = if j = 0 then 1 else 0) := by
+  hint (hidden := true) "Library facts you may need: `Finset.sum_sub_distrib : ∑ x ∈ s, (f x - g x) = ∑ x ∈ s, f x - ∑ x ∈ s, g x`, `Finset.sum_ite_eq' : (∑ x ∈ s, if x = a then b x else 0) = if a ∈ s then b a else 0`, and `Finset.sum_ite_eq`, the same with `a = x`."
   hint (hidden := true) "The first column needs a $1$ somewhere. That row must then contain a $-1$; which column has to repair that?"
   hint (hidden := true) "Continue the repairs for ever: $1$s on the diagonal and $-1$s just to the right of it."
-  hint (hidden := true) "Use `w i j = (if j = i then 1 else 0) - (if j = i + 1 then 1 else 0)`. `Finset.sum_sub_distrib` splits each sum, and `Finset.sum_ite_eq` / `Finset.sum_ite_eq'` evaluate the pieces. For the columns treat `j = 0` separately."
+  hint (hidden := true) "Use `w i j = (if j = i then 1 else 0) - (if j = i + 1 then 1 else 0)`. Split each sum, then evaluate the pieces. For the columns treat `j = 0` separately."
   hint (hidden := true) "Try `refine ⟨fun i j => (if j = i then 1 else 0) - (if j = i + 1 then 1 else 0), ?_, ?_⟩`."
   refine ⟨fun i j => (if j = i then 1 else 0) - (if j = i + 1 then 1 else 0), ?_, ?_⟩
   · intro i

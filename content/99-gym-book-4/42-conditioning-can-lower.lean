@@ -37,6 +37,7 @@ id: gym-book-4.conditioning-can-lower
 title: "Conditioning can raise or lower a probability"
 difficulty: 2
 tags: probability
+needs: probability
 ---
 
 # Intro

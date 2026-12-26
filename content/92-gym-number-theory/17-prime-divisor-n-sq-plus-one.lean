@@ -37,12 +37,16 @@ id: gym-number-theory.prime-divisor-n-sq-plus-one
 title: "Prime divisors of n² + 1"
 difficulty: 3
 tags: fermat primes modular
+needs: modular finite-sets
+goal_form: intro hp h
 ---
 -/
 
 /-- If a prime $p$ divides $n^2 + 1$, then $p \not\equiv 3 \pmod 4$. -/
-theorem gym_nt_prime_divisor_sq_add_one (p n : ℕ) (hp : p.Prime) (h : p ∣ n ^ 2 + 1) :
-    p % 4 ≠ 3 := by
+theorem gym_nt_prime_divisor_sq_add_one (p n : ℕ) :
+    p.Prime → p ∣ n ^ 2 + 1 → p % 4 ≠ 3 := by
+  hint (hidden := true) "Try `intro hp h`."
+  intro hp h
   hint (hidden := true) "Work in $\\mathbb{Z}/p$: $n^2 = -1$, so $n \\neq 0$. If $p = 4k + 3$, then $n^p = (n^2)^{2k+1} n = -n$, but Fermat says $n^p = n$. So $2n = 0$, hence $p \\mid 2$."
   hint (hidden := true) "`ZMod.natCast_eq_zero_iff` moves `p ∣ m` into `ZMod p`; `ZMod.intCast_eq_intCast_iff` does the same for `fermat_little`. `Fact.mk hp` makes `ZMod p` a field."
   hint (hidden := true) "Try `intro h3`, then `have := Fact.mk hp`."

@@ -37,6 +37,7 @@ id: gym-book-1.initial-segments
 title: "Intersecting and uniting initial segments"
 difficulty: 2
 tags: sets indexed-families
+needs: set-operations numbers
 ---
 
 # Intro

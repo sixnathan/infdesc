@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-drills.all-solutions-12x-24-mod-26
 title: All solutions of 12x = 24 modulo 26
-difficulty: 3
-tags: number-theory congruences
+difficulty: 2
+tags: congruences number-theory
+needs: modular
 ---
 -/
 

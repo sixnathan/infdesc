@@ -37,6 +37,8 @@ id: gym-book-4.words-by-appending
 title: "Words are built by appending letters"
 difficulty: 2
 tags: inductive-sets induction
+needs: inductive-sets
+goal_form: intro hnil hsnoc
 ---
 
 # Intro
@@ -45,8 +47,10 @@ Words over an alphabet are lists. The closure part of an inductive definition: a
 -/
 
 /-- Let $P$ be a property of words over $\Sigma$. If $P(\varepsilon)$, and $P(w)$ implies $P(wa)$ for every word $w$ and letter $a$, then $P(w)$ for all words $w$. (Book, Exercise 12.2.13) -/
-theorem book4_words_by_appending {α : Type} (P : List α → Prop) (hnil : P [])
-    (hsnoc : ∀ w a, P w → P (w ++ [a])) : ∀ w, P w := by
+theorem book4_words_by_appending {α : Type} (P : List α → Prop) :
+    P [] → (∀ w a, P w → P (w ++ [a])) → ∀ w, P w := by
+  hint (hidden := true) "Try `intro hnil hsnoc`."
+  intro hnil hsnoc
   hint (hidden := true) "Lists are built by adding letters at the *front*. Reverse: prove $P(v^{\\mathrm{rev}})$ for every $v$ by ordinary list induction, since $(a :: v)^{\\mathrm{rev}} = v^{\\mathrm{rev}}a$."
   hint (hidden := true) "`List.reverse_cons` and `List.reverse_reverse`."
   hint (hidden := true) "Try `have key : ∀ v : List α, P v.reverse`."

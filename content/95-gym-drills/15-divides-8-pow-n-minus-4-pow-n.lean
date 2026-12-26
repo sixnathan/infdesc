@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-drills.divides-8-pow-n-minus-4-pow-n
 title: 4 divides 8^n - 4^n
 difficulty: 2
-tags: number-theory induction divisibility
+tags: divisibility induction number-theory
+needs: induction
 ---
 -/
 

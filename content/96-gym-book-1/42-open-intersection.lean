@@ -37,6 +37,8 @@ id: gym-book-1.open-intersection
 title: "Intersections of open sets"
 difficulty: 2
 tags: sets open-sets
+needs: set-operations numbers
+goal_form: intro hU hV
 ---
 
 # Intro
@@ -48,7 +50,10 @@ tags: sets open-sets
 def IsOpenR (U : Set ℝ) : Prop := ∀ a ∈ U, ∃ δ > 0, Set.Ioo (a - δ) (a + δ) ⊆ U
 
 /-- If $U$ and $V$ are open subsets of $\mathbb{R}$, then $U \cap V$ is open. (Book, Exercise 2.E.18(a), for two sets) -/
-theorem book1_open_intersection (U V : Set ℝ) (hU : IsOpenR U) (hV : IsOpenR V) : IsOpenR (U ∩ V) := by
+theorem book1_open_intersection (U V : Set ℝ) :
+    IsOpenR U → IsOpenR V → IsOpenR (U ∩ V) := by
+  hint (hidden := true) "Try `intro hU hV`."
+  intro hU hV
   hint (hidden := true) "Each of $U$, $V$ gives a radius around $a$; the smaller one works for both."
   hint (hidden := true) "Try `rintro a ⟨haU, haV⟩`."
   rintro a ⟨haU, haV⟩

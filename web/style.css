@@ -1346,3 +1346,20 @@ body:has(dialog[open]) .proofs-notice { display: none; }
 .notebook-head a { font-weight: 600; }
 .notebook-head .muted { font-size: .85rem; }
 .rate-badge { margin-left: auto; font: 700 .85rem var(--mono); color: var(--strong); }
+
+/* Gym problems the player is not ready for: the proof is covered by what to solve first. */
+.gym-lock { position: absolute; inset: 0; z-index: 5; display: grid; place-items: start center; padding: 2rem 1rem; background: var(--bg); overflow: auto; }
+.gym-lock-card { max-width: 30rem; display: grid; gap: .6rem; }
+.gym-lock-card h3 { display: flex; align-items: center; gap: .45rem; margin: 0; font: 600 1.1rem var(--sans); color: var(--strong); }
+.gym-lock-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.gym-lock-list li { display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: baseline; }
+.gym-lock-list .muted { font-size: .85rem; }
+.gym-lock-actions { margin-top: .3rem; }
+.gym-lock-any { font-size: .8rem; }
+.is-gym-locked .proof-lower, .is-gym-locked .split-y { visibility: hidden; }
+.gym-item.is-locked > a { opacity: .62; }
+.gym-needs { font-size: .78rem; color: var(--muted); }
+.gym-none-ready { margin: .4rem 0 0; font-size: .88rem; }
+.gym-topic-ready { grid-column: 1 / -1; font: 600 .72rem var(--sans); color: var(--leaf, var(--ok)); }
+.gym-topic-ready.is-locked { color: var(--muted); font-weight: 500; display: flex; align-items: center; gap: .25rem; }
+.is-gym-locked .split-cols { visibility: hidden; }

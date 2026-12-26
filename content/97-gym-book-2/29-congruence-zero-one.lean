@@ -37,6 +37,7 @@ id: gym-book-2.congruence-zero-one
 title: Congruence modulo 0 and 1
 difficulty: 1
 tags: relations congruence
+needs: equivalence-relations
 ---
 -/
 

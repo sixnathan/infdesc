@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: convergence.unique
 title: Limits are unique
 new_theorems: abs_pos sub_ne_zero abs_sub_le
+goal_form: intro hL hM
 ---
 
 # Intro
@@ -55,8 +56,11 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- Uniqueness of limits: if $a_n \to L$ and $a_n \to M$ then $L = M$. -/
-theorem convergence_unique (a : ℕ → ℝ) (L M : ℝ) (hL : ConvergesTo a L) (hM : ConvergesTo a M) :
-    L = M := by
+theorem convergence_unique (a : ℕ → ℝ) (L M : ℝ) :
+    ConvergesTo a L → ConvergesTo a M → L = M := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hL hM`."
+  intro hL hM
   hint "Plan: if `L ≠ M`, pick a tolerance too small to be near both."
   hint (hidden := true) "Try `by_contra hne`."
   by_contra hne

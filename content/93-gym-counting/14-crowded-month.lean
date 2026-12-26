@@ -36,6 +36,7 @@ id: gym-counting.crowded-month
 title: A crowded month
 difficulty: 3
 tags: pigeonhole finite-sets
+needs: counting
 ---
 -/
 
@@ -44,7 +45,7 @@ open Finset
 /-- If 25 people each have a birth month $f(i) \in [12]$, some month is shared by at least 3 of them. -/
 theorem gym_crowded_month (f : Fin 25 → Fin 12) :
     ∃ m, 2 < (univ.filter (fun i => f i = m)).card := by
-  hint (hidden := true) "Suppose every month has at most 2 people. The month sizes add up to 25 (`Finset.card_eq_sum_card_fiberwise`), but also to at most $12 \\cdot 2$ (`Finset.sum_le_sum`)."
+  hint (hidden := true) "Suppose every month has at most 2 people. The month sizes add up to 25, but also to at most $12 \\cdot 2$. Two library facts: `Finset.card_eq_sum_card_fiberwise : (∀ x ∈ s, f x ∈ t) → s.card = ∑ b ∈ t, (s.filter (fun a => f a = b)).card` and `Finset.sum_le_sum : (∀ i ∈ s, f i ≤ g i) → ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`."
   hint (hidden := true) "After `by_contra h` and `push Not at h`, record `card_eq_sum_card_fiberwise (s := univ) (t := univ) (f := f) (fun i _ => mem_univ _)`, with the types of the two `univ`s given."
   hint (hidden := true) "Try `by_contra h`."
   by_contra h
@@ -54,8 +55,8 @@ theorem gym_crowded_month (f : Fin 25 → Fin 12) :
   have h2 : ∑ m ∈ (univ : Finset (Fin 12)), (univ.filter (fun i => f i = m)).card
       ≤ ∑ m ∈ (univ : Finset (Fin 12)), 2 :=
     sum_le_sum (fun m _ => h m)
-  rw [sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at h2
-  rw [card_univ, Fintype.card_fin] at h1
+  rw [sum_const, smul_eq_mul] at h2
+  simp only [card_univ, Fintype.card_fin] at h1 h2
   omega
 
 /-!

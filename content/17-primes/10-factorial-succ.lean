@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: primes.factorial-succ
 title: Prime factors of n! + 1
 new_theorems: Nat.Prime.pos
+goal_form: intro hp h
 ---
 
 # Intro
@@ -50,7 +51,11 @@ Nat.Prime.pos hp : 0 < p
 open scoped Nat
 
 /-- If a prime $p$ divides $n! + 1$ then $p > n$. -/
-theorem primes_factorial_succ (n p : ℕ) (hp : Nat.Prime p) (h : p ∣ n ! + 1) : n < p := by
+theorem primes_factorial_succ (n p : ℕ) :
+    Nat.Prime p → p ∣ n ! + 1 → n < p := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp h`."
+  intro hp h
   hint "Suppose `p ≤ n`. What goes wrong?"
   hint (hidden := true) "Argue by contradiction, then turn `¬ n < p` into `p ≤ n`."
   hint (hidden := true) "Try `by_contra hc`, then `have hc' : p ≤ n := by omega`."

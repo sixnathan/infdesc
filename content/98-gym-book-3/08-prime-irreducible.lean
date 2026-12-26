@@ -36,7 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.prime-irreducible
 title: "Primes are irreducible"
 difficulty: 2
-tags: number-theory primes
+tags: primes number-theory
+needs: primes equivalence-relations
+goal_form: intro h
 ---
 
 # Intro
@@ -50,7 +52,10 @@ def IsPrimeZ (p : ℤ) : Prop := p ≠ 0 ∧ ¬ p ∣ 1 ∧ ∀ a b, p ∣ a * b
 def IsIrreducibleZ (a : ℤ) : Prop := a ≠ 0 ∧ ¬ a ∣ 1 ∧ ∀ m n, a = m * n → m ∣ 1 ∨ n ∣ 1
 
 /-- If $p \in \mathbb{Z}$ is (ring-theoretically) prime, then $p$ is irreducible. (Book, Exercise 7.2.9) -/
-theorem book3_prime_irreducible (p : ℤ) (h : IsPrimeZ p) : IsIrreducibleZ p := by
+theorem book3_prime_irreducible (p : ℤ) :
+    IsPrimeZ p → IsIrreducibleZ p := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "If $p = mn$ then $p \\mid mn$, so $p \\mid m$ or $p \\mid n$. Say $m = pk$; then $p = pkn$, and cancelling $p \\ne 0$ gives $kn = 1$."
   hint (hidden := true) "`mul_left_cancel₀ h0 e` cancels `p` from `e : p * x = p * y` when `h0 : p ≠ 0`."
   hint (hidden := true) "Try `obtain ⟨h0, hu, hp⟩ := h`."

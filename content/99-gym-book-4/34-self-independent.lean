@@ -37,6 +37,7 @@ id: gym-book-4.self-independent
 title: "When is an event independent of itself?"
 difficulty: 2
 tags: probability
+needs: probability
 ---
 
 # Intro

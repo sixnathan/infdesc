@@ -37,13 +37,18 @@ id: gym-book-4.powerset-monotone
 title: "Bigger sets have bigger power sets"
 difficulty: 2
 tags: cardinality
+needs: cardinality
+goal_form: intro h
 ---
 -/
 
 open Cardinal
 
 /-- If $|X| \le |Y|$, then $|\mathcal{P}(X)| \le |\mathcal{P}(Y)|$. (Book, Exercise 10.E.50) -/
-theorem book4_powerset_monotone (α β : Type) (h : #α ≤ #β) : #(Set α) ≤ #(Set β) := by
+theorem book4_powerset_monotone (α β : Type) :
+    #α ≤ #β → #(Set α) ≤ #(Set β) := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "An injection $f : X \\to Y$ gives the injection $U \\mapsto f[U]$ on subsets."
   hint (hidden := true) "`#α ≤ #β` unfolds to an embedding: `obtain ⟨f⟩ := h`. Then `mk_le_of_injective` and `Set.image_injective`."
   hint (hidden := true) "Try `obtain ⟨f⟩ := h`."

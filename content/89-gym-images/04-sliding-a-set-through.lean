@@ -35,9 +35,10 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-images.sliding-a-set-through
 title: "Sliding a set through"
-difficulty: 2
+difficulty: 1
 tags: functions images preimages
 blocked_theorems: Set.image_inter_preimage Set.image_preimage_inter
+needs: functions
 ---
 -/
 

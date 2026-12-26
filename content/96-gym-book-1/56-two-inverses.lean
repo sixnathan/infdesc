@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.two-inverses
 title: "Two inverses"
 difficulty: 1
-tags: functions inverses
+tags: composition inverses
+needs: functions
 ---
 -/
 

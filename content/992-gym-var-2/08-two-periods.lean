@@ -37,14 +37,18 @@ id: gym-var-2.two-periods
 title: Two repeating patterns
 difficulty: 2
 family: Combining two numbers
-tags: functions integers
+tags: gcd functions integers
+needs: division peano
+goal_form: intro h35 h48
 ---
 -/
 
 /-- An infinite strip of squares, numbered by $\mathbb{Z}$, is coloured so that squares $35$ apart always have the same colour, and so do squares $48$ apart. Then all the squares have the same colour. -/
-theorem gym_var2_two_periods {C : Type*} (f : ℤ → C) (h35 : ∀ x, f (x + 35) = f x)
-    (h48 : ∀ x, f (x + 48) = f x) : ∀ x y, f x = f y := by
-  hint (hidden := true) "From square x you may jump 35 or 48 squares, left or right, without changing colour. Where can you get to?"
+theorem gym_var2_two_periods {C : Type*} (f : ℤ → C) :
+    (∀ x, f (x + 35) = f x) → (∀ x, f (x + 48) = f x) → ∀ x y, f x = f y := by
+  hint (hidden := true) "Try `intro h35 h48`."
+  intro h35 h48
+  hint (hidden := true) "From square x you may jump 35 or 48 squares, left or right, without changing colour. Where can you get to? Useful: `z.toNat : ℕ` is the integer `z` as a natural number when `z ≥ 0` (and `0` otherwise); `omega` knows this, for instance `x + ((y - x).toNat : ℤ) = y` when `x ≤ y`."
   hint (hidden := true) "If you can get to the next square, you can get everywhere. Solve 35u + 48v = 1 in integers."
   hint (hidden := true) "11 · 35 - 8 · 48 = 1. To use it, first show that f(x + 35n) = f(x) and f(x + 48n) = f(x) for all natural n."
   hint (hidden := true) "Try `have rep : ∀ p : ℤ, (∀ x, f (x + p) = f x) → ∀ (n : ℕ) (x : ℤ), f (x + n * p) = f x`."

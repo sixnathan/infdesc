@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: cardinality.of-bijective
 title: From a bijective function
 new_theorems: Equiv.ofBijective
+goal_form: intro hf
 ---
 
 # Intro
@@ -51,8 +52,11 @@ Equiv.ofBijective f hf : α ≃ β
 open Cardinal
 
 /-- If $f : \alpha \to \beta$ is a bijection, then $|\alpha| = |\beta|$. -/
-theorem cardinality_of_bijective {α β : Type} (f : α → β) (hf : Function.Bijective f) :
-    #α = #β := by
+theorem cardinality_of_bijective {α β : Type} (f : α → β) :
+    Function.Bijective f → #α = #β := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hf`."
+  intro hf
   hint "A bijective function, and a way from `Equiv` to cardinals."
   hint (hidden := true) "Build the `Equiv` with `Equiv.ofBijective`."
   hint (hidden := true) "Try `exact Cardinal.mk_congr (Equiv.ofBijective f hf)`."

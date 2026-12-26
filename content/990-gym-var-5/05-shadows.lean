@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.shadows
 title: "Shadows"
 difficulty: 2
-tags: sets images counterexamples
+tags: sets counterexamples
 family: There is, inside there is
+needs: set-operations
 ---
 -/
 

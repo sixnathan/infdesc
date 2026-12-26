@@ -36,14 +36,18 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.circles-of-friends
 title: "Circles of friends"
 difficulty: 2
-tags: equivalence-relations sets
+tags: equivalence-relations
 family: Only what the map can see
+needs: equivalence-relations
+goal_form: intro hR A
 ---
 -/
 
 /-- Let $R$ be an equivalence relation on $X$ and $A \subseteq X$. If $A$ contains with every element everything that is related to it, then so does the complement of $A$, and the other way round. -/
-theorem var5_circles_of_friends {X : Type} (R : X → X → Prop) (hR : Equivalence R) (A : Set X) :
-    (∀ a b, R a b → a ∈ A → b ∈ A) ↔ ∀ a b, R a b → a ∉ A → b ∉ A := by
+theorem var5_circles_of_friends {X : Type} (R : X → X → Prop) :
+    Equivalence R → ∀ (A : Set X), ((∀ a b, R a b → a ∈ A → b ∈ A) ↔ ∀ a b, R a b → a ∉ A → b ∉ A) := by
+  hint (hidden := true) "Try `intro hR A`."
+  intro hR A
   hint (hidden := true) "Which of the three properties of an equivalence relation matters here?"
   hint (hidden := true) "Suppose $a \\notin A$, $R(a, b)$, and $b \\in A$. Walk back from $b$ to $a$."
   hint (hidden := true) "Try `constructor`, `intro h a b hab ha hb`, and `hR.symm hab`."

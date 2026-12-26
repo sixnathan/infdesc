@@ -38,6 +38,7 @@ title: Indexed intersections
 new_theorems: Set.mem_iInter
 new_definitions: Set.iInter
 disabled_tactics: simp
+goal_form: intro h j
 ---
 
 # Intro
@@ -67,8 +68,11 @@ Type `\I` or `\bigcap` for ⋂.
 -/
 
 /-- If $A_i \subseteq B$ for every $i$, then $\bigcup_i A_i \subseteq B$, and $\bigcap_i A_i \subseteq A_j$ for each $j$. -/
-theorem setops_iUnion_iInter {α I : Type} (A : I → Set α) (B : Set α) (h : ∀ i, A i ⊆ B)
-    (j : I) : (⋃ i, A i) ⊆ B ∧ (⋂ i, A i) ⊆ A j := by
+theorem setops_iUnion_iInter {α I : Type} (A : I → Set α) (B : Set α) :
+    (∀ i, A i ⊆ B) → ∀ j : I, (⋃ i, A i) ⊆ B ∧ (⋂ i, A i) ⊆ A j := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h j`."
+  intro h j
   hint "How many claims are there?"
   hint (hidden := true) "Try `constructor`."
   constructor

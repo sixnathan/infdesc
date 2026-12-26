@@ -37,6 +37,7 @@ id: gym-book-4.constant-series
 title: "A constant series converges only if it is zero"
 difficulty: 2
 tags: series
+needs: series inequalities
 ---
 
 # Intro

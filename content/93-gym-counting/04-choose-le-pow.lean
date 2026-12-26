@@ -34,25 +34,44 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-counting.choose-le-pow
 title: One entry of a row
-difficulty: 1
-tags: binomial
+difficulty: 2
+tags: binomial induction
+needs: induction
 ---
 -/
 
 /-- For all $n, k$: $\binom{n}{k} \le 2^n$. -/
-theorem gym_choose_le_pow (n k : ℕ) : n.choose k ≤ 2 ^ n := by
-  hint (hidden := true) "Row $n$ of Pascal's triangle sums to $2^n$ (`Nat.sum_range_choose`), and one term of a sum of naturals is at most the sum (`Finset.single_le_sum`). Treat $k > n$ separately."
-  hint (hidden := true) "For $k > n$, `Nat.choose_eq_zero_of_lt` makes the left side `0`."
-  hint (hidden := true) "Try `by_cases hk : k < n + 1`."
-  by_cases hk : k < n + 1
-  · rw [← Nat.sum_range_choose]
-    exact Finset.single_le_sum (fun i _ => Nat.zero_le _) (Finset.mem_range.mpr hk)
-  · rw [Nat.choose_eq_zero_of_lt (by omega)]
-    positivity
+theorem gym_choose_le_pow (n : ℕ) : ∀ k : ℕ, n.choose k ≤ 2 ^ n := by
+  hint (hidden := true) "Induction on $n$, for every $k$ at once. In the step, Pascal's rule writes $\\binom{n+1}{k+1}$ as a sum of two entries of row $n$, each at most $2^n$."
+  hint (hidden := true) "Split $k$ with `cases k`: `Nat.choose_zero_right` handles $k = 0$, and `Nat.choose_succ_succ` with `pow_succ` the rest."
+  hint (hidden := true) "Try `induction n with | zero => ... | succ m ih => ...`."
+  induction n with
+  | zero =>
+    intro k
+    cases k with
+    | zero =>
+      rw [Nat.choose_zero_right]
+      norm_num
+    | succ j =>
+      rw [show (0 : ℕ).choose (j + 1) = 0 from rfl]
+      norm_num
+  | succ m ih =>
+    intro k
+    cases k with
+    | zero =>
+      rw [Nat.choose_zero_right]
+      have : 0 < 2 ^ (m + 1) := by positivity
+      omega
+    | succ j =>
+      rw [Nat.choose_succ_succ, pow_succ]
+      have h1 := ih j
+      have h2 := ih (j + 1)
+      linarith
 
 /-!
 # On paper
-$\binom{n}{k}$ counts the $k$-element subsets of an $n$-element set $A$, and these are among the
-$2^n$ subsets of $A$. So $\binom{n}{k} \le 2^n$. (Algebraically: for $k \le n$ it is one of the
-nonnegative terms of $\sum_{i=0}^{n} \binom{n}{i} = 2^n$; for $k > n$ it is $0$.)
+By induction on $n$, for all $k$ at once. For $n = 0$, $\binom{0}{0} = 1 = 2^0$ and $\binom{0}{k} = 0$ for
+$k \ge 1$. Suppose $\binom{m}{k} \le 2^m$ for every $k$. Then $\binom{m+1}{0} = 1 \le 2^{m+1}$, and
+$$\binom{m+1}{j+1} = \binom{m}{j} + \binom{m}{j+1} \le 2^m + 2^m = 2^{m+1}.$$
+(Counting gives a second proof: the $k$-element subsets of an $n$-element set are among its $2^n$ subsets.)
 -/

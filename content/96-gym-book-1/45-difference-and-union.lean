@@ -37,11 +37,16 @@ id: gym-book-1.difference-and-union
 title: Difference and union
 difficulty: 2
 tags: sets difference union
+needs: set-operations
+goal_form: intro h hYZ
 ---
 -/
 
 /-- Let $X, Y, Z$ be sets with $X \setminus Y = Z$ and $Y \subseteq Z$. Then $X = Y \cup Z$. (Book, Exercise 2.E.40) -/
-theorem book1_difference_and_union {α : Type} (X Y Z : Set α) (h : X \ Y = Z) (hYZ : Y ⊆ Z) : X = Y ∪ Z := by
+theorem book1_difference_and_union {α : Type} (X Y Z : Set α) :
+    X \ Y = Z → Y ⊆ Z → X = Y ∪ Z := by
+  hint (hidden := true) "Try `intro h hYZ`."
+  intro h hYZ
   hint (hidden := true) "The hypotheses force $Y = \\emptyset$: an element of $Y$ would be in $Z = X \\setminus Y$, hence not in $Y$."
   hint (hidden := true) "For $\\subseteq$, split on `x ∈ Y` with `by_cases`. Rewrite with `← h` to turn `Z` into `X \\ Y`."
   hint (hidden := true) "Try `ext x`, then `constructor`."

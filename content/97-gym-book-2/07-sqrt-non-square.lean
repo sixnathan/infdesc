@@ -37,6 +37,8 @@ id: gym-book-2.sqrt-non-square
 title: Square roots of non-squares
 difficulty: 3
 tags: induction descent irrationality
+needs: finite-sets division
+goal_form: intro hq h
 ---
 
 # Intro
@@ -45,8 +47,10 @@ These imports have no $\sqrt{\ }$, so "$\sqrt n$ is rational" is written $p^2 = 
 -/
 
 /-- Let $n \in \mathbb{N}$. If $p^2 = n q^2$ for some $p, q \in \mathbb{N}$ with $q > 0$, then $n$ is a perfect square. Equivalently: if $\sqrt n$ is not an integer then it is irrational. (Book, Exercise 4.3.22) -/
-theorem gym_book2_sqrt_non_square (n p q : ℕ) (hq : 0 < q) (h : p ^ 2 = n * q ^ 2) :
-    ∃ m, m ^ 2 = n := by
+theorem gym_book2_sqrt_non_square (n p q : ℕ) :
+    0 < q → p ^ 2 = n * q ^ 2 → ∃ m, m ^ 2 = n := by
+  hint (hidden := true) "Try `intro hq h`."
+  intro hq h
   hint (hidden := true) "Infinite descent on $q$. Write $p = mq + r$ with $0 \\le r < q$ (so $m = \\lfloor \\sqrt n \\rfloor$). If $r = 0$ then $n = m^2$."
   hint (hidden := true) "Otherwise $(nq - mp)^2 = n r^2$ with $0 < r < q$: multiplying $\\sqrt n$ by $\\frac{\\sqrt n - m}{\\sqrt n - m}$. Check it via $(nq - mp)^2 - nr^2 = (n - m^2)(nq^2 - p^2)$, in $\\mathbb{Z}$."
   hint (hidden := true) "Try `induction q using Nat.strong_induction_on generalizing p with | _ q ih => ...`."

@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.squaring-injective
 title: "Is squaring injective?"
 difficulty: 2
-tags: functions injective
+tags: injective
+needs: finite-sets
 ---
 
 # Intro

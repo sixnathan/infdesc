@@ -58,7 +58,7 @@ theorem numbers_norm_num : (2 : ℚ) / 3 + 1 / 6 = 5 / 6 ∧ (5 : ℚ) / 6 < 1 :
 # Conclusion
 
 When `rfl` or `decide` fail on a numerical goal, try `norm_num`. It also knows facts about `∣`
-and primes.
+and primes. Inside a term, `(by norm_num)` proves such a fact in place.
 
 # On paper
 Writing both fractions over the common denominator $6$,

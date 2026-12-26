@@ -37,6 +37,7 @@ id: gym-logic.diff-inter
 title: De Morgan inside a set
 difficulty: 1
 tags: sets
+needs: set-operations
 ---
 -/
 

@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.reading-lists
 title: "Reading lists"
 difficulty: 2
-tags: relations composition images
+tags: relations quantifiers
 family: There is, inside there is
+needs: relations
 ---
 # Intro
 `reach R A` is the set of all `y` with `R x y` for some `x ∈ A`.

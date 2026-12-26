@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.union-of-closed-intervals
 title: "A union of closed intervals"
 difficulty: 3
-tags: sets intervals archimedean
+tags: sets indexed-families intervals archimedean
+needs: finite-sets
 ---
 
 # Intro

@@ -37,6 +37,7 @@ id: gym-book-4.square-minus-probability
 title: "An impossible equation for a probability"
 difficulty: 2
 tags: probability
+needs: probability
 ---
 
 # Intro

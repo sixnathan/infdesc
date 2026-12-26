@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.no-mutual-friends
 title: "The club for people without a mutual friend"
 difficulty: 2
-tags: logic relations
+tags: logic negation
 family: Diagonal arguments
+needs: quantifiers
 ---
 -/
 

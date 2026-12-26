@@ -37,7 +37,8 @@ id: gym-var-4.splitting-heaps
 title: "Splitting heaps"
 family: What a single move does
 difficulty: 2
-tags: processes lists invariants
+tags: invariants processes
+needs: inductive-sets
 ---
 -/
 

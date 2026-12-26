@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: alternating-sums.difference
 title: What is only in A
 new_theorems: Finset.card_sdiff_add_card_inter
+goal_form: intro hA hAB
 ---
 
 # Intro
@@ -49,8 +50,11 @@ Finset.card_sdiff_add_card_inter s t : (s \ t).card + (s ∩ t).card = s.card
 -/
 
 /-- If $|A| = 10$ and $|A \cap B| = 3$ then $|A \setminus B| = 7$. -/
-theorem alternating_sums_difference (A B : Finset ℕ) (hA : A.card = 10) (hAB : (A ∩ B).card = 3) :
-    (A \ B).card = 7 := by
+theorem alternating_sums_difference (A B : Finset ℕ) :
+    A.card = 10 → (A ∩ B).card = 3 → (A \ B).card = 7 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hA hAB`."
+  intro hA hAB
   hint "Split `A` along `B` and count both pieces."
   hint (hidden := true) "Record the split with `Finset.card_sdiff_add_card_inter`."
   hint (hidden := true) "Try `have h := Finset.card_sdiff_add_card_inter A B`."

@@ -36,6 +36,7 @@ id: gym-counting.four-socks
 title: Four socks, three colours
 difficulty: 1
 tags: pigeonhole
+needs: finite-sets
 ---
 -/
 

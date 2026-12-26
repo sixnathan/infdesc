@@ -37,6 +37,8 @@ id: gym-book-2.fibres-partition
 title: Fibres of a surjection
 difficulty: 2
 tags: relations partitions
+needs: equivalence-relations injections
+goal_form: intro hf
 ---
 
 # Intro
@@ -49,8 +51,10 @@ def IsPartition {X : Type*} (A : Set (Set X)) : Prop :=
   (∀ U ∈ A, U.Nonempty) ∧ (∀ x, ∃ U ∈ A, x ∈ U) ∧ (∀ U ∈ A, ∀ V ∈ A, (U ∩ V).Nonempty → U = V)
 
 /-- Let $f : X \to Y$ be a surjection. Then $\{f^{-1}[\{b\}] \mid b \in Y\}$ is a partition of $X$. (Book, Exercise 5.2.24) -/
-theorem gym_book2_fibres_partition {X Y : Type*} (f : X → Y) (hf : Function.Surjective f) :
-    IsPartition (Set.range (fun b : Y => f ⁻¹' {b})) := by
+theorem gym_book2_fibres_partition {X Y : Type*} (f : X → Y) :
+    Function.Surjective f → IsPartition (Set.range (fun b : Y => f ⁻¹' {b})) := by
+  hint (hidden := true) "Try `intro hf`."
+  intro hf
   hint (hidden := true) "Surjectivity is only needed to make each fibre inhabited. $x$ lies in the fibre of $f(x)$; a common point $x$ of two fibres forces $b = f(x) = c$."
   hint (hidden := true) "A member of `Set.range` can be taken apart with `rintro U ⟨b, rfl⟩`; `x ∈ f ⁻¹' {b}` means `f x = b`."
   hint (hidden := true) "Try `refine ⟨?_, ?_, ?_⟩`."

@@ -37,6 +37,8 @@ id: gym-book-4.convergent-is-cauchy
 title: "Convergent sequences are Cauchy"
 difficulty: 2
 tags: sequences convergence
+needs: convergence inequalities
+goal_form: intro h
 ---
 
 # Intro
@@ -48,8 +50,10 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- If $x_n \to L$, then $(x_n)$ is a Cauchy sequence: for every $\varepsilon > 0$ there is $N$ with $|x_m - x_n| < \varepsilon$ for all $m, n \ge N$. (Book, Exercise 9.2.61) -/
-theorem book4_convergent_is_cauchy (x : ℕ → ℝ) (L : ℝ) (h : ConvergesTo x L) :
-    ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N, |x m - x n| < ε := by
+theorem book4_convergent_is_cauchy (x : ℕ → ℝ) (L : ℝ) :
+    ConvergesTo x L → ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N, |x m - x n| < ε := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "Use $\\varepsilon/2$ and go through $L$: $|x_m - x_n| \\le |x_m - L| + |L - x_n|$."
   hint (hidden := true) "`abs_sub_le a b c : |a - c| ≤ |a - b| + |b - c|` and `abs_sub_comm`."
   hint (hidden := true) "Try `intro ε hε` then `obtain ⟨N, hN⟩ := h (ε / 2) (by positivity)`."

@@ -38,6 +38,7 @@ title: Prime factorisation
 new_definitions: List.prod
 new_theorems: Nat.exists_prime_and_dvd List.prod_nil List.prod_cons List.mem_cons List.not_mem_nil
 blocked_theorems: Nat.prod_primeFactorsList Nat.prime_of_mem_primeFactorsList
+goal_form: intro hn
 ---
 
 # Intro
@@ -53,8 +54,11 @@ Nat.exists_prime_and_dvd : n ≠ 1 → ∃ p, Nat.Prime p ∧ p ∣ n
 -/
 
 /-- Every $n \ge 1$ is a product of a list of primes. -/
-theorem primes_factorisation (n : ℕ) (hn : 1 ≤ n) :
-    ∃ l : List ℕ, (∀ p ∈ l, Nat.Prime p) ∧ l.prod = n := by
+theorem primes_factorisation (n : ℕ) :
+    1 ≤ n → ∃ l : List ℕ, (∀ p ∈ l, Nat.Prime p) ∧ l.prod = n := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hn`."
+  intro hn
   hint "Split off one prime factor of `n` and factorise the smaller rest."
   hint (hidden := true) "That is strong induction on `n`."
   hint (hidden := true) "Try `induction n using Nat.strong_induction_on with | _ n ih => …`."

@@ -37,13 +37,17 @@ id: gym-book-4.six-fractions
 title: "Three fractions sum to at least six"
 difficulty: 3
 tags: inequalities
+needs: inequalities
+goal_form: intro ha hb hc
 ---
 -/
 
 /-- For $a, b, c > 0$: $\dfrac{b+c}{a} + \dfrac{c+a}{b} + \dfrac{a+b}{c} \ge 6$, with equality if and only if $a = b = c$. (Book, Exercise 9.E.8) -/
-theorem book4_six_fractions (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
-    (b + c) / a + (c + a) / b + (a + b) / c ≥ 6 ∧
+theorem book4_six_fractions (a b c : ℝ) :
+    0 < a → 0 < b → 0 < c → (b + c) / a + (c + a) / b + (a + b) / c ≥ 6 ∧
     ((b + c) / a + (c + a) / b + (a + b) / c = 6 ↔ a = b ∧ b = c) := by
+  hint (hidden := true) "Try `intro ha hb hc`."
+  intro ha hb hc
   hint (hidden := true) "Group the six terms in pairs $\\frac ba + \\frac ab$; each pair minus $2$ is $\\frac{(a-b)^2}{ab} \\ge 0$. So the sum minus $6$ is a sum of three non-negative terms."
   hint (hidden := true) "Prove the identity with `field_simp` then `ring`; each term is non-negative by `positivity`. For equality, each term is $0$, and `div_eq_zero_iff` leaves $(a-b)^2 = 0$."
   hint (hidden := true) "Try `have key : (b + c) / a + (c + a) / b + (a + b) / c - 6 = (a - b) ^ 2 / (a * b) + (b - c) ^ 2 / (b * c) + (c - a) ^ 2 / (c * a)`."

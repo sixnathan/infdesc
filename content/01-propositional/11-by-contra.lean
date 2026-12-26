@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: propositional.by-contra
 title: Proof by contradiction
 new_tactics: by_contra
+goal_form: intro h
 ---
 
 # Intro
@@ -53,7 +54,11 @@ adds `hn : ¬p` and changes the goal to `False`.
 -/
 
 /-- Double negation elimination: if $\neg\neg p$ then $p$. -/
-theorem propositional_by_contra (p : Prop) (h : ¬¬p) : p := by
+theorem propositional_by_contra (p : Prop) :
+    ¬¬p → p := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Nothing to split, nothing ends in `p`. What strategy is left?"
   hint (hidden := true) "Assume `p` is false and look for a contradiction."
   hint (hidden := true) "Try `by_contra hnp`."

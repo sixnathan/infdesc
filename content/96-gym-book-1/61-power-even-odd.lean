@@ -35,39 +35,55 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-1.power-even-odd
 title: "Even and odd powers"
-difficulty: 2
-tags: functions parity
+difficulty: 3
+tags: functions parity induction
+needs: strong-induction
+blocked_theorems: Even.neg_pow Odd.neg_pow neg_one_pow_eq_one_iff_even Even.neg_one_pow Odd.neg_one_pow
 ---
 -/
 
 /-- Let $n \in \mathbb{N}$. $f(x) = x^n$ is even ($f(-x) = f(x)$ for all $x \in \mathbb{R}$) if and only if $n$ is even, and odd ($f(-x) = -f(x)$) if and only if $n$ is odd. (Book, Exercise 3.E.5) -/
 theorem book1_power_even_odd (n : ℕ) : ((∀ x : ℝ, (-x) ^ n = x ^ n) ↔ Even n) ∧
     ((∀ x : ℝ, (-x) ^ n = -x ^ n) ↔ Odd n) := by
-  hint (hidden := true) "The forward directions only need $x = 1$: $(-1)^n = 1$ forces $n$ even, $(-1)^n = -1$ forces $n$ odd. The backward ones are `Even.neg_pow` and `Odd.neg_pow`."
-  hint (hidden := true) "`neg_one_pow_eq_one_iff_even (by norm_num)` decides $(-1)^n = 1$. For the odd case, split with `Nat.even_or_odd n`."
-  hint (hidden := true) "Try `constructor`, then `constructor` again."
+  hint (hidden := true) "First prove $(-x)^{2k} = x^{2k}$ for all $x$ and $k$, by induction on $k$. Then $(-x)^{2k+1} = -x^{2k+1}$, and the forward directions only need $x = 1$; split $n$ with `Nat.even_or_odd n`."
+  hint (hidden := true) "In the induction step, write $2(k+1)$ as $2k + 1 + 1$ and use `pow_succ` twice on each side. `Even n` unfolds to `∃ r, n = r + r`, `Odd n` to `∃ k, n = 2 * k + 1`."
+  hint (hidden := true) "Try `have key : ∀ (x : ℝ) (k : ℕ), (-x) ^ (2 * k) = x ^ (2 * k) := by ...`."
+  have key : ∀ (x : ℝ) (k : ℕ), (-x) ^ (2 * k) = x ^ (2 * k) := by
+    intro x k
+    induction k with
+    | zero => norm_num
+    | succ k ih =>
+      rw [show 2 * (k + 1) = 2 * k + 1 + 1 by ring, pow_succ, pow_succ, pow_succ x, pow_succ x, ih]
+      ring
   constructor
   · constructor
     · intro h
-      have h1 := h 1
-      rw [one_pow] at h1
-      exact (neg_one_pow_eq_one_iff_even (by norm_num)).mp h1
-    · intro hn x
-      exact hn.neg_pow x
+      rcases Nat.even_or_odd n with he | ho
+      · exact he
+      · obtain ⟨k, rfl⟩ := ho
+        have h1 := h 1
+        rw [pow_succ, key] at h1
+        norm_num at h1
+    · rintro ⟨r, rfl⟩ x
+      rw [show r + r = 2 * r by ring]
+      exact key x r
   · constructor
     · intro h
-      have h1 := h 1
-      rw [one_pow] at h1
       rcases Nat.even_or_odd n with he | ho
-      · rw [he.neg_pow, one_pow] at h1
+      · obtain ⟨r, rfl⟩ := he
+        have h1 := h 1
+        rw [show r + r = 2 * r by ring, key] at h1
         norm_num at h1
       · exact ho
-    · intro hn x
-      exact hn.neg_pow x
+    · rintro ⟨k, rfl⟩ x
+      rw [pow_succ, pow_succ, key]
+      ring
 
 /-!
 # On paper
-If $n$ is even, $n = 2k$, then $(-x)^n = ((-x)^2)^k = (x^2)^k = x^n$. If $n$ is odd, $(-x)^n = (-x)^{n-1}(-x) = -x^n$.
+First, $(-x)^{2k} = x^{2k}$ for all $x$, by induction on $k$: it holds for $k = 0$, and
+$(-x)^{2k+2} = (-x)^{2k}(-x)(-x) = x^{2k} \cdot x \cdot x = x^{2k+2}$. So if $n = 2k$ is even,
+$(-x)^n = x^n$, and if $n = 2k + 1$ is odd, $(-x)^n = (-x)^{2k}(-x) = -x^n$.
 
 Conversely, if $x^n$ is even then $(-1)^n = 1^n = 1$, which forces $n$ to be even (for odd $n$, $(-1)^n = -1 \ne 1$). If $x^n$ is odd then $(-1)^n = -1$; were $n$ even we would get $1 = -1$. So $n$ is odd.
 -/

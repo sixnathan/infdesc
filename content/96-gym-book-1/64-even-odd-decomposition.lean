@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.even-odd-decomposition
 title: "Even plus odd"
 difficulty: 3
-tags: functions uniqueness
+tags: functions functional-equations uniqueness
+needs: functions
 ---
 
 # Intro

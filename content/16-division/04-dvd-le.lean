@@ -37,6 +37,7 @@ id: division.dvd-le
 title: Divisors are not bigger
 new_theorems: Nat.le_of_dvd dvd_antisymm
 disabled_theorems: Nat.le_of_dvd dvd_antisymm
+goal_form: intro h hb
 ---
 
 # Intro
@@ -47,7 +48,11 @@ Back to ℕ. A divisor of a *positive* number is at most that number.
 -/
 
 /-- If $a \mid b$ and $b > 0$, then $a \le b$ (for natural numbers). -/
-theorem division_dvd_le (a b : ℕ) (h : a ∣ b) (hb : 0 < b) : a ≤ b := by
+theorem division_dvd_le (a b : ℕ) :
+    a ∣ b → 0 < b → a ≤ b := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h hb`."
+  intro h hb
   hint "What does `h` give you?"
   hint (hidden := true) "Try `obtain ⟨k, rfl⟩ := h`."
   obtain ⟨k, rfl⟩ := h

@@ -35,19 +35,24 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-var-3.all-the-divisors
 title: All the divisors
-difficulty: 3
-tags: counting sums divisibility
+difficulty: 2
+tags: double-counting divisibility
 family: Counting in two ways
+needs: counting division
+goal_form: intro hmult
 ---
 -/
 
-/-- Let $d(k)$ be the number of positive divisors of $k$. For every $n \in \mathbb{N}$, $$d(1) + d(2) + \cdots + d(n) = \left\lfloor \tfrac{n}{1} \right\rfloor + \left\lfloor \tfrac{n}{2} \right\rfloor + \cdots + \left\lfloor \tfrac{n}{n} \right\rfloor.$$ (In Lean, `n / d` on naturals is $\lfloor n/d \rfloor$.) -/
+/-- Let $d(k)$ be the number of positive divisors of $k$. For every $n \in \mathbb{N}$, $$d(1) + d(2) + \cdots + d(n) = \left\lfloor \tfrac{n}{1} \right\rfloor + \left\lfloor \tfrac{n}{2} \right\rfloor + \cdots + \left\lfloor \tfrac{n}{n} \right\rfloor.$$ (In Lean, `n / d` on naturals is $\lfloor n/d \rfloor$. You may use the hypothesis `hmult`: for $1 \le d \le n$, exactly $\lfloor n/d \rfloor$ of the numbers $1, \ldots, n$ are multiples of $d$.) -/
 theorem var3_all_the_divisors (n : ℕ) :
-    ∑ k ∈ Finset.Icc 1 n, ((Finset.Icc 1 k).filter (fun d => d ∣ k)).card
-      = ∑ d ∈ Finset.Icc 1 n, n / d := by
+    (∀ d ∈ Finset.Icc 1 n, ((Finset.Icc 1 n).filter (fun k => d ∣ k)).card = n / d) → (∑ k ∈ Finset.Icc 1 n, ((Finset.Icc 1 k).filter (fun d => d ∣ k)).card
+      = ∑ d ∈ Finset.Icc 1 n, n / d) := by
+  hint (hidden := true) "Try `intro hmult`."
+  intro hmult
+  hint (hidden := true) "Library facts you may need: `Finset.card_filter p s : (s.filter p).card = ∑ a ∈ s, if p a then 1 else 0` and `Finset.sum_comm : ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y`."
   hint (hidden := true) "Induction on $n$ changes every term on the right. What is the left-hand side the size of?"
-  hint (hidden := true) "Both sides count the pairs $(d, k)$ with $1 \\le d, k \\le n$ and $d \\mid k$. For a fixed $d$, the $k$ are $d, 2d, \\ldots$: how many are there?"
-  hint (hidden := true) "To swap the sums, the inner range must not depend on $k$: first show $d(k) = \\sum_{d=1}^{n} [d \\mid k]$ for $k \\le n$ (`Finset.card_filter`, `Nat.le_of_dvd`). The multiples of `d` up to `n` are the image of `Finset.Icc 1 (n / d)` under `q ↦ d * q`; use `Nat.le_div_iff_mul_le`."
+  hint (hidden := true) "Both sides count the pairs $(d, k)$ with $1 \\le d, k \\le n$ and $d \\mid k$. Which of the two counts does `hmult` do?"
+  hint (hidden := true) "To swap the sums, the inner range must not depend on $k$: first show $d(k) = \\sum_{d=1}^{n} [d \\mid k]$ for $k \\le n$ (`Nat.le_of_dvd`)."
   hint (hidden := true) "Try `have h1 : ∀ k ∈ Finset.Icc 1 n, ((Finset.Icc 1 k).filter (fun d => d ∣ k)).card = ∑ d ∈ Finset.Icc 1 n, if d ∣ k then 1 else 0`."
   have h1 : ∀ k ∈ Finset.Icc 1 n, ((Finset.Icc 1 k).filter (fun d => d ∣ k)).card
       = ∑ d ∈ Finset.Icc 1 n, if d ∣ k then 1 else 0 := by
@@ -63,30 +68,16 @@ theorem var3_all_the_divisors (n : ℕ) :
       · rintro ⟨⟨h1, h2⟩, h3⟩
         exact ⟨⟨h1, Nat.le_of_dvd (by omega) h3⟩, h3⟩
     rw [hsame, Finset.card_filter]
+  hint (hidden := true) "Then the other count: `have h2 : ∀ d ∈ Finset.Icc 1 n, (∑ k ∈ Finset.Icc 1 n, if d ∣ k then 1 else 0) = n / d`, from `Finset.card_filter` and `hmult`."
   have h2 : ∀ d ∈ Finset.Icc 1 n, (∑ k ∈ Finset.Icc 1 n, if d ∣ k then 1 else 0) = n / d := by
     intro d hd
-    rw [Finset.mem_Icc] at hd
-    have h3 : (Finset.Icc 1 n).filter (fun k => d ∣ k)
-        = (Finset.Icc 1 (n / d)).image (fun q => d * q) := by
-      ext k
-      simp only [Finset.mem_filter, Finset.mem_Icc, Finset.mem_image]
-      constructor
-      · rintro ⟨⟨h1, h2⟩, q, rfl⟩
-        refine ⟨q, ⟨Nat.pos_of_ne_zero (by rintro rfl; simp at h1), ?_⟩, rfl⟩
-        rw [Nat.le_div_iff_mul_le (by omega)]
-        nlinarith
-      · rintro ⟨q, ⟨h1, h2⟩, rfl⟩
-        rw [Nat.le_div_iff_mul_le (by omega)] at h2
-        exact ⟨⟨Nat.mul_pos (by omega) h1, by nlinarith⟩, dvd_mul_right d q⟩
-    rw [← Finset.card_filter, h3, Finset.card_image_of_injective]
-    · simp
-    · intro x y hxy
-      exact Nat.eq_of_mul_eq_mul_left (by omega) hxy
+    rw [← Finset.card_filter, hmult d hd]
+  hint (hidden := true) "Try `rw [Finset.sum_congr rfl h1, Finset.sum_comm, Finset.sum_congr rfl h2]`."
   rw [Finset.sum_congr rfl h1, Finset.sum_comm, Finset.sum_congr rfl h2]
 
 /-!
 # Conclusion
-Same table, triangular this time: the columns available depend on the row. So before swapping you had to make the inner range constant. And one of the two counts needed arithmetic.
+Same table, triangular this time: the columns available depend on the row. So before swapping you had to make the inner range constant.
 
 # On paper
 Let $P$ be the set of pairs $(d, k)$ with $1 \le d \le n$, $1 \le k \le n$ and $d \mid k$. We count $P$ twice.

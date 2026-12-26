@@ -37,6 +37,7 @@ id: gym-book-4.two-and-three-to-the-aleph
 title: "Two and three to the power aleph-null"
 difficulty: 3
 tags: cardinal-arithmetic
+needs: cardinal-arithmetic
 ---
 -/
 

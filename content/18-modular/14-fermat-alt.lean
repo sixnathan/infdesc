@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: modular.fermat-alt
 title: Fermat's little theorem, second version
 blocked_theorems: Int.ModEq.pow_prime_eq_self ZMod.pow_card FiniteField.pow_card ZMod.pow_card_sub_one_eq_one ZMod.pow_card_sub_one Int.ModEq.pow_card_sub_one_eq_one Nat.ModEq.pow_card_sub_one_eq_one Nat.ModEq.pow_totient
+goal_form: intro hp a ha
 ---
 
 # Intro
@@ -48,8 +49,11 @@ Since `p ∤ a`, Bézout gives an inverse `u` of `a` modulo `p`. Multiply Fermat
 -/
 
 /-- If $p$ is prime and $p \nmid a$, then $a^{p-1} \equiv 1 \pmod p$. -/
-theorem modular_fermat_alt (p : ℕ) (hp : Nat.Prime p) (a : ℕ) (ha : ¬ p ∣ a) :
-    (a : ℤ) ^ (p - 1) ≡ 1 [ZMOD p] := by
+theorem modular_fermat_alt (p : ℕ) :
+    Nat.Prime p → ∀ a : ℕ, ¬ p ∣ a → (a : ℤ) ^ (p - 1) ≡ 1 [ZMOD p] := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp a ha`."
+  intro hp a ha
   hint "First, `a` and `p` are coprime."
   hint (hidden := true) "`Nat.Prime.coprime_iff_not_dvd hp` turns `¬ p ∣ a` into coprimality."
   hint (hidden := true) "Try `have hc : Nat.Coprime p a := (Nat.Prime.coprime_iff_not_dvd hp).mpr ha`."

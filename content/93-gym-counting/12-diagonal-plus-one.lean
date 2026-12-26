@@ -36,6 +36,7 @@ id: gym-counting.diagonal-plus-one
 title: Sequences cannot be listed
 difficulty: 2
 tags: countability diagonal
+needs: countable
 ---
 -/
 

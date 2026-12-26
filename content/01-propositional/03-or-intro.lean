@@ -37,6 +37,7 @@ id: propositional.or-intro
 title: Proving "or"
 new_tactics: left right
 new_definitions: Or
+goal_form: intro hp
 ---
 
 # Intro
@@ -56,7 +57,11 @@ Type `\or` for ∨.
 -/
 
 /-- If $p$ is true, then both $q \vee p$ and $p \vee r$ are true. -/
-theorem propositional_or_intro (p q r : Prop) (hp : p) : (q ∨ p) ∧ (p ∨ r) := by
+theorem propositional_or_intro (p q r : Prop) :
+    p → (q ∨ p) ∧ (p ∨ r) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp`."
+  intro hp
   hint "What is the outermost connective of the goal?"
   hint (hidden := true) "A conjunction, so split it into two goals."
   hint (hidden := true) "Try `constructor`."

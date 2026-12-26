@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-1.nand
 title: "The Sheffer stroke"
-difficulty: 2
-tags: logic connectives
+difficulty: 1
+tags: logic equivalence connectives
+needs: numbers
 ---
 
 # Intro

@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.completing-the-square
 title: "Completing the square"
 difficulty: 3
-tags: functions injective surjective
+tags: injective surjective
 family: Factoring through a map
+needs: injections peano
 ---
 -/
 

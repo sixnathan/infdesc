@@ -36,6 +36,7 @@ id: gym-counting.triangular-choose
 title: Triangular numbers
 difficulty: 2
 tags: binomial induction
+needs: counting
 ---
 -/
 

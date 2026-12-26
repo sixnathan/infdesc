@@ -37,11 +37,16 @@ id: gym-number-theory.two-pow-ne-three-pow
 title: "Powers of two and three"
 difficulty: 2
 tags: primes diophantine irrationality
+needs: primes
+goal_form: intro hb
 ---
 -/
 
 /-- For $a, b \in \mathbb{N}$ with $b > 0$, $2^a \ne 3^b$. (So $\log_2 3$ is irrational.) -/
-theorem gym_nt_two_pow_ne_three_pow (a b : ℕ) (hb : 0 < b) : 2 ^ a ≠ 3 ^ b := by
+theorem gym_nt_two_pow_ne_three_pow (a b : ℕ) :
+    0 < b → 2 ^ a ≠ 3 ^ b := by
+  hint (hidden := true) "Try `intro hb`."
+  intro hb
   hint (hidden := true) "If $a = 0$ the left side is $1 < 3 \\le 3^b$. If $a > 0$ the left side is even and the right side is odd."
   hint (hidden := true) "For $a > 0$: `2 ∣ 3 ^ b`, so `Nat.prime_two.dvd_of_dvd_pow` gives `2 ∣ 3`."
   hint (hidden := true) "Try `intro h`, then `rcases Nat.eq_zero_or_pos a with rfl | ha`."

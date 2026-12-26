@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-3.enumeration-not-unique
 title: "Enumerations are not unique"
-difficulty: 1
-tags: finite-sets
+difficulty: 2
+tags: finite-sets bijections
+needs: finite-sets
 ---
 
 # Intro

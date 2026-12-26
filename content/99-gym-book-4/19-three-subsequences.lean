@@ -37,6 +37,8 @@ id: gym-book-4.three-subsequences
 title: "Even, odd and every-third terms"
 difficulty: 3
 tags: sequences convergence
+needs: convergence inequalities
+goal_form: intro h₁ h₂ h₃
 ---
 
 # Intro
@@ -48,9 +50,10 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- If $(x_{2n})$, $(x_{2n+1})$ and $(x_{3n})$ all converge, then $(x_n)$ converges. (Book, Exercise 9.E.23) -/
-theorem book4_three_subsequences (x : ℕ → ℝ) (L₁ L₂ L₃ : ℝ) (h₁ : ConvergesTo (fun n => x (2 * n)) L₁)
-    (h₂ : ConvergesTo (fun n => x (2 * n + 1)) L₂) (h₃ : ConvergesTo (fun n => x (3 * n)) L₃) :
-    ∃ L, ConvergesTo x L := by
+theorem book4_three_subsequences (x : ℕ → ℝ) (L₁ L₂ L₃ : ℝ) :
+    ConvergesTo (fun n => x (2 * n)) L₁ → ConvergesTo (fun n => x (2 * n + 1)) L₂ → ConvergesTo (fun n => x (3 * n)) L₃ → ∃ L, ConvergesTo x L := by
+  hint (hidden := true) "Try `intro h₁ h₂ h₃`."
+  intro h₁ h₂ h₃
   hint (hidden := true) "$(x_{6n})$ is a subsequence of both the even terms and the $(x_{3n})$, so $L_1 = L_3$; $(x_{6n+3})$ is a subsequence of both the odd terms and $(x_{3n})$, so $L_2 = L_3$. Then even and odd terms share a limit."
   hint (hidden := true) "First prove two helpers: limits are unique, and $y_{g(n)} \\to A$ whenever $y_n \\to A$ and $g(n) \\ge n$. For the end, `Nat.even_or_odd' n` writes $n = 2k$ or $2k + 1$."
   hint (hidden := true) "Try `have uniq : ∀ (y : ℕ → ℝ) (A B : ℝ), ConvergesTo y A → ConvergesTo y B → A = B`."

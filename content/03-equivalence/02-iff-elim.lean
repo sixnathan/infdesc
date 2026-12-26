@@ -37,6 +37,7 @@ id: equivalence.iff-elim
 title: Using an equivalence
 new_theorems: Iff.mp Iff.mpr
 disabled_tactics: tauto
+goal_form: intro h hnq
 ---
 
 # Intro
@@ -54,7 +55,11 @@ So `h.mp hs : t` whenever `hs : s`. Or split `h` like an ∧ with `obtain ⟨hst
 variable (p q : Prop)
 
 /-- If $p \Leftrightarrow q$ and $\neg q$, then $\neg p$. -/
-theorem equivalence_iff_elim (h : p ↔ q) (hnq : ¬q) : ¬p := by
+theorem equivalence_iff_elim :
+    (p ↔ q) → ¬q → ¬p := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h hnq`."
+  intro h hnq
   hint "The goal is a negation. What may you assume?"
   hint (hidden := true) "Assume `p`."
   hint (hidden := true) "Try `intro hp`."

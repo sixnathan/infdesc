@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.one-place-to-the-left
 title: "One place to the left"
 difficulty: 2
-tags: sequences functions inverses injective surjective
+tags: injective surjective inverses
 family: Undoing a step
+needs: injections
 ---
 -/
 

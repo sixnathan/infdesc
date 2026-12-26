@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-images.only-from-inside
 title: "Only from inside"
-difficulty: 3
-tags: functions images preimages composition quantifiers
+difficulty: 2
+tags: images preimages composition
+needs: functions
 ---
 -/
 

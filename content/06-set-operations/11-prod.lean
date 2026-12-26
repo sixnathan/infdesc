@@ -39,6 +39,7 @@ new_theorems: Set.mem_prod
 new_definitions: Set.prod
 disabled_tactics: simp
 blocked_theorems: Set.prod_mono Set.prod_mono_right Set.prod_subset_prod_iff
+goal_form: intro h
 ---
 
 # Intro
@@ -56,8 +57,11 @@ Type `\times` then `\^s` for ×ˢ.
 -/
 
 /-- If $B \subseteq C$, then $A \times B \subseteq A \times C$. -/
-theorem setops_prod_mono {α β : Type} (A : Set α) (B C : Set β) (h : B ⊆ C) :
-    A ×ˢ B ⊆ A ×ˢ C := by
+theorem setops_prod_mono {α β : Type} (A : Set α) (B C : Set β) :
+    B ⊆ C → A ×ˢ B ⊆ A ×ˢ C := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "What does `⊆` ask for? The elements here are pairs."
   hint (hidden := true) "Try `intro p hp`."
   intro p hp

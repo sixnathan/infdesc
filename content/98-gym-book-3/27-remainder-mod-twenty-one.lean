@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.remainder-mod-twenty-one
 title: "Remainders modulo 21, seen modulo 7"
 difficulty: 1
-tags: number-theory modular
+tags: modular number-theory
+needs: modular
 ---
 -/
 

@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.two-three-encoding
 title: "Encoding pairs as 2^m 3^n"
 difficulty: 3
-tags: functions injective primes
+tags: injective primes
+needs: primes
 ---
 -/
 

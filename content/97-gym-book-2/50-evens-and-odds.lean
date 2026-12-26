@@ -37,6 +37,7 @@ id: gym-book-2.evens-and-odds
 title: Evens and odds are countably infinite
 difficulty: 2
 tags: countability bijections
+needs: cardinality
 ---
 
 # Intro

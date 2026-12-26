@@ -37,6 +37,7 @@ id: gym-images.when-they-meet-too-late
 title: "Meeting too late"
 difficulty: 2
 tags: functions images composition counterexamples
+needs: functions
 ---
 -/
 

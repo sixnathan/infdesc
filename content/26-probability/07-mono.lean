@@ -37,6 +37,7 @@ id: probability.mono
 title: Bigger events are likelier
 new_theorems: prob_compl div_le_div_of_nonneg_right
 disabled_tactics: simp norm_num field_simp
+goal_form: intro h
 ---
 
 # Intro
@@ -99,7 +100,11 @@ lemma prob_compl {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] (A : Fi
   exact_mod_cast Fintype.card_ne_zero
 
 /-- If $A \subseteq B$ then $\mathbb{P}[A] \le \mathbb{P}[B]$. -/
-theorem probability_mono {Ω : Type} [Fintype Ω] {A B : Finset Ω} (h : A ⊆ B) : prob A ≤ prob B := by
+theorem probability_mono {Ω : Type} [Fintype Ω] {A B : Finset Ω} :
+    A ⊆ B → prob A ≤ prob B := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Same denominator on both sides. How do you compare the fractions?"
   hint (hidden := true) "Try `unfold prob`, then `apply div_le_div_of_nonneg_right`."
   unfold prob

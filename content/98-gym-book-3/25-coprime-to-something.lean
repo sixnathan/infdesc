@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.coprime-to-something
 title: "Every integer is coprime to something"
 difficulty: 1
-tags: number-theory gcd
+tags: gcd number-theory
+needs: division
 ---
 -/
 

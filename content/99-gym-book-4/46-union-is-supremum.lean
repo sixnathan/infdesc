@@ -37,30 +37,30 @@ id: gym-book-4.union-is-supremum
 title: "Union and intersection as sup and inf"
 difficulty: 1
 tags: orders sets
+needs: orders set-operations
 ---
 
 # Intro
 
-`IsLUB A s`: $s$ is an upper bound of $A$ below every other upper bound. `IsGLB` is the dual. Here the order on sets is $\subseteq$.
+Order the subsets of $X$ by $\subseteq$. An *upper bound* of $U$ and $V$ is a set containing both, and their supremum is the least upper bound. A lower bound and the infimum are the same with $\subseteq$ the other way round.
 -/
 
-/-- For subsets $U, V$ of $X$: $U \cup V$ is the $\subseteq$-supremum of $\{U, V\}$ and $U \cap V$ is its $\subseteq$-infimum. (Book, Exercise 12.1.12) -/
+/-- For subsets $U, V$ of $X$: $U \cup V$ is the $\subseteq$-supremum of $U$ and $V$ (an upper bound below every other upper bound), and $U \cap V$ is their $\subseteq$-infimum. (Book, Exercise 12.1.12) -/
 theorem book4_union_is_supremum {α : Type} (U V : Set α) :
-    IsLUB {U, V} (U ∪ V) ∧ IsGLB {U, V} (U ∩ V) := by
-  hint (hidden := true) "Four parts: $U, V \\subseteq U \\cup V$; any $W$ containing both contains $U \\cup V$; and the duals for $\\cap$."
-  hint (hidden := true) "`Set.subset_union_left`, `Set.union_subset`, `Set.inter_subset_left`, `Set.subset_inter`; membership in $\\{U, V\\}$ is `Set.mem_insert` and `Set.mem_insert_of_mem U rfl`."
-  hint (hidden := true) "Try `refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩` then `rintro W (rfl | rfl)`."
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
-  · rintro W (rfl | rfl)
-    · exact Set.subset_union_left
-    · exact Set.subset_union_right
-  · intro W hW
-    exact Set.union_subset (hW (Set.mem_insert U {V})) (hW (Set.mem_insert_of_mem U rfl))
-  · rintro W (rfl | rfl)
-    · exact Set.inter_subset_left
-    · exact Set.inter_subset_right
-  · intro W hW
-    exact Set.subset_inter (hW (Set.mem_insert U {V})) (hW (Set.mem_insert_of_mem U rfl))
+    (U ⊆ U ∪ V ∧ V ⊆ U ∪ V ∧ ∀ W : Set α, U ⊆ W → V ⊆ W → U ∪ V ⊆ W) ∧
+    (U ∩ V ⊆ U ∧ U ∩ V ⊆ V ∧ ∀ W : Set α, W ⊆ U → W ⊆ V → W ⊆ U ∩ V) := by
+  hint (hidden := true) "Six parts: $U, V \\subseteq U \\cup V$; any $W$ containing both contains $U \\cup V$; and the same three for $\\cap$, the other way round."
+  hint (hidden := true) "`Set.subset_union_left`, `Set.subset_union_right`, `Set.union_subset`, `Set.inter_subset_left` and `Set.inter_subset_right` do five of them. For the last, chase an element."
+  hint (hidden := true) "Try `refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩`."
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩
+  · exact Set.subset_union_left
+  · exact Set.subset_union_right
+  · intro W hU hV
+    exact Set.union_subset hU hV
+  · exact Set.inter_subset_left
+  · exact Set.inter_subset_right
+  · intro W hU hV x hx
+    exact ⟨hU hx, hV hx⟩
 
 /-!
 # On paper

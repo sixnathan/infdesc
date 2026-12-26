@@ -37,24 +37,24 @@ id: gym-var-2.cancel-or-solve
 title: Cancelling and solving
 difficulty: 3
 family: Cancelling in a product
-tags: number-theory modular
+tags: modular gcd number-theory
+needs: modular
+goal_form: intro hn hbez
 ---
 -/
 
-/-- Let $a, n \in \mathbb{Z}$ with $n \neq 0$. Then $a$ can be cancelled modulo $n$ (that is, $ax \equiv ay$ implies $x \equiv y \pmod n$, for all $x, y$) if and only if $ax \equiv c \pmod n$ has a solution $x$ for every $c$. -/
-theorem gym_var2_cancel_or_solve (a n : ℤ) (hn : n ≠ 0) :
-    (∀ x y, n ∣ a * x - a * y → n ∣ x - y) ↔ ∀ c, ∃ x, n ∣ a * x - c := by
+/-- Let $a, n \in \mathbb{Z}$ with $n \neq 0$. Then $a$ can be cancelled modulo $n$ (that is, $ax \equiv ay$ implies $x \equiv y \pmod n$, for all $x, y$) if and only if $ax \equiv c \pmod n$ has a solution $x$ for every $c$. Bézout's lemma is the hypothesis `hbez`: a common divisor $g$ of $a$ and $n$ (such as their gcd) is a combination $au + nv$. -/
+theorem gym_var2_cancel_or_solve (a n : ℤ) :
+    n ≠ 0 → (∃ g a' n' u v : ℤ, a = g * a' ∧ n = g * n' ∧ g = a * u + n * v) → ((∀ x y, n ∣ a * x - a * y → n ∣ x - y) ↔ ∀ c, ∃ x, n ∣ a * x - c) := by
+  hint (hidden := true) "Try `intro hn hbez`."
+  intro hn hbez
   hint (hidden := true) "Both sides are equivalent to a third, simpler condition on a and n. Which one? Test a = 4 with n = 6 and n = 9."
   hint (hidden := true) "Each side says that a and n are coprime. If instead g = gcd(a, n) > 1, find x with n ∣ ax but not n ∣ x."
   hint (hidden := true) "For ⇒: with a = ga' and n = gn', n divides a·n'. Cancel a to get n ∣ n', so g is ±1. For ⇐: solve ax ≡ 1 and multiply by it."
-  hint (hidden := true) "Try `constructor`. In the first direction: `obtain ⟨a', ha⟩ := Int.gcd_dvd_left a n` and `obtain ⟨n', hn'⟩ := Int.gcd_dvd_right a n`."
+  hint (hidden := true) "Try `constructor`, then in the first direction `intro h c` and `obtain ⟨g, a', n', u, v, ha, hn', hbez⟩ := hbez`."
   constructor
   · intro h c
-    obtain ⟨g, a', n', u, v, ha, hn', hbez⟩ :
-        ∃ g a' n' u v : ℤ, a = g * a' ∧ n = g * n' ∧ g = a * u + n * v := by
-      obtain ⟨a', ha⟩ := Int.gcd_dvd_left a n
-      obtain ⟨n', hn'⟩ := Int.gcd_dvd_right a n
-      exact ⟨Int.gcd a n, a', n', Int.gcdA a n, Int.gcdB a n, ha, hn', Int.gcd_eq_gcd_ab a n⟩
+    obtain ⟨g, a', n', u, v, ha, hn', hbez⟩ := hbez
     have h1 : n ∣ n' - 0 := h n' 0 ⟨a', by
       calc a * n' - a * 0 = g * a' * n' := by rw [← ha]; ring
         _ = g * n' * a' := by ring
@@ -65,10 +65,14 @@ theorem gym_var2_cancel_or_solve (a n : ℤ) (hn : n ≠ 0) :
       rw [h0, mul_zero] at hn'
       exact hn hn'
     have hg : g * t = 1 := by
-      apply mul_left_cancel₀ hn0
-      rw [sub_zero] at ht
-      calc n' * (g * t) = g * n' * t := by ring
-        _ = n' * 1 := by rw [← hn', ← ht, mul_one]
+      rw [sub_zero, hn'] at ht
+      have h3 : n' * (g * t - 1) = 0 := by
+        have h4 : n' * (g * t) = g * n' * t := by ring
+        rw [mul_sub, mul_one]
+        linarith
+      rcases mul_eq_zero.mp h3 with h5 | h5
+      · exact absurd h5 hn0
+      · linarith
     refine ⟨u * t * c, -(v * t * c), ?_⟩
     have h2 : c = (a * u + n * v) * t * c := by rw [← hbez, hg, one_mul]
     linarith
@@ -87,7 +91,7 @@ The general statement behind all cancelling: $a$ cancels modulo $n$ exactly when
 # On paper
 ($\Leftarrow$) Choose $b$ with $ab \equiv 1 \pmod n$. If $ax \equiv ay$, then multiplying by $b$ gives $x \equiv bax \equiv bay \equiv y$.
 
-($\Rightarrow$) Suppose $a$ can be cancelled, and let $g = \gcd(a, n)$, $a = ga'$, $n = gn'$. Then $n' \neq 0$ because $n \ne 0$. We have
+($\Rightarrow$) Suppose $a$ can be cancelled, and let $g = au + nv$ be a common divisor of $a$ and $n$, with $a = ga'$, $n = gn'$. Then $n' \neq 0$ because $n \ne 0$. We have
 $$a \cdot n' = ga'n' = a'n \equiv 0 = a \cdot 0 \pmod n,$$
-so cancelling $a$ gives $n' \equiv 0$, say $n' = nt = gn't$. Dividing by $n' \neq 0$, $gt = 1$, so $g = 1$ (as $g \geq 0$). By Bézout there are $u, v \in \mathbb{Z}$ with $au + nv = 1$. Then for any $c$, $x = uc$ satisfies $ax = c - nvc \equiv c \pmod n$.
+so cancelling $a$ gives $n' \equiv 0$, say $n' = nt = gn't$. Dividing by $n' \neq 0$, $gt = 1$. Then for any $c$, $x = utc$ satisfies $ax = (g - nv)tc = c - nvtc \equiv c \pmod n$.
 -/

@@ -37,6 +37,7 @@ id: gym-book-4.no-additive-cancellation
 title: "Cardinal addition does not cancel"
 difficulty: 2
 tags: cardinal-arithmetic
+needs: cardinal-arithmetic
 ---
 -/
 

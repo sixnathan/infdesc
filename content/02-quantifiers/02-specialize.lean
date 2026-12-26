@@ -37,6 +37,7 @@ id: quantifiers.specialize
 title: Specialising
 new_tactics: specialize
 disabled_tactics: tauto
+goal_form: intro h a ha
 ---
 
 # Intro
@@ -53,7 +54,11 @@ turns `h : ∀ y, R y` into `h : R b`.
 variable (α : Type) (P Q : α → Prop)
 
 /-- If every $x$ with $P(x)$ satisfies $Q(x)$, and $P(a)$ holds, then $Q(a)$ holds. -/
-theorem quantifiers_specialize (h : ∀ x, P x → Q x) (a : α) (ha : P a) : Q a := by
+theorem quantifiers_specialize :
+    (∀ x, P x → Q x) → ∀ a : α, P a → Q a := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h a ha`."
+  intro h a ha
   hint "`h` talks about every `x`. Which object does the goal care about?"
   hint (hidden := true) "Specialise `h` to `a`."
   hint (hidden := true) "Try `specialize h a`."

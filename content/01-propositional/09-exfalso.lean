@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: propositional.exfalso
 title: From a contradiction, anything
 new_tactics: exfalso
+goal_form: intro hp hnp
 ---
 
 # Intro
@@ -52,7 +53,11 @@ them and the goal follows.
 -/
 
 /-- If $p$ and $\neg p$ are both true, then any $q$ is true. -/
-theorem propositional_exfalso (p q : Prop) (hp : p) (hnp : ¬p) : q := by
+theorem propositional_exfalso (p q : Prop) :
+    p → ¬p → q := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp hnp`."
+  intro hp hnp
   hint "Nothing mentions `q`. What is odd about the hypotheses?"
   hint (hidden := true) "They contradict each other, so proving `False` is enough."
   hint (hidden := true) "Try `exfalso`."
@@ -64,7 +69,8 @@ theorem propositional_exfalso (p q : Prop) (hp : p) (hnp : ¬p) : q := by
 /-!
 # Conclusion
 
-`exfalso` throws the goal away, so use it only when you can really derive `False`.
+`exfalso` throws the goal away, so use it only when you can really derive `False`. Inside a
+term, `h.elim` proves any goal from `h : False`, so `(hnp hp).elim` does both steps at once.
 
 # On paper
 

@@ -37,6 +37,7 @@ id: counting.pigeonhole
 title: The pigeonhole principle
 new_theorems: Finset.exists_ne_map_eq_of_card_lt_of_maps_to Finset.coe_range Set.mem_Iio
 disabled_tactics: decide
+goal_form: intro h
 ---
 
 # Intro
@@ -54,8 +55,11 @@ argument, name it, as in `apply foo (t := u)`.
 -/
 
 /-- Among any six natural numbers, two have the same remainder modulo 5. -/
-theorem counting_pigeonhole (s : Finset ℕ) (h : s.card = 6) :
-    ∃ x ∈ s, ∃ y ∈ s, x ≠ y ∧ x % 5 = y % 5 := by
+theorem counting_pigeonhole (s : Finset ℕ) :
+    s.card = 6 → ∃ x ∈ s, ∃ y ∈ s, x ≠ y ∧ x % 5 = y % 5 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "A pigeonhole argument. What are the pigeons, and what are the holes?"
   hint (hidden := true) "Each `x` flies to hole `x % 5` in `Finset.range 5`. Name `t`."
   hint (hidden := true) "Try `apply Finset.exists_ne_map_eq_of_card_lt_of_maps_to (t := Finset.range 5)`."

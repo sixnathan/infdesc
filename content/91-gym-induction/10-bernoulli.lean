@@ -36,12 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-induction.bernoulli
 title: Bernoulli's inequality
 difficulty: 2
-tags: inequalities induction reals
+tags: induction inequalities reals
+needs: finite-sets
+goal_form: intro hx n
 ---
 -/
 
 /-- For every real $x \ge -1$ and every $n$, $1 + nx \le (1+x)^n$. -/
-theorem gym_induction_bernoulli (x : ℝ) (hx : -1 ≤ x) (n : ℕ) : 1 + n * x ≤ (1 + x) ^ n := by
+theorem gym_induction_bernoulli (x : ℝ) :
+    -1 ≤ x → ∀ n : ℕ, 1 + n * x ≤ (1 + x) ^ n := by
+  hint (hidden := true) "Try `intro hx n`."
+  intro hx n
   hint (hidden := true) "Induct on $n$. Multiply the hypothesis by $1 + x \\ge 0$; the extra term $kx^2$ is nonnegative."
   hint (hidden := true) "Try `induction n with | zero => norm_num | succ k ih => ...`."
   induction n with

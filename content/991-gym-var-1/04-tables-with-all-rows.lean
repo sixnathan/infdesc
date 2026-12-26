@@ -36,15 +36,18 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.tables-with-all-rows
 title: "A table that has every row"
 difficulty: 3
-tags: functions surjective general
+tags: diagonal surjective general
 family: Diagonal arguments
+needs: countable
+goal_form: intro hf hδ
 ---
 -/
 
 /-- Let $A$, $B$, $C$ be sets. Suppose $f : A \to B^C$ is surjective (a table with rows indexed by $A$, columns by $C$ and entries in $B$, in which every possible row occurs), and $\delta : C \to A$ is surjective (there are at least as many columns as rows). Then every function $t : B \to B$ has a fixed point, and any two elements of $B$ are equal. -/
-theorem gym_var1_all_rows {A B C : Type} (f : A → C → B) (δ : C → A)
-    (hf : Function.Surjective f) (hδ : Function.Surjective δ) :
-    (∀ t : B → B, ∃ b, t b = b) ∧ ∀ b b' : B, b = b' := by
+theorem gym_var1_all_rows {A B C : Type} (f : A → C → B) (δ : C → A) :
+    Function.Surjective f → ∀ (hδ : Function.Surjective δ), ((∀ t : B → B, ∃ b, t b = b) ∧ ∀ b b' : B, b = b') := by
+  hint (hidden := true) "Try `intro hf hδ`."
+  intro hf hδ
   hint (hidden := true) "Given $t$, you may write down any row you like, and it occurs in the table. Which row would force a fixed point? For the second part: which $t$ would be bad?"
   hint (hidden := true) "Change the entries on the diagonal with $t$. The diagonal entry in column $c$ is in row $\\delta(c)$."
   hint (hidden := true) "The row $c \\mapsto t(f(\\delta(c))(c))$ is $f(a)$ for some $a$, and $a = \\delta(c)$ for some $c$. Look at column $c$. For the second part, if $b \\neq b'$, let $t$ send $b$ to $b'$ and everything else to $b$."

@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: finite-sets.bijection
 title: Size via a bijection
 new_theorems: Fintype.card_of_bijective
+goal_form: intro hf
 ---
 
 # Intro
@@ -49,8 +50,11 @@ Fintype.card_of_bijective : Function.Bijective f → Fintype.card α = Fintype.c
 -/
 
 /-- If $f : [n] \to \alpha$ is a bijection then $|\alpha| = n$. -/
-theorem finite_sets_bijection {α : Type} [Fintype α] (n : ℕ) (f : Fin n → α)
-    (hf : Function.Bijective f) : Fintype.card α = n := by
+theorem finite_sets_bijection {α : Type} [Fintype α] (n : ℕ) (f : Fin n → α) :
+    Function.Bijective f → Fintype.card α = n := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hf`."
+  intro hf
   hint "What does the bijection `hf` tell you about sizes?"
   hint (hidden := true) "Record `Fintype.card_of_bijective hf` with `have`."
   hint (hidden := true) "Try `have h := Fintype.card_of_bijective hf`."

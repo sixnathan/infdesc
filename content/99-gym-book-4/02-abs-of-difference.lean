@@ -37,6 +37,7 @@ id: gym-book-4.abs-of-difference
 title: "The reverse triangle inequality"
 difficulty: 1
 tags: inequalities absolute-value
+needs: inequalities
 ---
 -/
 

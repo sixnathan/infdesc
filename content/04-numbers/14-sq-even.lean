@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: numbers.sq-even
 title: Squares and parity
 new_theorems: Int.even_or_odd'
+goal_form: intro h
 ---
 
 # Intro
@@ -49,7 +50,11 @@ Int.even_or_odd' n : ∃ k, n = 2 * k ∨ n = 2 * k + 1
 -/
 
 /-- If $a^2 = 2b^2$ for integers $a, b$, then $2 \mid a$. -/
-theorem numbers_sq_even (a b : ℤ) (h : a ^ 2 = 2 * b ^ 2) : 2 ∣ a := by
+theorem numbers_sq_even (a b : ℤ) :
+    a ^ 2 = 2 * b ^ 2 → 2 ∣ a := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Every integer is even or odd. Which inventory theorem gives the cases?"
   hint (hidden := true) "Split `a` into `2k` and `2k + 1` with `Int.even_or_odd' a`."
   hint (hidden := true) "Try `obtain ⟨k, hk | hk⟩ := Int.even_or_odd' a`."

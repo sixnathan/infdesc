@@ -37,6 +37,7 @@ id: numbers.omega
 title: Remainders
 new_tactics: omega
 blocked_theorems: Nat.odd_of_mod_four_eq_three
+goal_form: intro h
 ---
 
 # Intro
@@ -50,7 +51,11 @@ multiplication, `/` and `%` by constants.
 
 /-- If $n$ leaves remainder $3$ when divided by $4$, then it leaves remainder $1$ when divided
 by $2$. -/
-theorem numbers_omega (n : ℕ) (h : n % 4 = 3) : n % 2 = 1 := by
+theorem numbers_omega (n : ℕ) :
+    n % 4 = 3 → n % 2 = 1 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Only remainders by constants appear. Which tactic handles those?"
   hint (hidden := true) "Try `omega`."
   omega

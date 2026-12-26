@@ -37,15 +37,17 @@ id: gym-var-4.two-means
 title: "Two means"
 family: What a single move does
 difficulty: 2
-tags: processes rationals sequences
+tags: invariants processes rationals
+needs: inequalities
+goal_form: intro ha₀ hb₀ ha hb n h
 ---
 -/
 
 /-- Start with two positive rational numbers $a_0, b_0$ and replace them again and again by their arithmetic and harmonic mean: $a_{n+1} = \frac{a_n + b_n}{2}$, $b_{n+1} = \frac{2 a_n b_n}{a_n + b_n}$. If the two numbers are ever equal, $a_n = b_n$ for some $n$, then $a_0 b_0$ is the square of a rational number. -/
-theorem gym_var_4_two_means (a b : ℕ → ℚ) (ha₀ : 0 < a 0) (hb₀ : 0 < b 0)
-    (ha : ∀ n, a (n + 1) = (a n + b n) / 2)
-    (hb : ∀ n, b (n + 1) = 2 * a n * b n / (a n + b n))
-    (n : ℕ) (h : a n = b n) : ∃ r : ℚ, a 0 * b 0 = r ^ 2 := by
+theorem gym_var_4_two_means (a b : ℕ → ℚ) :
+    0 < a 0 → 0 < b 0 → (∀ n, a (n + 1) = (a n + b n) / 2) → (∀ n, b (n + 1) = 2 * a n * b n / (a n + b n)) → ∀ n : ℕ, a n = b n → ∃ r : ℚ, a 0 * b 0 = r ^ 2 := by
+  hint (hidden := true) "Try `intro ha₀ hb₀ ha hb n h`."
+  intro ha₀ hb₀ ha hb n h
   hint (hidden := true) "Compute a few steps from $(1, 2)$. The sum changes, the difference changes. Does anything stay?"
   hint (hidden := true) "$a_{n+1} b_{n+1} = \\frac{a_n + b_n}{2} · \\frac{2 a_n b_n}{a_n + b_n}$. What must you know about $a_n + b_n$ to cancel it?"
   hint (hidden := true) "Prove by induction, all three together: $a_n > 0$, $b_n > 0$ and $a_n b_n = a_0 b_0$. Then $r = a_n$ works."

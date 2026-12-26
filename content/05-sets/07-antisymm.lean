@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: sets.antisymm
 title: Double containment
 new_theorems: Set.Subset.antisymm
+goal_form: intro h1 h2 h3
 ---
 
 # Intro
@@ -47,8 +48,11 @@ applying it leaves exactly those two goals.
 -/
 
 /-- If $A \subseteq B$, $B \subseteq C$ and $C \subseteq A$, then $A = B$. -/
-theorem sets_antisymm {α : Type} (A B C : Set α) (h1 : A ⊆ B) (h2 : B ⊆ C) (h3 : C ⊆ A) :
-    A = B := by
+theorem sets_antisymm {α : Type} (A B C : Set α) :
+    A ⊆ B → B ⊆ C → C ⊆ A → A = B := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h1 h2 h3`."
+  intro h1 h2 h3
   hint "How can you split a set equality into two easier goals?"
   hint (hidden := true) "Try `apply Set.Subset.antisymm`."
   apply Set.Subset.antisymm

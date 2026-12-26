@@ -37,6 +37,7 @@ id: sets.simp-only
 title: Rewriting many times at once
 new_tactics: simp
 disabled_tactics: tauto
+goal_form: intro h
 ---
 
 # Intro
@@ -53,8 +54,11 @@ doesn't fail when a lemma is used zero or many times.
 -/
 
 /-- If $\{x \mid P(x)\} \subseteq \{x \mid Q(x)\}$, then every $x$ with $P(x)$ also has $Q(x)$. -/
-theorem sets_simp_only {α : Type} (P Q : α → Prop) (h : {x | P x} ⊆ {x | Q x}) :
-    ∀ x, P x → Q x := by
+theorem sets_simp_only {α : Type} (P Q : α → Prop) :
+    {x | P x} ⊆ {x | Q x} → ∀ x, P x → Q x := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Take `x` and the assumption `P x`."
   hint (hidden := true) "Try `intro x hx`."
   intro x hx

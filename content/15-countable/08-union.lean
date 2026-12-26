@@ -37,6 +37,7 @@ id: countable.union
 title: Unions
 new_definitions: Set.Finite
 new_theorems: Set.Finite.countable Set.Countable.union
+goal_form: intro hs ht
 ---
 
 # Intro
@@ -50,8 +51,11 @@ Set.Countable.union : s.Countable → t.Countable → (s ∪ t).Countable
 -/
 
 /-- The union of a finite set and a countable set is countable. -/
-theorem countable_union {α : Type} (s t : Set α) (hs : s.Finite) (ht : t.Countable) :
-    (s ∪ t).Countable := by
+theorem countable_union {α : Type} (s t : Set α) :
+    s.Finite → t.Countable → (s ∪ t).Countable := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hs ht`."
+  intro hs ht
   hint "The union rule needs both sets countable. What about `s`?"
   hint (hidden := true) "Turn `hs : s.Finite` into `s.Countable` with `Set.Finite.countable`."
   hint (hidden := true) "Try `have hs' := Set.Finite.countable hs`."

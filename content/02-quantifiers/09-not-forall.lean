@@ -37,6 +37,7 @@ id: quantifiers.not-forall
 title: Counterexamples
 disabled_tactics: tauto
 blocked_theorems: not_forall_of_exists_not Classical.not_forall
+goal_form: intro h
 ---
 
 # Intro
@@ -48,7 +49,11 @@ to find one $x$ for which $P(x)$ fails.
 variable (α : Type) (P : α → Prop)
 
 /-- If some $x$ satisfies $\neg P(x)$, then it is not the case that $P(x)$ for all $x$. -/
-theorem quantifiers_not_forall (h : ∃ x, ¬ P x) : ¬ ∀ x, P x := by
+theorem quantifiers_not_forall :
+    (∃ x, ¬ P x) → (¬ ∀ x, P x) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "The goal is a negation. What does that let you assume?"
   hint (hidden := true) "Assume `∀ x, P x` and aim for `False`."
   hint (hidden := true) "Try `intro hall`."

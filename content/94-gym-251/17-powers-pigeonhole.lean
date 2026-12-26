@@ -38,26 +38,44 @@ id: gym-251.powers-pigeonhole
 title: Repeating powers
 difficulty: 3
 tags: pigeonhole modular
+needs: counting division
+goal_form: intro hn
 ---
 -/
 
+open Finset
+
 /-- For every $n \ge 1$ there are $i < j$ with $n \mid 2^j - 2^i$. -/
-theorem gym_251_powers_pigeonhole (n : ℕ) (hn : 0 < n) :
-    ∃ i j : ℕ, i < j ∧ (n : ℤ) ∣ 2 ^ j - 2 ^ i := by
-  hint (hidden := true) "The $n + 1$ numbers $2^0, …, 2^n$ have only $n$ possible remainders mod $n$. Then `Nat.modEq_iff_dvd` turns equal remainders into divisibility."
-  hint (hidden := true) "Apply `Fintype.exists_ne_map_eq_of_card_lt` to `fun i : Fin (n + 1) => (⟨2 ^ (i : ℕ) % n, Nat.mod_lt _ hn⟩ : Fin n)`; the two indices may come in either order."
-  hint (hidden := true) "Try `obtain ⟨x, y, hxy, h⟩ := Fintype.exists_ne_map_eq_of_card_lt (fun i : Fin (n + 1) => (⟨2 ^ (i : ℕ) % n, Nat.mod_lt _ hn⟩ : Fin n)) (by simp)`."
-  obtain ⟨x, y, hxy, h⟩ := Fintype.exists_ne_map_eq_of_card_lt
-    (fun i : Fin (n + 1) => (⟨2 ^ (i : ℕ) % n, Nat.mod_lt _ hn⟩ : Fin n)) (by simp)
-  simp only [Fin.mk.injEq] at h
-  have hd : ∀ i j : ℕ, 2 ^ i % n = 2 ^ j % n → (n : ℤ) ∣ 2 ^ j - 2 ^ i := by
-    intro i j hij
-    have := (Nat.modEq_iff_dvd).1 hij
-    push_cast at this
-    exact this
-  rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hxy) with hlt | hlt
-  · exact ⟨x, y, hlt, hd _ _ h⟩
-  · exact ⟨y, x, hlt, hd _ _ h.symm⟩
+theorem gym_251_powers_pigeonhole (n : ℕ) :
+    0 < n → ∃ i j : ℕ, i < j ∧ (n : ℤ) ∣ 2 ^ j - 2 ^ i := by
+  hint (hidden := true) "Try `intro hn`."
+  intro hn
+  hint (hidden := true) "The $n + 1$ numbers $2^0, …, 2^n$ have only $n$ possible remainders mod $n$. Equal remainders, with `Nat.div_add_mod`, give the divisibility; the two exponents may come in either order."
+  hint (hidden := true) "First prove `∀ u v : ℕ, u % n = v % n → (n : ℤ) ∣ (v : ℤ) - u`. Then use `exists_ne_map_eq_of_card_lt_of_maps_to` with `s := range (n + 1)`, `t := range n` and `f := fun i => 2 ^ i % n`."
+  hint (hidden := true) "Try `have hd : ∀ u v : ℕ, u % n = v % n → (n : ℤ) ∣ (v : ℤ) - u := by ...`."
+  have hd : ∀ u v : ℕ, u % n = v % n → (n : ℤ) ∣ (v : ℤ) - u := by
+    intro u v huv
+    have eu := Nat.div_add_mod u n
+    have ev := Nat.div_add_mod v n
+    rw [huv] at eu
+    have eu' : ((n * (u / n) + v % n : ℕ) : ℤ) = (u : ℤ) := by exact_mod_cast eu
+    have ev' : ((n * (v / n) + v % n : ℕ) : ℤ) = (v : ℤ) := by exact_mod_cast ev
+    rw [Nat.cast_add, Nat.cast_mul] at eu' ev'
+    use (v / n : ℕ) - (u / n : ℕ)
+    linarith
+  have hc : (range n).card < (range (n + 1)).card := by
+    rw [card_range, card_range]
+    omega
+  have hm : Set.MapsTo (fun i => 2 ^ i % n) ↑(range (n + 1)) ↑(range n) := by
+    intro x _
+    simp only [coe_range, Set.mem_Iio]
+    exact Nat.mod_lt _ hn
+  obtain ⟨x, -, y, -, hxy, h⟩ := exists_ne_map_eq_of_card_lt_of_maps_to hc hm
+  by_cases hlt : x < y
+  · refine ⟨x, y, hlt, ?_⟩
+    exact_mod_cast hd _ _ h
+  · refine ⟨y, x, by omega, ?_⟩
+    exact_mod_cast hd _ _ h.symm
 
 /-!
 # On paper

@@ -34,8 +34,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-counting.difference-pairs
 title: Pairs with the same difference
-difficulty: 2
-tags: relations
+difficulty: 1
+tags: equivalence-relations
+needs: equivalence-relations
 ---
 
 # Intro

@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: modular.cancel
 title: Cancelling with an inverse
 disabled_tactics: simp
+goal_form: intro hu h
 ---
 
 # Intro
@@ -45,8 +46,11 @@ allowed when the factor has an inverse.
 -/
 
 /-- If $ua \equiv 1$ and $ax \equiv ay \pmod n$, then $x \equiv y \pmod n$. -/
-theorem modular_cancel (n a x y u : ℤ) (hu : u * a ≡ 1 [ZMOD n]) (h : a * x ≡ a * y [ZMOD n]) :
-    x ≡ y [ZMOD n] := by
+theorem modular_cancel (n a x y u : ℤ) :
+    u * a ≡ 1 [ZMOD n] → a * x ≡ a * y [ZMOD n] → x ≡ y [ZMOD n] := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hu h`."
+  intro hu h
   hint "Use the inverse `u` to get from `a * x` back to `x`."
   hint (hidden := true) "A `calc` from `x` to `y`, via `hu.symm.mul_right x`, `h.mul_left u`, `hu.mul_right y`."
   hint (hidden := true) "```

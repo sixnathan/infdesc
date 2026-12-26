@@ -38,6 +38,7 @@ title: Euler's theorem
 new_definitions: ZMod.unitOfCoprime
 new_theorems: ZMod.coe_unitOfCoprime Units.val_pow_eq_pow_val Units.val_one Int.cast_pow Int.cast_natCast Int.cast_one
 blocked_theorems: ZMod.pow_totient pow_card_eq_one pow_card_eq_one' Nat.ModEq.pow_totient
+goal_form: intro h
 ---
 
 # Intro
@@ -59,8 +60,11 @@ Units.val_one : ↑(1 : Mˣ) = 1
 open scoped Nat
 
 /-- Euler's theorem: if $a \perp n$, then $a^{\varphi(n)} \equiv 1 \pmod n$. -/
-theorem modular_euler (n a : ℕ) [NeZero n] (h : Nat.Coprime a n) :
-    (a : ℤ) ^ φ n ≡ 1 [ZMOD n] := by
+theorem modular_euler (n a : ℕ) [NeZero n] :
+    Nat.Coprime a n → (a : ℤ) ^ φ n ≡ 1 [ZMOD n] := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Move the goal to `ZMod n`."
   hint (hidden := true) "Try `rw [← ZMod.intCast_eq_intCast_iff]`."
   rw [← ZMod.intCast_eq_intCast_iff]

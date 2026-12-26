@@ -35,14 +35,18 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-2.additive-naturals
 title: Additive functions on ℕ
-difficulty: 1
+difficulty: 2
 tags: induction functional-equations
+needs: finite-sets
+goal_form: intro hf
 ---
 -/
 
 /-- Let $f : \mathbb{R} \to \mathbb{R}$ satisfy $f(x + y) = f(x) + f(y)$ for all $x, y$. Then there is $a \in \mathbb{R}$ with $f(n) = an$ for all $n \in \mathbb{N}$. (Book, Exercise 4.E.14(a)) -/
-theorem gym_book2_additive_naturals (f : ℝ → ℝ) (hf : ∀ x y, f (x + y) = f x + f y) :
-    ∃ a : ℝ, ∀ n : ℕ, f n = a * n := by
+theorem gym_book2_additive_naturals (f : ℝ → ℝ) :
+    (∀ x y, f (x + y) = f x + f y) → ∃ a : ℝ, ∀ n : ℕ, f n = a * n := by
+  hint (hidden := true) "Try `intro hf`."
+  intro hf
   hint (hidden := true) "Take $a = f(1)$ and induct on $n$. For $n = 0$, $f(0) = f(0) + f(0)$."
   hint (hidden := true) "In the step, `push_cast` and then `rw [hf, ih]`."
   hint (hidden := true) "Try `refine ⟨f 1, fun n => ?_⟩`."

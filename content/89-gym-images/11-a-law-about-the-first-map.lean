@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-images.a-law-about-the-first-map
 title: "A law with two maps"
 difficulty: 3
-tags: functions images composition injective
+tags: images composition injective
+needs: injections
 ---
 -/
 

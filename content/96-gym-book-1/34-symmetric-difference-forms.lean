@@ -37,6 +37,7 @@ id: gym-book-1.symmetric-difference-forms
 title: "Two forms of symmetric difference"
 difficulty: 1
 tags: sets symmetric-difference
+needs: set-operations
 ---
 
 # Intro

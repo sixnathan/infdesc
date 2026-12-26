@@ -38,6 +38,7 @@ title: Proof by cases
 new_theorems: Set.union_subset
 disabled_theorems: Set.union_subset
 disabled_tactics: simp
+goal_form: intro hA hB
 ---
 
 # Intro
@@ -51,8 +52,11 @@ rcases hy with hS | hT
 -/
 
 /-- If $A \subseteq C$ and $B \subseteq C$, then $A \cup B \subseteq C$. -/
-theorem setops_union_subset {α : Type} (A B C : Set α) (hA : A ⊆ C) (hB : B ⊆ C) :
-    A ∪ B ⊆ C := by
+theorem setops_union_subset {α : Type} (A B C : Set α) :
+    A ⊆ C → B ⊆ C → A ∪ B ⊆ C := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hA hB`."
+  intro hA hB
   hint "What does `⊆` ask you to do?"
   hint (hidden := true) "Try `intro x hx`."
   intro x hx

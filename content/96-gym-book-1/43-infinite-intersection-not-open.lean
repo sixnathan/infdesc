@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.infinite-intersection-not-open
 title: "An infinite intersection of open sets"
 difficulty: 3
-tags: sets open-sets archimedean
+tags: sets indexed-families open-sets archimedean
+needs: finite-sets
 ---
 
 # Intro

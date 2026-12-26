@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: propositional.not-intro
 title: Proving "not"
 new_definitions: Not False
+goal_form: intro hpq hnq
 ---
 
 # Intro
@@ -55,7 +56,11 @@ Type `\not` or `\n` for ¬.
 -/
 
 /-- *Modus tollens*: if $p \Rightarrow q$ and $\neg q$, then $\neg p$. -/
-theorem propositional_not_intro (p q : Prop) (hpq : p → q) (hnq : ¬q) : ¬p := by
+theorem propositional_not_intro (p q : Prop) :
+    (p → q) → ¬q → ¬p := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hpq hnq`."
+  intro hpq hnq
   hint "How do you prove a negation?"
   hint (hidden := true) "Assume `p`. Try `intro hp`."
   intro hp
@@ -67,7 +72,8 @@ theorem propositional_not_intro (p q : Prop) (hpq : p → q) (hnq : ¬q) : ¬p :
 /-!
 # Conclusion
 
-`apply hnq` works too. It turns the goal `False` into `q`, and `exact hpq hp` finishes.
+`apply hnq` works too. It turns the goal `False` into `q`, and `exact hpq hp` finishes. A proof of
+`p → q` can also be written in place: `fun hp ↦ …` is the term form of `intro hp`.
 
 # On paper
 

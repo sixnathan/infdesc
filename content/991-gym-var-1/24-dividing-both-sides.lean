@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.dividing-both-sides
 title: "Senders and receivers"
 difficulty: 3
-tags: sets functions fixed-points
+tags: images fixed-points sets
 family: The smallest closed set
+needs: functions
 ---
 -/
 

@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.changing-planes
 title: "Changing planes"
 difficulty: 3
-tags: relations composition induction recursion
+tags: induction relations
 family: There is, inside there is
+needs: relations peano
 ---
 # Intro
 `trip R n a b`: there are exactly `n` flights, one after the other, from `a` to `b`.

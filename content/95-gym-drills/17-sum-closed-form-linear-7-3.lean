@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-drills.sum-closed-form-linear-7-3
 title: The sum of 7i + 3 for i below n
-difficulty: 2
+difficulty: 1
 tags: induction sums
+needs: counting
 ---
 -/
 

@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: series.geometric-series
 title: The geometric series
 new_theorems: exists_pow_lt_of_lt_one pow_le_pow_of_le_one
+goal_form: intro hsum
 ---
 
 # Intro
@@ -57,9 +58,11 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
 def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a k
 
 /-- $\sum_{k=0}^\infty \left(\frac12\right)^k = 2$. -/
-theorem series_geometric_series
-    (hsum : ∀ n, partialSum (fun k => (1 / 2 : ℝ) ^ k) n = 2 - 2 * (1 / 2) ^ n) :
-    ConvergesTo (partialSum (fun k => (1 / 2 : ℝ) ^ k)) 2 := by
+theorem series_geometric_series :
+    (∀ n, partialSum (fun k => (1 / 2 : ℝ) ^ k) n = 2 - 2 * (1 / 2) ^ n) → ConvergesTo (partialSum (fun k => (1 / 2 : ℝ) ^ k)) 2 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hsum`."
+  intro hsum
   hint "By `hsum`, `|s n - 2| = 2 * (1 / 2) ^ n`. How large must `n` be?"
   hint (hidden := true) "Aim for `(1 / 2) ^ N < ε / 2`. Try `intro ε hε`."
   intro ε hε

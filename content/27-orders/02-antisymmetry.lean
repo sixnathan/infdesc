@@ -37,6 +37,7 @@ id: orders.antisymmetry
 title: Going round in a circle
 new_theorems: LE.le.antisymm
 disabled_tactics: simp
+goal_form: intro h1 h2 h3
 ---
 
 # Intro
@@ -53,8 +54,11 @@ The name allows *dot notation*: `h1.antisymm h2 : a = b`.
 -/
 
 /-- In a partial order, if $a \le b \le c \le a$ then $a = b$. -/
-theorem orders_antisymmetry {α : Type} [PartialOrder α] (a b c : α) (h1 : a ≤ b) (h2 : b ≤ c)
-    (h3 : c ≤ a) : a = b := by
+theorem orders_antisymmetry {α : Type} [PartialOrder α] (a b c : α) :
+    a ≤ b → b ≤ c → c ≤ a → a = b := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h1 h2 h3`."
+  intro h1 h2 h3
   hint "How do you prove two elements of a partial order equal?"
   hint (hidden := true) "Try `apply LE.le.antisymm`."
   apply LE.le.antisymm

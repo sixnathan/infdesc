@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.toggle-parity
 title: "Toggling changes parity"
 difficulty: 1
-tags: combinatorics involutions parity
+tags: finite-sets involutions parity
+needs: finite-sets
 ---
 
 # Intro

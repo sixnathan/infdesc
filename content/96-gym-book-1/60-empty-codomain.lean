@@ -37,6 +37,7 @@ id: gym-book-1.empty-codomain
 title: "Functions into the empty set"
 difficulty: 1
 tags: functions empty-set
+needs: functions
 ---
 
 # Intro

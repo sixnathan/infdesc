@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: inequalities.field-simp
 title: Clearing denominators
 new_tactics: field_simp
+goal_form: intro hx
 ---
 
 # Intro
@@ -50,7 +51,11 @@ field_simp
 -/
 
 /-- For $x \ne 0$: $\dfrac{(x-1)^2}{x} = x - 2 + \dfrac{1}{x}$. -/
-theorem inequalities_field_simp (x : ℝ) (hx : x ≠ 0) : (x - 1) ^ 2 / x = x - 2 + 1 / x := by
+theorem inequalities_field_simp (x : ℝ) :
+    x ≠ 0 → (x - 1) ^ 2 / x = x - 2 + 1 / x := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hx`."
+  intro hx
   hint "There are denominators in the way."
   hint (hidden := true) "Try `field_simp`."
   field_simp

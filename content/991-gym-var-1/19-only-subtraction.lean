@@ -36,15 +36,16 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.only-subtraction
 title: "Starting from six and ten"
 difficulty: 2
-tags: sets integers induction
+tags: sets divisibility integers
 family: The smallest closed set
+needs: sets strong-induction
 ---
 -/
 
 /-- Call a set $S \subseteq \mathbb{Z}$ *good* if $6 \in S$, $10 \in S$, and $a - b \in S$ for all $a, b \in S$. An integer $n$ belongs to every good set if and only if $n$ is even. -/
 theorem gym_var1_only_subtraction (n : ℤ) :
     (∀ S : Set ℤ, 6 ∈ S → 10 ∈ S → (∀ a ∈ S, ∀ b ∈ S, a - b ∈ S) → n ∈ S) ↔ 2 ∣ n := by
-  hint (hidden := true) "In one direction you may choose the set $S$. In the other $S$ is given, and you must find out what it contains."
+  hint (hidden := true) "In one direction you may choose the set $S$. In the other $S$ is given, and you must find out what it contains. Useful: `induction k using Int.induction_on` proves a statement for every integer `k`, with cases for $0$, $i \\to i + 1$ and $-i \\to -i - 1$."
   hint (hidden := true) "($\\Rightarrow$) Choose the set of even numbers. ($\\Leftarrow$) Get $4$, then $2$, $0$ and $-2$. Can you add, if you can only subtract?"
   hint (hidden := true) "($\\Leftarrow$) Show $2k \\in S$ for all integers $k$ by induction up and down: $2k + 2 = 2k - (-2)$."
   hint (hidden := true) "Try `constructor`, then `intro h` and `have h2 := h {m | 2 ∣ m}`."

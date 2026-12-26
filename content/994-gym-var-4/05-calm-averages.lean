@@ -38,6 +38,7 @@ title: "Calm averages"
 family: The past fades
 difficulty: 3
 tags: limits counterexamples
+needs: series inequalities
 ---
 
 # Intro

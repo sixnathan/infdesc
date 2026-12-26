@@ -35,24 +35,27 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-3.common-divisors
 title: "Common divisors are the divisors of the gcd"
-difficulty: 1
-tags: number-theory gcd
+difficulty: 2
+tags: gcd sets number-theory
+needs: division set-operations
 ---
 -/
 
-/-- For $n \in \mathbb{Z}$ let $D_n$ be the set of divisors of $n$. Then $D_a \cap D_b = D_{\gcd(a,b)}$ for all $a, b \in \mathbb{Z}$. (Book, Exercise 7.1.18) -/
-theorem book3_common_divisors (a b : ℤ) :
-    {d : ℤ | d ∣ a} ∩ {d | d ∣ b} = {d | d ∣ (Int.gcd a b : ℤ)} := by
+/-- For $n \in \mathbb{N}$ let $D_n$ be the set of divisors of $n$. Then $D_a \cap D_b = D_{\gcd(a,b)}$ for all $a, b \in \mathbb{N}$. (Book, Exercise 7.1.18, for natural numbers) -/
+theorem book3_common_divisors (a b : ℕ) :
+    {d : ℕ | d ∣ a} ∩ {d | d ∣ b} = {d | d ∣ Nat.gcd a b} := by
   hint (hidden := true) "Show both inclusions. A common divisor divides the gcd; a divisor of the gcd divides $a$ and $b$ by transitivity."
-  hint (hidden := true) "`Int.dvd_coe_gcd` and `Int.gcd_dvd_left a b`, `Int.gcd_dvd_right a b` are the facts you need."
-  hint (hidden := true) "Try `ext d`."
+  hint (hidden := true) "`Nat.dvd_gcd`, `Nat.gcd_dvd_left a b` and `Nat.gcd_dvd_right a b` are the facts you need, with `dvd_trans : a ∣ b → b ∣ c → a ∣ c`."
+  hint (hidden := true) "Try `ext d`, then `simp only [Set.mem_inter_iff, Set.mem_ofPred_eq]`."
   ext d
   simp only [Set.mem_inter_iff, Set.mem_ofPred_eq]
   constructor
-  · rintro ⟨ha, hb⟩
-    exact Int.dvd_coe_gcd ha hb
-  · intro h
-    exact ⟨dvd_trans h (Int.gcd_dvd_left a b), dvd_trans h (Int.gcd_dvd_right a b)⟩
+  · hint (hidden := true) "Try `rintro ⟨ha, hb⟩`, then `exact Nat.dvd_gcd ha hb`."
+    rintro ⟨ha, hb⟩
+    exact Nat.dvd_gcd ha hb
+  · hint (hidden := true) "Try `intro h`, then `exact ⟨dvd_trans h (Nat.gcd_dvd_left a b), dvd_trans h (Nat.gcd_dvd_right a b)⟩`."
+    intro h
+    exact ⟨dvd_trans h (Nat.gcd_dvd_left a b), dvd_trans h (Nat.gcd_dvd_right a b)⟩
 
 /-!
 # On paper

@@ -39,6 +39,7 @@ new_theorems: Function.Injective.comp
 disabled_theorems: Function.Injective.comp
 blocked_theorems: Function.Injective.of_comp_iff
 disabled_tactics: tauto
+goal_form: intro hf hg
 ---
 
 # Intro
@@ -54,8 +55,11 @@ turns a goal `u = v` into `p u = p v`.
 -/
 
 /-- If $f$ and $g$ are injective, so is $g \circ f$. -/
-theorem injections_injective_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
-    (hf : Function.Injective f) (hg : Function.Injective g) : Function.Injective (g ∘ f) := by
+theorem injections_injective_comp {X Y Z : Type} (f : X → Y) (g : Y → Z) :
+    Function.Injective f → Function.Injective g → Function.Injective (g ∘ f) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hf hg`."
+  intro hf hg
   hint "Unfold what injectivity of `g ∘ f` asks for."
   hint (hidden := true) "Try `intro a b h`."
   intro a b h

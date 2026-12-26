@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.divisible-by-eleven
 title: "Divisibility by 11"
 difficulty: 2
-tags: number-theory digits modular
+tags: modular digits number-theory
+needs: modular
 ---
 
 # Intro

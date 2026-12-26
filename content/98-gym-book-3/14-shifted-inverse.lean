@@ -36,13 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.shifted-inverse
 title: "Inverses modulo n are not unique"
 difficulty: 1
-tags: number-theory modular
+tags: modular number-theory
+needs: modular
+goal_form: intro h k
 ---
 -/
 
 /-- Let $n$ be a modulus, $a \in \mathbb{Z}$, and $u$ a multiplicative inverse of $a$ modulo $n$. Then $u + kn$ is a multiplicative inverse of $a$ modulo $n$ for every $k \in \mathbb{Z}$. (Book, Exercise 7.3.13) -/
-theorem book3_shifted_inverse (n a u : ℤ) (h : a * u ≡ 1 [ZMOD n]) (k : ℤ) :
-    a * (u + k * n) ≡ 1 [ZMOD n] := by
+theorem book3_shifted_inverse (n a u : ℤ) :
+    a * u ≡ 1 [ZMOD n] → ∀ k : ℤ, a * (u + k * n) ≡ 1 [ZMOD n] := by
+  hint (hidden := true) "Try `intro h k`."
+  intro h k
   hint (hidden := true) "$a(u + kn) = au + (ak)n$, and $(ak)n \\equiv 0$."
   hint (hidden := true) "In divisibility form: from `n ∣ 1 - a * u`, show `n ∣ 1 - a * (u + k * n)`. Take the witness `c - a * k`."
   hint (hidden := true) "Try `rw [Int.modEq_iff_dvd] at *`."

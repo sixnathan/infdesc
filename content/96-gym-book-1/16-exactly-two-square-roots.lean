@@ -37,6 +37,7 @@ id: gym-book-1.exactly-two-square-roots
 title: "Exactly two square roots of 1"
 difficulty: 2
 tags: logic quantifiers reals
+needs: numbers
 ---
 -/
 

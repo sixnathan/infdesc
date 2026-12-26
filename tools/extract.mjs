@@ -41,6 +41,10 @@
 //     difficulty: 2                     optional, 1-3 (gym problems)
 //     tags: induction divisibility      optional, space-separated (gym problems)
 //     family: The pigeonhole principle   optional (gym): problems on one idea, listed under this heading
+//     goal_form: intro hs x h            set by tools/goal-form.mjs: the intro a proof saved before the
+//                                       assumptions moved into the goal gets added in front
+//     needs: relations functions          optional (gym): story worlds a player must have completed
+//                                       for the ideas this problem needs (see `requires` below)
 //     ---
 //     # Intro                           (this heading is dropped)
 //     Markdown.
@@ -87,11 +91,12 @@ import { fileURLToPath } from 'node:url';
 import { topicsOf } from '../web/topics.js';
 import { parseYaml } from './yaml-lite.mjs';
 import { buildLevelDocument, signature } from './level-doc.mjs';
+import { CONCEPTS, conceptsIn } from './concepts.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const LIST_FIELDS = ['new_tactics', 'new_theorems', 'new_definitions', 'disabled_tactics', 'disabled_theorems', 'blocked_theorems'];
-const LEVEL_FIELDS = new Set(['id', 'title', 'provides', 'boss', 'theorem_tab', 'difficulty', 'tags', 'family', ...LIST_FIELDS]);
+const LEVEL_FIELDS = new Set(['id', 'title', 'provides', 'boss', 'theorem_tab', 'difficulty', 'tags', 'family', 'needs', 'goal_form', ...LIST_FIELDS]);
 const WORLD_FIELDS = new Set(['id', 'title', 'chapter', 'depends_on', 'recommends', 'useful', 'imports', 'intro', 'kind', 'courses', 'group']);
 // world.yaml field -> edge kind, strongest first.
 const EDGE_FIELDS = [
@@ -275,6 +280,8 @@ export function parseLevel(src, file) {
 		conclusion,
 		paper,
 		family: meta.family ? String(meta.family) : '',
+		goal_form: meta.goal_form ? String(meta.goal_form) : '',
+		needs: typeof meta.needs === 'string' ? meta.needs.split(/\s+/).filter(Boolean) : Array.isArray(meta.needs) ? meta.needs.map(String) : [],
 		difficulty: meta.difficulty == null ? null : Number(meta.difficulty),
 		tags: typeof meta.tags === 'string' ? meta.tags.split(/\s+/).filter(Boolean) : Array.isArray(meta.tags) ? meta.tags.map(String) : [],
 		description,
@@ -571,7 +578,7 @@ export function extract(root = ROOT) {
 			(n) => n !== l.theorem.name
 		);
 		const usedDefs = [...identifierUses(`${stmtText}\n${l.solution}\n${l.preamble}`, [...intro.definitions.keys()], opens)];
-		l.uses = { tactics: usedTactics.sort(), theorems: usedTheorems.sort(), definitions: usedDefs.sort() };
+		l.uses = { tactics: usedTactics.sort(), theorems: usedTheorems.sort(), definitions: usedDefs.sort(), concepts: conceptsIn(l.solution) };
 		const check = (kind, n, introducer, strict) => {
 			if (available(l, n, introducer, strict)) {
 				if (introducer.world !== l.world) {
@@ -757,6 +764,32 @@ export function extract(root = ROOT) {
 			signatureJobs.push({ item, imports: worldById.get(l.world).imports, preamble: l.preamble });
 		}
 
+	// Concepts (tools/concepts.mjs): a story level may use one only once the level that teaches it is
+	// reachable; a gym problem's `requires` lists the story levels it needs.
+	// content/concepts.yaml, when present, says which level teaches each concept in this game
+	// (`none`: no level does, and a gym problem that uses it gets no requirement for it).
+	const conceptsFile = join(contentDir, 'concepts.yaml');
+	if (existsSync(conceptsFile)) {
+		const map = parseYaml(readFileSync(conceptsFile, 'utf8')) ?? {};
+		for (const [k, v] of Object.entries(map)) {
+			const c = CONCEPTS.find((x) => x.id === k);
+			if (!c) errors.push(`content/concepts.yaml: unknown concept ${k}`);
+			else c.taught = v === 'none' ? null : String(v);
+		}
+	}
+	for (const c of CONCEPTS) if (c.taught && !levelById.has(c.taught)) errors.push(`concept ${c.id} is taught by ${c.taught}, which is no level (tools/concepts.mjs, content/concepts.yaml)`);
+	const storyOrder = order.filter((id) => worldById.get(id)?.kind !== 'gym');
+	for (const l of levels) {
+		const gym = worldById.get(l.world)?.kind === 'gym';
+		for (const c of l.uses.concepts) {
+			const teacher = levelById.get(CONCEPTS.find((x) => x.id === c).taught ?? '');
+			if (!gym && teacher && teacher !== l && !available(l, null, teacher, true)) warnings.push(`${l.file}: uses ${c} before ${teacher.id}, which teaches it, is reachable`);
+		}
+		for (const w of l.needs) if (worldById.get(w)?.kind !== 'story') errors.push(`${l.file}: needs ${w}: not a story world`);
+		if (!gym && l.needs.length) errors.push(`${l.file}: needs is for gym problems`);
+		l.requires = gym ? requirements(l, { levelById, worldById, intro, provided, order: storyOrder }) : [];
+	}
+
 	const game = {
 		worlds: order.map((id) => {
 			const w = worldById.get(id);
@@ -807,6 +840,8 @@ export function extract(root = ROOT) {
 			locked_theorems: l.locked_theorems,
 			provided_before: l.provided_before,
 			uses: l.uses,
+			requires: l.requires,
+			goal_form: l.goal_form || undefined,
 			hash: l.hash
 		})),
 		inventory,
@@ -816,6 +851,21 @@ export function extract(root = ROOT) {
 	game.version = sha(JSON.stringify(game)).slice(0, 16);
 	Object.defineProperty(game, 'signatureJobs', { value: signatureJobs, enumerable: false });
 	return { game, errors, warnings };
+}
+
+// What a gym problem requires: for each story world, the levels a player must have solved first:
+// all of them for a world in the problem's `needs`, else those up to the last level that introduces
+// something the reference proof uses (a tactic, theorem, definition or concept of tools/concepts.mjs).
+// [{ world, through }] in story order; through = null means the whole world.
+function requirements(l, { levelById, worldById, intro, provided, order }) {
+	const through = new Map();
+	const need = (lv) => lv && worldById.get(lv.world)?.kind !== 'gym' && through.set(lv.world, Math.max(through.get(lv.world) ?? 0, lv.index));
+	for (const t of l.uses.tactics) need(intro.tactics.get(t));
+	for (const n of l.uses.theorems) need(provided.get(n) ?? intro.theorems.get(n));
+	for (const n of l.uses.definitions) need(intro.definitions.get(n));
+	for (const c of l.uses.concepts) need(levelById.get(CONCEPTS.find((x) => x.id === c).taught ?? ''));
+	const all = new Set(l.needs);
+	return order.filter((w) => all.has(w) || through.has(w)).map((w) => ({ world: w, through: all.has(w) ? null : through.get(w) }));
 }
 
 /**

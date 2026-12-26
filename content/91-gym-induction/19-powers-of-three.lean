@@ -35,31 +35,36 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-induction.powers-of-three
 title: How many twos divide $3^{2^n} - 1$
-difficulty: 3
+difficulty: 2
 tags: induction divisibility
+needs: induction
+goal_form: intro heven n
 ---
 -/
 
-/-- For every $n$, $2^{n+3} \mid 3^{2^{n+1}} - 1$ (in $\mathbb{Z}$). -/
-theorem gym_induction_powers_of_three (n : ℕ) : (2 : ℤ) ^ (n + 3) ∣ 3 ^ (2 ^ (n + 1)) - 1 := by
+/-- Given that $3^m + 1$ is even for every $m$: for every $n$, $2^{n+3} \mid 3^{2^{n+1}} - 1$ (in $\mathbb{Z}$). -/
+theorem gym_induction_powers_of_three :
+    (∀ m : ℕ, (2 : ℤ) ∣ 3 ^ m + 1) → ∀ n : ℕ, (2 : ℤ) ^ (n + 3) ∣ 3 ^ (2 ^ (n + 1)) - 1 := by
+  hint (hidden := true) "Try `intro heven n`."
+  intro heven n
   hint (hidden := true) "Induct on $n$. Factor $x^2 - 1 = (x - 1)(x + 1)$ with $x = 3^{2^{k+1}}$: the first factor gives $2^{k+3}$, the second is even."
-  hint (hidden := true) "Show the factorisation with `pow_succ` and `pow_mul`, and evenness with `Odd.pow` and `Odd.add_one`; combine with `mul_dvd_mul`."
+  hint (hidden := true) "Take `ih` and `heven (2 ^ (k + 1))` apart with `obtain`. `ring` shows $3^{2^{k+2}} = x \\cdot x$."
   hint (hidden := true) "Try `induction n with | zero => norm_num | succ k ih => ...`."
   induction n with
   | zero => norm_num
   | succ k ih =>
+    obtain ⟨a, ha⟩ := ih
+    obtain ⟨b, hb⟩ := heven (2 ^ (k + 1))
+    use a * b
     have factor : (3 : ℤ) ^ (2 ^ (k + 1 + 1)) - 1
         = (3 ^ (2 ^ (k + 1)) - 1) * (3 ^ (2 ^ (k + 1)) + 1) := by
-      rw [pow_succ 2 (k + 1), pow_mul]
       ring
-    have hodd : Odd ((3 : ℤ) ^ (2 ^ (k + 1))) := Odd.pow ⟨1, by norm_num⟩
-    have heven : (2 : ℤ) ∣ 3 ^ (2 ^ (k + 1)) + 1 := (Odd.add_one hodd).two_dvd
-    rw [factor, show k + 1 + 3 = (k + 3) + 1 by ring, pow_succ]
-    exact mul_dvd_mul ih heven
+    rw [factor, ha, hb]
+    ring
 
 /-!
 # On paper
 By induction on $n$. For $n = 0$: $2^3 = 8$ divides $3^2 - 1 = 8$. Suppose $2^{k+3} \mid x - 1$ where $x = 3^{2^{k+1}}$. Then $3^{2^{k+2}} = x^2$ and
 $$x^2 - 1 = (x - 1)(x + 1).$$
-The first factor is divisible by $2^{k+3}$, and $x + 1$ is even because $x$, a power of $3$, is odd. So the product is divisible by $2^{k+4}$. Each squaring adds at least one factor of two.
+The first factor is divisible by $2^{k+3}$, and $x + 1$ is even by the hypothesis. So the product is divisible by $2^{k+4}$. Each squaring adds at least one factor of two.
 -/

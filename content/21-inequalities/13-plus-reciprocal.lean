@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: inequalities.plus-reciprocal
 title: A number plus its reciprocal
 disabled_tactics: nlinarith
+goal_form: intro hx
 ---
 
 # Intro
@@ -46,7 +47,11 @@ $$x + \frac{1}{x} \ge 2.$$
 -/
 
 /-- For $x > 0$: $x + \frac{1}{x} \ge 2$. -/
-theorem inequalities_plus_reciprocal (x : ℝ) (hx : 0 < x) : x + 1 / x ≥ 2 := by
+theorem inequalities_plus_reciprocal (x : ℝ) :
+    0 < x → x + 1 / x ≥ 2 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hx`."
+  intro hx
   hint "Can `x + 1 / x - 2` be written as one fraction with an obvious sign?"
   hint (hidden := true) "It equals `(x - 1) ^ 2 / x`. State that with `have`."
   hint (hidden := true) "Try `have h : x + 1 / x - 2 = (x - 1) ^ 2 / x := by`, with

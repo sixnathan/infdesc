@@ -37,6 +37,7 @@ id: gym-book-1.characteristic-union-complement
 title: "Characteristic functions of unions and complements"
 difficulty: 2
 tags: functions characteristic-functions
+needs: functions
 ---
 
 # Intro

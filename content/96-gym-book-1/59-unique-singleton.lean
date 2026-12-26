@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.unique-singleton
 title: "The unique singleton"
 difficulty: 2
-tags: functions uniqueness sets
+tags: sets quantifiers uniqueness
+needs: sets
 ---
 -/
 

@@ -37,7 +37,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-251.eventually-square
 title: Eventually larger
 difficulty: 2
-tags: asymptotics induction
+tags: induction asymptotics
+needs: induction
 ---
 -/
 

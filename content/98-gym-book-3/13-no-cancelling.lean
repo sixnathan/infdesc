@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.no-cancelling
 title: "Cancelling a nonzero factor can fail"
 difficulty: 1
-tags: number-theory modular
+tags: modular number-theory
+needs: modular
 ---
 -/
 

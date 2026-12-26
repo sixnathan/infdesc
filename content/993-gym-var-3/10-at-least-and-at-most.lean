@@ -36,23 +36,25 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-3.at-least-and-at-most
 title: At least r, at most s
 difficulty: 3
-tags: counting sums relations
+tags: double-counting
 family: Counting in two ways
+needs: counting series
+goal_form: intro hr hs
 ---
 -/
 
 /-- Let $R$ be a relation between finite sets $A$ and $B$, and $r, s \in \mathbb{N}$. Suppose every $a \in A$ is related to at least $r$ elements of $B$, and every $b \in B$ is related to at most $s$ elements of $A$. Then $r|A| \le s|B|$; and if $r|A| = s|B|$, then every $a$ is related to exactly $r$ elements and every $b$ to exactly $s$. -/
-theorem var3_at_least_and_at_most {α β : Type*} [Fintype α] [Fintype β] (R : α → β → Prop)
-    [∀ a b, Decidable (R a b)] (r s : ℕ)
-    (hr : ∀ a, r ≤ (Finset.univ.filter (fun b => R a b)).card)
-    (hs : ∀ b, (Finset.univ.filter (fun a => R a b)).card ≤ s) :
-    r * Fintype.card α ≤ s * Fintype.card β ∧
+theorem var3_at_least_and_at_most {α β : Type*} [Fintype α] [Fintype β] (R : α → β → Prop) [∀ a b, Decidable (R a b)] (r s : ℕ) :
+    (∀ a, r ≤ (Finset.univ.filter (fun b => R a b)).card) → (∀ b, (Finset.univ.filter (fun a => R a b)).card ≤ s) → r * Fintype.card α ≤ s * Fintype.card β ∧
       (r * Fintype.card α = s * Fintype.card β →
         (∀ a, (Finset.univ.filter (fun b => R a b)).card = r) ∧
         (∀ b, (Finset.univ.filter (fun a => R a b)).card = s)) := by
+  hint (hidden := true) "Try `intro hr hs`."
+  intro hr hs
+  hint (hidden := true) "Library facts you may need: `Finset.card_filter p s : (s.filter p).card = ∑ a ∈ s, if p a then 1 else 0`, `Finset.sum_comm : ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y` and `Finset.sum_lt_sum : (∀ i ∈ s, f i ≤ g i) → (∃ i ∈ s, f i < g i) → ∑ i ∈ s, f i < ∑ i ∈ s, g i`."
   hint (hidden := true) "Which set has a size lying between $r|A|$ and $s|B|$?"
   hint (hidden := true) "The set of related pairs. If a chain $x \\le N \\le y$ has $x = y$, then nothing in it was lost: what if a single $a$ had more than $r$ partners?"
-  hint (hidden := true) "Prove `hswap : ∑ a, (number of b) = ∑ b, (number of a)` with `Finset.card_filter` and `Finset.sum_comm`, then use `Finset.sum_le_sum`. For the second part `Finset.sum_lt_sum` needs all terms `≤` and one term `<`."
+  hint (hidden := true) "Count the pairs both ways with `Finset.card_filter` and `Finset.sum_comm`, then bound with `Finset.sum_le_sum`. For the second part use `Finset.sum_lt_sum`."
   hint (hidden := true) "Try `have hswap : ∑ a, (Finset.univ.filter (fun b => R a b)).card = ∑ b, (Finset.univ.filter (fun a => R a b)).card`."
   have hswap : ∑ a, (Finset.univ.filter (fun b => R a b)).card
       = ∑ b, (Finset.univ.filter (fun a => R a b)).card := by

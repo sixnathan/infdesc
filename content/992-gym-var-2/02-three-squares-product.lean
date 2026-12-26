@@ -37,14 +37,15 @@ id: gym-var-2.three-squares-product
 title: Three squares and a product
 difficulty: 3
 family: Descent
-tags: number-theory equations
+tags: descent modular number-theory
+needs: modular
 ---
 -/
 
 /-- If $x, y, z \in \mathbb{N}$ and $x^2 + y^2 + z^2 = 2xyz$, then $x = y = z = 0$. -/
 theorem gym_var2_three_squares_product :
     ∀ x y z : ℕ, x ^ 2 + y ^ 2 + z ^ 2 = 2 * (x * y * z) → x = 0 ∧ y = 0 ∧ z = 0 := by
-  hint (hidden := true) "Can exactly one, two or three of the numbers be odd? Compare both sides modulo 2 and modulo 4."
+  hint (hidden := true) "Can exactly one, two or three of the numbers be odd? Compare both sides modulo 2 and modulo 4. Useful: `ZMod.natCast_eq_zero_iff a n : ((a : ℕ) : ZMod n) = 0 ↔ n ∣ a`; from `h : a = b` in ℕ, `have h4 : ((a : ℕ) : ZMod 4) = ((b : ℕ) : ZMod 4) := by rw [h]` and `push_cast at h4` move an equation into `ZMod 4`."
   hint (hidden := true) "All three are even. Halve them: which equation do the halves satisfy? It is not the original one, so prove something about a whole family of equations."
   hint (hidden := true) "Claim: for every k, x² + y² + z² = 2^(k+1)·xyz forces x = y = z = 0. Halving turns k into k + 1 and x into x/2, so use strong induction on x, for all k, y, z."
   hint (hidden := true) "Try `have key : ∀ x k y z : ℕ, x ^ 2 + y ^ 2 + z ^ 2 = 2 * (2 ^ k * (x * y * z)) → x = 0 ∧ y = 0 ∧ z = 0`. For the parities, `decide` settles statements about all elements of `ZMod 4`."
@@ -58,7 +59,10 @@ theorem gym_var2_three_squares_product :
       have : ((2 * u : ℕ) : ZMod 4) = 0 := by push_cast; exact hu
       rw [ZMod.natCast_eq_zero_iff] at this
       omega
-    obtain ⟨hx, hy, hz⟩ := h4 t x y z (by exact_mod_cast congrArg (Nat.cast : ℕ → ZMod 4) h)
+    have hc : ((x ^ 2 + y ^ 2 + z ^ 2 : ℕ) : ZMod 4) = ((2 * (t * (x * y * z)) : ℕ) : ZMod 4) := by
+      rw [h]
+    push_cast at hc
+    obtain ⟨hx, hy, hz⟩ := h4 t x y z hc
     exact ⟨back x hx, back y hy, back z hz⟩
   have key : ∀ x k y z : ℕ, x ^ 2 + y ^ 2 + z ^ 2 = 2 * (2 ^ k * (x * y * z)) →
       x = 0 ∧ y = 0 ∧ z = 0 := by

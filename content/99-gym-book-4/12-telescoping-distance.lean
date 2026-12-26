@@ -37,6 +37,7 @@ id: gym-book-4.telescoping-distance
 title: "A path is at least as long as the jump"
 difficulty: 2
 tags: inequalities induction
+needs: inequalities counting
 ---
 
 # Intro

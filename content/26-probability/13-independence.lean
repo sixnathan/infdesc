@@ -38,6 +38,7 @@ title: Independence
 new_theorems: bayes
 new_definitions: Indep
 disabled_tactics: field_simp
+goal_form: intro h
 ---
 
 # Intro
@@ -162,8 +163,11 @@ lemma bayes {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (hA : pr
   rw [div_mul_cancel₀ _ hA, Finset.inter_comm]
 
 /-- If $A$ and $B$ are independent, so are $A$ and $B^c$. -/
-theorem probability_independence {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] {A B : Finset Ω} (h : Indep A B) :
-    Indep A Bᶜ := by
+theorem probability_independence {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] {A B : Finset Ω} :
+    Indep A B → Indep A Bᶜ := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "`Indep` is a definition, in the hypothesis and in the goal."
   hint (hidden := true) "Try `unfold Indep at {h} ⊢`."
   unfold Indep at h ⊢

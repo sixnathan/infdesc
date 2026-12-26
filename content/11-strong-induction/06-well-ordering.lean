@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: strong-induction.well-ordering
 title: The well-ordering principle
 blocked_theorems: Nat.find_spec Nat.find_min' Nat.sInf_mem Nat.sInf_le WellFounded.has_min
+goal_form: intro h
 ---
 
 # Intro
@@ -48,7 +49,11 @@ induction.
 -/
 
 /-- Every inhabited set $S \subseteq \mathbb{N}$ has a least element. -/
-theorem strong_well_ordering (S : Set ℕ) (h : ∃ n, n ∈ S) : ∃ m ∈ S, ∀ k ∈ S, m ≤ k := by
+theorem strong_well_ordering (S : Set ℕ) :
+    (∃ n, n ∈ S) → ∃ m ∈ S, ∀ k ∈ S, m ≤ k := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Finding the least element directly is hard. Try another approach."
   hint (hidden := true) "Suppose `S` has no least element."
   hint (hidden := true) "Try `by_contra hne`."

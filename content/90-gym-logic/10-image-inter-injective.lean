@@ -37,12 +37,16 @@ id: gym-logic.image-inter-injective
 title: Images of intersections
 difficulty: 2
 tags: functions images injective
+needs: injections
+goal_form: intro hf A B
 ---
 -/
 
 /-- If $f : X \to Y$ is injective, then $f[A \cap B] = f[A] \cap f[B]$ for all $A, B \subseteq X$. -/
-theorem gym_image_inter_injective {X Y : Type} (f : X → Y) (hf : Function.Injective f)
-    (A B : Set X) : f '' (A ∩ B) = f '' A ∩ f '' B := by
+theorem gym_image_inter_injective {X Y : Type} (f : X → Y) :
+    Function.Injective f → ∀ (A B : Set X), f '' (A ∩ B) = f '' A ∩ f '' B := by
+  hint (hidden := true) "Try `intro hf A B`."
+  intro hf A B
   hint (hidden := true) "$\\subseteq$ holds for every function. For $\\supseteq$, $y = f(a) = f(b)$ with $a \\in A$, $b \\in B$; injectivity makes $a = b$."
   hint (hidden := true) "Try `ext y`, then `constructor`."
   ext y

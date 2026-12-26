@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: relations.irrefl-trans
 title: Strict orders are antisymmetric
 disabled_tactics: tauto
+goal_form: intro hi ht
 ---
 
 # Intro
@@ -60,8 +61,11 @@ def IsAntisymmetric {α : Type*} (R : α → α → Prop) : Prop := ∀ x y, R x
 def IsIrreflexive {α : Type*} (R : α → α → Prop) : Prop := ∀ x, ¬ R x x
 
 /-- An irreflexive transitive relation is antisymmetric. -/
-theorem relations_irrefl_trans {X : Type*} (R : X → X → Prop) (hi : IsIrreflexive R)
-    (ht : IsTransitive R) : IsAntisymmetric R := by
+theorem relations_irrefl_trans {X : Type*} (R : X → X → Prop) :
+    IsIrreflexive R → IsTransitive R → IsAntisymmetric R := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hi ht`."
+  intro hi ht
   hint "Unfold what antisymmetry asks for."
   hint (hidden := true) "Try `intro x y hxy hyx`."
   intro x y hxy hyx

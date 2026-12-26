@@ -39,6 +39,7 @@ new_theorems: Function.LeftInverse.injective
 disabled_theorems: Function.LeftInverse.injective
 new_definitions: Function.LeftInverse
 blocked_theorems: Function.RightInverse.injective Function.HasLeftInverse.injective
+goal_form: intro hg
 ---
 
 # Intro
@@ -51,8 +52,11 @@ $g$ undoes $f$. ($g$ is written to the left of $f$.) For example, on $\mathbb{N}
 -/
 
 /-- If $f$ has a left inverse, then $f$ is injective. -/
-theorem injections_left_inverse {X Y : Type} (f : X → Y) (g : Y → X)
-    (hg : Function.LeftInverse g f) : Function.Injective f := by
+theorem injections_left_inverse {X Y : Type} (f : X → Y) (g : Y → X) :
+    Function.LeftInverse g f → Function.Injective f := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hg`."
+  intro hg
   hint "Unfold what injectivity asks for."
   hint (hidden := true) "Try `intro a b h`."
   intro a b h

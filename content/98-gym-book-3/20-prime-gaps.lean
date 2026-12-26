@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.prime-gaps
 title: "Arbitrarily long runs of composites"
 difficulty: 2
-tags: number-theory primes factorial
+tags: primes number-theory factorial
+needs: primes
 ---
 
 # Intro

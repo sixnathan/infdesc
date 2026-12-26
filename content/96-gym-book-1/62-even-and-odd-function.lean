@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.even-and-odd-function
 title: "Both even and odd"
 difficulty: 2
-tags: functions uniqueness
+tags: functions functional-equations uniqueness
+needs: functions
 ---
 
 # Intro

@@ -35,22 +35,26 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-var-3.overfull
 title: Overfull
-difficulty: 3
-tags: pigeonhole counting sums
+difficulty: 2
+tags: pigeonhole counting
 family: The pigeonhole principle
+needs: counting series
+goal_form: intro h f
 ---
 -/
 
 /-- Let $A$ and $B$ be finite sets and $c : B \to \mathbb{N}$. If $|A| > \sum_{b \in B} c(b)$, then for every $f : A \to B$ there is $b \in B$ such that more than $c(b)$ elements $a \in A$ have $f(a) = b$. -/
-theorem var3_overfull {α β : Type*} [Fintype α] [Fintype β] [DecidableEq β] (c : β → ℕ)
-    (h : ∑ b, c b < Fintype.card α) (f : α → β) :
-    ∃ b, c b < (Finset.univ.filter (fun a => f a = b)).card := by
+theorem var3_overfull {α β : Type*} [Fintype α] [Fintype β] [DecidableEq β] (c : β → ℕ) :
+    (∑ b, c b < Fintype.card α) → ∀ (f : α → β), ∃ b, c b < (Finset.univ.filter (fun a => f a = b)).card := by
+  hint (hidden := true) "Try `intro h f`."
+  intro h f
+  hint (hidden := true) "Library facts you may need: `Finset.card_eq_sum_card_fiberwise : Set.MapsTo f s t → s.card = ∑ b ∈ t, (s.filter (fun a => f a = b)).card` and `Finset.card_univ : Finset.univ.card = Fintype.card α`."
   hint (hidden := true) "What would it mean for the conclusion to fail, and what would that say about the size of $A$?"
-  hint (hidden := true) "The fibres of $f$ split $A$ into pieces, so $|A|$ is the sum of the sizes of the fibres. Bound each size."
-  hint (hidden := true) "`Finset.card_eq_sum_card_fiberwise` writes a cardinality as a sum over the fibres, `Finset.sum_le_sum` compares two sums term by term, and `Finset.card_univ` turns `Finset.univ.card` into `Fintype.card`."
+  hint (hidden := true) "The fibres of $f$ split $A$ into pieces, so $|A|$ is the sum of the sizes of the fibres. Bound each size with `Finset.sum_le_sum`."
   hint (hidden := true) "Try `by_contra hno` and then `push Not at hno`."
   by_contra hno
   push Not at hno
+  hint (hidden := true) "Try `have hcount : Fintype.card α = ∑ b, (Finset.univ.filter (fun a => f a = b)).card`, starting with `rw [← Finset.card_univ]`."
   have hcount : Fintype.card α = ∑ b, (Finset.univ.filter (fun a => f a = b)).card := by
     rw [← Finset.card_univ]
     exact Finset.card_eq_sum_card_fiberwise (fun a _ => by simp)

@@ -38,6 +38,7 @@ id: gym-251.count-append
 title: Counting symbols
 difficulty: 1
 tags: strings induction
+needs: inductive-sets
 ---
 
 # Intro

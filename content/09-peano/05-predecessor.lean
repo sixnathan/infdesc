@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: peano.predecessor
 title: Every nonzero number has a predecessor
 disabled_tactics: omega
+goal_form: intro h
 ---
 
 # Intro
@@ -44,7 +45,11 @@ A number that is not `0` must be a successor.
 -/
 
 /-- If $n \neq 0$, then $n = m + 1$ for some $m$. -/
-theorem peano_predecessor (n : ℕ) (h : n ≠ 0) : ∃ m, m + 1 = n := by
+theorem peano_predecessor (n : ℕ) :
+    n ≠ 0 → ∃ m, m + 1 = n := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "What can `n` be?"
   hint (hidden := true) "Split `n` with `cases`. One case is impossible."
   hint (hidden := true) "Try `cases n with | zero => ... | succ m => ...`."

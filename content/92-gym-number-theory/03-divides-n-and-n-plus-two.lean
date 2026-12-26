@@ -37,11 +37,16 @@ id: gym-number-theory.divides-n-and-n-plus-two
 title: "Two apart"
 difficulty: 1
 tags: divisibility gcd
+needs: division
+goal_form: intro h1 h2
 ---
 -/
 
 /-- If $d \mid n$ and $d \mid n + 2$ then $d \mid 2$. In particular $\gcd(n, n+2)$ is $1$ or $2$. -/
-theorem gym_nt_divides_two_apart (d n : ℕ) (h1 : d ∣ n) (h2 : d ∣ n + 2) : d ∣ 2 := by
+theorem gym_nt_divides_two_apart (d n : ℕ) :
+    d ∣ n → d ∣ n + 2 → d ∣ 2 := by
+  hint (hidden := true) "Try `intro h1 h2`."
+  intro h1 h2
   hint (hidden := true) "A divisor of $n$ divides $n + 2$ exactly when it divides $2$."
   hint (hidden := true) "Try `exact (Nat.dvd_add_right h1).mp h2`."
   exact (Nat.dvd_add_right h1).mp h2

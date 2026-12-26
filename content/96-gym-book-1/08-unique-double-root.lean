@@ -37,6 +37,7 @@ id: gym-book-1.unique-double-root
 title: "A unique double root"
 difficulty: 2
 tags: logic uniqueness reals
+needs: numbers
 ---
 -/
 

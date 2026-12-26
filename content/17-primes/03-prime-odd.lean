@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: primes.prime-odd
 title: Odd primes
 new_theorems: Nat.mod_two_eq_zero_or_one Nat.dvd_of_mod_eq_zero
+goal_form: intro hp h2
 ---
 
 # Intro
@@ -50,7 +51,11 @@ Nat.dvd_of_mod_eq_zero : n % m = 0 → m ∣ n
 -/
 
 /-- Every prime $p \ne 2$ is odd. -/
-theorem primes_prime_odd (p : ℕ) (hp : Nat.Prime p) (h2 : p ≠ 2) : p % 2 = 1 := by
+theorem primes_prime_odd (p : ℕ) :
+    Nat.Prime p → p ≠ 2 → p % 2 = 1 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp h2`."
+  intro hp h2
   hint "What can `p % 2` be?"
   hint (hidden := true) "Split on the two possible remainders."
   hint (hidden := true) "Try `rcases Nat.mod_two_eq_zero_or_one p with h | h`."

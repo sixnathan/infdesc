@@ -38,6 +38,7 @@ title: Square roots of one
 new_theorems: mul_eq_zero sub_eq_zero eq_neg_of_add_eq_zero_left
 provides: true
 blocked_theorems: mul_self_eq_one_iff mul_self_eq_mul_self_iff Units.inv_eq_self_iff
+goal_form: intro h
 ---
 
 # Intro
@@ -56,8 +57,11 @@ eq_neg_of_add_eq_zero_left : a + b = 0 → a = -b
 -/
 
 /-- If $p$ is prime and $x^2 = 1$ in $\mathbb{Z}/p\mathbb{Z}$, then $x = 1$ or $x = -1$. -/
-theorem self_inverse_mod_prime (p : ℕ) [Fact (Nat.Prime p)] (x : ZMod p) (h : x * x = 1) :
-    x = 1 ∨ x = -1 := by
+theorem self_inverse_mod_prime (p : ℕ) [Fact (Nat.Prime p)] (x : ZMod p) :
+    x * x = 1 → x = 1 ∨ x = -1 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Turn `x * x = 1` into a product equal to zero."
   hint (hidden := true) "`(x - 1) * (x + 1) = x * x - 1 = 0`, by a `calc`."
   hint (hidden := true) "```

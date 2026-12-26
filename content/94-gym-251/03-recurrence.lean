@@ -38,6 +38,7 @@ id: gym-251.recurrence
 title: Solving a recurrence
 difficulty: 1
 tags: recurrences induction
+needs: induction
 ---
 -/
 

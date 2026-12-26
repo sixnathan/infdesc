@@ -36,12 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-drills.pow-51-179-mod-23
 title: A 179th power modulo 23
 difficulty: 2
-tags: number-theory congruences
+tags: congruences fermat number-theory
+needs: modular
+goal_form: intro ha
 ---
 -/
 
 /-- If $a \equiv 51 \pmod{23}$, then $a^{179} \equiv 10 \pmod{23}$. -/
-theorem drill_pow_51_179_mod_23 (a : ℕ) (ha : a ≡ 51 [MOD 23]) : a ^ 179 ≡ 10 [MOD 23] := by
+theorem drill_pow_51_179_mod_23 (a : ℕ) :
+    a ≡ 51 [MOD 23] → a ^ 179 ≡ 10 [MOD 23] := by
+  hint (hidden := true) "Try `intro ha`."
+  intro ha
   hint (hidden := true) "Reduce first: $51 \\equiv 5$. Which power of $5$ is $1$ modulo $23$?"
   have h5 : a ≡ 5 [MOD 23] := ha.trans (by decide)
   hint (hidden := true) "Raise `h5` to that power with `Nat.ModEq.pow`, then compute the remainder."

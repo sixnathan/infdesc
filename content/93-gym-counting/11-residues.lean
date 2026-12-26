@@ -34,34 +34,38 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-counting.residues
 title: Two with the same remainder
-difficulty: 2
+difficulty: 3
 tags: pigeonhole divisibility
+needs: counting division
+goal_form: intro hn a
 ---
 -/
 
 open Finset
 
-/-- Among any $n + 1$ integers $a_0, \ldots, a_n$ (with $n \ge 1$) there are two, $a_i$ and $a_j$ with $i \ne j$, such that $n \mid a_i - a_j$. -/
-theorem gym_residues (n : ℕ) (hn : 0 < n) (a : Fin (n + 1) → ℤ) :
-    ∃ i j, i ≠ j ∧ (n : ℤ) ∣ a i - a j := by
-  hint (hidden := true) "The holes are the $n$ remainders mod $n$. Send $i$ to the remainder of $a_i$, as a natural number in `range n`, and use `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`."
-  hint (hidden := true) "`(a i % n).toNat` lands in `range n` by `Int.emod_nonneg` and `Int.emod_lt_of_pos`. Equal remainders give divisibility by `Int.ModEq.dvd`."
-  hint (hidden := true) "Try `have hmaps : ∀ i ∈ (univ : Finset (Fin (n + 1))), (a i % n).toNat ∈ range n := by ...`."
-  have hmaps : ∀ i ∈ (univ : Finset (Fin (n + 1))), (a i % n).toNat ∈ range n := by
-    intro i _
-    rw [mem_range]
-    have h1 := Int.emod_nonneg (a i) (by omega : (n : ℤ) ≠ 0)
-    have h2 := Int.emod_lt_of_pos (a i) (by omega : (0 : ℤ) < n)
-    omega
-  have hcard : (range n).card < (univ : Finset (Fin (n + 1))).card := by
-    rw [card_range, card_univ, Fintype.card_fin]
-    omega
-  obtain ⟨i, _, j, _, hij, h⟩ := exists_ne_map_eq_of_card_lt_of_maps_to hcard hmaps
+/-- Among any $n + 1$ natural numbers $a_0, \ldots, a_n$ (with $n \ge 1$) there are two, $a_i$ and $a_j$ with $i \ne j$, such that $n \mid a_i - a_j$ in $\mathbb{Z}$. -/
+theorem gym_residues (n : ℕ) :
+    0 < n → ∀ (a : Fin (n + 1) → ℕ), ∃ i j, i ≠ j ∧ (n : ℤ) ∣ (a i : ℤ) - (a j : ℤ) := by
+  hint (hidden := true) "Try `intro hn a`."
+  intro hn a
+  hint (hidden := true) "The holes are the $n$ remainders mod $n$: send $i$ to `a i % n` in `range n`. Equal remainders, with `Nat.div_add_mod`, give the divisibility."
+  hint (hidden := true) "Prove `(range n).card < (univ : Finset (Fin (n + 1))).card` (`simp`) and `Set.MapsTo (fun i => a i % n) ↑univ ↑(range n)`, then use `exists_ne_map_eq_of_card_lt_of_maps_to`. For the divisibility, `use a i / n - a j / n`, after casting the two equations `Nat.div_add_mod` to ℤ with `exact_mod_cast` and `Nat.cast_add`, `Nat.cast_mul`."
+  hint (hidden := true) "Try `have hc : (range n).card < (univ : Finset (Fin (n + 1))).card := by simp`."
+  have hc : (range n).card < (univ : Finset (Fin (n + 1))).card := by simp
+  have hm : Set.MapsTo (fun i => a i % n) ↑(univ : Finset (Fin (n + 1))) ↑(range n) := by
+    intro x _
+    simp only [coe_range, Set.mem_Iio]
+    exact Nat.mod_lt _ hn
+  obtain ⟨i, -, j, -, hij, h⟩ := exists_ne_map_eq_of_card_lt_of_maps_to hc hm
   refine ⟨i, j, hij, ?_⟩
-  have h1 := Int.emod_nonneg (a i) (by omega : (n : ℤ) ≠ 0)
-  have h2 := Int.emod_nonneg (a j) (by omega : (n : ℤ) ≠ 0)
-  have h3 : a i % n = a j % n := by omega
-  exact Int.ModEq.dvd h3.symm
+  have ei := Nat.div_add_mod (a i) n
+  have ej := Nat.div_add_mod (a j) n
+  rw [h] at ei
+  have ei' : ((n * (a i / n) + a j % n : ℕ) : ℤ) = (a i : ℤ) := by exact_mod_cast ei
+  have ej' : ((n * (a j / n) + a j % n : ℕ) : ℤ) = (a j : ℤ) := by exact_mod_cast ej
+  rw [Nat.cast_add, Nat.cast_mul] at ei' ej'
+  use (a i / n : ℕ) - (a j / n : ℕ)
+  linarith
 
 /-!
 # On paper

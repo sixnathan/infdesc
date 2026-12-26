@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-images.two-steps-on-integers
 title: "Two steps on the integers"
-difficulty: 1
-tags: functions images composition divisibility
+difficulty: 2
+tags: images composition
+needs: functions
 ---
 -/
 

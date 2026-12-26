@@ -38,6 +38,7 @@ title: Pushing negations
 new_tactics: push
 disabled_tactics: tauto
 blocked_theorems: Classical.not_forall not_exists
+goal_form: intro h
 ---
 
 # Intro
@@ -57,7 +58,11 @@ variable (α β : Type) (R : α → β → Prop)
 
 /-- If it is not the case that every $x$ has some $y$ with $R(x, y)$, then some $x$ has
 $\neg R(x, y)$ for all $y$. -/
-theorem equivalence_push_hyp (h : ¬ ∀ x, ∃ y, R x y) : ∃ x, ∀ y, ¬ R x y := by
+theorem equivalence_push_hyp :
+    (¬ ∀ x, ∃ y, R x y) → ∃ x, ∀ y, ¬ R x y := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Can you make `h` look more like the goal?"
   hint (hidden := true) "Push the negation in `h` all the way in."
   hint (hidden := true) "Try `push Not at h`."

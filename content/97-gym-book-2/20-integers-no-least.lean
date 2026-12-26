@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-2.integers-no-least
 title: Well-ordering fails for ℤ
 difficulty: 1
-tags: induction well-ordering true-false
+tags: well-ordering true-false
+needs: strong-induction sets
 ---
 -/
 

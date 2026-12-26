@@ -36,13 +36,14 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.when-may-we-swap
 title: "When may we swap?"
 difficulty: 3
-tags: quantifiers orders general
+tags: orders quantifiers general
 family: The order of the quantifiers
+needs: orders peano
 ---
 -/
 
-/-- Let $D$ be a nonempty set with a reflexive and transitive relation $\leq$. Call $P \subseteq D$ *permanent* if $P(d)$ and $d \leq e$ imply $P(e)$. The following are equivalent. (1) Any $a, b \in D$ have some $c \in D$ with $a \leq c$ and $b \leq c$. (2) For every $k \in \mathbb{N}$ and all permanent $P_0, P_1, P_2, \dots$: if for every $i < k$ there is a $d$ with $P_i(d)$, then there is one $d$ with $P_i(d)$ for every $i < k$. -/
-theorem gym_var1_when_swap {D : Type} [Preorder D] [Nonempty D] :
+/-- Let $D$ be a set with a reflexive and transitive relation $\leq$, and let $d_0 \in D$. Call $P \subseteq D$ *permanent* if $P(d)$ and $d \leq e$ imply $P(e)$. The following are equivalent. (1) Any $a, b \in D$ have some $c \in D$ with $a \leq c$ and $b \leq c$. (2) For every $k \in \mathbb{N}$ and all permanent $P_0, P_1, P_2, \dots$: if for every $i < k$ there is a $d$ with $P_i(d)$, then there is one $d$ with $P_i(d)$ for every $i < k$. -/
+theorem gym_var1_when_swap {D : Type} [Preorder D] (d₀ : D) :
     (∀ a b : D, ∃ c, a ≤ c ∧ b ≤ c) ↔
       ∀ (k : ℕ) (P : ℕ → D → Prop), (∀ i d e, P i d → d ≤ e → P i e) →
         (∀ i < k, ∃ d, P i d) → ∃ d, ∀ i < k, P i d := by
@@ -55,8 +56,7 @@ theorem gym_var1_when_swap {D : Type} [Preorder D] [Nonempty D] :
     induction k with
     | zero =>
       intro _
-      obtain ⟨d⟩ := ‹Nonempty D›
-      use d
+      use d₀
       intro i hi
       omega
     | succ k ih =>
@@ -92,7 +92,7 @@ theorem gym_var1_when_swap {D : Type} [Preorder D] [Nonempty D] :
 Thresholds in $\mathbb{N}$ (combine by maximum) and denominators (combine by product, ordered by divisibility) are both cases of (1). The equivalence says that nothing else is needed: being able to combine *two* bounds is exactly what allows finite swaps.
 
 # On paper
-(1) ⇒ (2). Let the $P_i$ be permanent; induct on $k$. For $k = 0$ any $d \in D$ will do, and $D \neq \emptyset$. Suppose the claim holds for $k$, and each of $P_0, \dots, P_k$ holds somewhere. By hypothesis there is $d$ with $P_i(d)$ for all $i < k$, and there is $e$ with $P_k(e)$. By (1) choose $c$ with $d \leq c$ and $e \leq c$. As the $P_i$ are permanent, $P_i(c)$ for all $i < k$ and $P_k(c)$.
+(1) ⇒ (2). Let the $P_i$ be permanent; induct on $k$. For $k = 0$ any $d \in D$ will do, such as $d_0$. Suppose the claim holds for $k$, and each of $P_0, \dots, P_k$ holds somewhere. By hypothesis there is $d$ with $P_i(d)$ for all $i < k$, and there is $e$ with $P_k(e)$. By (1) choose $c$ with $d \leq c$ and $e \leq c$. As the $P_i$ are permanent, $P_i(c)$ for all $i < k$ and $P_k(c)$.
 
 (2) ⇒ (1). Let $a, b \in D$. Let $P_0(d)$ mean $a \leq d$, and let $P_i(d)$ mean $b \leq d$ for every $i \geq 1$. These are permanent because $\leq$ is transitive. Both $P_0$ and $P_1$ hold somewhere, at $a$ and at $b$, because $\leq$ is reflexive. By (2) with $k = 2$ there is $c$ with $P_0(c)$ and $P_1(c)$, that is, $a \leq c$ and $b \leq c$.
 -/

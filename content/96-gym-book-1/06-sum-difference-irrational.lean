@@ -37,6 +37,8 @@ id: gym-book-1.sum-difference-irrational
 title: "Sum and difference"
 difficulty: 2
 tags: logic irrationality
+needs: finite-sets
+goal_form: intro hx
 ---
 
 # Intro
@@ -48,7 +50,10 @@ tags: logic irrationality
 def IsIrrational (x : ℝ) : Prop := ∀ q : ℚ, x ≠ q
 
 /-- For all real numbers $x$ and $y$, if $x$ is irrational, then $x + y$ and $x - y$ are not both rational. (Book, Exercise 1.2.15) -/
-theorem book1_sum_difference_irrational (x y : ℝ) (hx : IsIrrational x) : ¬ ((∃ q : ℚ, x + y = q) ∧ (∃ r : ℚ, x - y = r)) := by
+theorem book1_sum_difference_irrational (x y : ℝ) :
+    IsIrrational x → ¬ ((∃ q : ℚ, x + y = q) ∧ (∃ r : ℚ, x - y = r)) := by
+  hint (hidden := true) "Try `intro hx`."
+  intro hx
   hint (hidden := true) "If $x + y = q$ and $x - y = r$ with $q, r$ rational, then $x = \\frac{q + r}{2}$."
   hint (hidden := true) "After applying `hx`, `push_cast` and `linarith` finish."
   hint (hidden := true) "Try `rintro ⟨⟨q, hq⟩, ⟨r, hr⟩⟩`."

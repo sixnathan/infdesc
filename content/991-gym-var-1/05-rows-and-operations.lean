@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.rows-and-operations
 title: "Which operations are dangerous?"
 difficulty: 3
-tags: logic counterexample relations
+tags: diagonal logic counterexample
 family: Diagonal arguments
+needs: countable
 ---
 -/
 

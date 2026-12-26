@@ -37,6 +37,7 @@ id: inequalities.gcongr
 title: Comparing like with like
 new_tactics: gcongr
 disabled_tactics: linarith nlinarith positivity
+goal_form: intro hx h
 ---
 
 # Intro
@@ -53,7 +54,11 @@ gcongr
 -/
 
 /-- If $0 \le x \le y$ then $x^2 + 1 \le y^2 + 1$. -/
-theorem inequalities_gcongr (x y : ℝ) (hx : 0 ≤ x) (h : x ≤ y) : x ^ 2 + 1 ≤ y ^ 2 + 1 := by
+theorem inequalities_gcongr (x y : ℝ) :
+    0 ≤ x → x ≤ y → x ^ 2 + 1 ≤ y ^ 2 + 1 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hx h`."
+  intro hx h
   hint "Both sides have the same shape, `_ ^ 2 + 1`."
   hint (hidden := true) "Try `gcongr`."
   gcongr

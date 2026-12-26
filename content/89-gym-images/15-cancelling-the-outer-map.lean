@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-images.cancelling-the-outer-map
 title: "Cancelling the outer map"
 difficulty: 3
-tags: functions images composition injective
+tags: images composition
+needs: functions
 ---
 -/
 

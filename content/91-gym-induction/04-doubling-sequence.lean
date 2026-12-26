@@ -37,6 +37,7 @@ id: gym-induction.doubling-sequence
 title: Double and add one
 difficulty: 1
 tags: recurrences induction
+needs: induction
 ---
 
 # Intro

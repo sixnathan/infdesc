@@ -37,13 +37,17 @@ id: gym-var-4.no-room-to-vary
 title: "No room to vary"
 family: Squares are never negative
 difficulty: 2
-tags: squares sums
+tags: inequalities squares
+needs: counting
+goal_form: intro h1 h2
 ---
 -/
 
 /-- Let $x_0, \dots, x_{n-1}$ be real numbers with $\sum_{i<n} x_i = n$ and $\sum_{i<n} x_i^2 \le n$. Then all of them are equal to $1$. -/
-theorem gym_var_4_no_room_to_vary (n : ℕ) (x : ℕ → ℝ) (h1 : ∑ i ∈ Finset.range n, x i = n)
-    (h2 : ∑ i ∈ Finset.range n, x i ^ 2 ≤ n) : ∀ i < n, x i = 1 := by
+theorem gym_var_4_no_room_to_vary (n : ℕ) (x : ℕ → ℝ) :
+    (∑ i ∈ Finset.range n, x i = n) → (∑ i ∈ Finset.range n, x i ^ 2 ≤ n) → ∀ i < n, x i = 1 := by
+  hint (hidden := true) "Try `intro h1 h2`."
+  intro h1 h2
   hint (hidden := true) "How can you measure, with a single number, how far all the $x_i$ together are from $1$?"
   hint (hidden := true) "Compute $∑ (x_i - 1)^2$ from the two given sums."
   hint (hidden := true) "$∑ (x_i - 1)^2 = ∑ x_i^2 - 2 ∑ x_i + n ≤ 0$. A sum of non-negative terms that is $≤ 0$ has only zero terms: `Finset.single_le_sum`."

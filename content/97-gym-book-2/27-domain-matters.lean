@@ -37,6 +37,7 @@ id: gym-book-2.domain-matters
 title: Reflexivity depends on the domain
 difficulty: 1
 tags: relations
+needs: relations finite-sets
 ---
 
 # Intro

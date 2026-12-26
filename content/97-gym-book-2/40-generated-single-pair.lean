@@ -37,6 +37,8 @@ id: gym-book-2.generated-single-pair
 title: Generating from a single pair
 difficulty: 3
 tags: relations equivalence-relations
+needs: equivalence-relations induction functions
+goal_form: intro hab x y
 ---
 
 # Intro
@@ -48,13 +50,14 @@ $x \sim_R y$ if there is a chain $x = a_0, a_1, \dots, a_k = y$ where each step 
 def Gen {X : Type*} (R : X → X → Prop) (x y : X) : Prop :=
   ∃ k : ℕ, ∃ a : ℕ → X, a 0 = x ∧ a k = y ∧ ∀ i < k, R (a i) (a (i + 1)) ∨ R (a (i + 1)) (a i)
 
-/-- Fix distinct $a, b \in X$ and let $R$ relate $a$ to $b$ only. Then $x \sim_R y$ if and only if $x = y$ or $\{x, y\} = \{a, b\}$. (Book, Exercise 5.E.9) -/
-theorem gym_book2_generated_single_pair {X : Type*} (a b : X) (hab : a ≠ b) (x y : X) :
-    Gen (fun u v => u = a ∧ v = b) x y ↔ x = y ∨ ({x, y} : Set X) = {a, b} := by
-  hint (hidden := true) "`Set.pair_eq_pair_iff` turns $\\{x, y\\} = \\{a, b\\}$ into $(x = a \\wedge y = b) \\vee (x = b \\wedge y = a)$. For $\\Rightarrow$, show every term $c$ of the chain satisfies $c = x$, or $x = a, c = b$, or $x = b, c = a$."
+/-- Fix distinct $a, b \in X$ and let $R$ relate $a$ to $b$ only. Then $x \sim_R y$ if and only if $x = y$ or $\{x, y\} = \{a, b\}$, that is, $x = y$, or $x = a$ and $y = b$, or $x = b$ and $y = a$. (Book, Exercise 5.E.9) -/
+theorem gym_book2_generated_single_pair {X : Type*} (a b : X) :
+    a ≠ b → ∀ (x y : X), (Gen (fun u v => u = a ∧ v = b) x y ↔ x = y ∨ (x = a ∧ y = b) ∨ (x = b ∧ y = a)) := by
+  hint (hidden := true) "Try `intro hab x y`."
+  intro hab x y
+  hint (hidden := true) "For $\\Rightarrow$, show by induction that every term $c_j$ of the chain satisfies $c_j = x$, or $x = a, c_j = b$, or $x = b, c_j = a$."
   hint (hidden := true) "For $\\Leftarrow$, chains of length $0$ and $1$ are enough."
-  hint (hidden := true) "Try `rw [Set.pair_eq_pair_iff]` and then `constructor`."
-  rw [Set.pair_eq_pair_iff]
+  hint (hidden := true) "Try `constructor`, then `rintro ⟨k, c, rfl, rfl, hs⟩` and `have h : ∀ j ≤ k, c j = c 0 ∨ (c 0 = a ∧ c j = b) ∨ (c 0 = b ∧ c j = a)`."
   constructor
   · rintro ⟨k, c, rfl, rfl, hs⟩
     have h : ∀ j ≤ k, c j = c 0 ∨ (c 0 = a ∧ c j = b) ∨ (c 0 = b ∧ c j = a) := by
@@ -77,7 +80,11 @@ theorem gym_book2_generated_single_pair {X : Type*} (a b : X) (hab : a ≠ b) (x
     · right; left; exact h
     · right; right; exact h
   · rintro (rfl | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
-    · exact ⟨0, fun _ => x, rfl, rfl, fun i hi => absurd hi (Nat.not_lt_zero i)⟩
+    · use 0
+      use fun _ => x
+      refine ⟨rfl, rfl, ?_⟩
+      intro i hi
+      omega
     · refine ⟨1, fun i => if i = 0 then x else y, rfl, rfl, fun i hi => ?_⟩
       have hi0 : i = 0 := by omega
       obtain rfl := hi0
@@ -93,5 +100,5 @@ theorem gym_book2_generated_single_pair {X : Type*} (a b : X) (hab : a ≠ b) (x
 # On paper
 ($\Leftarrow$) If $x = y$, the chain $(x)$ works. If $x = a, y = b$, the chain $a, b$ works, and if $x = b, y = a$, the chain $b, a$ works (its step is related backwards).
 
-($\Rightarrow$) Let $c_0 = x, \dots, c_k = y$ be a chain. We show by induction that each $c_j$ is $x$, or $x = a$ and $c_j = b$, or $x = b$ and $c_j = a$. The step from $c_j$ to $c_{j+1}$ is either $c_j = a, c_{j+1} = b$ or $c_j = b, c_{j+1} = a$. If $c_j = x$ this gives the second or third case. If $x = a$ and $c_j = b$, the first kind of step is impossible ($b \ne a$) and the second gives $c_{j+1} = a = x$. Symmetrically if $x = b$ and $c_j = a$. Taking $j = k$: $x = y$ or $\{x, y\} = \{a, b\}$.
+($\Rightarrow$) Let $c_0 = x, \dots, c_k = y$ be a chain. We show by induction that each $c_j$ is $x$, or $x = a$ and $c_j = b$, or $x = b$ and $c_j = a$. The step from $c_j$ to $c_{j+1}$ is either $c_j = a, c_{j+1} = b$ or $c_j = b, c_{j+1} = a$. If $c_j = x$ this gives the second or third case. If $x = a$ and $c_j = b$, the first kind of step is impossible ($b \ne a$) and the second gives $c_{j+1} = a = x$. Symmetrically if $x = b$ and $c_j = a$. Taking $j = k$: $x = y$, or $x = a$ and $y = b$, or $x = b$ and $y = a$.
 -/

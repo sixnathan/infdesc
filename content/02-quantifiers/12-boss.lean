@@ -37,6 +37,7 @@ id: quantifiers.boss
 title: "Negating a universal"
 disabled_tactics: tauto
 blocked_theorems: Classical.exists_not_of_not_forall Classical.not_forall not_forall_not
+goal_form: intro h
 ---
 
 # Intro
@@ -48,7 +49,11 @@ witness in sight. You only know that $\forall x, P(x)$ leads to a contradiction.
 variable (α : Type) (P : α → Prop)
 
 /-- If $\neg \forall x, P(x)$, then $\exists x, \neg P(x)$. -/
-theorem quantifiers_negating_universal (h : ¬ ∀ x, P x) : ∃ x, ¬ P x := by
+theorem quantifiers_negating_universal :
+    (¬ ∀ x, P x) → ∃ x, ¬ P x := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "No witness is in sight. Which strategy does not need one?"
   hint (hidden := true) "Proof by contradiction: suppose there is no such `x`."
   hint (hidden := true) "Try `by_contra hne`."

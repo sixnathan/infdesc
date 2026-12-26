@@ -37,6 +37,7 @@ id: equivalence.rw-iff
 title: Rewriting
 new_tactics: rw
 disabled_tactics: tauto
+goal_form: intro h hqr
 ---
 
 # Intro
@@ -54,7 +55,11 @@ instead. If the goal becomes `t ↔ t`, `rw` closes it.
 variable (p q r : Prop)
 
 /-- If $p \Leftrightarrow q$ and $q \wedge r$, then $p \wedge r$. -/
-theorem equivalence_rw_iff (h : p ↔ q) (hqr : q ∧ r) : p ∧ r := by
+theorem equivalence_rw_iff :
+    (p ↔ q) → q ∧ r → p ∧ r := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h hqr`."
+  intro h hqr
   hint "The goal has `p`, `hqr` has `q`. How can `h` help?"
   hint (hidden := true) "Replace `p` by `q` in the goal."
   hint (hidden := true) "Try `rw [h]`."

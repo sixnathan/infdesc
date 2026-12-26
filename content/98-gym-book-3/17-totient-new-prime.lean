@@ -36,25 +36,28 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.totient-new-prime
 title: "Totient of a new prime factor"
 difficulty: 1
-tags: number-theory totient
+tags: totient number-theory
+needs: modular
+goal_form: intro hp h
 ---
-
-# Intro
-Stated for natural $n$ (Mathlib's totient is defined on $\mathbb{N}$).
 -/
 
 open Nat
 
-/-- Let $p > 0$ be prime. If $p \nmid n$, then $\varphi(pn) = (p - 1)\,\varphi(n)$. (Book, Exercise 7.3.29) -/
-theorem book3_totient_new_prime (p n : ℕ) (hp : p.Prime) (h : ¬ p ∣ n) : φ (p * n) = (p - 1) * φ n := by
-  hint (hidden := true) "$p \\nmid n$ makes $p$ and $n$ coprime, the totient is multiplicative on coprime factors, and $\\varphi(p) = p - 1$."
-  hint (hidden := true) "`Nat.Prime.coprime_iff_not_dvd`, `Nat.totient_mul` and `Nat.totient_prime`."
-  hint (hidden := true) "Try `rw [Nat.totient_mul ((Nat.Prime.coprime_iff_not_dvd hp).mpr h), Nat.totient_prime hp]`."
-  rw [Nat.totient_mul ((Nat.Prime.coprime_iff_not_dvd hp).mpr h), Nat.totient_prime hp]
+/-- Suppose that $\varphi(mn) = \varphi(m)\,\varphi(n)$ whenever $m \perp n$. Let $p > 0$ be prime. If $p \nmid n$, then $\varphi(pn) = (p - 1)\,\varphi(n)$. (Book, Exercise 7.3.29) -/
+theorem book3_totient_new_prime (mul : ∀ m n : ℕ, Nat.Coprime m n → φ (m * n) = φ m * φ n) (p n : ℕ) :
+    p.Prime → ¬ p ∣ n → φ (p * n) = (p - 1) * φ n := by
+  hint (hidden := true) "Try `intro hp h`."
+  intro hp h
+  hint (hidden := true) "A fact not met in the story: `Nat.totient_prime : p.Prime → φ p = p - 1`."
+  hint (hidden := true) "$p \\nmid n$ makes $p$ and $n$ coprime, and $\\varphi(p) = p - 1$."
+  hint (hidden := true) "Try `have hc : Nat.Coprime p n := (Nat.Prime.coprime_iff_not_dvd hp).mpr h`."
+  have hc : Nat.Coprime p n := (Nat.Prime.coprime_iff_not_dvd hp).mpr h
+  hint (hidden := true) "Try `rw [mul p n hc, Nat.totient_prime hp]`."
+  rw [mul p n hc, Nat.totient_prime hp]
 
 /-!
 # On paper
-As $p$ is prime and $p \nmid n$, $\gcd(p, n) = 1$. By the Chinese remainder theorem, $x \mapsto (x \bmod p, x \bmod n)$
-is a bijection from residues modulo $pn$ to pairs of residues, and $x \perp pn$ iff $x \perp p$ and $x \perp n$.
-So $\varphi(pn) = \varphi(p)\varphi(n)$, and $\varphi(p) = p - 1$ since $1, \dots, p - 1$ are all coprime to $p$.
+As $p$ is prime and $p \nmid n$, $\gcd(p, n) = 1$, so $\varphi(pn) = \varphi(p)\varphi(n)$. And $\varphi(p) = p - 1$,
+since $1, \dots, p - 1$ are all coprime to $p$ and $0$ is not.
 -/

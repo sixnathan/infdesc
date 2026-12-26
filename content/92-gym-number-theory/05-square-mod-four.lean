@@ -37,6 +37,7 @@ id: gym-number-theory.square-mod-four
 title: "Squares modulo four"
 difficulty: 1
 tags: modular parity
+needs: numbers
 ---
 -/
 

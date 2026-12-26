@@ -37,6 +37,7 @@ id: primes.prime-mem
 title: Towards uniqueness
 new_theorems: Nat.prime_dvd_prime_iff_eq List.mem_cons_self List.mem_cons_of_mem
 blocked_theorems: Prime.dvd_prod_iff
+goal_form: intro hp l hl h
 ---
 
 # Intro
@@ -53,8 +54,11 @@ induction xs with
 -/
 
 /-- If a prime $p$ divides a product of primes, then $p$ is one of them. -/
-theorem primes_prime_mem (p : ℕ) (hp : Nat.Prime p) (l : List ℕ) (hl : ∀ q ∈ l, Nat.Prime q)
-    (h : p ∣ l.prod) : p ∈ l := by
+theorem primes_prime_mem (p : ℕ) :
+    Nat.Prime p → ∀ (l : List ℕ), (∀ q ∈ l, Nat.Prime q) → p ∣ l.prod → p ∈ l := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp l hl h`."
+  intro hp l hl h
   hint "Lists are built one entry at a time, like natural numbers."
   hint (hidden := true) "Induct on the list `l`."
   hint (hidden := true) "Try `induction l with | nil => … | cons q l ih => …`."

@@ -6,7 +6,7 @@
 import { reloadForNewVersion } from '../reload.js';
 import { h, icon, clear, debounce } from '../dom.js';
 import { t } from '../i18n.js';
-import { settings, setSetting, progress, levelProgress, saveProof, setNotes, setRating, restoreProof, replacedByMerge, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
+import { settings, setSetting, progress, levelProgress, saveProof, setNotes, setRating, restoreProof, introduceSavedProofs, replacedByMerge, markSolved, markUnsolved, setLast, hintsRevealed, revealHint, setWorldGoAhead, on as onStore } from '../store.js';
 import { game, inventoryStates, isSolved, needsRecheck, prevLevel, nextLevel, worldRecommended, missingPrereqs, childWorlds, worldImports } from '../game.js';
 import { href, go } from '../router.js';
 import { renderMarkdown, highlightLean } from '../markdown.js';
@@ -18,7 +18,7 @@ import { createTypewriter, splitSteps, joinSteps } from './typewriter.js';
 import { createInventory } from './inventory.js';
 import { createGlossary } from '../glossary.js';
 import { levelList, worldNames } from './map.js';
-import { isGym, isMasked, isDrawn, shownTitle, shownName, shownDescription, revealTitle, gymPrev, gymNext, draw, canDraw } from '../gym.js';
+import { isGym, isMasked, isDrawn, shownTitle, shownName, shownDescription, revealTitle, gymPrev, gymNext, draw, canDraw, isReady, missing } from '../gym.js';
 import { confirm, modal, toast } from './modal.js';
 import { syncState, onSync } from '../sync.js';
 
@@ -48,7 +48,9 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 	const messages = h('div.messages', { 'aria-label': t('level.messages') });
 	const success = h('div.success', { hidden: true, role: 'status' });
 	const overlay = h('div.lean-overlay', { hidden: true });
-	const proofBody = h('div.proof-body', editorHost, twHost, overlay);
+	// A gym problem whose story levels are not solved yet: covers the proof with what to solve first.
+	const gymLock = h('div.gym-lock', { hidden: true });
+	const proofBody = h('div.proof-body', editorHost, twHost, overlay, gymLock);
 	const goalsTitle = h('span.panel-sub');
 	const goalsBody = h('div.goals-body');
 	const goalsSection = h('section.goals-section', { 'aria-label': t('level.goals') }, h('div.panel-head', h('h2', t('level.goals')), goalsTitle, statusEl), goalsBody);
@@ -243,6 +245,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		page.classList.toggle('is-solved', isSolved(level.id));
 		drawer.hidden = true;
 
+		if (level.goalForm) introduceSavedProofs(level.id, level.goalForm);
 		const proofText = levelProgress(level.id)?.proof ?? '';
 		loadedProof = proofText;
 		if (mode === 'editor') {
@@ -1132,8 +1135,37 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		);
 	}
 
+	function renderGymLock() {
+		const need = isGym(level) && !isReady(level) ? missing(level) : null;
+		gymLock.hidden = !need;
+		sheet.classList.toggle('is-gym-locked', !!need);
+		if (!need) return clear(gymLock);
+		if (document.activeElement?.closest?.('.cm-editor')) document.activeElement.blur();
+		clear(
+			gymLock,
+			h(
+				'div.gym-lock-card',
+				h('h3', icon('lock', 16), t('gym.lockTitle')),
+				h('p', t('gym.lockBody')),
+				h(
+					'ul.gym-lock-list',
+					need.map((m) =>
+						h(
+							'li',
+							h('a', { href: href.level(m.next.id) }, t(m.whole ? 'gym.lockWhole' : 'gym.lockPart', { world: m.world.title, level: m.last.title })),
+							h('span.muted', t('gym.lockDone', { done: m.done, total: m.total }))
+						)
+					)
+				),
+				h('div.gym-lock-actions', h('a.btn.primary', { href: href.level(need[0].next.id) }, t('gym.lockGo'), icon('arrowRight', 16))),
+				h('p.muted.gym-lock-any', t('gym.lockAny'))
+			)
+		);
+	}
+
 	function renderNotices(recheckFailed = false) {
 		const w = level.worldObj;
+		renderGymLock();
 		const parts = [];
 		if (!worldRecommended(w) && !progress.worlds[w.id]?.goAhead) {
 			parts.push(

@@ -37,6 +37,8 @@ id: gym-book-2.partition-unique-part
 title: Each point in exactly one part
 difficulty: 2
 tags: relations partitions
+needs: equivalence-relations
+goal_form: intro hA
 ---
 
 # Intro
@@ -49,8 +51,10 @@ def IsPartition {X : Type*} (A : Set (Set X)) : Prop :=
   (∀ U ∈ A, U.Nonempty) ∧ (∀ x, ∃ U ∈ A, x ∈ U) ∧ (∀ U ∈ A, ∀ V ∈ A, (U ∩ V).Nonempty → U = V)
 
 /-- Let $\mathcal{A}$ be a set of inhabited subsets of $X$. Then $\mathcal{A}$ is a partition of $X$ if and only if each $x \in X$ lies in a unique $A \in \mathcal{A}$. (Book, Exercise 5.2.25) -/
-theorem gym_book2_partition_unique_part {X : Type*} (A : Set (Set X)) (hA : ∀ U ∈ A, U.Nonempty) :
-    IsPartition A ↔ ∀ x, ∃! U, U ∈ A ∧ x ∈ U := by
+theorem gym_book2_partition_unique_part {X : Type*} (A : Set (Set X)) :
+    (∀ U ∈ A, U.Nonempty) → (IsPartition A ↔ ∀ x, ∃! U, U ∈ A ∧ x ∈ U) := by
+  hint (hidden := true) "Try `intro hA`."
+  intro hA
   hint (hidden := true) "Covering gives existence and disjointness gives uniqueness; conversely, if $x \\in U \\cap V$ then uniqueness for $x$ gives $U = V$."
   hint (hidden := true) "From `h : ∃! U, P U`, `obtain ⟨W, hW, huniq⟩ := h` gives `huniq : ∀ V, P V → V = W`."
   hint (hidden := true) "Try `constructor`."

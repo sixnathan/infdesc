@@ -37,6 +37,7 @@ id: probability.bayes
 title: Bayes's theorem
 new_theorems: condProb_mul
 disabled_tactics: field_simp
+goal_form: intro hA
 ---
 
 # Intro
@@ -148,8 +149,11 @@ lemma condProb_mul {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (
   rw [div_mul_cancel₀ _ h]
 
 /-- Bayes's theorem: if $\mathbb{P}[A] \ne 0$ then $\mathbb{P}[A \mid B] = \mathbb{P}[B \mid A]\,\mathbb{P}[A] / \mathbb{P}[B]$. -/
-theorem probability_bayes {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) (hA : prob A ≠ 0) :
-    condProb A B = condProb B A * prob A / prob B := by
+theorem probability_bayes {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A B : Finset Ω) :
+    prob A ≠ 0 → condProb A B = condProb B A * prob A / prob B := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hA`."
+  intro hA
   hint "Look inside `condProb`."
   hint (hidden := true) "Try `unfold condProb`."
   unfold condProb

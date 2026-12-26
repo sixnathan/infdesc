@@ -37,11 +37,16 @@ id: gym-book-1.linear-root
 title: "Linear polynomials have rational roots"
 difficulty: 1
 tags: logic existence rationals
+needs: inequalities
+goal_form: intro ha
 ---
 -/
 
 /-- Every linear polynomial $ax + b$ over $\mathbb{Q}$ (so $a \neq 0$) has a rational root. (Book, Exercise 1.2.14) -/
-theorem book1_linear_root (a b : ℚ) (ha : a ≠ 0) : ∃ x : ℚ, a * x + b = 0 := by
+theorem book1_linear_root (a b : ℚ) :
+    a ≠ 0 → ∃ x : ℚ, a * x + b = 0 := by
+  hint (hidden := true) "Try `intro ha`."
+  intro ha
   hint (hidden := true) "Solve $ax + b = 0$ for $x$ and check your answer."
   hint (hidden := true) "After `use`, `field_simp` clears the division by $a$."
   hint (hidden := true) "Try `use -b / a`."

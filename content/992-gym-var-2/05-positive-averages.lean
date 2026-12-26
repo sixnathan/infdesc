@@ -35,9 +35,10 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-var-2.positive-averages
 title: Weighted averages of fractions
-difficulty: 3
+difficulty: 2
 family: Descent
-tags: functions rationals counterexample
+tags: functional-equations rationals counterexample
+needs: functions
 ---
 
 # Intro
@@ -49,10 +50,10 @@ If the values were natural numbers, such a function would have to be constant. H
 theorem gym_var2_positive_averages :
     ¬ ∀ f : ℤ → ℚ, (∀ x, 0 < f x) → (∀ x, 3 * f x = f (x - 1) + 2 * f (x + 1)) →
       ∀ x y, f x = f y := by
-  hint (hidden := true) "Why does the proof for natural-number values break down? What must the values of a counterexample do?"
+  hint (hidden := true) "Why does the proof for natural-number values break down? What must the values of a counterexample do? For an integer power `r ^ x` with `x : ℤ` and `r ≠ 0`: `zpow_add_one₀ hr x : r ^ (x + 1) = r ^ x * r`, `zpow_sub_one₀ hr x : r ^ (x - 1) = r ^ x * r⁻¹`, and `zpow_pos h x : 0 < r ^ x` from `h : 0 < r`."
   hint (hidden := true) "The values must get smaller and smaller without reaching a least one, and stay positive."
   hint (hidden := true) "Look for f(x) = rˣ. The equation becomes 3r = 1 + 2r²."
-  hint (hidden := true) "Try `intro h`, then `have := h (fun x => (1 / 2 : ℚ) ^ x) ?_ ?_ 0 1` inside `refine`, or prove the two properties first with `have`. `zpow_add_one₀` and `zpow_sub_one₀` unfold the powers."
+  hint (hidden := true) "Try `intro h`, then prove `hpos : ∀ x : ℤ, 0 < (1 / 2 : ℚ) ^ x` and the equation for `(1 / 2) ^ x` with `have`, and look at `h (fun x => (1 / 2 : ℚ) ^ x) hpos heq 0 1`."
   intro h
   have h2 : (1 / 2 : ℚ) ≠ 0 := by norm_num
   have hpos : ∀ x : ℤ, 0 < (1 / 2 : ℚ) ^ x := by

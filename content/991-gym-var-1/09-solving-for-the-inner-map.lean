@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.solving-for-the-inner-map
 title: "Solving for the inner map"
 difficulty: 3
-tags: functions injective choice
+tags: injective choice
 family: Factoring through a map
+needs: injections
 ---
 -/
 

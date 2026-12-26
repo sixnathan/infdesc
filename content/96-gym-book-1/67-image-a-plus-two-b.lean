@@ -37,6 +37,7 @@ id: gym-book-1.image-a-plus-two-b
 title: "An image in the integers"
 difficulty: 2
 tags: functions images parity
+needs: functions
 ---
 
 # Intro

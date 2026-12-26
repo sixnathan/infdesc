@@ -35,24 +35,31 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-3.trinomial-divisibility
 title: "a!·b!·c! divides (a+b+c)!"
-difficulty: 2
-tags: combinatorics factorial
+difficulty: 1
+tags: binomial combinatorics factorial
+needs: counting
+goal_form: intro hfact
 ---
 -/
 
 open Nat
 
-/-- For $a, b, c \in \mathbb{N}$, $(a + b + c)!$ is divisible by $a! \cdot b! \cdot c!$. (Book, Exercise 8.1.46) -/
-theorem book3_trinomial_divisibility (a b c : ℕ) : a ! * b ! * c ! ∣ (a + b + c)! := by
-  hint (hidden := true) "The quotient counts the ways to split $a + b + c$ items into groups of sizes $a, b, c$. Algebraically it is $\\binom{a+b}{a}\\binom{a+b+c}{c}$: do two binomial steps."
-  hint (hidden := true) "`Nat.factorial_mul_factorial_dvd_factorial_add i j : i ! * j ! ∣ (i + j)!`, used twice, with `Nat.mul_dvd_mul_right` and `dvd_trans`."
-  hint (hidden := true) "Try `exact dvd_trans (Nat.mul_dvd_mul_right (Nat.factorial_mul_factorial_dvd_factorial_add a b) _) (Nat.factorial_mul_factorial_dvd_factorial_add (a + b) c)`."
-  exact dvd_trans (Nat.mul_dvd_mul_right (Nat.factorial_mul_factorial_dvd_factorial_add a b) _)
-    (Nat.factorial_mul_factorial_dvd_factorial_add (a + b) c)
+/-- Suppose $\binom{i+j}{i} \cdot i! \cdot j! = (i+j)!$ for all $i, j \in \mathbb{N}$. Then for $a, b, c \in \mathbb{N}$, $(a + b + c)!$ is divisible by $a! \cdot b! \cdot c!$. (Book, Exercise 8.1.46) -/
+theorem book3_trinomial_divisibility (a b c : ℕ) :
+    (∀ i j : ℕ, (i + j).choose i * (i ! * j !) = (i + j)!) → a ! * b ! * c ! ∣ (a + b + c)! := by
+  hint (hidden := true) "Try `intro hfact`."
+  intro hfact
+  hint (hidden := true) "Use `hfact` twice: split $(a + b + c)!$ into $(a + b)!$ and $c!$, then $(a + b)!$ into $a!$ and $b!$."
+  hint (hidden := true) "Try `rw [← hfact (a + b) c, ← hfact a b]`."
+  rw [← hfact (a + b) c, ← hfact a b]
+  hint (hidden := true) "The quotient is $\\binom{a+b+c}{a+b}\\binom{a+b}{a}$. Try `use (a + b + c).choose (a + b) * (a + b).choose a`, then `ring`."
+  use (a + b + c).choose (a + b) * (a + b).choose a
+  ring
 
 /-!
 # On paper
-Let $T$ be the number of ordered partitions $(A, B, C)$ of $[a+b+c]$ with sizes $a, b, c$. Ordering $[a+b+c]$ by listing $A$,
-then $B$, then $C$, each in some order, gives every one of the $(a+b+c)!$ orderings exactly once, so
-$(a+b+c)! = T \cdot a!\,b!\,c!$. Hence $a!\,b!\,c! \mid (a+b+c)!$.
+By the hypothesis with $i = a + b$ and $j = c$, and then with $i = a$ and $j = b$,
+$(a+b+c)! = \binom{a+b+c}{a+b}\,(a+b)!\,c! = \binom{a+b+c}{a+b}\binom{a+b}{a}\,a!\,b!\,c!$.
+So $a!\,b!\,c! \mid (a+b+c)!$, with quotient $\binom{a+b+c}{a+b}\binom{a+b}{a}$, the number of ways to split $a + b + c$ items into
+groups of sizes $a$, $b$ and $c$.
 -/

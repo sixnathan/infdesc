@@ -37,6 +37,8 @@ id: gym-book-4.cubes-beat-product
 title: "Sum of cubes versus the product"
 difficulty: 2
 tags: inequalities
+needs: numbers
+goal_form: intro ha hb hc
 ---
 
 # Intro
@@ -45,8 +47,10 @@ The book asks to prove $\ge$ and say when equality holds. It never does, so we p
 -/
 
 /-- For all positive reals $a, b, c$: $a^3 + b^3 + c^3 > abc$. (Book, Exercise 9.E.7) -/
-theorem book4_cubes_beat_product (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
-    a ^ 3 + b ^ 3 + c ^ 3 > a * b * c := by
+theorem book4_cubes_beat_product (a b c : ℝ) :
+    0 < a → 0 < b → 0 < c → a ^ 3 + b ^ 3 + c ^ 3 > a * b * c := by
+  hint (hidden := true) "Try `intro ha hb hc`."
+  intro ha hb hc
   hint (hidden := true) "In fact $a^3 + b^3 + c^3 \\ge 3abc$ (AM–GM), and $3abc > abc$. The AM–GM step is $a^3 + b^3 + c^3 - 3abc = \\frac12(a+b+c)\\big[(a-b)^2 + (b-c)^2 + (c-a)^2\\big]$."
   hint (hidden := true) "Give `nlinarith` the products `mul_nonneg hs (sq_nonneg (a - b))` (and the other two), where `hs : 0 ≤ a + b + c`, plus `0 < a * b * c`."
   hint (hidden := true) "Try `have habc : 0 < a * b * c := by positivity`."

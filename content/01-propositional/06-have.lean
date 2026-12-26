@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: propositional.have
 title: Intermediate steps
 new_tactics: have
+goal_form: intro hp hpq hqr
 ---
 
 # Intro
@@ -53,7 +54,11 @@ This is *modus ponens*, the strategy for using an implication.
 -/
 
 /-- If $p$, $p \Rightarrow q$ and $q \Rightarrow r$ all hold, then $q \wedge r$ holds. -/
-theorem propositional_have (p q r : Prop) (hp : p) (hpq : p → q) (hqr : q → r) : q ∧ r := by
+theorem propositional_have (p q r : Prop) :
+    p → (p → q) → (q → r) → q ∧ r := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp hpq hqr`."
+  intro hp hpq hqr
   hint "Both halves of the goal need `q`. Could you establish it first?"
   hint (hidden := true) "Add `q` as a hypothesis. Which hypotheses give it?"
   hint (hidden := true) "Try `have hq : q := hpq hp`."

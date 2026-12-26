@@ -38,6 +38,7 @@ title: Images respect subsets
 new_theorems: Set.image_mono
 disabled_theorems: Set.image_mono
 disabled_tactics: simp
+goal_form: intro h
 ---
 
 # Intro
@@ -53,8 +54,11 @@ everywhere, so `rintro b ⟨a, ha, rfl⟩` introduces an element of `g '' S` alr
 -/
 
 /-- If $A \subseteq B$ then $f[A] \subseteq f[B]$. -/
-theorem functions_image_mono {X Y : Type} (f : X → Y) (A B : Set X) (h : A ⊆ B) :
-    f '' A ⊆ f '' B := by
+theorem functions_image_mono {X Y : Type} (f : X → Y) (A B : Set X) :
+    A ⊆ B → f '' A ⊆ f '' B := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "What does `⊆` ask for? What do you know about image elements?"
   hint (hidden := true) "Introduce and unpack at once, with the `rfl` pattern."
   hint (hidden := true) "Try `rintro y ⟨x, hx, rfl⟩`."

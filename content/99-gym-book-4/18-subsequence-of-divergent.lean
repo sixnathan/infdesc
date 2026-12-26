@@ -37,6 +37,7 @@ id: gym-book-4.subsequence-of-divergent
 title: "A divergent sequence with a convergent subsequence"
 difficulty: 2
 tags: sequences convergence
+needs: convergence inequalities
 ---
 
 # Intro

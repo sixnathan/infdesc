@@ -37,6 +37,7 @@ id: gym-book-1.empty-intervals
 title: "Empty intervals"
 difficulty: 2
 tags: sets intervals
+needs: sets numbers
 ---
 -/
 

@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: series.increasing
 title: Non-negative terms
+goal_form: intro h n
 ---
 
 # Intro
@@ -49,8 +50,11 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
 def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, a k
 
 /-- If $a_k \ge 0$ for all $k$, then $s_n \le s_{n+1}$. -/
-theorem series_increasing (a : ℕ → ℝ) (h : ∀ k, 0 ≤ a k) (n : ℕ) :
-    partialSum a n ≤ partialSum a (n + 1) := by
+theorem series_increasing (a : ℕ → ℝ) :
+    (∀ k, 0 ≤ a k) → ∀ n : ℕ, partialSum a n ≤ partialSum a (n + 1) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h n`."
+  intro h n
   hint "How does `partialSum a (n + 1)` relate to `partialSum a n`?"
   hint (hidden := true) "It is `a n + partialSum a n`, as in *One more term*."
   hint (hidden := true) "Try `unfold partialSum` and `rw [Finset.sum_range_succ_comm]`."

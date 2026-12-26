@@ -37,6 +37,7 @@ id: gym-book-1.preimage-image-counterexamples
 title: "Preimages of images, images of preimages"
 difficulty: 2
 tags: functions images preimages counterexample
+needs: functions
 ---
 -/
 

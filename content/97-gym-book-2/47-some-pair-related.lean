@@ -35,42 +35,57 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-2.some-pair-related
 title: Relating sets when some pair is related
-difficulty: 2
+difficulty: 3
 tags: relations equivalence-relations
+needs: equivalence-relations
+goal_form: intro hE
 ---
-
-# Intro
-
-The answer is "sometimes"; we prove exactly when: precisely when $\sim$ relates every pair. Nonempty subsets are `{A : Set X // A.Nonempty}`, with `A.1` the set.
 -/
 
-/-- Let $\sim$ be an equivalence relation on $X$ and define $A \approx B \iff \exists x \in A, \exists y \in B, x \sim y$ on $\mathcal{P}(X) \setminus \{\varnothing\}$. Then $\approx$ is an equivalence relation if and only if $x \sim y$ for all $x, y \in X$. (Book, Exercise 5.E.23) -/
-theorem gym_book2_some_pair_related {X : Type*} (E : X → X → Prop) (hE : Equivalence E) :
-    Equivalence (fun A B : {A : Set X // A.Nonempty} => ∃ x ∈ A.1, ∃ y ∈ B.1, E x y) ↔
-      ∀ x y, E x y := by
+/-- Let $\sim$ be an equivalence relation on $X$ and define $A \approx B \iff \exists x \in A, \exists y \in B, x \sim y$ on the inhabited subsets of $X$. Then $\approx$ is reflexive, symmetric and transitive if and only if $x \sim y$ for all $x, y \in X$. (Book, Exercise 5.E.23) -/
+theorem gym_book2_some_pair_related {X : Type*} (E : X → X → Prop) :
+    Equivalence E → (((∀ A : Set X, A.Nonempty → ∃ x ∈ A, ∃ y ∈ A, E x y) ∧
+      (∀ A B : Set X, (∃ x ∈ A, ∃ y ∈ B, E x y) → ∃ x ∈ B, ∃ y ∈ A, E x y) ∧
+      (∀ A B C : Set X, (∃ x ∈ A, ∃ y ∈ B, E x y) → (∃ x ∈ B, ∃ y ∈ C, E x y) →
+        ∃ x ∈ A, ∃ y ∈ C, E x y)) ↔
+      ∀ x y, E x y) := by
+  hint (hidden := true) "Try `intro hE`."
+  intro hE
   hint (hidden := true) "Transitivity can fail through a set $B$ that meets two classes: $\\{x\\} \\approx \\{x, y\\} \\approx \\{y\\}$."
-  hint (hidden := true) "Use `h.trans` on `⟨{x}, ⟨x, rfl⟩⟩`, `⟨{x, y}, ⟨x, by simp⟩⟩` and `⟨{y}, ⟨y, rfl⟩⟩`."
-  hint (hidden := true) "Try `constructor`."
+  hint (hidden := true) "Try `constructor`, then `rintro ⟨hrefl, hsymm, htrans⟩ x y` and apply `htrans {x} {x, y} {y}`."
+  hint (hidden := true) "Membership in `{x}` and `{x, y}` is a job for `simp`; `hE.refl x` gives `E x x`."
   constructor
-  · intro h x y
-    have h1 : ∃ u ∈ ({x} : Set X), ∃ v ∈ ({x, y} : Set X), E u v := ⟨x, rfl, x, by simp, hE.refl x⟩
-    have h2 : ∃ u ∈ ({x, y} : Set X), ∃ v ∈ ({y} : Set X), E u v := ⟨y, by simp, y, rfl, hE.refl y⟩
-    obtain ⟨u, hu, v, hv, huv⟩ :=
-      h.trans (x := ⟨{x}, ⟨x, rfl⟩⟩) (y := ⟨{x, y}, ⟨x, by simp⟩⟩) (z := ⟨{y}, ⟨y, rfl⟩⟩) h1 h2
-    have hu' : u = x := hu
-    have hv' : v = y := hv
-    rw [← hu', ← hv']
+  · rintro ⟨hrefl, hsymm, htrans⟩ x y
+    have h1 : ∃ u ∈ ({x} : Set X), ∃ v ∈ ({x, y} : Set X), E u v := by
+      use x
+      constructor
+      · simp
+      · use x
+        constructor
+        · simp
+        · exact hE.refl x
+    have h2 : ∃ u ∈ ({x, y} : Set X), ∃ v ∈ ({y} : Set X), E u v := by
+      use y
+      constructor
+      · simp
+      · use y
+        constructor
+        · simp
+        · exact hE.refl y
+    obtain ⟨u, hu, v, hv, huv⟩ := htrans {x} {x, y} {y} h1 h2
+    simp at hu hv
+    rw [hu, hv] at huv
     exact huv
   · intro hall
-    refine ⟨fun A => ?_, fun {A B} _ => ?_, fun {A B C} _ _ => ?_⟩
-    · obtain ⟨a, ha⟩ := A.2
+    constructor
+    · intro A hA
+      obtain ⟨a, ha⟩ := hA
       exact ⟨a, ha, a, ha, hall a a⟩
-    · obtain ⟨a, ha⟩ := A.2
-      obtain ⟨b, hb⟩ := B.2
-      exact ⟨b, hb, a, ha, hall b a⟩
-    · obtain ⟨a, ha⟩ := A.2
-      obtain ⟨c, hc⟩ := C.2
-      exact ⟨a, ha, c, hc, hall a c⟩
+    · constructor
+      · rintro A B ⟨a, ha, b, hb, _⟩
+        exact ⟨b, hb, a, ha, hall b a⟩
+      · rintro A B C ⟨a, ha, _, _, _⟩ ⟨_, _, c, hc, _⟩
+        exact ⟨a, ha, c, hc, hall a c⟩
 
 /-!
 # On paper

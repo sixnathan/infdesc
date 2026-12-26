@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-drills.implication-3-5
 title: An implication in 4 propositions (5)
 disabled_tactics: tauto
-difficulty: 3
+difficulty: 1
 tags: logic
+needs: propositional
 ---
 -/
 

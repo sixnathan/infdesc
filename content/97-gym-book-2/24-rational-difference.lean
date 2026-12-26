@@ -37,6 +37,7 @@ id: gym-book-2.rational-difference
 title: Two descriptions of one relation
 difficulty: 2
 tags: relations rationals
+needs: relations countable inequalities
 ---
 -/
 
@@ -44,20 +45,25 @@ tags: relations rationals
 theorem gym_book2_rational_difference :
     (fun a b : ℝ => ∃ q : ℚ, b - a = q) =
       (fun a b : ℝ => ∃ n : ℤ, n ≠ 0 ∧ ∃ m : ℤ, (n : ℝ) * (b - a) = m) := by
-  hint (hidden := true) "Show the two conditions are equivalent for every $a, b$. If $b - a = p/d$ in lowest terms, take $n = d$; conversely $b - a = m/n$."
-  hint (hidden := true) "`Rat.cast_def q : (q : ℝ) = q.num / q.den`; for the converse use the rational `(m / n : ℚ)` and `push_cast`."
-  hint (hidden := true) "Try `ext a b` and then `constructor`."
+  hint (hidden := true) "Show the two conditions are equivalent for every $a, b$. If $b - a = q = p/d$ with $d \\ge 1$, take $n = d$; conversely $b - a = m/n$, a rational."
+  hint (hidden := true) "Try `ext a b` and then `constructor`. For `q : ℚ`, `have e : ((q.num / q.den : ℚ) : ℝ) = q := by rw [Rat.num_div_den]` and `push_cast at e` writes `q` in `ℝ` as a fraction."
+  hint (hidden := true) "Denominators: `positivity` proves `(q.den : ℝ) ≠ 0`. For the converse, `use (m / n : ℚ)`, `push_cast`, `rw [← hm]` and `field_simp`."
   ext a b
   constructor
   · rintro ⟨q, hq⟩
+    have e : ((q.num / q.den : ℚ) : ℝ) = q := by rw [Rat.num_div_den]
+    push_cast at e
     have hd : (q.den : ℝ) ≠ 0 := by positivity
-    refine ⟨q.den, by exact_mod_cast q.den_nz, q.num, ?_⟩
-    rw [hq, Rat.cast_def]
-    push_cast
-    field_simp
+    use q.den
+    constructor
+    · positivity
+    · use q.num
+      rw [hq, ← e]
+      push_cast
+      field_simp
   · rintro ⟨n, hn, m, hm⟩
     have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn
-    refine ⟨(m / n : ℚ), ?_⟩
+    use (m / n : ℚ)
     push_cast
     rw [← hm]
     field_simp

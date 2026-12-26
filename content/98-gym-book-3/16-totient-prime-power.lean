@@ -34,37 +34,39 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 ---
 id: gym-book-3.totient-prime-power
-title: "Totients of prime multiples and prime powers"
+title: "Totients of prime powers"
 difficulty: 2
-tags: number-theory totient
+tags: totient number-theory induction
+needs: modular induction
+goal_form: intro hp mul
 ---
-
-# Intro
-Stated for natural $n$ (Mathlib's totient is defined on $\mathbb{N}$). The first part may be quoted from Mathlib; the work is the deduction.
 -/
 
 open Nat
 
-/-- Let $p > 0$ be prime. If $p \mid n$ then $\varphi(pn) = p\,\varphi(n)$; and $\varphi(p^k) = p^k - p^{k-1}$ for all $k \geq 1$. (Book, Exercise 7.3.28) -/
-theorem book3_totient_prime_power (p n : ℕ) (hp : p.Prime) :
-    (p ∣ n → φ (p * n) = p * φ n) ∧ ∀ k ≥ 1, φ (p ^ k) = p ^ k - p ^ (k - 1) := by
-  hint (hidden := true) "The first part is `Nat.totient_mul_of_prime_of_dvd`. For the second, induct on $k \\geq 1$: $\\varphi(p) = p - 1$, and $\\varphi(p^{k+1}) = \\varphi(p \\cdot p^k) = p\\,\\varphi(p^k)$ since $p \\mid p^k$."
-  hint (hidden := true) "Use `Nat.le_induction`; in the step write `k = j + 1`, then `pow_succ'`, the first part, the hypothesis, `Nat.mul_sub` and `← pow_succ'`."
-  hint (hidden := true) "Try `refine ⟨fun h => Nat.totient_mul_of_prime_of_dvd hp h, ?_⟩`."
-  refine ⟨fun h => Nat.totient_mul_of_prime_of_dvd hp h, ?_⟩
+/-- Let $p > 0$ be prime, and suppose (Book, Exercise 7.3.28, first part) that $\varphi(pn) = p\,\varphi(n)$ whenever $p \mid n$. Then $\varphi(p^k) = p^k - p^{k-1}$ for all $k \geq 1$. (Book, Exercise 7.3.28) -/
+theorem book3_totient_prime_power (p : ℕ) :
+    p.Prime → ∀ (mul : ∀ n, p ∣ n → φ (p * n) = p * φ n), ∀ k ≥ 1, φ (p ^ k) = p ^ k - p ^ (k - 1) := by
+  hint (hidden := true) "Try `intro hp mul`."
+  intro hp mul
+  hint (hidden := true) "Facts not met in the story: `Nat.totient_prime : p.Prime → φ p = p - 1`, `dvd_pow_self a : n ≠ 0 → a ∣ a ^ n` `Nat.mul_sub k m n : k * (m - n) = k * m - k * n` and `pow_succ' a n : a ^ (n + 1) = a * a ^ n`."
+  hint (hidden := true) "Induct on $k \\geq 1$: $\\varphi(p) = p - 1$, and $\\varphi(p^{k+1}) = \\varphi(p \\cdot p^k) = p\\,\\varphi(p^k)$ since $p \\mid p^k$."
+  hint (hidden := true) "Try `intro k hk`, then `induction k, hk using Nat.le_induction with`."
   intro k hk
   induction k, hk using Nat.le_induction with
-  | base => simp [Nat.totient_prime hp]
+  | base =>
+    hint (hidden := true) "Try `rw [pow_one, pow_zero, Nat.totient_prime hp]`."
+    rw [pow_one, pow_zero, Nat.totient_prime hp]
   | succ k hk ih =>
+    hint (hidden := true) "Write $p^{k+1}$ as $p \\cdot p^k$: try `rw [pow_succ, mul_comm, mul (p ^ k) (dvd_pow_self p (by omega)), ih, Nat.mul_sub]`."
+    rw [pow_succ, mul_comm, mul (p ^ k) (dvd_pow_self p (by omega)), ih, Nat.mul_sub]
+    hint (hidden := true) "Write `k = j + 1`: try `obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩`."
     obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
-    rw [pow_succ' p (j + 1), Nat.totient_mul_of_prime_of_dvd hp (dvd_pow_self p (by omega)), ih,
-      Nat.mul_sub, ← pow_succ', ← pow_succ']
-    rfl
+    hint (hidden := true) "Try `rw [Nat.add_sub_cancel, Nat.add_sub_cancel, ← pow_succ', ← pow_succ']`."
+    rw [Nat.add_sub_cancel, Nat.add_sub_cancel, ← pow_succ', ← pow_succ']
 
 /-!
 # On paper
-First part: write $n = pm$. An integer $x$ is coprime to $pn$ iff it is coprime to $n$, since $p \mid n$. Splitting
-$\{1, \dots, pn\}$ into $p$ blocks of length $n$, each block has $\varphi(n)$ such $x$ (coprimality to $n$ depends only on
-$x \bmod n$). So $\varphi(pn) = p\,\varphi(n)$. Second part, by induction on $k \geq 1$: $\varphi(p) = p - 1 = p^1 - p^0$.
-If $\varphi(p^k) = p^k - p^{k-1}$, then as $p \mid p^k$, $\varphi(p^{k+1}) = p\,\varphi(p^k) = p^{k+1} - p^k$.
+By induction on $k \geq 1$. For $k = 1$: $\varphi(p) = p - 1 = p^1 - p^0$.
+If $\varphi(p^k) = p^k - p^{k-1}$, then as $p \mid p^k$, $\varphi(p^{k+1}) = \varphi(p \cdot p^k) = p\,\varphi(p^k) = p^{k+1} - p^k$.
 -/

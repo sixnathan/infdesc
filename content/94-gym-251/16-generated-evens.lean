@@ -38,6 +38,7 @@ id: gym-251.generated-evens
 title: Which numbers are generated?
 difficulty: 3
 tags: inductive-sets strong-induction
+needs: inductive-sets
 ---
 -/
 

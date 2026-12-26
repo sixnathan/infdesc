@@ -37,7 +37,8 @@ id: gym-var-4.no-clock-fits
 title: "No clock fits"
 family: What a single move does
 difficulty: 3
-tags: processes counterexamples termination
+tags: processes termination counterexamples
+needs: relations peano
 ---
 
 # Intro

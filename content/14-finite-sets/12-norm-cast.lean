@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: finite-sets.norm-cast
 title: Sizes as integers
 new_tactics: norm_cast
+goal_form: intro h
 ---
 
 # Intro
@@ -51,7 +52,11 @@ removes the casts from the goal, moving it back to `ℕ`.
 -/
 
 /-- If $s \subseteq t$ then $|s| \le |t|$, read as integers. -/
-theorem finite_sets_norm_cast (s t : Finset ℕ) (h : s ⊆ t) : (s.card : ℤ) ≤ t.card := by
+theorem finite_sets_norm_cast (s t : Finset ℕ) :
+    s ⊆ t → (s.card : ℤ) ≤ t.card := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "The casts are in the way."
   hint (hidden := true) "Remove them with the new tactic."
   hint (hidden := true) "Try `norm_cast`."

@@ -37,6 +37,7 @@ id: gym-book-1.union-distributes
 title: "Union distributes over intersection"
 difficulty: 1
 tags: sets
+needs: set-operations
 ---
 -/
 

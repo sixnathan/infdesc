@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: countable.image
 title: Images
 new_theorems: Set.Countable.image
+goal_form: intro hs ht
 ---
 
 # Intro
@@ -49,8 +50,11 @@ Set.Countable.image (hs : s.Countable) (f : α → β) : (f '' s).Countable
 -/
 
 /-- If $s$ and $t$ are countable, so is $f[s] \cup t$. -/
-theorem countable_image {α β : Type} (f : α → β) (s : Set α) (t : Set β) (hs : s.Countable)
-    (ht : t.Countable) : (f '' s ∪ t).Countable := by
+theorem countable_image {α β : Type} (f : α → β) (s : Set α) (t : Set β) :
+    s.Countable → t.Countable → (f '' s ∪ t).Countable := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hs ht`."
+  intro hs ht
   hint "What shape is the goal? Which closure property produces that shape?"
   hint (hidden := true) "It's a union. Split it with `Set.Countable.union`."
   hint (hidden := true) "Try `apply Set.Countable.union`."

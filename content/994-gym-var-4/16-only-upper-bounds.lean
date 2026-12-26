@@ -37,18 +37,21 @@ id: gym-var-4.only-upper-bounds
 title: "Only upper bounds"
 family: The largest point that moves up
 difficulty: 3
-tags: orders lattices suprema monotone
+tags: orders fixed-points suprema monotone
+needs: orders
+goal_form: intro hsup f hf
 ---
 
 # Intro
 
-`IsLUB S a`: `a` is the least upper bound of `S`. It is a pair: `a` is an upper bound of `S`, and `a ≤ b` for every upper bound `b` of `S`.
+The hypothesis `hsup` gives every subset `S` a least upper bound `a`: an upper bound of `S` (`x ≤ a` for all `x ∈ S`) with `a ≤ b` for every upper bound `b` of `S`.
 -/
 
 /-- Let $(P, \le)$ be a partially ordered set in which every subset has a least upper bound, and $f : P \to P$ monotone. Then $f$ has a fixed point $p$ that lies above every $q$ with $q \le f(q)$; in particular, $p$ is the greatest fixed point of $f$. -/
-theorem gym_var_4_only_upper_bounds {P : Type} [PartialOrder P]
-    (hsup : ∀ S : Set P, ∃ a, IsLUB S a) (f : P → P) (hf : Monotone f) :
-    ∃ p, f p = p ∧ ∀ q, q ≤ f q → q ≤ p := by
+theorem gym_var_4_only_upper_bounds {P : Type} [PartialOrder P] :
+    (∀ S : Set P, ∃ a, (∀ x ∈ S, x ≤ a) ∧ ∀ b, (∀ x ∈ S, x ≤ b) → a ≤ b) → ∀ (f : P → P), (∀ x y, x ≤ y → f x ≤ f y) → ∃ p, f p = p ∧ ∀ q, q ≤ f q → q ≤ p := by
+  hint (hidden := true) "Try `intro hsup f hf`."
+  intro hsup f hf
   hint (hidden := true) "The last condition nearly tells you which subset to apply `hsup` to."
   hint (hidden := true) "Let $p$ be the least upper bound of $\\{q : q ≤ f(q)\\}$. Show $p ≤ f(p)$, and then use this inequality once more."
   hint (hidden := true) "$f(p)$ is an upper bound: for $q ≤ f(q)$ we have $q ≤ p$, so $q ≤ f(q) ≤ f(p)$."
@@ -57,9 +60,9 @@ theorem gym_var_4_only_upper_bounds {P : Type} [PartialOrder P]
   have h1 : p ≤ f p := by
     apply hleast
     intro q hq
-    exact le_trans hq (hf (hup hq))
-  have h2 : f p ≤ p := hup (hf h1)
-  exact ⟨p, le_antisymm h2 h1, fun q hq => hup hq⟩
+    exact le_trans hq (hf q p (hup q hq))
+  have h2 : f p ≤ p := hup (f p) (hf p (f p) h1)
+  exact ⟨p, le_antisymm h2 h1, fun q hq => hup q hq⟩
 
 /-!
 # Conclusion

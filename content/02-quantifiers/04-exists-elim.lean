@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: quantifiers.exists-elim
 title: Using "there exists"
 disabled_tactics: tauto
+goal_form: intro h
 ---
 
 # Intro
@@ -53,7 +54,11 @@ gives `x` and `hx : P x`. Patterns nest: `obtain ⟨y, hA, hB⟩ := h` for `h : 
 variable (α : Type) (P Q R : α → Prop)
 
 /-- If some $x$ satisfies $P(x) \wedge Q(x)$, then some $x$ satisfies $Q(x) \vee R(x)$. -/
-theorem quantifiers_exists_elim (h : ∃ x, P x ∧ Q x) : ∃ x, Q x ∨ R x := by
+theorem quantifiers_exists_elim :
+    (∃ x, P x ∧ Q x) → ∃ x, Q x ∨ R x := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "An `∃` needs an object. Where could one come from?"
   hint (hidden := true) "Take the object `h` promises, and split its properties."
   hint (hidden := true) "Try `obtain ⟨x, hp, hq⟩ := h`."

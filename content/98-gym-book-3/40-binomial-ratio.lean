@@ -35,8 +35,10 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-3.binomial-ratio
 title: "Neighbouring binomial coefficients"
-difficulty: 1
-tags: combinatorics binomial
+difficulty: 3
+tags: binomial combinatorics
+needs: counting
+blocked_theorems: Nat.choose_succ_right_eq Nat.add_one_mul_choose_eq Nat.choose_mul_succ_eq
 ---
 
 # Intro
@@ -45,11 +47,34 @@ Written with $k + 1$ in place of the book's $k$, to avoid $\binom{n}{-1}$; for $
 
 /-- For $n, k \in \mathbb{N}$ with $k \leq n + 1$: $k\binom{n}{k} = (n - k + 1)\binom{n}{k - 1}$. (Book, Exercise 8.1.44) -/
 theorem book3_binomial_ratio (n k : ℕ) : (k + 1) * n.choose (k + 1) = (n - k) * n.choose k := by
-  hint (hidden := true) "Count pairs (a $(k+1)$-subset, one marked element of it) and pairs (a $k$-subset, one element outside it): adding or removing the marked element matches them up."
-  hint (hidden := true) "Mathlib's `Nat.choose_succ_right_eq n k` is `n.choose (k + 1) * (k + 1) = n.choose k * (n - k)`."
-  hint (hidden := true) "Try `have h := Nat.choose_succ_right_eq n k`."
-  have h := Nat.choose_succ_right_eq n k
-  rw [mul_comm, h, mul_comm]
+  hint (hidden := true) "Subtraction in ℕ gets in the way. First prove $(k+1)\\binom{n}{k+1} + k\\binom{n}{k} = n\\binom{n}{k}$ for all $n$ and $k$, by induction on $n$ for every $k$, with Pascal's rule `Nat.choose_succ_succ'`."
+  hint (hidden := true) "In the induction step, split $k$ into $0$ and $j + 1$; the induction hypothesis at $j$ and at $j + 1$ and `linarith` finish. Then treat $k \\leq n$ (write $n = k + d$) and $k > n$ separately."
+  hint (hidden := true) "Try `have key : ∀ n k : ℕ, (k + 1) * n.choose (k + 1) + k * n.choose k = n * n.choose k := by`."
+  have key : ∀ n k : ℕ, (k + 1) * n.choose (k + 1) + k * n.choose k = n * n.choose k := by
+    intro n
+    induction n with
+    | zero =>
+      intro k
+      cases k with
+      | zero => simp
+      | succ k => simp
+    | succ n ih =>
+      intro k
+      cases k with
+      | zero => simp
+      | succ j =>
+        have h1 := ih j
+        have h2 := ih (j + 1)
+        rw [Nat.choose_succ_succ', Nat.choose_succ_succ']
+        linarith
+  have h := key n k
+  by_cases hk : k ≤ n
+  · obtain ⟨d, rfl⟩ : ∃ d, n = k + d := ⟨n - k, by omega⟩
+    rw [show k + d - k = d by omega]
+    linarith
+  · push Not at hk
+    rw [show n - k = 0 by omega, zero_mul]
+    nlinarith
 
 /-!
 # On paper

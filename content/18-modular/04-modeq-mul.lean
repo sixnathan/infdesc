@@ -38,6 +38,7 @@ title: Multiplying congruences
 new_theorems: Int.ModEq.mul Int.ModEq.mul_left Int.ModEq.mul_right
 disabled_theorems: Int.ModEq.mul Int.ModEq.mul_left Int.ModEq.mul_right
 disabled_tactics: simp
+goal_form: intro h1 h2
 ---
 
 # Intro
@@ -46,8 +47,11 @@ Congruences can be multiplied too. The algebra needs one more idea than for addi
 -/
 
 /-- If $a \equiv b$ and $c \equiv d \pmod n$, then $ac \equiv bd \pmod n$. -/
-theorem modular_modeq_mul (n a b c d : ℤ) (h1 : a ≡ b [ZMOD n]) (h2 : c ≡ d [ZMOD n]) :
-    a * c ≡ b * d [ZMOD n] := by
+theorem modular_modeq_mul (n a b c d : ℤ) :
+    a ≡ b [ZMOD n] → c ≡ d [ZMOD n] → a * c ≡ b * d [ZMOD n] := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h1 h2`."
+  intro h1 h2
   hint "Start as for addition: divisibility form, then unpack the hypotheses."
   hint (hidden := true) "Try `rw [Int.modEq_iff_dvd] at *`, then `obtain ⟨k, hk⟩ := h1` and `obtain ⟨l, hl⟩ := h2`."
   rw [Int.modEq_iff_dvd] at *

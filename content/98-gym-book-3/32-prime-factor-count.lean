@@ -36,60 +36,86 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.prime-factor-count
 title: "Equal products of primes have equal length"
 difficulty: 3
-tags: number-theory primes
+tags: primes number-theory
+needs: primes
+goal_form: intro h₁ h₂ h
 ---
-
-# Intro
-Stated for positive primes, as lists of natural numbers. (Negative primes change only signs: replacing each prime by its absolute value keeps both lengths.)
 -/
 
-/-- If $p_1 p_2 \cdots p_s = q_1 q_2 \cdots q_t$ with all $p_i, q_j$ prime, then $s = t$. (Book, Exercise 7.E.29) -/
-theorem book3_prime_factor_count (l₁ l₂ : List ℕ) (h₁ : ∀ p ∈ l₁, p.Prime) (h₂ : ∀ q ∈ l₂, q.Prime)
-    (h : l₁.prod = l₂.prod) : l₁.length = l₂.length := by
-  hint (hidden := true) "Induct on the first list. Its head $p$ divides the other product, so (Euclid) $p$ occurs in the other list; remove one copy from each side and cancel $p$."
-  hint (hidden := true) "`List.perm_cons_erase`, `List.Perm.prod_eq`, `List.length_erase_of_mem` and `Nat.eq_of_mul_eq_mul_left`. Prove membership by a small induction on the list using `Nat.Prime.dvd_mul`."
+/-- If $p_1 p_2 \cdots p_s = q_1 q_2 \cdots q_t$ with all $p_i, q_j$ prime, then $s = t$. Here the primes are positive, given as lists of natural numbers. (Book, Exercise 7.E.29) -/
+theorem book3_prime_factor_count (l₁ l₂ : List ℕ) :
+    (∀ p ∈ l₁, p.Prime) → (∀ q ∈ l₂, q.Prime) → l₁.prod = l₂.prod → l₁.length = l₂.length := by
+  hint (hidden := true) "Try `intro h₁ h₂ h`."
+  intro h₁ h₂ h
+  hint (hidden := true) "Facts not met in the story: `Nat.eq_of_mul_eq_mul_left : 0 < a → a * b = a * c → b = c` and `List.length_cons : (a :: l).length = l.length + 1`."
+  hint (hidden := true) "First show: if a prime $p$ divides the product of a list of primes, then that product is $p$ times the product of a list of primes one shorter. Then induct on `l₁`, for every `l₂`, and cancel $p$."
+  hint (hidden := true) "```
+have split : ∀ p : ℕ, p.Prime → ∀ l : List ℕ, (∀ q ∈ l, q.Prime) → p ∣ l.prod →
+    ∃ u : List ℕ, (∀ q ∈ u, q.Prime) ∧ l.prod = p * u.prod ∧ l.length = u.length + 1 := by
+```"
+  have split : ∀ p : ℕ, p.Prime → ∀ l : List ℕ, (∀ q ∈ l, q.Prime) → p ∣ l.prod →
+      ∃ u : List ℕ, (∀ q ∈ u, q.Prime) ∧ l.prod = p * u.prod ∧ l.length = u.length + 1 := by
+    intro p hp l
+    hint (hidden := true) "Try `induction l with`, as in the story's level on primes in a list."
+    induction l with
+    | nil =>
+      hint (hidden := true) "A prime does not divide `1`. Try `intro _ hd`, `rw [List.prod_nil] at hd`."
+      intro _ hd
+      rw [List.prod_nil] at hd
+      have h1 := Nat.dvd_one.mp hd
+      have h2 := hp.two_le
+      omega
+    | cons q u ih =>
+      intro hl hd
+      have hu : ∀ r ∈ u, r.Prime := fun r hr => hl r (List.mem_cons_of_mem q hr)
+      rw [List.prod_cons] at hd
+      hint (hidden := true) "Euclid's lemma: `(Nat.Prime.dvd_mul hp).mp hd`."
+      rcases (Nat.Prime.dvd_mul hp).mp hd with hq | hq
+      · hint (hidden := true) "Then `p = q`, and `u` is the list. Try `have hpq := (Nat.prime_dvd_prime_iff_eq hp (hl q List.mem_cons_self)).mp hq`."
+        have hpq := (Nat.prime_dvd_prime_iff_eq hp (hl q List.mem_cons_self)).mp hq
+        refine ⟨u, hu, ?_, ?_⟩
+        · rw [List.prod_cons, hpq]
+        · rw [List.length_cons]
+      · hint (hidden := true) "Try `obtain ⟨v, hv, hprod, hlen⟩ := ih hu hq`; the list is `q :: v`."
+        obtain ⟨v, hv, hprod, hlen⟩ := ih hu hq
+        refine ⟨q :: v, ?_, ?_, ?_⟩
+        · intro r hr
+          rcases List.mem_cons.mp hr with hr | hr
+          · rw [hr]
+            exact hl q List.mem_cons_self
+          · exact hv r hr
+        · rw [List.prod_cons, List.prod_cons, hprod]
+          ring
+        · rw [List.length_cons, List.length_cons, hlen]
   hint (hidden := true) "Try `induction l₁ generalizing l₂ with`."
   induction l₁ generalizing l₂ with
   | nil =>
+    hint (hidden := true) "If `l₂` is not empty, its first prime divides `1`. Try `cases l₂ with`."
     cases l₂ with
     | nil => rfl
     | cons q t =>
       exfalso
       have hq := h₂ q List.mem_cons_self
-      have : q ∣ 1 := ⟨t.prod, by rw [List.prod_nil] at h; rw [h, List.prod_cons]⟩
-      exact hq.one_lt.ne' (Nat.dvd_one.mp this)
+      have hd : q ∣ 1 := ⟨t.prod, by rw [List.prod_nil] at h; rw [h, List.prod_cons]⟩
+      have h1 := Nat.dvd_one.mp hd
+      have h2 := hq.two_le
+      omega
   | cons p t ih =>
     have hp := h₁ p List.mem_cons_self
     have hpd : p ∣ l₂.prod := ⟨t.prod, by rw [← h, List.prod_cons]⟩
-    have mem : ∀ l : List ℕ, (∀ q ∈ l, q.Prime) → p ∣ l.prod → p ∈ l := by
-      intro l
-      induction l with
-      | nil =>
-        intro _ hd
-        rw [List.prod_nil] at hd
-        exact absurd (Nat.dvd_one.mp hd) hp.one_lt.ne'
-      | cons q u ihl =>
-        intro hl hd
-        rw [List.prod_cons] at hd
-        rcases (Nat.Prime.dvd_mul hp).mp hd with hd | hd
-        · rw [(Nat.prime_dvd_prime_iff_eq hp (hl q List.mem_cons_self)).mp hd]
-          exact List.mem_cons_self
-        · exact List.mem_cons_of_mem q (ihl (fun r hr => hl r (List.mem_cons_of_mem q hr)) hd)
-    have hmem : p ∈ l₂ := mem l₂ h₂ hpd
-    have hperm := List.perm_cons_erase hmem
-    have e : t.prod = (l₂.erase p).prod := by
-      apply Nat.eq_of_mul_eq_mul_left hp.pos
-      rw [← List.prod_cons, ← List.prod_cons, ← hperm.prod_eq, ← h, List.prod_cons]
-    have ih' := ih (l₂.erase p) (fun q hq => h₁ q (List.mem_cons_of_mem p hq))
-      (fun q hq => h₂ q (List.mem_of_mem_erase hq)) e
-    rw [List.length_cons, ih', List.length_erase_of_mem hmem]
-    have : 0 < l₂.length := List.length_pos_of_mem hmem
-    omega
+    hint (hidden := true) "Try `obtain ⟨u, hu, hprod, hlen⟩ := split p hp l₂ h₂ hpd`."
+    obtain ⟨u, hu, hprod, hlen⟩ := split p hp l₂ h₂ hpd
+    hint (hidden := true) "Cancel `p`: try `have e : t.prod = u.prod := Nat.eq_of_mul_eq_mul_left hp.pos (by rw [← List.prod_cons, h, hprod])`."
+    have e : t.prod = u.prod := Nat.eq_of_mul_eq_mul_left hp.pos (by rw [← List.prod_cons, h, hprod])
+    hint (hidden := true) "Try `rw [List.length_cons, hlen, ih u (fun q hq => h₁ q (List.mem_cons_of_mem p hq)) hu e]`."
+    rw [List.length_cons, hlen, ih u (fun q hq => h₁ q (List.mem_cons_of_mem p hq)) hu e]
 
 /-!
 # On paper
-Induct on $s$. If $s = 0$ the left side is $1$; a nonempty product of primes is at least $2$, so $t = 0$.
-If $s \geq 1$, $p_1$ divides $q_1 \cdots q_t$, so by Euclid's lemma $p_1 \mid q_j$ for some $j$, whence $p_1 = q_j$.
-Cancelling $p_1$ gives $p_2 \cdots p_s = \prod_{i \neq j} q_i$, a product of $t - 1$ primes, so by induction
-$s - 1 = t - 1$ and $s = t$.
+First, if a prime $p$ divides a product $r_1 \cdots r_n$ of primes, then by Euclid's lemma $p \mid r_j$ for some $j$,
+so $p = r_j$, and the product is $p$ times the product of the other $n - 1$ primes.
+
+Now induct on $s$. If $s = 0$ the left side is $1$; a nonempty product of primes is at least $2$, so $t = 0$.
+If $s \geq 1$, $p_1$ divides $q_1 \cdots q_t$, so $q_1 \cdots q_t = p_1 \cdot Q$ with $Q$ a product of $t - 1$ primes.
+Cancelling $p_1$ gives $p_2 \cdots p_s = Q$, so by induction $s - 1 = t - 1$ and $s = t$.
 -/

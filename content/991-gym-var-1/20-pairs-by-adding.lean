@@ -35,9 +35,10 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-var-1.pairs-by-adding
 title: "Adding one entry to the other"
-difficulty: 2
-tags: sets strong-induction gcd
+difficulty: 3
+tags: gcd strong-induction
 family: The smallest closed set
+needs: strong-induction division
 ---
 -/
 
@@ -45,7 +46,7 @@ family: The smallest closed set
 theorem gym_var1_pairs_by_adding (a b : ℕ) :
     (∀ S : ℕ → ℕ → Prop, S 1 1 → (∀ x y, S x y → S (x + y) y) → (∀ x y, S x y → S x (x + y)) →
       S a b) ↔ 0 < a ∧ 0 < b ∧ Nat.Coprime a b := by
-  hint (hidden := true) "Which good relation should you choose for ($\\Rightarrow$)? For ($\\Leftarrow$): if $(a,b)$ was made by a rule, which rule was the last one?"
+  hint (hidden := true) "Which good relation should you choose for ($\\Rightarrow$)? For ($\\Leftarrow$): if $(a,b)$ was made by a rule, which rule was the last one? Useful: `Nat.coprime_add_self_left : Nat.Coprime (m + n) n ↔ Nat.Coprime m n`, `Nat.coprime_self_add_right : Nat.Coprime m (m + n) ↔ Nat.Coprime m n` and `Nat.coprime_self n : Nat.Coprime n n ↔ n = 1`."
   hint (hidden := true) "Work backwards from $(a,b)$: subtract the smaller number from the larger. When does this stop?"
   hint (hidden := true) "Strong induction on $a + b$. If $a < b$, then $(a, b-a)$ is coprime and has a smaller sum. If $a = b$ and they are coprime, both are $1$."
   hint (hidden := true) "Try `constructor`. For ($\\Leftarrow$) prove `∀ n x y, x + y = n → 0 < x → 0 < y → Nat.Coprime x y → S x y` with `Nat.strong_induction_on`."

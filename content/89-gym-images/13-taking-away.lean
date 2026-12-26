@@ -38,6 +38,7 @@ title: "Taking away"
 difficulty: 3
 tags: functions images injective
 blocked_theorems: Set.image_diff Set.subset_image_diff Set.image_sdiff
+needs: injections
 ---
 -/
 

@@ -37,6 +37,7 @@ id: gym-book-4.conditioning-chain
 title: "Conditional probabilities do not chain"
 difficulty: 2
 tags: probability
+needs: probability
 ---
 
 # Intro

@@ -37,6 +37,7 @@ id: gym-book-4.eventually-nonzero
 title: "A nonzero limit keeps the terms nonzero"
 difficulty: 2
 tags: sequences convergence
+needs: convergence inequalities
 ---
 
 # Intro

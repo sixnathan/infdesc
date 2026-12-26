@@ -37,12 +37,16 @@ id: gym-number-theory.prime-sum-squares
 title: "A prime dividing a sum of squares"
 difficulty: 2
 tags: primes divisibility
+needs: primes
+goal_form: intro hp h ha
 ---
 -/
 
 /-- Let $p$ be prime with $p \mid a^2 + b^2$. If $p \mid a$, then $p \mid b$. -/
-theorem gym_nt_prime_sum_squares (p a b : ℕ) (hp : p.Prime) (h : p ∣ a ^ 2 + b ^ 2) (ha : p ∣ a) :
-    p ∣ b := by
+theorem gym_nt_prime_sum_squares (p a b : ℕ) :
+    p.Prime → p ∣ a ^ 2 + b ^ 2 → p ∣ a → p ∣ b := by
+  hint (hidden := true) "Try `intro hp h ha`."
+  intro hp h ha
   hint (hidden := true) "$p$ divides $a^2$, so it divides $b^2$; then use Euclid's lemma."
   hint (hidden := true) "`dvd_pow ha two_ne_zero : p ∣ a ^ 2`, and `hp.dvd_of_dvd_pow` finishes."
   hint (hidden := true) "Try `have h1 : p ∣ a ^ 2 := dvd_pow ha two_ne_zero`."

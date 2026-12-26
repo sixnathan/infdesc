@@ -37,6 +37,7 @@ id: gym-book-1.square-gap
 title: "A false statement maximally negated"
 difficulty: 2
 tags: logic negation reals
+needs: numbers
 ---
 -/
 

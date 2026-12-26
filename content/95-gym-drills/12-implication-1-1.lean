@@ -37,7 +37,8 @@ id: gym-drills.implication-1-1
 title: An implication in 3 propositions (1)
 disabled_tactics: tauto
 difficulty: 1
-tags: logic
+tags: logic negation
+needs: propositional
 ---
 -/
 

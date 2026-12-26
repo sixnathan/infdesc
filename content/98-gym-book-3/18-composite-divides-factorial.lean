@@ -36,14 +36,19 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.composite-divides-factorial
 title: "Composites divide (n − 1)!"
 difficulty: 3
-tags: number-theory factorial primes
+tags: divisibility primes number-theory factorial
+needs: primes strong-induction
+goal_form: intro hn hnp
 ---
 -/
 
 open Nat
 
 /-- Let $n$ be composite. If $n > 4$, then $n \mid (n - 1)!$. (Book, Exercise 7.3.37) -/
-theorem book3_composite_divides_factorial (n : ℕ) (hn : 4 < n) (hnp : ¬ n.Prime) : n ∣ (n - 1)! := by
+theorem book3_composite_divides_factorial (n : ℕ) :
+    4 < n → ¬ n.Prime → n ∣ (n - 1)! := by
+  hint (hidden := true) "Try `intro hn hnp`."
+  intro hn hnp
   hint (hidden := true) "Write $n = ab$ with $2 \\leq a, b < n$. If $a \\neq b$, both are distinct factors of $(n-1)!$. If $a = b$, then $a \\geq 3$, and $a$ and $2a$ are distinct factors of $(n-1)!$ since $2a < a^2 = n$."
   hint (hidden := true) "Prove a helper first: if $0 < x < y \\leq m$ then $xy \\mid m!$ (as $x \\mid (y-1)!$ and $y! = y \\cdot (y-1)!$ divides $m!$). Then use `Nat.exists_dvd_of_not_prime2` and `lt_trichotomy a b`."
   hint (hidden := true) "Try `have key : ∀ x y m : ℕ, 0 < x → x < y → y ≤ m → x * y ∣ m ! := by`."

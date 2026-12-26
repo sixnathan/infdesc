@@ -36,13 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-induction.reciprocal-squares
 title: Strengthen the hypothesis
 difficulty: 3
-tags: inequalities induction reals
+tags: induction inequalities reals
+needs: counting inequalities
+goal_form: intro hn
 ---
 -/
 
 /-- For every $n \ge 1$, $\sum_{i=1}^{n} \frac{1}{i^2} \le 2 - \frac{1}{n}$. (So the sum stays below $2$, though "$\le 2$" alone is not provable by induction.) -/
-theorem gym_induction_reciprocal_squares (n : ℕ) (hn : 1 ≤ n) :
-    ∑ i ∈ Finset.range n, (1 : ℝ) / ((i : ℝ) + 1) ^ 2 ≤ 2 - 1 / (n : ℝ) := by
+theorem gym_induction_reciprocal_squares (n : ℕ) :
+    1 ≤ n → (∑ i ∈ Finset.range n, (1 : ℝ) / ((i : ℝ) + 1) ^ 2 ≤ 2 - 1 / (n : ℝ)) := by
+  hint (hidden := true) "Try `intro hn`."
+  intro hn
   hint (hidden := true) "Induct from $1$. The step reduces to $\\frac{1}{(k+1)^2} \\le \\frac1k - \\frac1{k+1} = \\frac{1}{k(k+1)}$."
   hint (hidden := true) "Prove that key inequality with `div_sub_div` and `one_div_le_one_div_of_le`, then `push_cast` and `linarith`."
   hint (hidden := true) "Try `induction n, hn using Nat.le_induction with | base => norm_num | succ k hk ih => ...`."

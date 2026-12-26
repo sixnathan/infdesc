@@ -22,6 +22,7 @@ const DEFAULT_SETTINGS = {
 	reduceMotion: false,
 	showLocked: false, // inventory: show locked items
 	gymTitles: false, // gym: show titles and topics before a problem is solved
+	gymAnyOrder: false, // gym: open problems before the story levels they need
 	shareProofs: true, // send proofs, anonymously, to the site (web/collect.js)
 	layout: null // panel widths, set by dragging
 };
@@ -122,6 +123,7 @@ export function migrate(raw) {
 			history: cleanHistory(v.history),
 			notes: typeof v.notes === 'string' ? v.notes : '',
 			notesAt: Number.isFinite(v.notesAt) ? v.notesAt : null,
+			formed: typeof v.formed === 'string' ? v.formed : undefined,
 			rating: Number.isInteger(v.rating) && v.rating >= 1 && v.rating <= 10 ? v.rating : null,
 			ratingAt: Number.isFinite(v.ratingAt) ? v.ratingAt : null
 		};
@@ -182,6 +184,19 @@ export function saveProof(id, proof) {
 	e.updatedAt = now;
 	save();
 	emit('proof', { id, proof });
+}
+
+/**
+ * A level whose assumptions moved into its goal (tools/goal-form.mjs): a proof saved against the
+ * old statement starts by introducing them, with `line` (`intro hs x h`), so it still works.
+ */
+export function introduceSavedProofs(id, line) {
+	const e = progress.levels[id];
+	if (!e || !line || e.formed === line) return false;
+	const fix = (p) => (p && p.trim() && !/^\s*intro\b/.test(p) ? `${line}\n${p}` : p);
+	Object.assign(e, { proof: fix(e.proof), solvedProof: fix(e.solvedProof), formed: line });
+	save(true);
+	return true;
 }
 
 /** The player's own notes on a level (plain text). */

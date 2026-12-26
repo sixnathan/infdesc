@@ -37,18 +37,22 @@ id: gym-var-2.shuffling-residues
 title: A formula that never repeats
 difficulty: 2
 family: Cancelling in a product
-tags: number-theory functions
+tags: modular divisibility number-theory
+needs: modular
+goal_form: intro h
 ---
 -/
 
-/-- The $2^k$ seats of a round table are numbered $0, 1, \dots, 2^k - 1$, and guest $n$ is sent to the seat whose number is the remainder of $n(2n + 1)$ modulo $2^k$. Two guests $x, y \in \mathbb{Z}$ are sent to the same seat only if $x \equiv y \pmod{2^k}$. -/
-theorem gym_var2_shuffling_residues (k : ℕ) (x y : ℤ)
-    (h : x * (2 * x + 1) % 2 ^ k = y * (2 * y + 1) % 2 ^ k) : (2 : ℤ) ^ k ∣ x - y := by
-  hint (hidden := true) "The hypothesis says that 2^k divides a difference. Can you find x - y inside that difference?"
+/-- The $2^k$ seats of a round table are numbered $0, 1, \dots, 2^k - 1$, and guest $n$ is sent to the seat whose number is the remainder of $n(2n + 1)$ modulo $2^k$. Two guests $x, y \in \mathbb{Z}$ are sent to the same seat, that is $x(2x + 1) \equiv y(2y + 1) \pmod{2^k}$, only if $x \equiv y \pmod{2^k}$. -/
+theorem gym_var2_shuffling_residues (k : ℕ) (x y : ℤ) :
+    x * (2 * x + 1) ≡ y * (2 * y + 1) [ZMOD 2 ^ k] → (2 : ℤ) ^ k ∣ x - y := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
+  hint (hidden := true) "The hypothesis says that 2^k divides a difference. Can you find x - y inside that difference? Useful for ℤ: `Int.dvd_of_dvd_mul_left_of_gcd_one : a ∣ b * c → Int.gcd a c = 1 → a ∣ b`; `Int.gcd_def a b : Int.gcd a b = Nat.gcd a.natAbs b.natAbs`, `Int.natAbs_pow n k : (n ^ k).natAbs = n.natAbs ^ k`, and `Nat.Coprime.pow_left k : Nat.Coprime m n → Nat.Coprime (m ^ k) n`."
   hint (hidden := true) "x(2x + 1) - y(2y + 1) = (x - y)(2x + 2y + 1). Look at the second factor."
   hint (hidden := true) "The second factor is odd, so it is coprime to 2^k."
-  hint (hidden := true) "Try `have h1 := Int.ModEq.dvd h.symm`. Then prove `Int.gcd (2 ^ k) (2 * x + 2 * y + 1) = 1` with `Int.gcd_def`, `Int.natAbs_pow` and `Nat.Coprime.pow_left`, and use `Int.dvd_of_dvd_mul_left_of_gcd_one`."
-  have h1 : (2 : ℤ) ^ k ∣ x * (2 * x + 1) - y * (2 * y + 1) := Int.ModEq.dvd h.symm
+  hint (hidden := true) "Try `have h1 := Int.modEq_iff_dvd.mp h.symm`. Then prove `Int.gcd (2 ^ k) (2 * x + 2 * y + 1) = 1`."
+  have h1 : (2 : ℤ) ^ k ∣ x * (2 * x + 1) - y * (2 * y + 1) := Int.modEq_iff_dvd.mp h.symm
   rw [show x * (2 * x + 1) - y * (2 * y + 1) = (x - y) * (2 * x + 2 * y + 1) by ring] at h1
   have hc : Int.gcd (2 ^ k) (2 * x + 2 * y + 1) = 1 := by
     rw [Int.gcd_def, Int.natAbs_pow]

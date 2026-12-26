@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-images.three-maps-and-a-union
 title: "Three maps and a union"
 difficulty: 2
-tags: functions images composition sets
+tags: images composition
 disabled_theorems: Set.image_comp Set.image_union
+needs: functions
 ---
 -/
 

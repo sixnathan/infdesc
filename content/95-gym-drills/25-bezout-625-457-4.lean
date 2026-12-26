@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-drills.bezout-625-457-4
 title: 625x + 457y = 4
 difficulty: 2
-tags: number-theory gcd
+tags: gcd diophantine number-theory
+needs: division
 ---
 -/
 

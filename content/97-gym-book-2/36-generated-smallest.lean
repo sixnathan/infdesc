@@ -37,6 +37,8 @@ id: gym-book-2.generated-smallest
 title: The smallest equivalence containing R
 difficulty: 2
 tags: relations equivalence-relations
+needs: equivalence-relations induction
+goal_form: intro hE hRE
 ---
 
 # Intro
@@ -49,8 +51,10 @@ def Gen {X : Type*} (R : X → X → Prop) (x y : X) : Prop :=
   ∃ k : ℕ, ∃ a : ℕ → X, a 0 = x ∧ a k = y ∧ ∀ i < k, R (a i) (a (i + 1)) ∨ R (a (i + 1)) (a i)
 
 /-- If $\approx$ is an equivalence relation on $X$ with $x \mathrel{R} y \Rightarrow x \approx y$ for all $x, y$, then $x \sim_R y \Rightarrow x \approx y$ for all $x, y$. (Book, Exercise 5.E.12) -/
-theorem gym_book2_generated_smallest {X : Type*} (R E : X → X → Prop) (hE : Equivalence E)
-    (hRE : ∀ x y, R x y → E x y) : ∀ x y, Gen R x y → E x y := by
+theorem gym_book2_generated_smallest {X : Type*} (R E : X → X → Prop) :
+    Equivalence E → (∀ x y, R x y → E x y) → ∀ x y, Gen R x y → E x y := by
+  hint (hidden := true) "Try `intro hE hRE`."
+  intro hE hRE
   hint (hidden := true) "Walk along the chain: prove $a_0 \\approx a_j$ for every $j \\le k$ by induction on $j$, using symmetry for backward steps and transitivity."
   hint (hidden := true) "After `rintro x y ⟨k, a, rfl, rfl, hs⟩`, prove `∀ j ≤ k, E (a 0) (a j)`."
   hint (hidden := true) "Try `rintro x y ⟨k, a, rfl, rfl, hs⟩`."

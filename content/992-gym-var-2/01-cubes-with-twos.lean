@@ -37,7 +37,8 @@ id: gym-var-2.cubes-with-twos
 title: Cubes with coefficients
 difficulty: 2
 family: Descent
-tags: number-theory equations
+tags: descent primes number-theory
+needs: strong-induction primes
 ---
 -/
 

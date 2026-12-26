@@ -36,14 +36,18 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.patient-swap
 title: "Swapping slowly"
 difficulty: 3
-tags: quantifiers sequences induction
+tags: quantifiers induction
 family: The order of the quantifiers
+needs: injections peano
+goal_form: intro h
 ---
 -/
 
 /-- For each $i \in \mathbb{N}$ let $P_i$ be a property of natural numbers which holds for all sufficiently large $n$. Then there is a function $f : \mathbb{N} \to \mathbb{N}$ with $f(n) \to \infty$ (for every $c$, $f(n) \geq c$ for all sufficiently large $n$) such that for every $n$, the first $f(n)$ properties $P_0, \dots, P_{f(n)-1}$ all hold for $n$. -/
-theorem gym_var1_patient_swap (P : ℕ → ℕ → Prop) (h : ∀ i, ∃ N, ∀ n ≥ N, P i n) :
-    ∃ f : ℕ → ℕ, (∀ c, ∃ N, ∀ n ≥ N, c ≤ f n) ∧ ∀ n, ∀ i < f n, P i n := by
+theorem gym_var1_patient_swap (P : ℕ → ℕ → Prop) :
+    (∀ i, ∃ N, ∀ n ≥ N, P i n) → ∃ f : ℕ → ℕ, (∀ c, ∃ N, ∀ n ≥ N, c ≤ f n) ∧ ∀ n, ∀ i < f n, P i n := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "For a fixed $n$, which values $f(n)$ are allowed? Which of them is best? Is there a best one?"
   hint (hidden := true) "If all $P_i$ hold for $n$, every value is allowed and there is no largest. Limit the choice: let $f(n)$ be the largest allowed value that is at most $n$."
   hint (hidden := true) "To see $f(n) \\geq c$ for large $n$: a single $N$ serves $P_0, \\dots, P_{c-1}$. If $n \\geq N$ and $n \\geq c$, then $c$ itself is an allowed value."

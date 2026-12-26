@@ -36,12 +36,16 @@ id: gym-counting.meet-equivalences
 title: Two equivalences at once
 difficulty: 1
 tags: relations
+needs: equivalence-relations
+goal_form: intro hR hS
 ---
 -/
 
 /-- If $R$ and $S$ are equivalence relations on $X$, then so is "$x \mathrel{R} y$ and $x \mathrel{S} y$". -/
-theorem gym_meet_equivalences {X : Type*} (R S : X → X → Prop) (hR : Equivalence R)
-    (hS : Equivalence S) : Equivalence (fun x y => R x y ∧ S x y) := by
+theorem gym_meet_equivalences {X : Type*} (R S : X → X → Prop) :
+    Equivalence R → Equivalence S → Equivalence (fun x y => R x y ∧ S x y) := by
+  hint (hidden := true) "Try `intro hR hS`."
+  intro hR hS
   hint (hidden := true) "Check the three properties one at a time; each follows from the same property of `R` and of `S`."
   hint (hidden := true) "`hR.refl`, `hR.symm` and `hR.trans` give the properties of `R`."
   hint (hidden := true) "Try `constructor`."

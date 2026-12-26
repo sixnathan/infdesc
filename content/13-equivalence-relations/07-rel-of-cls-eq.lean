@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: equivalence-relations.rel-of-cls-eq
 title: Same class, related elements
+goal_form: intro hR a b h
 ---
 
 # Intro
@@ -46,8 +47,11 @@ The converse of the previous level.
 def cls {α : Type*} (R : α → α → Prop) (a : α) : Set α := {x | R x a}
 
 /-- If $[a] = [b]$ then $a \sim b$. -/
-theorem rel_of_cls_eq {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a b : X)
-    (h : cls R a = cls R b) : R a b := by
+theorem rel_of_cls_eq {X : Type*} (R : X → X → Prop) :
+    Equivalence R → ∀ (a b : X), cls R a = cls R b → R a b := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hR a b h`."
+  intro hR a b h
   hint "Which class is `a` certainly in?"
   hint (hidden := true) "`a ∈ cls R a`, by reflexivity. Record that with `have`."
   hint (hidden := true) "Try `have ha : a ∈ cls R a := hR.refl a`."

@@ -36,15 +36,19 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.diagonal-sum
 title: "A diagonal sum in Pascal’s triangle"
 difficulty: 3
-tags: combinatorics binomial
+tags: binomial combinatorics
+needs: counting
+goal_form: intro h
 ---
 -/
 
 open Finset
 
 /-- For $k \leq n$: $\sum_{j=0}^{k} \binom{n-j}{k-j} = \binom{n+1}{k}$. (Book, Exercise 8.E.13) -/
-theorem book3_diagonal_sum (n k : ℕ) (h : k ≤ n) :
-    ∑ j ∈ range (k + 1), (n - j).choose (k - j) = (n + 1).choose k := by
+theorem book3_diagonal_sum (n k : ℕ) :
+    k ≤ n → (∑ j ∈ range (k + 1), (n - j).choose (k - j) = (n + 1).choose k) := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "Put $m = n - k$ and $i = k - j$: the sum is $\\sum_{i=0}^{k} \\binom{m+i}{i}$. Prove $\\sum_{i=0}^{k} \\binom{m+i}{i} = \\binom{m+k+1}{k}$ by induction on $k$ with Pascal's rule."
   hint (hidden := true) "Write `n = m + k`; prove the identity as `par`, then `Finset.sum_range_reflect` reverses the sum, and `omega` simplifies the indices."
   hint (hidden := true) "Try `obtain ⟨m, rfl⟩ : ∃ m, n = m + k := ⟨n - k, by omega⟩`."

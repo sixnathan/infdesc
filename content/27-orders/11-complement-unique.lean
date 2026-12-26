@@ -39,6 +39,7 @@ new_theorems: inf_compl_eq_bot sup_compl_eq_top inf_top_eq
 new_definitions: BooleanAlgebra
 disabled_tactics: simp
 blocked_theorems: compl_unique IsCompl.eq_compl
+goal_form: intro h1 h2
 ---
 
 # Intro
@@ -58,8 +59,11 @@ Type `\compl` for ᶜ, `\bot` for ⊥ and `\top` for ⊤.
 -/
 
 /-- In a Boolean algebra, if $a \sqcap b = \bot$ and $a \sqcup b = \top$ then $b = a^c$. -/
-theorem orders_complement_unique {α : Type} [BooleanAlgebra α] (a b : α) (h1 : a ⊓ b = ⊥)
-    (h2 : a ⊔ b = ⊤) : b = aᶜ := by
+theorem orders_complement_unique {α : Type} [BooleanAlgebra α] (a b : α) :
+    a ⊓ b = ⊥ → a ⊔ b = ⊤ → b = aᶜ := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h1 h2`."
+  intro h1 h2
   hint "Chain from `b` to `aᶜ` with `calc`. Start with `b = b ⊓ ⊤`."
   hint (hidden := true) "The chain: `b = b ⊓ ⊤ = b ⊓ (a ⊔ aᶜ) = (b ⊓ a) ⊔ (b ⊓ aᶜ) = (aᶜ ⊓ a) ⊔ (aᶜ ⊓ b) = aᶜ ⊓ (a ⊔ b) = aᶜ`."
   hint (hidden := true) "Try `calc b = b ⊓ ⊤ := by ...`, one step per line."

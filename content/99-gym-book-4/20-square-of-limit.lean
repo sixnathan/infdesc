@@ -37,6 +37,8 @@ id: gym-book-4.square-of-limit
 title: "Squaring preserves limits"
 difficulty: 3
 tags: sequences convergence
+needs: convergence inequalities
+goal_form: intro h
 ---
 
 # Intro
@@ -48,8 +50,10 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- If $x_n \to a$, then $x_n^2 \to a^2$. (Book, Exercise 9.E.24) -/
-theorem book4_square_of_limit (x : ℕ → ℝ) (a : ℝ) (h : ConvergesTo x a) :
-    ConvergesTo (fun n => x n ^ 2) (a ^ 2) := by
+theorem book4_square_of_limit (x : ℕ → ℝ) (a : ℝ) :
+    ConvergesTo x a → ConvergesTo (fun n => x n ^ 2) (a ^ 2) := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "$|x_n^2 - a^2| = |x_n - a|\\,|x_n + a|$. Eventually $|x_n - a| < 1$, which bounds $|x_n + a| \\le 2|a| + 1$; make $|x_n - a| < \\varepsilon / (2|a| + 1)$ too."
   hint (hidden := true) "Get two indices from `h 1 one_pos` and `h (ε / (2 * |a| + 1)) (by positivity)`, take their `max`, and finish with a `calc` using `abs_mul` and `gcongr`."
   hint (hidden := true) "Try `intro ε hε` then `have hpos : 0 < 2 * |a| + 1 := by positivity`."

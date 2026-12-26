@@ -37,6 +37,7 @@ id: injections.surjective-of-comp
 title: Surjective composites
 new_theorems: Function.Surjective.of_comp
 disabled_theorems: Function.Surjective.of_comp
+goal_form: intro h
 ---
 
 # Intro
@@ -47,8 +48,11 @@ Every output of `g ∘ f` is an output of `g`.
 -/
 
 /-- If $g \circ f$ is surjective, then $g$ is surjective. -/
-theorem injections_surjective_of_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
-    (h : Function.Surjective (g ∘ f)) : Function.Surjective g := by
+theorem injections_surjective_of_comp {X Y Z : Type} (f : X → Y) (g : Y → Z) :
+    Function.Surjective (g ∘ f) → Function.Surjective g := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Take an arbitrary element of `Z`."
   hint (hidden := true) "Try `intro z`."
   intro z

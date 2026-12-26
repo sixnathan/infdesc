@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: equivalence-relations.classes-overlap
 title: Overlapping classes coincide
+goal_form: intro hR a b h
 ---
 
 # Intro
@@ -55,8 +56,11 @@ lemma cls_eq_of_rel {α : Type*} (R : α → α → Prop) (hR : Equivalence R) (
     exact hR.trans hx (hR.symm h)
 
 /-- If two equivalence classes have a common element, they are equal. -/
-theorem eqrel_classes_overlap {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a b : X)
-    (h : ∃ x, x ∈ cls R a ∧ x ∈ cls R b) : cls R a = cls R b := by
+theorem eqrel_classes_overlap {X : Type*} (R : X → X → Prop) :
+    Equivalence R → ∀ (a b : X), (∃ x, x ∈ cls R a ∧ x ∈ cls R b) → cls R a = cls R b := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hR a b h`."
+  intro hR a b h
   hint "Unpack the common element."
   hint (hidden := true) "Try `obtain ⟨x, hxa, hxb⟩ := h`."
   obtain ⟨x, hxa, hxb⟩ := h

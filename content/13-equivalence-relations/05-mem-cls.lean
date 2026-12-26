@@ -37,6 +37,7 @@ id: equivalence-relations.mem-cls
 title: Equivalence classes
 new_definitions: cls
 new_theorems: Equivalence.refl Equivalence.symm Equivalence.trans
+goal_form: intro hR a
 ---
 
 # Intro
@@ -58,8 +59,11 @@ hR.trans  : R x y → R y z → R x z
 def cls {α : Type*} (R : α → α → Prop) (a : α) : Set α := {x | R x a}
 
 /-- Every element lies in its own equivalence class. -/
-theorem eqrel_mem_cls {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a : X) :
-    a ∈ cls R a := by
+theorem eqrel_mem_cls {X : Type*} (R : X → X → Prop) :
+    Equivalence R → ∀ a : X, a ∈ cls R a := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hR a`."
+  intro hR a
   hint "What does `a ∈ cls R a` mean?"
   hint (hidden := true) "It means `R a a`: reflexivity."
   hint (hidden := true) "Try `exact hR.refl a`."

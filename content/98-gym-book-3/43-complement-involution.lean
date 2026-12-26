@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.complement-involution
 title: "Complement is an involution"
 difficulty: 1
-tags: combinatorics involutions
+tags: sets involutions
 disabled_tactics: simp norm_num
+needs: set-operations
 ---
 
 # Intro

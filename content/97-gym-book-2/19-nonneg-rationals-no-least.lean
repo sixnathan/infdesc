@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-2.nonneg-rationals-no-least
 title: Well-ordering fails for ℚ≥0
 difficulty: 2
-tags: induction well-ordering true-false
+tags: well-ordering true-false
+needs: strong-induction sets
 ---
 -/
 

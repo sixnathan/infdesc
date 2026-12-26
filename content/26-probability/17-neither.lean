@@ -37,6 +37,7 @@ id: probability.neither
 title: "Neither happens"
 new_theorems: expect_indicator
 disabled_tactics: field_simp
+goal_form: intro h
 ---
 
 # Intro
@@ -188,8 +189,11 @@ lemma expect_indicator {Ω : Type} [Fintype Ω] [DecidableEq Ω] (A : Finset Ω)
   rw [Finset.sum_boole, Finset.filter_mem_eq_inter, Finset.univ_inter]
 
 /-- If $A$ and $B$ are independent, then $\mathbb{P}[A^c \cap B^c] = (1 - \mathbb{P}[A])(1 - \mathbb{P}[B])$. -/
-theorem probability_neither {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] {A B : Finset Ω} (h : Indep A B) :
-    prob (Aᶜ ∩ Bᶜ) = (1 - prob A) * (1 - prob B) := by
+theorem probability_neither {Ω : Type} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] {A B : Finset Ω} :
+    Indep A B → prob (Aᶜ ∩ Bᶜ) = (1 - prob A) * (1 - prob B) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "One piece of `Bᶜ` is `Aᶜ ∩ Bᶜ`. What do you know about the other?"
   hint (hidden := true) "`A` and `Bᶜ` are independent, by an earlier level."
   hint (hidden := true) "Try `have h1 := Indep.compl_right {h}`."

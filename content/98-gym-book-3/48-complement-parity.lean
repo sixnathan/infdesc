@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.complement-parity
 title: "When does complementing swap parity?"
 difficulty: 2
-tags: combinatorics parity
+tags: combinatorics involutions parity
+needs: counting
 ---
 
 # Intro

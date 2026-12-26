@@ -37,6 +37,7 @@ id: gym-book-4.no-multiplicative-cancellation
 title: "Cardinal multiplication does not cancel"
 difficulty: 2
 tags: cardinal-arithmetic
+needs: cardinal-arithmetic
 ---
 -/
 

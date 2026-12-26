@@ -37,6 +37,7 @@ id: gym-book-4.uncountable-not-all-alike
 title: "Uncountable sets can differ in size"
 difficulty: 3
 tags: cardinality countability
+needs: cardinality
 ---
 -/
 

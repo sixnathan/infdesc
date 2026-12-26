@@ -37,6 +37,7 @@ id: gym-book-1.no-least-positive
 title: "No least positive real"
 difficulty: 1
 tags: logic contradiction reals
+needs: numbers
 ---
 -/
 

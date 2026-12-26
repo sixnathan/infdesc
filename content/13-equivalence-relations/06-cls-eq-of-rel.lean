@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: equivalence-relations.cls-eq-of-rel
 title: Related elements share a class
+goal_form: intro hR a b h
 ---
 
 # Intro
@@ -47,8 +48,11 @@ needs symmetry too.
 def cls {α : Type*} (R : α → α → Prop) (a : α) : Set α := {x | R x a}
 
 /-- If $a \sim b$ then $[a] = [b]$. -/
-theorem cls_eq_of_rel {X : Type*} (R : X → X → Prop) (hR : Equivalence R) (a b : X)
-    (h : R a b) : cls R a = cls R b := by
+theorem cls_eq_of_rel {X : Type*} (R : X → X → Prop) :
+    Equivalence R → ∀ (a b : X), R a b → cls R a = cls R b := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hR a b h`."
+  intro hR a b h
   hint "Two sets are equal when they have the same elements."
   hint (hidden := true) "`ext x` compares the sets element by element."
   hint (hidden := true) "Try `ext x`."

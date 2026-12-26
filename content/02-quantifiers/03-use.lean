@@ -38,6 +38,7 @@ title: There exists
 new_tactics: use
 new_definitions: Exists
 disabled_tactics: tauto
+goal_form: intro h a
 ---
 
 # Intro
@@ -58,7 +59,11 @@ variable (α : Type) (P Q : α → Prop)
 
 /-- If every $x$ satisfies $P(x)$, and there is some object $a$, then some $x$ satisfies
 $P(x) \vee Q(x)$. -/
-theorem quantifiers_use (h : ∀ x, P x) (a : α) : ∃ x, P x ∨ Q x := by
+theorem quantifiers_use :
+    (∀ x, P x) → ∀ a : α, ∃ x, P x ∨ Q x := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h a`."
+  intro h a
   hint "Which object can you offer as the witness?"
   hint (hidden := true) "Try `use a`."
   use a

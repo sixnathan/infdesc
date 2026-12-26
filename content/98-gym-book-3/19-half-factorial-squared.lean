@@ -36,21 +36,22 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.half-factorial-squared
 title: "The square of ((p − 1)/2)!"
 difficulty: 3
-tags: number-theory modular wilson factorial
+tags: wilson modular number-theory factorial
+needs: modular induction
+goal_form: intro hp hodd wilson
 ---
-
-# Intro
-Wilson's theorem, $(p-1)! \equiv -1 \pmod p$, is given as the hypothesis `wilson` (the book proves it just before this exercise).
 -/
 
 open Finset Nat
 
-/-- Let $p$ be an odd positive prime. Then $\left(\left(\frac{p-1}{2}\right)!\right)^2 \equiv (-1)^{\frac{p+1}{2}} \pmod p$. (Book, Exercise 7.3.41) -/
-theorem book3_half_factorial_squared (p : ℕ) (hp : p.Prime) (hodd : p % 2 = 1)
-    (wilson : ((p - 1)! : ℤ) ≡ -1 [ZMOD p]) :
-    (((p - 1) / 2)! : ℤ) ^ 2 ≡ (-1) ^ ((p + 1) / 2) [ZMOD p] := by
+/-- Let $p$ be an odd positive prime, and recall Wilson's theorem, $(p-1)! \equiv -1 \pmod p$. Then $\left(\left(\frac{p-1}{2}\right)!\right)^2 \equiv (-1)^{\frac{p+1}{2}} \pmod p$. (Book, Exercise 7.3.41) -/
+theorem book3_half_factorial_squared (p : ℕ) :
+    p.Prime → p % 2 = 1 → ∀ (wilson : ((p - 1)! : ℤ) ≡ -1 [ZMOD p]), (((p - 1) / 2)! : ℤ) ^ 2 ≡ (-1) ^ ((p + 1) / 2) [ZMOD p] := by
+  hint (hidden := true) "Try `intro hp hodd wilson`."
+  intro hp hodd wilson
+  hint (hidden := true) "Facts not met in the story: `Nat.descFactorial_eq_prod_range n k : n.descFactorial k = ∏ i ∈ range k, (n - i)`, `Nat.factorial_mul_descFactorial : k ≤ n → (n - k)! * n.descFactorial k = n !` and `Finset.prod_range_succ f n : ∏ x ∈ range (n + 1), f x = (∏ x ∈ range n, f x) * f n`."
   hint (hidden := true) "Write $p = 2h + 1$. Then $(2h)! = h! \\cdot \\prod_{j<h} (2h - j)$, and $2h - j \\equiv -(j+1) \\pmod p$, so the product is $\\equiv (-1)^h h!$. Wilson then gives $(-1)^h (h!)^2 \\equiv -1$."
-  hint (hidden := true) "`Nat.factorial_mul_descFactorial` and `Nat.descFactorial_eq_prod_range` split $(2h)!$; prove the congruence for the product by induction with `Finset.prod_range_succ`; finish with a `calc` and `Int.ModEq.mul_left`."
+  hint (hidden := true) "The two `descFactorial` facts split $(2h)!$; prove the congruence for the product by induction with `Finset.prod_range_succ`; finish with a `calc` and `Int.ModEq.mul_left`."
   hint (hidden := true) "Try `obtain ⟨h, rfl⟩ : ∃ h, p = 2 * h + 1 := ⟨p / 2, by omega⟩`."
   obtain ⟨h, rfl⟩ : ∃ h, p = 2 * h + 1 := ⟨p / 2, by omega⟩
   have e1 : (2 * h + 1 - 1) / 2 = h := by omega

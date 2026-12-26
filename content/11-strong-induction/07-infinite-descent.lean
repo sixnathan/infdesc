@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: strong-induction.infinite-descent
 title: Infinite descent
 provides: true
+goal_form: intro h
 ---
 
 # Intro
@@ -48,7 +49,11 @@ Once proved, it is in your inventory as `infinite_descent`.
 -/
 
 /-- If every $n$ with property $P$ has some $m < n$ with property $P$, then no natural number has property $P$. -/
-theorem infinite_descent (P : ℕ → Prop) (h : ∀ n, P n → ∃ m < n, P m) : ∀ n, ¬ P n := by
+theorem infinite_descent (P : ℕ → Prop) :
+    (∀ n, P n → ∃ m < n, P m) → ∀ n, ¬ P n := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Take an arbitrary `n`. Which kind of induction fits?"
   hint (hidden := true) "Introduce `n` and start strong induction."
   hint (hidden := true) "Try `intro n`, then `induction n using Nat.strong_induction_on with` and `| _ n ih =>`."

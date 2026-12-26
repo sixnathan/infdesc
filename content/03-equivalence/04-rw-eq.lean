@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: equivalence.rw-eq
 title: Rewriting with equations
 disabled_tactics: tauto
+goal_form: intro hab hcb ha
 ---
 
 # Intro
@@ -55,7 +56,11 @@ Type `\l` for ←.
 variable (α : Type) (P : α → Prop)
 
 /-- If $a = b$, $c = b$ and $P(a)$, then $P(c)$. -/
-theorem equivalence_rw_eq (a b c : α) (hab : a = b) (hcb : c = b) (ha : P a) : P c := by
+theorem equivalence_rw_eq (a b c : α) :
+    a = b → c = b → P a → P c := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hab hcb ha`."
+  intro hab hcb ha
   hint "Which equations lead from `c` to `a`?"
   hint (hidden := true) "Rewrite `c` to `b`, then `b` to `a` with `←`."
   hint (hidden := true) "Try `rw [hcb, ← hab]`."

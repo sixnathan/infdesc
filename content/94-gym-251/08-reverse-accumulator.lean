@@ -38,6 +38,7 @@ id: gym-251.reverse-accumulator
 title: Reversing with an accumulator
 difficulty: 2
 tags: strings induction generalizing
+needs: inductive-sets
 ---
 -/
 

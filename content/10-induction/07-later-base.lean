@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: induction.later-base
 title: Starting later
 new_theorems: Nat.le_induction
+goal_form: intro hn
 ---
 
 # Intro
@@ -55,7 +56,11 @@ For `ha : 5 ≤ a`, the `base` case is the statement for `5`, and the step gets
 open Nat
 
 /-- For every natural number $n \geq 3$, $2n + 1 < 2^n$. -/
-theorem induction_later_base (n : ℕ) (hn : 3 ≤ n) : 2 * n + 1 < 2 ^ n := by
+theorem induction_later_base (n : ℕ) :
+    3 ≤ n → 2 * n + 1 < 2 ^ n := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hn`."
+  intro hn
   hint "The statement only holds from `3` on. Where should the induction start?"
   hint (hidden := true) "Start at `3`, using `Nat.le_induction` with `hn`."
   hint (hidden := true) "Try `induction n, hn using Nat.le_induction with | base => ... | succ k hk ih => ...`."

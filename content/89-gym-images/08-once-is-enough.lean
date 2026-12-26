@@ -36,13 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-images.once-is-enough
 title: "Once is enough"
 difficulty: 2
-tags: functions images composition fixed-points
+tags: images composition fixed-points
+needs: functions
+goal_form: intro he A
 ---
 -/
 
 /-- Let $e : X \to X$ satisfy $e \circ e = e$, and let $A \subseteq X$. Then $e[A] = A$ if and only if $e(a) = a$ for every $a \in A$. -/
-theorem gym_images_once_is_enough {X : Type} (e : X → X) (he : e ∘ e = e) (A : Set X) :
-    e '' A = A ↔ ∀ a ∈ A, e a = a := by
+theorem gym_images_once_is_enough {X : Type} (e : X → X) :
+    e ∘ e = e → ∀ (A : Set X), (e '' A = A ↔ ∀ a ∈ A, e a = a) := by
+  hint (hidden := true) "Try `intro he A`."
+  intro he A
   hint (hidden := true) "For ($\\Rightarrow$): $a \\in A$ is also a point of $e[A]$. So $a$ is a value of $e$."
   hint (hidden := true) "If $a = e(b)$, then $e(a) = e(e(b))$. Get $e(e(b)) = e(b)$ from `congrFun he b`."
   hint (hidden := true) "Try `constructor`, `intro h a ha`, `rw [← h] at ha`, `obtain ⟨b, hb, rfl⟩ := ha`."

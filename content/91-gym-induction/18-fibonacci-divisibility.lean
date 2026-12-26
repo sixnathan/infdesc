@@ -37,6 +37,7 @@ id: gym-induction.fibonacci-divisibility
 title: Fibonacci divisibility
 difficulty: 3
 tags: fibonacci divisibility
+needs: strong-induction division
 ---
 
 # Intro

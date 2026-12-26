@@ -37,6 +37,7 @@ id: gym-book-2.bijection-equivalence
 title: Having a bijection is an equivalence
 difficulty: 2
 tags: relations equivalence-relations bijections
+needs: equivalence-relations cardinality
 ---
 -/
 

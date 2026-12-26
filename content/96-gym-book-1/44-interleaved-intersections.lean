@@ -37,12 +37,16 @@ id: gym-book-1.interleaved-intersections
 title: "Interleaved families"
 difficulty: 2
 tags: sets indexed-families
+needs: set-operations
+goal_form: intro h1 h2
 ---
 -/
 
 /-- Let $\{A_i\}_{i \in \mathbb{N}}$ and $\{B_j\}_{j \in \mathbb{N}}$ be families of sets such that for each $i$ there is $j \ge i$ with $B_j \subseteq A_i$, and for each $j$ there is $i \ge j$ with $A_i \subseteq B_j$. Then $\bigcap_i A_i = \bigcap_j B_j$. (Book, Exercise 2.E.20) -/
-theorem book1_interleaved_intersections {α : Type} (A B : ℕ → Set α) (h1 : ∀ i, ∃ j ≥ i, B j ⊆ A i)
-    (h2 : ∀ j, ∃ i ≥ j, A i ⊆ B j) : ⋂ i, A i = ⋂ j, B j := by
+theorem book1_interleaved_intersections {α : Type} (A B : ℕ → Set α) :
+    (∀ i, ∃ j ≥ i, B j ⊆ A i) → (∀ j, ∃ i ≥ j, A i ⊆ B j) → (⋂ i, A i = ⋂ j, B j) := by
+  hint (hidden := true) "Try `intro h1 h2`."
+  intro h1 h2
   hint (hidden := true) "An element of every $A_i$ lies in each $B_j$, because some $A_i$ sits inside $B_j$. The conditions $j ≥ i$ are not needed."
   hint (hidden := true) "Try `ext x`, then `simp only [Set.mem_iInter]` and `constructor`."
   ext x

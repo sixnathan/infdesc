@@ -37,6 +37,7 @@ id: gym-logic.powerset-union
 title: Power set of a union
 difficulty: 3
 tags: sets powerset
+needs: set-operations
 ---
 -/
 

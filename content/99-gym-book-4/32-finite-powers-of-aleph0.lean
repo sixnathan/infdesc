@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-4.finite-powers-of-aleph0
 title: "Finite powers of aleph-null"
 difficulty: 2
-tags: cardinal-arithmetic induction
+tags: cardinal-arithmetic
+needs: cardinal-arithmetic inequalities
 ---
 
 # Intro

@@ -37,6 +37,8 @@ id: gym-book-4.disjoint-conditioning
 title: "Conditioning on a disjoint event"
 difficulty: 1
 tags: probability
+needs: probability
+goal_form: intro h
 ---
 
 # Intro
@@ -60,8 +62,10 @@ noncomputable def FinProb.cond {Ω : Type} [Fintype Ω] [DecidableEq Ω] (S : Fi
   S.P (A ∩ B) / S.P B
 
 /-- If $A$ and $B$ are mutually exclusive, then $P(A \mid B) = 0$. (Book, Exercise 11.E.9) -/
-theorem book4_disjoint_conditioning {Ω : Type} [Fintype Ω] [DecidableEq Ω] (S : FinProb Ω)
-    (A B : Finset Ω) (h : Disjoint A B) : S.cond A B = 0 := by
+theorem book4_disjoint_conditioning {Ω : Type} [Fintype Ω] [DecidableEq Ω] (S : FinProb Ω) (A B : Finset Ω) :
+    Disjoint A B → S.cond A B = 0 := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "$A \\cap B = \\varnothing$, and the empty event has probability $0$."
   hint (hidden := true) "`Finset.disjoint_iff_inter_eq_empty`, `Finset.sum_empty` and `zero_div`."
   hint (hidden := true) "Try `unfold FinProb.cond FinProb.P`."

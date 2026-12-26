@@ -40,6 +40,7 @@ disabled_theorems: Function.RightInverse.surjective
 new_definitions: Function.RightInverse
 blocked_theorems: Function.LeftInverse.surjective Function.HasRightInverse.surjective
 disabled_tactics: tauto
+goal_form: intro hg
 ---
 
 # Intro
@@ -55,8 +56,11 @@ Lean puts `g` first in both `LeftInverse g f` and `RightInverse g f`.
 -/
 
 /-- If $f$ has a right inverse, then $f$ is surjective. -/
-theorem injections_right_inverse {X Y : Type} (f : X → Y) (g : Y → X)
-    (hg : Function.RightInverse g f) : Function.Surjective f := by
+theorem injections_right_inverse {X Y : Type} (f : X → Y) (g : Y → X) :
+    Function.RightInverse g f → Function.Surjective f := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hg`."
+  intro hg
   hint "Take an arbitrary `y`."
   hint (hidden := true) "Try `intro y`."
   intro y

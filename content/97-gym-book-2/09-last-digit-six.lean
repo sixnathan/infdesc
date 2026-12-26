@@ -36,15 +36,20 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-2.last-digit-six
 title: Powers ending in 6
 difficulty: 1
-tags: induction divisibility
+tags: induction digits
+needs: induction
+goal_form: intro ha hn
 ---
 -/
 
 /-- Let $a \in \mathbb{N}$ have last decimal digit $6$. Then $a^n$ has last digit $6$ for all $n \ge 1$. (Book, Exercise 4.E.12) -/
-theorem gym_book2_last_digit_six (a n : ℕ) (ha : a % 10 = 6) (hn : 1 ≤ n) : a ^ n % 10 = 6 := by
-  hint (hidden := true) "Induct from $n = 1$; the last digit of a product depends only on the last digits, and $6 \\cdot 6 = 36$."
-  hint (hidden := true) "In the step, `rw [pow_succ, Nat.mul_mod, ih, ha]`."
+theorem gym_book2_last_digit_six (a n : ℕ) :
+    a % 10 = 6 → 1 ≤ n → a ^ n % 10 = 6 := by
+  hint (hidden := true) "Try `intro ha hn`."
+  intro ha hn
+  hint (hidden := true) "Induct from $n = 1$. The last digit of a product depends only on the last digits: `Nat.mul_mod a b n : a * b % n = (a % n) * (b % n) % n`."
   hint (hidden := true) "Try `induction n, hn using Nat.le_induction with | base => ... | succ k hk ih => ...`."
+  hint (hidden := true) "In the step, `rw [pow_succ, Nat.mul_mod, ih, ha]`."
   induction n, hn using Nat.le_induction with
   | base => rw [pow_one, ha]
   | succ k hk ih =>

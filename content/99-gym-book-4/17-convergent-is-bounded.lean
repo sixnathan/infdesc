@@ -37,6 +37,8 @@ id: gym-book-4.convergent-is-bounded
 title: "Convergent sequences are bounded"
 difficulty: 2
 tags: sequences convergence
+needs: series inequalities
+goal_form: intro h
 ---
 
 # Intro
@@ -48,8 +50,10 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- If $x_n \to L$, then there is $M$ with $|x_n| \le M$ for all $n$. (Book, Exercise 9.E.16) -/
-theorem book4_convergent_is_bounded (x : ℕ → ℝ) (L : ℝ) (h : ConvergesTo x L) :
-    ∃ M, ∀ n, |x n| ≤ M := by
+theorem book4_convergent_is_bounded (x : ℕ → ℝ) (L : ℝ) :
+    ConvergesTo x L → ∃ M, ∀ n, |x n| ≤ M := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "Beyond some $N$ the terms are within $1$ of $L$, so $|x_n| \\le |L| + 1$; the finitely many earlier terms are bounded by the sum of their sizes."
   hint (hidden := true) "Take $M = |L| + 1 + \\sum_{k<N} |x_k|$. `Finset.single_le_sum` bounds one early term by the sum; `Finset.sum_nonneg` says the sum is $\\ge 0$."
   hint (hidden := true) "Try `obtain ⟨N, hN⟩ := h 1 one_pos` then `refine ⟨|L| + 1 + ∑ k ∈ Finset.range N, |x k|, ?_⟩`."

@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: inequalities.abs-lt
 title: Unpacking a magnitude bound
 new_theorems: abs_lt abs_le
+goal_form: intro h
 ---
 
 # Intro
@@ -49,7 +50,11 @@ $$|a| < b \iff -b < a < b.$$
 -/
 
 /-- If $|x - 2| < 1$ then $1 < x < 3$. -/
-theorem inequalities_abs_lt (x : ℝ) (h : |x - 2| < 1) : 1 < x ∧ x < 3 := by
+theorem inequalities_abs_lt (x : ℝ) :
+    |x - 2| < 1 → 1 < x ∧ x < 3 := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Unpack `{h}` into two ordinary bounds."
   hint (hidden := true) "Try `rw [abs_lt] at {h}`."
   rw [abs_lt] at h

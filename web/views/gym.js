@@ -10,7 +10,7 @@ import { settings, setSetting } from '../store.js';
 import { href, go } from '../router.js';
 import { renderMarkdown } from '../markdown.js';
 import { TOPICS, topicsOf } from '../topics.js';
-import { run, saveRun, matches, canDraw, startRun, stopRun, isMasked, shownTitle, shownDescription } from '../gym.js';
+import { run, saveRun, matches, canDraw, startRun, stopRun, isMasked, shownTitle, shownDescription, missing, isReady } from '../gym.js';
 
 const GROUPS = ['variations', 'exams', 'topics', 'book', 'drills'];
 const solvedIn = (ls) => ls.filter((l) => isSolved(l.id)).length;
@@ -46,16 +46,34 @@ export function renderGym(main, focusId, { setCrumbs }) {
 	};
 	const chip = (label, active, onClick, disabled = false) => h(`button.gym-chip${active ? '.is-active' : ''}`, { type: 'button', disabled, 'aria-pressed': String(active), on: { click: onClick } }, label);
 
+	// How many unsolved problems of a topic can be opened now, or, if none, the first world to finish.
+	function readyLine(ls) {
+		const open = ls.filter((l) => !isSolved(l.id));
+		if (!open.length || settings.gymAnyOrder) return null;
+		const ready = open.filter(isReady).length;
+		if (ready) return h('span.gym-topic-ready', t('gym.ready', { n: ready }));
+		// The problem that opens soonest: the one whose furthest missing level comes earliest in the story.
+		let first = null;
+		for (const l of open) {
+			const far = missing(l).reduce((m, x) => (!m || x.last.order > m.last.order ? x : m), null);
+			if (far && (!first || far.last.order < first.last.order)) first = far;
+		}
+		first = first?.world;
+		return h('span.gym-topic-ready.is-locked', icon('lock', 11), first ? t('gym.after', { world: first.title }) : t('gym.locked'));
+	}
+
 	function itemEl(l) {
 		const masked = isMasked(l);
+		const ready = isReady(l);
 		return h(
-			`li.gym-item${isSolved(l.id) ? '.is-solved' : ''}${masked ? '.is-masked' : ''}`,
+			`li.gym-item${isSolved(l.id) ? '.is-solved' : ''}${masked ? '.is-masked' : ''}${ready ? '' : '.is-locked'}`,
 			h(
 				'a',
 				{ href: href.level(l.id), 'aria-label': shownTitle(l), on: { click: stopRun } },
-				h('span.gym-check', isSolved(l.id) ? icon('check', 14) : null),
+				h('span.gym-check', isSolved(l.id) ? icon('check', 14) : ready ? null : icon('lock', 13)),
 				masked && l.description ? h('span.gym-statement', renderMarkdown(shownDescription(l))) : h('span.gym-title', shownTitle(l)),
 				!masked && l.tags.length && !l.family ? h('span.gym-tags', l.tags.join(' · ')) : null,
+				ready ? null : h('span.gym-needs', t('gym.needs', { worlds: missing(l).map((m) => m.world.title).join(', ') })),
 				h('span.gym-stars', { title: t('gym.difficulty') }, stars(l.difficulty))
 			)
 		);
@@ -168,8 +186,9 @@ export function renderGym(main, focusId, { setCrumbs }) {
 						icon('shuffle', 18),
 						t('gym.random')
 					),
-					weakest(pickable)
+					weakest(pickable.filter(isReady))
 					),
+					!canDraw() && pickable.some((l) => !isSolved(l.id)) ? h('p.muted.gym-none-ready', t('gym.noneReady')) : null,
 					h('div.gym-draw-progress', h('span.gym-draw-count', h('b', String(solvedIn(chosen))), ` / ${chosen.length} `, h('span.gym-draw-unit', t('gym.solvedShort'))), bar(solvedIn(chosen), chosen.length))
 				),
 				h(
@@ -201,7 +220,8 @@ export function renderGym(main, focusId, { setCrumbs }) {
 								picture(x),
 								h('span.gym-topic-title', x.title),
 								h('span.gym-topic-count', `${solvedIn(inTopic)}/${inTopic.length}`),
-								bar(solvedIn(inTopic), inTopic.length)
+								bar(solvedIn(inTopic), inTopic.length),
+								readyLine(inTopic)
 							);
 						})
 					)

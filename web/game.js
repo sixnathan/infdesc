@@ -94,6 +94,10 @@ export function normalize(raw) {
 			theoremTab: l.theorem_tab ?? l.theoremTab ?? null,
 			// The extractor's per-level inventory: { tactics: { new, disabled, available }, ... }.
 			inv: l.inventory && typeof l.inventory === 'object' ? l.inventory : null,
+			// Gym: the story levels to solve first, [{ world, through }] (through null = the whole world).
+			// The intro a proof saved before the level's assumptions moved into its goal gets in front.
+			goalForm: typeof l.goal_form === 'string' ? l.goal_form : '',
+			requires: Array.isArray(l.requires) ? l.requires.filter((r) => r && typeof r.world === 'string') : [],
 			hash: l.hash ?? null,
 			raw: l
 		};

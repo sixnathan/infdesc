@@ -35,30 +35,49 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-3.gcd-unique-up-to-sign
 title: "Greatest common divisors are unique up to sign"
-difficulty: 1
-tags: number-theory gcd
+difficulty: 2
+tags: gcd number-theory
+needs: division
+goal_form: intro h₁ h₂
 ---
-
-# Intro
-$d$ is *a greatest common divisor* of $a$ and $b$ if $d \mid a$, $d \mid b$, and every common divisor of $a$ and $b$ divides $d$.
 -/
 
 /-- `d` is a greatest common divisor of `a` and `b` (Definition 7.1.11). -/
 def IsGcd (a b d : ℤ) : Prop := d ∣ a ∧ d ∣ b ∧ ∀ c, c ∣ a → c ∣ b → c ∣ d
 
-/-- If $d_1$ and $d_2$ are greatest common divisors of $a, b \in \mathbb{Z}$, then $d_1 = d_2$ or $d_1 = -d_2$. (Book, Exercise 7.1.15) -/
-theorem book3_gcd_unique (a b d₁ d₂ : ℤ) (h₁ : IsGcd a b d₁) (h₂ : IsGcd a b d₂) :
-    d₁ = d₂ ∨ d₁ = -d₂ := by
-  hint (hidden := true) "Each of $d_1, d_2$ is a common divisor, so each divides the other. Integers that divide each other have the same absolute value."
-  hint (hidden := true) "`Int.natAbs_eq_of_dvd_dvd` gives `d₁.natAbs = d₂.natAbs`, and `Int.natAbs_eq_natAbs_iff` turns that into `d₁ = d₂ ∨ d₁ = -d₂`."
-  hint (hidden := true) "Try `obtain ⟨ha₁, hb₁, hc₁⟩ := h₁`."
+/-- Call $d$ *a greatest common divisor* of $a$ and $b$ if $d \mid a$, $d \mid b$, and every common divisor of $a$ and $b$ divides $d$. If $d_1$ and $d_2$ are greatest common divisors of $a, b \in \mathbb{Z}$, then $d_1 = d_2$ or $d_1 = -d_2$. (Book, Exercise 7.1.15) -/
+theorem book3_gcd_unique (a b d₁ d₂ : ℤ) :
+    IsGcd a b d₁ → IsGcd a b d₂ → d₁ = d₂ ∨ d₁ = -d₂ := by
+  hint (hidden := true) "Try `intro h₁ h₂`."
+  intro h₁ h₂
+  hint (hidden := true) "Facts not met in the story: `mul_left_cancel₀ : a ≠ 0 → a * b = a * c → b = c` and `Int.eq_one_or_neg_one_of_mul_eq_one : z * w = 1 → z = 1 ∨ z = -1`."
+  hint (hidden := true) "Each of $d_1, d_2$ is a common divisor, so $d_1 = d_2 k$ and $d_2 = d_1 \\ell$. If $d_1 = 0$, then $d_2 = 0$. Otherwise $d_1 \\ell k = d_1$, so $\\ell k = 1$."
+  hint (hidden := true) "Try `obtain ⟨ha₁, hb₁, hc₁⟩ := h₁`, the same for `h₂`, then `obtain ⟨k, hk⟩ := hc₁ d₂ ha₂ hb₂` and `obtain ⟨l, hl⟩ := hc₂ d₁ ha₁ hb₁`."
   obtain ⟨ha₁, hb₁, hc₁⟩ := h₁
   obtain ⟨ha₂, hb₂, hc₂⟩ := h₂
-  exact Int.natAbs_eq_natAbs_iff.mp (Int.natAbs_eq_of_dvd_dvd (hc₂ d₁ ha₁ hb₁) (hc₁ d₂ ha₂ hb₂))
+  obtain ⟨k, hk⟩ := hc₁ d₂ ha₂ hb₂
+  obtain ⟨l, hl⟩ := hc₂ d₁ ha₁ hb₁
+  by_cases h0 : d₁ = 0
+  · hint (hidden := true) "Then `d₂ = 0 * l`. Try `left`, `rw [hl, h0]`, `ring`."
+    left
+    rw [hl, h0]
+    ring
+  · hint (hidden := true) "Try `have e : d₁ * (l * k) = d₁ * 1 := by rw [← mul_assoc, ← hl, ← hk, mul_one]`."
+    have e : d₁ * (l * k) = d₁ * 1 := by rw [← mul_assoc, ← hl, ← hk, mul_one]
+    hint (hidden := true) "Try `rcases Int.eq_one_or_neg_one_of_mul_eq_one (mul_left_cancel₀ h0 e) with h | h`."
+    rcases Int.eq_one_or_neg_one_of_mul_eq_one (mul_left_cancel₀ h0 e) with h | h
+    · hint (hidden := true) "Try `left`, `rw [hl, h]`, `ring`."
+      left
+      rw [hl, h]
+      ring
+    · hint (hidden := true) "Try `right`, `rw [hl, h]`, `ring`."
+      right
+      rw [hl, h]
+      ring
 
 /-!
 # On paper
 $d_1$ is a common divisor of $a$ and $b$ and $d_2$ is a greatest common divisor, so $d_1 \mid d_2$;
-symmetrically $d_2 \mid d_1$. Write $d_2 = d_1 k$ and $d_1 = d_2 \ell$. If $d_1 = 0$ then $d_2 = 0 = d_1$.
-Otherwise $d_1 = d_1 k \ell$, so $k\ell = 1$ and $k = \pm 1$; hence $d_2 = \pm d_1$, i.e. $d_1 = d_2$ or $d_1 = -d_2$.
+symmetrically $d_2 \mid d_1$. Write $d_1 = d_2 k$ and $d_2 = d_1 \ell$. If $d_1 = 0$ then $d_2 = 0 = d_1$.
+Otherwise $d_1 = d_1 \ell k$, so $\ell k = 1$ and $\ell = \pm 1$; hence $d_2 = \pm d_1$, i.e. $d_1 = d_2$ or $d_1 = -d_2$.
 -/

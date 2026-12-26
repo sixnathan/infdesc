@@ -37,6 +37,7 @@ id: gym-book-2.functions-uncountable
 title: ℕ^ℕ is uncountable
 difficulty: 2
 tags: countability diagonal
+needs: countable
 ---
 -/
 

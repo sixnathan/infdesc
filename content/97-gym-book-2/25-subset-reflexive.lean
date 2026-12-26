@@ -37,6 +37,7 @@ id: gym-book-2.subset-reflexive
 title: ⊆ is reflexive, ⊊ is not
 difficulty: 1
 tags: relations sets
+needs: relations
 ---
 -/
 

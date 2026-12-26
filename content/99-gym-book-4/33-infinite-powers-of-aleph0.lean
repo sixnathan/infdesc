@@ -37,13 +37,18 @@ id: gym-book-4.infinite-powers-of-aleph0
 title: "Infinite powers of aleph-null"
 difficulty: 2
 tags: cardinal-arithmetic
+needs: cardinal-arithmetic
+goal_form: intro h
 ---
 -/
 
 open Cardinal
 
 /-- If $\kappa \ge \aleph_0$, then $\aleph_0^\kappa > \aleph_0$. (Book, Exercise 10.E.52) -/
-theorem book4_infinite_powers_of_aleph0 (κ : Cardinal.{0}) (h : ℵ₀ ≤ κ) : ℵ₀ < ℵ₀ ^ κ := by
+theorem book4_infinite_powers_of_aleph0 (κ : Cardinal.{0}) :
+    ℵ₀ ≤ κ → ℵ₀ < ℵ₀ ^ κ := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "Chain $\\aleph_0 \\le \\kappa < 2^\\kappa \\le \\aleph_0^\\kappa$."
   hint (hidden := true) "`cantor κ : κ < 2 ^ κ`; `power_le_power_right` with `2 ≤ ℵ₀`, which follows from `natCast_lt_aleph0`."
   hint (hidden := true) "Try `calc ℵ₀ ≤ κ := h`."

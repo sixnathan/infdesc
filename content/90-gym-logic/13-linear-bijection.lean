@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-logic.linear-bijection
 title: A bijection of the lattice
 difficulty: 2
-tags: functions bijective integers
+tags: bijective integers
+needs: injections
 ---
 -/
 

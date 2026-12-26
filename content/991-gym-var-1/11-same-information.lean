@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.same-information
 title: "Two ways to carry the same information"
 difficulty: 3
-tags: functions bijection counterexample
+tags: bijective surjective counterexample
 family: Factoring through a map
+needs: injections
 ---
 -/
 

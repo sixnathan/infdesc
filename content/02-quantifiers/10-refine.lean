@@ -37,6 +37,7 @@ id: quantifiers.refine
 title: Filling in the blanks
 new_tactics: refine
 disabled_tactics: tauto
+goal_form: intro ha h
 ---
 
 # Intro
@@ -55,7 +56,11 @@ variable (α : Type) (P Q : α → Prop)
 
 /-- If $P(a)$ holds and $P(x) \Rightarrow Q(x)$ for every $x$, then some $x$ satisfies
 $P(x) \wedge Q(x)$. -/
-theorem quantifiers_refine (a : α) (ha : P a) (h : ∀ x, P x → Q x) : ∃ x, P x ∧ Q x := by
+theorem quantifiers_refine (a : α) :
+    P a → (∀ x, P x → Q x) → ∃ x, P x ∧ Q x := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro ha h`."
+  intro ha h
   hint "Which parts of the goal do you already have?"
   hint (hidden := true) "Give `a` and `ha` now, and leave a hole."
   hint (hidden := true) "Try `refine ⟨a, ha, ?_⟩`."

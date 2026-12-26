@@ -37,6 +37,7 @@ id: sets.nonempty
 title: Inhabited sets
 new_definitions: Set.Nonempty
 blocked_theorems: Set.Nonempty.mono Set.MapsTo.nonempty
+goal_form: intro hA h
 ---
 
 # Intro
@@ -55,7 +56,11 @@ The first uses `h : S.Nonempty`. The second proves `T.Nonempty` with witness `t`
 -/
 
 /-- If $A$ is inhabited and $A \subseteq B$, then $B$ is inhabited. -/
-theorem sets_nonempty {α : Type} (A B : Set α) (hA : A.Nonempty) (h : A ⊆ B) : B.Nonempty := by
+theorem sets_nonempty {α : Type} (A B : Set α) :
+    A.Nonempty → A ⊆ B → B.Nonempty := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hA h`."
+  intro hA h
   hint "`B` needs an element. Where can you get one?"
   hint (hidden := true) "Get an element of `A` from `hA`."
   hint (hidden := true) "Try `obtain ⟨x, hx⟩ := hA`."

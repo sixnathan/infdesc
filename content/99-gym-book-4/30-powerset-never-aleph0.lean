@@ -37,6 +37,7 @@ id: gym-book-4.powerset-never-aleph0
 title: "A power set is never countably infinite"
 difficulty: 2
 tags: cardinality
+needs: cardinality
 ---
 -/
 

@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: propositional.or-elim
 title: Proof by cases
 new_tactics: rcases
+goal_form: intro h
 ---
 
 # Intro
@@ -51,7 +52,11 @@ splits `hab : a ∨ b` into two goals, one with `ha : a` and one with `hb : b`.
 -/
 
 /-- Disjunction is symmetric: if $p \vee q$ then $q \vee p$. -/
-theorem propositional_or_elim (p q : Prop) (h : p ∨ q) : q ∨ p := by
+theorem propositional_or_elim (p q : Prop) :
+    p ∨ q → q ∨ p := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "What can you do with a hypothesis `p ∨ q`?"
   hint (hidden := true) "You don't know which holds. Split into cases."
   hint (hidden := true) "Try `rcases h with hp | hq`."

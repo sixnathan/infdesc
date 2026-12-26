@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: numbers.dvd-trans
 title: Divisibility is transitive
 blocked_theorems: Dvd.dvd.trans Int.dvd_trans
+goal_form: intro h1 h2
 ---
 
 # Intro
@@ -45,7 +46,11 @@ work on it directly.
 -/
 
 /-- If $a \mid b$ and $b \mid c$, then $a \mid c$. -/
-theorem numbers_dvd_trans (a b c : ℤ) (h1 : a ∣ b) (h2 : b ∣ c) : a ∣ c := by
+theorem numbers_dvd_trans (a b c : ℤ) :
+    a ∣ b → b ∣ c → a ∣ c := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h1 h2`."
+  intro h1 h2
   hint "Take both divisibility hypotheses apart."
   hint (hidden := true) "Try `obtain ⟨k, hk⟩ := h1` and `obtain ⟨l, hl⟩ := h2`."
   obtain ⟨k, hk⟩ := h1

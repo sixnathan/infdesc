@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: injections.preimage-image-inj
 title: Injections and preimages
 blocked_theorems: Function.Injective.preimage_image Set.preimage_image_eq
+goal_form: intro hf A
 ---
 
 # Intro
@@ -45,8 +46,11 @@ outside `A` shares an output with an element of `A`.
 -/
 
 /-- If $f$ is injective, then $f^{-1}[f[A]] = A$. -/
-theorem injections_preimage_image {X Y : Type} (f : X → Y) (hf : Function.Injective f)
-    (A : Set X) : f ⁻¹' (f '' A) = A := by
+theorem injections_preimage_image {X Y : Type} (f : X → Y) :
+    Function.Injective f → ∀ (A : Set X), f ⁻¹' (f '' A) = A := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hf A`."
+  intro hf A
   hint "Two sets are equal when each contains the other."
   hint (hidden := true) "Try `apply Set.Subset.antisymm`."
   apply Set.Subset.antisymm

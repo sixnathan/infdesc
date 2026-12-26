@@ -36,13 +36,14 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.from-relation-to-function
 title: "When a function exists"
 difficulty: 3
-tags: relations functions choice general
+tags: functions relations choice general
 family: Factoring through a map
+needs: injections
 ---
 -/
 
-/-- Let $X, Y, Z$ be sets with $Z$ nonempty, and let $R \subseteq X \times Y$ and $S \subseteq X \times Z$ be any relations. There is a function $h : Y \to Z$ such that $h(y) = z$ whenever some $x$ has $R(x,y)$ and $S(x,z)$, if and only if: whenever $R(x,y)$, $S(x,z)$, $R(x',y)$ and $S(x',z')$, then $z = z'$. -/
-theorem gym_var1_relation_to_function {X Y Z : Type} [Nonempty Z]
+/-- Let $X, Y, Z$ be sets, $z_0 \in Z$, and let $R \subseteq X \times Y$ and $S \subseteq X \times Z$ be any relations. There is a function $h : Y \to Z$ such that $h(y) = z$ whenever some $x$ has $R(x,y)$ and $S(x,z)$, if and only if: whenever $R(x,y)$, $S(x,z)$, $R(x',y)$ and $S(x',z')$, then $z = z'$. -/
+theorem gym_var1_relation_to_function {X Y Z : Type} (z₀ : Z)
     (R : X → Y → Prop) (S : X → Z → Prop) :
     (∃ h : Y → Z, ∀ x y z, R x y → S x z → h y = z) ↔
       ∀ x x' y z z', R x y → S x z → R x' y → S x' z' → z = z' := by
@@ -57,12 +58,11 @@ theorem gym_var1_relation_to_function {X Y Z : Type} [Nonempty Z]
     have hval : ∀ y, ∃ v, ∀ x z, R x y → S x z → v = z := by
       intro y
       by_cases hy : ∃ x z, R x y ∧ S x z
-      · obtain ⟨x₀, z₀, hR₀, hS₀⟩ := hy
-        use z₀
+      · obtain ⟨x₁, z₁, hR₁, hS₁⟩ := hy
+        use z₁
         intro x z hR hS
-        exact H x₀ x y z₀ z hR₀ hS₀ hR hS
-      · obtain ⟨z₀⟩ := ‹Nonempty Z›
-        use z₀
+        exact H x₁ x y z₁ z hR₁ hS₁ hR hS
+      · use z₀
         intro x z hR hS
         exfalso
         apply hy
@@ -79,7 +79,7 @@ The general form, without functions on the right-hand side. With $R$ the graph o
 # On paper
 ($\Rightarrow$) Let $h$ be such a function, and suppose $R(x,y)$, $S(x,z)$, $R(x',y)$, $S(x',z')$. Then $h(y) = z$ and $h(y) = z'$, so $z = z'$.
 
-($\Leftarrow$) Suppose the condition holds. Fix $y \in Y$, and call $z$ *forced* if some $x$ has $R(x,y)$ and $S(x,z)$. If $z$ and $z'$ are both forced, by $x$ and $x'$, the condition gives $z = z'$. So at most one element is forced. If one is, let $h(y)$ be that element. If none is, let $h(y)$ be any element of $Z$, which is possible because $Z \neq \emptyset$.
+($\Leftarrow$) Suppose the condition holds. Fix $y \in Y$, and call $z$ *forced* if some $x$ has $R(x,y)$ and $S(x,z)$. If $z$ and $z'$ are both forced, by $x$ and $x'$, the condition gives $z = z'$. So at most one element is forced. If one is, let $h(y)$ be that element. If none is, let $h(y) = z_0$.
 
 This defines $h : Y \to Z$. If $R(x,y)$ and $S(x,z)$, then $z$ is forced for $y$, so $h(y) = z$.
 -/

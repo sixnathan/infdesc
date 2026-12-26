@@ -38,6 +38,7 @@ title: Even squares
 new_theorems: Nat.even_or_odd
 provides: true
 blocked_theorems: Nat.even_pow Nat.even_pow' Nat.even_mul
+goal_form: intro h
 ---
 
 # Intro
@@ -51,7 +52,11 @@ Nat.even_or_odd a : Even a ∨ Odd a
 -/
 
 /-- If $a^2$ is even then $a$ is even. -/
-theorem even_of_even_sq (a : ℕ) (h : Even (a ^ 2)) : Even a := by
+theorem even_of_even_sq (a : ℕ) :
+    Even (a ^ 2) → Even a := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "`a` is either even or odd."
   hint (hidden := true) "Split into cases with `Nat.even_or_odd a`."
   hint (hidden := true) "Try `rcases Nat.even_or_odd a with ha | ha`."

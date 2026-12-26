@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-drills.bezout-647-119
 title: 647x + 119y = 1
 difficulty: 2
-tags: number-theory gcd
+tags: gcd diophantine number-theory
+needs: division
 ---
 -/
 

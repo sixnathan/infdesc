@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: convergence.sum
 title: The sum of limits
+goal_form: intro ha hb
 ---
 
 # Intro
@@ -48,8 +49,11 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- If $a_n \to L$ and $b_n \to M$, then $a_n + b_n \to L + M$. -/
-theorem convergence_sum (a b : ℕ → ℝ) (L M : ℝ) (ha : ConvergesTo a L) (hb : ConvergesTo b M) :
-    ConvergesTo (fun n => a n + b n) (L + M) := by
+theorem convergence_sum (a b : ℕ → ℝ) (L M : ℝ) :
+    ConvergesTo a L → ConvergesTo b M → ConvergesTo (fun n => a n + b n) (L + M) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro ha hb`."
+  intro ha hb
   hint "The error is made of two errors. How small must each be?"
   hint (hidden := true) "Half the tolerance each: apply `{ha}` and `{hb}` with `ε / 2`."
   hint (hidden := true) "Try `intro ε hε`, then `obtain ⟨N₁, h1⟩ := {ha} (ε / 2) (by linarith)`, and likewise for `{hb}`."

@@ -61,7 +61,8 @@ export function openSettings() {
 					h('legend', t('settings.rules')),
 					seg('rules', [['regular', t('settings.rules.regular')], ['relaxed', t('settings.rules.relaxed')]]),
 					h('p.help', t('settings.rules.help')),
-					toggle('showLocked', t('settings.showLocked'))
+					toggle('showLocked', t('settings.showLocked')),
+					toggle('gymAnyOrder', t('settings.gymAnyOrder'), t('settings.gymAnyOrder.help'))
 				),
 				h('fieldset', h('legend', t('settings.accessibility')), toggle('reduceMotion', t('settings.motion'))),
 				h('fieldset', h('legend', t('settings.privacy')), toggle('shareProofs', t('settings.shareProofs'), t('settings.shareProofs.help'))),

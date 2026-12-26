@@ -38,6 +38,7 @@ title: "Forgetting the time"
 difficulty: 3
 tags: induction inequalities counterexample
 family: Strengthening the induction hypothesis
+needs: convergence induction
 ---
 # Intro
 In *Growing ever more slowly* the numbers $x_{n+1} = x_n(1 + 2^{-(n+1)})$ stayed below $3$. The bound used in that proof mentioned $n$.

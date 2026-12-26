@@ -37,6 +37,7 @@ id: gym-number-theory.no-square-two-mod-three
 title: "No square is 2 mod 3"
 difficulty: 2
 tags: diophantine modular
+needs: numbers
 ---
 -/
 

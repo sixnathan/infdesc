@@ -37,6 +37,8 @@ id: gym-book-4.conditional-independence
 title: "Conditioning changes nothing iff independent"
 difficulty: 1
 tags: probability
+needs: probability
+goal_form: intro hB
 ---
 
 # Intro
@@ -64,8 +66,10 @@ def FinProb.Indep {Ω : Type} [Fintype Ω] [DecidableEq Ω] (S : FinProb Ω) (A 
   S.P (A ∩ B) = S.P A * S.P B
 
 /-- If $P(B) > 0$, then $P(A \mid B) = P(A)$ if and only if $A$ and $B$ are independent. (Book, Exercise 11.1.25) -/
-theorem book4_conditional_independence {Ω : Type} [Fintype Ω] [DecidableEq Ω] (S : FinProb Ω)
-    (A B : Finset Ω) (hB : 0 < S.P B) : S.cond A B = S.P A ↔ S.Indep A B := by
+theorem book4_conditional_independence {Ω : Type} [Fintype Ω] [DecidableEq Ω] (S : FinProb Ω) (A B : Finset Ω) :
+    0 < S.P B → (S.cond A B = S.P A ↔ S.Indep A B) := by
+  hint (hidden := true) "Try `intro hB`."
+  intro hB
   hint (hidden := true) "Multiply through by $P(B) \\ne 0$."
   hint (hidden := true) "`div_eq_iff hB.ne'` turns $\\frac{x}{P(B)} = P(A)$ into $x = P(A) \\cdot P(B)$."
   hint (hidden := true) "Try `unfold FinProb.cond FinProb.Indep`."

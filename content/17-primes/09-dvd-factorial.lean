@@ -37,6 +37,7 @@ id: primes.dvd-factorial
 title: Factorials have many divisors
 new_theorems: Nat.factorial_pos Nat.dvd_factorial
 disabled_theorems: Nat.dvd_factorial
+goal_form: intro hm h
 ---
 
 # Intro
@@ -54,7 +55,11 @@ Nat.factorial_succ n : (n + 1)! = (n + 1) * n !
 open scoped Nat
 
 /-- If $0 < m \le n$ then $m \mid n!$. -/
-theorem primes_dvd_factorial (m n : ℕ) (hm : 0 < m) (h : m ≤ n) : m ∣ n ! := by
+theorem primes_dvd_factorial (m n : ℕ) :
+    0 < m → m ≤ n → m ∣ n ! := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hm h`."
+  intro hm h
   hint "`n !` is built step by step. Which proof method fits?"
   hint (hidden := true) "Induct on `n`."
   hint (hidden := true) "Try `induction n with | zero => … | succ n ih => …`."

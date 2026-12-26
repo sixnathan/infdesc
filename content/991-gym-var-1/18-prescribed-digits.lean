@@ -36,8 +36,10 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.prescribed-digits
 title: "Prescribed digits"
 difficulty: 3
-tags: induction divisibility general digits
+tags: induction divisibility general
 family: Strengthening the induction hypothesis
+needs: finite-sets division
+goal_form: intro hpm D hD n
 ---
 # Intro
 Digits are written last digit first, now in base $b$. The lemma `valueIn_append`, proved above the statement, describes putting a digit in front.
@@ -58,10 +60,11 @@ theorem valueIn_append (b : ℕ) (l : List ℕ) (d : ℕ) :
     ring
 
 /-- Let $p, m \in \mathbb{N}$ be coprime, and let $D \subseteq \mathbb{N}$ be a set of digits such that every integer is congruent modulo $p$ to some $d \in D$. Then for every $n \in \mathbb{N}$, some nonempty string of digits from $D$ is, read in base $pm$, a multiple of $p^n$. -/
-theorem gym_var1_prescribed_digits (p m : ℕ) (hpm : Nat.Coprime m p) (D : Set ℕ)
-    (hD : ∀ r : ℤ, ∃ d ∈ D, (p : ℤ) ∣ d - r) (n : ℕ) :
-    ∃ l : List ℕ, l ≠ [] ∧ (∀ d ∈ l, d ∈ D) ∧ p ^ n ∣ valueIn (p * m) l := by
-  hint (hidden := true) "Base ten, $p = 2$, $m = 5$ and $D = \\{1, 2\\}$ is a problem you may have solved. Which facts about $2$, $5$ and $\\{1,2\\}$ did you use?"
+theorem gym_var1_prescribed_digits (p m : ℕ) :
+    Nat.Coprime m p → ∀ (D : Set ℕ), (∀ r : ℤ, ∃ d ∈ D, (p : ℤ) ∣ d - r) → ∀ n : ℕ, ∃ l : List ℕ, l ≠ [] ∧ (∀ d ∈ l, d ∈ D) ∧ p ^ n ∣ valueIn (p * m) l := by
+  hint (hidden := true) "Try `intro hpm D hD n`."
+  intro hpm D hD n
+  hint (hidden := true) "Base ten, $p = 2$, $m = 5$ and $D = \\{1, 2\\}$ is a problem you may have solved. Which facts about $2$, $5$ and $\\{1,2\\}$ did you use? Useful: `Nat.Coprime.pow_left k : Nat.Coprime m p → Nat.Coprime (m ^ k) p`."
   hint (hidden := true) "Strings of length exactly $n$. If the old value is $p^n c$, a new digit $d$ in front gives $p^n(c + m^n d)$. So you need $d \\in D$ with $p \\mid c + m^n d$."
   hint (hidden := true) "$m^n$ and $p$ are coprime, so $m^n a + p b = 1$ for some integers $a, b$. Choose $d \\equiv -ac \\pmod p$."
   hint (hidden := true) "Try `have digit : ∀ k c : ℕ, ∃ d ∈ D, p ∣ c + m ^ k * d := by ...`. Bézout's identity is `Nat.gcd_eq_gcd_ab (m ^ k) p`, and `Nat.Coprime.pow_left k hpm` says that this gcd is $1$."
@@ -115,7 +118,8 @@ theorem gym_var1_prescribed_digits (p m : ℕ) (hpm : Nat.Coprime m p) (D : Set 
   · intro h
     rw [h] at hlen
     simp at hlen
-  · exact dvd_trans (pow_dvd_pow p (by omega)) hdvd
+  · rw [pow_succ] at hdvd
+    exact dvd_trans (dvd_mul_right (p ^ n) p) hdvd
 
 /-!
 # Conclusion

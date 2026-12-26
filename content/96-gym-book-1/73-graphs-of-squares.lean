@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-1.graphs-of-squares
 title: "When is x² = y² a graph?"
-difficulty: 2
+difficulty: 3
 tags: functions graphs uniqueness
+needs: finite-sets
 ---
 
 # Intro

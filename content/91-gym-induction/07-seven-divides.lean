@@ -37,6 +37,7 @@ id: gym-induction.seven-divides
 title: Divisible by seven
 difficulty: 2
 tags: induction divisibility
+needs: induction
 ---
 -/
 

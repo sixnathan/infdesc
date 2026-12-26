@@ -37,7 +37,8 @@ id: gym-var-4.angles-without-geometry
 title: "Angles without geometry"
 family: Squares are never negative
 difficulty: 3
-tags: squares bilinear abstract inequalities
+tags: inequalities squares bilinear abstract
+needs: inequalities
 ---
 
 # Intro

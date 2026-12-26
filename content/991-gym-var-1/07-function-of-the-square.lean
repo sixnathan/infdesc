@@ -35,16 +35,17 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-var-1.function-of-the-square
 title: "Even functions"
-difficulty: 2
+difficulty: 3
 tags: functions integers choice
 family: Factoring through a map
+needs: injections
 ---
 -/
 
 /-- Let $f : \mathbb{Z} \to X$ be a function to some set $X$. Then $f(-x) = f(x)$ for all $x \in \mathbb{Z}$ if and only if there is a function $h : \mathbb{Z} \to X$ with $f(x) = h(x^2)$ for all $x \in \mathbb{Z}$. -/
 theorem gym_var1_function_of_square {X : Type} (f : ℤ → X) :
     (∀ x, f (-x) = f x) ↔ ∃ h : ℤ → X, ∀ x, f x = h (x ^ 2) := by
-  hint (hidden := true) "For ($\\Rightarrow$): $h(y)$ must be defined for every integer $y$, also when $y$ is not a square. When $y$ is a square, what could go wrong?"
+  hint (hidden := true) "For ($\\Rightarrow$): $h(y)$ must be defined for every integer $y$, also when $y$ is not a square. When $y$ is a square, what could go wrong? Useful: `sq_eq_sq_iff_eq_or_eq_neg : a ^ 2 = b ^ 2 ↔ a = b ∨ a = -b`."
   hint (hidden := true) "If $y = a^2$, put $h(y) = f(a)$; another root of $y$ is $\\pm a$, so it gives the same value. If $y$ is not a square, $h(y)$ can be anything, such as $f(0)$."
   hint (hidden := true) "First prove that each $y$ has a suitable value: `have hval : ∀ y : ℤ, ∃ v, ∀ x, x ^ 2 = y → f x = v`. Then `choose`."
   constructor
@@ -69,7 +70,8 @@ theorem gym_var1_function_of_square {X : Type} (f : ℤ → X) :
     intro x
     exact hh (x ^ 2) x rfl
   · rintro ⟨h, hh⟩ x
-    rw [hh, hh x, neg_sq]
+    have hsq : (-x) ^ 2 = x ^ 2 := by ring
+    rw [hh, hh x, hsq]
 
 /-!
 # Conclusion

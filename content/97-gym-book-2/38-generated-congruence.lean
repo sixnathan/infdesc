@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-2.generated-congruence
 title: Generating congruence
 difficulty: 3
-tags: relations equivalence-relations congruence
+tags: equivalence-relations congruence
+needs: equivalence-relations finite-sets
 ---
 
 # Intro
@@ -51,29 +52,42 @@ def Gen {X : Type*} (R : X → X → Prop) (x y : X) : Prop :=
 /-- Fix $n \in \mathbb{Z}$ and let $x \mathrel{R} y \iff y = x + n$ on $\mathbb{Z}$. Then $\sim_R$ is congruence modulo $n$. (Book, Exercise 5.E.7) -/
 theorem gym_book2_generated_congruence (n x y : ℤ) :
     Gen (fun x y : ℤ => y = x + n) x y ↔ x ≡ y [ZMOD n] := by
-  hint (hidden := true) "Along a chain each step changes the value by $\\pm n$, so $n \\mid a_j - a_0$ by induction. Conversely if $y - x = cn$, step by $n$ (or $-n$) $|c|$ times."
-  hint (hidden := true) "`Int.modEq_iff_dvd` turns the congruence into `n ∣ y - x`. For the converse, `Int.eq_nat_or_neg c` splits the sign of `c`; use the chain `fun i => x + i * n` or `fun i => x - i * n`."
-  hint (hidden := true) "Try `rw [Int.modEq_iff_dvd]` and then `constructor`."
+  hint (hidden := true) "Along a chain each step changes the value by $\\pm n$, so $n \\mid a_j - a_0$ by induction. Conversely if $y - x = cn$, step by $n$ (or $-n$) $|c|$ times. The sign of `c` splits with `Int.eq_nat_or_neg c : ∃ m : ℕ, c = m ∨ c = -m`."
+  hint (hidden := true) "Try `rw [Int.modEq_iff_dvd]` and then `constructor`. For ⇒, prove `∀ j ≤ k, n ∣ a j - a 0` by induction on `j`."
+  hint (hidden := true) "For ⇐, take `obtain ⟨m, hm | hm⟩ := Int.eq_nat_or_neg c` and use the chain `fun i => x + i * n` or `fun i => x - i * n` of length `m`."
   rw [Int.modEq_iff_dvd]
   constructor
   · rintro ⟨k, a, rfl, rfl, hs⟩
     have h : ∀ j ≤ k, n ∣ a j - a 0 := by
       intro j
       induction j with
-      | zero => intro _; simp
+      | zero =>
+        intro _
+        simp
       | succ j ih =>
         intro hj
         obtain ⟨c, hc⟩ := ih (by omega)
         rcases hs j (by omega) with h | h
-        · exact ⟨c + 1, by rw [h]; linarith⟩
-        · exact ⟨c - 1, by linarith⟩
+        · use c + 1
+          rw [h]
+          linarith
+        · use c - 1
+          linarith
     exact h k le_rfl
   · rintro ⟨c, hc⟩
-    obtain ⟨m, rfl | rfl⟩ := Int.eq_nat_or_neg c
-    · refine ⟨m, fun i => x + i * n, by simp, by linarith, fun i _ => Or.inl ?_⟩
+    obtain ⟨m, hm | hm⟩ := Int.eq_nat_or_neg c
+    · use m
+      use fun i => x + i * n
+      refine ⟨by simp, by rw [hm] at hc; linarith, ?_⟩
+      intro i _
+      left
       push_cast
       ring
-    · refine ⟨m, fun i => x - i * n, by simp, by linarith, fun i _ => Or.inr ?_⟩
+    · use m
+      use fun i => x - i * n
+      refine ⟨by simp, by rw [hm] at hc; linarith, ?_⟩
+      intro i _
+      right
       push_cast
       ring
 

@@ -37,6 +37,7 @@ id: gym-book-2.neither-symmetric-nor-antisymmetric
 title: Neither symmetric nor antisymmetric
 difficulty: 1
 tags: relations true-false
+needs: relations
 ---
 -/
 

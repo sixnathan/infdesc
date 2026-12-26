@@ -37,6 +37,7 @@ id: gym-book-1.integers-not-open
 title: "The integers are not open"
 difficulty: 2
 tags: sets open-sets integers
+needs: finite-sets
 ---
 
 # Intro

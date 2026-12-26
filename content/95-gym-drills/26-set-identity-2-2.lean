@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-drills.set-identity-2-2
 title: A set identity in 3 sets (2)
-difficulty: 2
+difficulty: 1
 tags: sets
+needs: set-operations
 ---
 -/
 

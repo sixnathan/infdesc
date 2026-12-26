@@ -37,6 +37,7 @@ id: convergence.shrinking
 title: Shrinking fractions
 new_theorems: div_lt_iff₀
 disabled_tactics: nlinarith
+goal_form: intro hN hn
 ---
 
 # Intro
@@ -52,8 +53,11 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- If $ε > 0$ and $\frac{1}{ε} < N \le n$, then $\frac{1}{n+1} < ε$. -/
-theorem convergence_shrinking (ε : ℝ) (N n : ℕ) (hε : 0 < ε) (hN : 1 / ε < N) (hn : N ≤ n) :
-    1 / ((n : ℝ) + 1) < ε := by
+theorem convergence_shrinking (ε : ℝ) (N n : ℕ) (hε : 0 < ε) :
+    1 / ε < N → N ≤ n → 1 / ((n : ℝ) + 1) < ε := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hN hn`."
+  intro hN hn
   hint "Plan on paper: multiply out the denominators in `{hN}` and the goal."
   hint (hidden := true) "`N * ε ≤ n * ε < ε * (n + 1)`. Cast `{hn}` first."
   hint (hidden := true) "Try `have hN' : (N : ℝ) ≤ n := Nat.cast_le.mpr {hn}`."

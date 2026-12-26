@@ -37,6 +37,8 @@ id: gym-book-1.irrational-neg-inv
 title: "Negatives and reciprocals of irrationals"
 difficulty: 2
 tags: logic contradiction irrationality
+needs: numbers
+goal_form: intro hx
 ---
 
 # Intro
@@ -48,7 +50,10 @@ tags: logic contradiction irrationality
 def IsIrrational (x : ℝ) : Prop := ∀ q : ℚ, x ≠ q
 
 /-- If $x \in \mathbb{R}$ is irrational, then $-x$ and $\frac{1}{x}$ are irrational. (Book, Exercise 1.1.38) -/
-theorem book1_irrational_neg_inv (x : ℝ) (hx : IsIrrational x) : IsIrrational (-x) ∧ IsIrrational (1 / x) := by
+theorem book1_irrational_neg_inv (x : ℝ) :
+    IsIrrational x → IsIrrational (-x) ∧ IsIrrational (1 / x) := by
+  hint (hidden := true) "Try `intro hx`."
+  intro hx
   hint (hidden := true) "Each part by contradiction: if $-x = q$ then $x = -q$; if $\\frac1x = q$ then $x = \\frac1q$, both rational."
   hint (hidden := true) "`Rat.cast_neg`, `Rat.cast_div`, `Rat.cast_one` and `one_div_one_div` rewrite the casts; note that $\\frac{1}{1/x} = x$ even when $x = 0$ in Lean."
   hint (hidden := true) "Try `constructor`, then `intro q hq` and `apply hx (-q)`."

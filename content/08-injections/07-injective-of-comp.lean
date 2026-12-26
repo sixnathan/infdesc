@@ -37,6 +37,7 @@ id: injections.injective-of-comp
 title: Injective composites
 new_theorems: Function.Injective.of_comp
 disabled_theorems: Function.Injective.of_comp
+goal_form: intro h
 ---
 
 # Intro
@@ -47,8 +48,11 @@ If `f` merged two inputs, `g ∘ f` would merge them too.
 -/
 
 /-- If $g \circ f$ is injective, then $f$ is injective. -/
-theorem injections_injective_of_comp {X Y Z : Type} (f : X → Y) (g : Y → Z)
-    (h : Function.Injective (g ∘ f)) : Function.Injective f := by
+theorem injections_injective_of_comp {X Y Z : Type} (f : X → Y) (g : Y → Z) :
+    Function.Injective (g ∘ f) → Function.Injective f := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Unfold what injectivity of `f` asks for."
   hint (hidden := true) "Try `intro a b hab`."
   intro a b hab

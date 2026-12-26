@@ -36,25 +36,26 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.counting-relations
 title: "Counting relations"
 difficulty: 1
-tags: combinatorics relations
+tags: counting
 disabled_tactics: simp norm_num
+needs: counting
 ---
 
 # Intro
-A relation from $X$ to $Y$ is identified with its graph, a subset of $X \times Y$.
+A relation from $A$ to $B$ is identified with its graph, a subset of $A \times B$.
 -/
 
-/-- If $|X| = m$ and $|Y| = n$, there are $2^{mn}$ relations from $X$ to $Y$. (Book, Exercise 8.E.4) -/
-theorem book3_counting_relations (X Y : Type) [Fintype X] [Fintype Y] :
-    Fintype.card (Set (X × Y)) = 2 ^ (Fintype.card X * Fintype.card Y) := by
-  hint (hidden := true) "Relations are subsets of $X \\times Y$, which has $mn$ elements, and a set with $k$ elements has $2^k$ subsets."
-  hint (hidden := true) "`Fintype.card_set` and `Fintype.card_prod`."
-  hint (hidden := true) "Try `rw [Fintype.card_set, Fintype.card_prod]`."
-  rw [Fintype.card_set, Fintype.card_prod]
+/-- If $|A| = m$ and $|B| = n$, there are $2^{mn}$ relations from $A$ to $B$. (Book, Exercise 8.E.4) -/
+theorem book3_counting_relations {α β : Type} (A : Finset α) (B : Finset β) :
+    (A ×ˢ B).powerset.card = 2 ^ (A.card * B.card) := by
+  hint (hidden := true) "Relations are subsets of $A \\times B$. How many elements has $A \\times B$, and how many subsets has a set with $k$ elements?"
+  hint (hidden := true) "`Finset.card_powerset` and `Finset.card_product`."
+  hint (hidden := true) "Try `rw [Finset.card_powerset, Finset.card_product]`."
+  rw [Finset.card_powerset, Finset.card_product]
 
 /-!
 # On paper
-A relation from $X$ to $Y$ is determined by its graph $G \subseteq X \times Y$, and every subset is the graph of a relation. By the
-multiplication principle $|X \times Y| = mn$, and a set of size $k$ has $2^k$ subsets (each element is in or out). So there
+A relation from $A$ to $B$ is determined by its graph $G \subseteq A \times B$, and every subset is the graph of a relation. By the
+multiplication principle $|A \times B| = mn$, and a set of size $k$ has $2^k$ subsets (each element is in or out). So there
 are $2^{mn}$ relations.
 -/

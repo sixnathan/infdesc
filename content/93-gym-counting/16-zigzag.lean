@@ -36,6 +36,7 @@ id: gym-counting.zigzag
 title: Listing the integers
 difficulty: 3
 tags: bijection countability
+needs: injections
 ---
 
 # Intro

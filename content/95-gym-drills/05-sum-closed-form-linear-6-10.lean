@@ -37,6 +37,7 @@ id: gym-drills.sum-closed-form-linear-6-10
 title: The sum of 6i + 10 for i below n
 difficulty: 1
 tags: induction sums
+needs: counting
 ---
 -/
 

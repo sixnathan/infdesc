@@ -5,6 +5,7 @@ import GameKit
 id: tutorial.apply
 title: Working backwards
 new_tactics: apply
+goal_form: intro hp hpq
 ---
 
 # Intro
@@ -14,7 +15,11 @@ new_tactics: apply
 
 
 /-- If $P$ and $P \Rightarrow Q$ hold, then $Q$ holds. -/
-theorem tutorial_apply (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
+theorem tutorial_apply (P Q : Prop) :
+    P → (P → Q) → Q := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp hpq`."
+  intro hp hpq
   hint "Which one ends in `Q`?"
   hint (hidden := true) "`hpq`: leaves `P`."
   hint (hidden := true) "Try `apply hpq`."

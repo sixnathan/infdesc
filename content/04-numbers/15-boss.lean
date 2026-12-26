@@ -35,6 +35,7 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: numbers.boss
 title: "Towards √2"
+goal_form: intro h
 ---
 
 # Intro
@@ -44,8 +45,11 @@ that result is the hypothesis `key`, for any integers `x` and `y`. Show that $b$
 -/
 
 /-- If $a^2 = 2b^2$, then both $a$ and $b$ are even. -/
-theorem numbers_towards_sqrt_two (key : ∀ x y : ℤ, x ^ 2 = 2 * y ^ 2 → 2 ∣ x) (a b : ℤ)
-    (h : a ^ 2 = 2 * b ^ 2) : 2 ∣ a ∧ 2 ∣ b := by
+theorem numbers_towards_sqrt_two (key : ∀ x y : ℤ, x ^ 2 = 2 * y ^ 2 → 2 ∣ x) (a b : ℤ) :
+    a ^ 2 = 2 * b ^ 2 → 2 ∣ a ∧ 2 ∣ b := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "`key` works for any `x`, `y`. What does it say about `a`?"
   hint (hidden := true) "Record that `a` is even, using `key` and `h`."
   hint (hidden := true) "Try `have ha : 2 ∣ a := key a b h`."

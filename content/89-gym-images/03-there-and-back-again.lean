@@ -38,6 +38,7 @@ title: "There, back, and there again"
 difficulty: 2
 tags: functions images preimages
 blocked_theorems: Set.image_preimage_image Set.preimage_image_preimage
+needs: functions
 ---
 -/
 

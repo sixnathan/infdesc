@@ -37,6 +37,7 @@ id: gym-drills.set-identity-1-1
 title: A set identity in 2 sets (1)
 difficulty: 1
 tags: sets
+needs: set-operations
 ---
 -/
 

@@ -37,6 +37,7 @@ id: gym-book-4.product-le-mean-of-squares
 title: "The product is at most the mean of the squares"
 difficulty: 1
 tags: inequalities
+needs: numbers
 ---
 
 # Intro

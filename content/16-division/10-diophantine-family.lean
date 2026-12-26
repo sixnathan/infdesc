@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: division.diophantine-family
 title: One solution gives many
 disabled_tactics: linarith nlinarith
+goal_form: intro h
 ---
 
 # Intro
@@ -49,8 +50,11 @@ Type `\l` for ←.
 -/
 
 /-- If $ax_0 + by_0 = c$ then $a(x_0 + bt) + b(y_0 - at) = c$ for every integer $t$. -/
-theorem division_diophantine_family (a b c x₀ y₀ : ℤ) (h : a * x₀ + b * y₀ = c) :
-    ∀ t : ℤ, a * (x₀ + b * t) + b * (y₀ - a * t) = c := by
+theorem division_diophantine_family (a b c x₀ y₀ : ℤ) :
+    a * x₀ + b * y₀ = c → ∀ t : ℤ, a * (x₀ + b * t) + b * (y₀ - a * t) = c := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "The goal starts with `∀ t`."
   hint (hidden := true) "Try `intro t`."
   intro t

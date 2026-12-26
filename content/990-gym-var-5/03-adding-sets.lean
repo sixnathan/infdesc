@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.adding-sets
 title: "Adding sets"
 difficulty: 2
-tags: sets composition images
+tags: sets
 family: There is, inside there is
+needs: sets numbers
 ---
 # Intro
 `sums A B` is the set $A + B$.

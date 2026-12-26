@@ -36,26 +36,48 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-5.back-where-you-started
 title: "Back where you started"
 difficulty: 3
-tags: functions iteration bijective inverses
+tags: bijective iteration
 family: Undoing a step
+needs: injections
+goal_form: intro h
 ---
 -/
 
-/-- Let $f : X \to X$ and $n \in \mathbb{N}$ such that doing $f$ exactly $n + 1$ times brings every element back to itself. Then $f$ is bijective. -/
-theorem var5_back_where_you_started {X : Type} (f : X → X) (n : ℕ) (h : f^[n + 1] = id) : Function.Bijective f := by
+/-- `iter f n x` is $f^n(x)$: $f$ applied $n$ times to $x$, defined by recursion on $n$. -/
+def iter {X : Type} (f : X → X) : ℕ → X → X
+  | 0, x => x
+  | n + 1, x => f (iter f n x)
+
+lemma iter_zero {X : Type} (f : X → X) (x : X) : iter f 0 x = x := rfl
+
+lemma iter_succ {X : Type} (f : X → X) (n : ℕ) (x : X) : iter f (n + 1) x = f (iter f n x) := rfl
+
+/-- The last step can also be taken first. -/
+lemma iter_succ' {X : Type} (f : X → X) (n : ℕ) (x : X) : iter f (n + 1) x = iter f n (f x) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    show f (iter f (n + 1) x) = f (iter f n (f x))
+    rw [ih]
+
+/-- Let $f : X \to X$ and $n \in \mathbb{N}$ such that doing $f$ exactly $n + 1$ times brings every element back to itself: $f^{n+1}(x) = x$ for all $x$. Then $f$ is bijective. -/
+theorem var5_back_where_you_started {X : Type} (f : X → X) (n : ℕ) :
+    (∀ x, iter f (n + 1) x = x) → Function.Bijective f := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "What undoes one step of $f$, if $n + 1$ steps do nothing?"
-  hint (hidden := true) "$n$ more steps. $f^{n+1}(x)$ is both $f^n(f(x))$ and $f(f^n(x))$. One form is for injective, the other for surjective."
-  hint (hidden := true) "`Function.iterate_succ_apply f n x : f^[n + 1] x = f^[n] (f x)`, and with a `'` at the end it is `f (f^[n] x)`."
-  hint (hidden := true) "Try `constructor`, `intro a b hab`, `have ha : f^[n] (f a) = a := congrFun h a`."
+  hint (hidden := true) "$n$ more steps. $f^{n+1}(x)$ is both $f^n(f(x))$ (`iter_succ'`) and $f(f^n(x))$ (`iter_succ`). One form is for injective, the other for surjective."
+  hint (hidden := true) "Try `constructor`, `intro a b hab`, `have ha := h a`, `rw [iter_succ'] at ha`."
   constructor
   · intro a b hab
-    have ha : f^[n] (f a) = a := congrFun h a
-    have hb : f^[n] (f b) = b := congrFun h b
+    have ha := h a
+    have hb := h b
+    rw [iter_succ'] at ha hb
     rw [← ha, hab, hb]
   · intro y
-    use f^[n] y
-    have k := congrFun h y
-    rw [Function.iterate_succ_apply'] at k
+    use iter f n y
+    have k := h y
+    rw [iter_succ] at k
     exact k
 
 /-!

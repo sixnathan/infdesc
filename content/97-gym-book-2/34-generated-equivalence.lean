@@ -37,6 +37,7 @@ id: gym-book-2.generated-equivalence
 title: The generated relation is an equivalence
 difficulty: 3
 tags: relations equivalence-relations
+needs: equivalence-relations functions
 ---
 
 # Intro

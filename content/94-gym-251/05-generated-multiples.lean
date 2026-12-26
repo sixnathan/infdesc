@@ -38,6 +38,8 @@ id: gym-251.generated-multiples
 title: A generated set
 difficulty: 1
 tags: inductive-sets induction
+needs: inductive-sets
+goal_form: intro h
 ---
 
 # Intro
@@ -52,7 +54,10 @@ inductive Gen3 : ℕ → Prop
   | nine {n : ℕ} : Gen3 n → Gen3 (n + 9)
 
 /-- Let $S \subseteq \mathbb{N}$ be the smallest set with $0 \in S$ and $n + 6, n + 9 \in S$ whenever $n \in S$. Every element of $S$ is divisible by $3$. -/
-theorem gym_251_generated_multiples (n : ℕ) (h : Gen3 n) : 3 ∣ n := by
+theorem gym_251_generated_multiples (n : ℕ) :
+    Gen3 n → 3 ∣ n := by
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint (hidden := true) "Use induction on how `n` got into the set: one case per rule."
   hint (hidden := true) "Try `induction h with`, then `| zero => ...`, `| six _ ih => ...`, `| nine _ ih => ...`."
   induction h with

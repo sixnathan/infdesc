@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-3.exponents-not-modular
 title: "Exponents cannot be reduced modulo n"
 difficulty: 1
-tags: number-theory modular
+tags: modular number-theory
+needs: modular
 ---
 -/
 

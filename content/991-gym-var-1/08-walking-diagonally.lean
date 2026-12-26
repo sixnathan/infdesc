@@ -36,15 +36,18 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-var-1.walking-diagonally
 title: "Walking diagonally"
 difficulty: 2
-tags: functions integers induction
+tags: functions functional-equations integers
 family: Factoring through a map
+needs: functions strong-induction
+goal_form: intro hf
 ---
 -/
 
 /-- Let $f : \mathbb{Z} \times \mathbb{Z} \to X$ satisfy $f(a+1, b+1) = f(a,b)$ for all $a, b \in \mathbb{Z}$. Then there is exactly one function $h : \mathbb{Z} \to X$ with $f(a,b) = h(a-b)$ for all $a, b \in \mathbb{Z}$. -/
-theorem gym_var1_walking_diagonally {X : Type} (f : ℤ → ℤ → X)
-    (hf : ∀ a b, f (a + 1) (b + 1) = f a b) :
-    ∃! h : ℤ → X, ∀ a b, f a b = h (a - b) := by
+theorem gym_var1_walking_diagonally {X : Type} (f : ℤ → ℤ → X) :
+    (∀ a b, f (a + 1) (b + 1) = f a b) → ∃! h : ℤ → X, ∀ a b, f a b = h (a - b) := by
+  hint (hidden := true) "Try `intro hf`."
+  intro hf
   hint (hidden := true) "If $h$ exists, what must $h(d)$ be? Put a convenient $b$ into the equation."
   hint (hidden := true) "$h(d) = f(d, 0)$. To prove that it works you need $f(a,b) = f(a-b, 0)$: many diagonal steps, up or down."
   hint (hidden := true) "Show $f(d + b, b) = f(d, 0)$ for all $d$ and all integers $b$ by induction on $b$, in both directions (`Int.induction_on`)."

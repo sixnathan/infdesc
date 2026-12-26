@@ -37,7 +37,9 @@ id: gym-var-2.eventually-everything
 title: Everything from some point on
 difficulty: 3
 family: Combining two numbers
-tags: sets number-theory
+tags: frobenius sets number-theory
+needs: division sets peano
+goal_form: intro hne hadd hd
 ---
 
 # Intro
@@ -58,10 +60,11 @@ theorem multiples_of_closed (S : Set ℤ) (hne : S.Nonempty)
   exact this
 
 /-- Let $S \subseteq \mathbb{N}$ be nonempty and closed under addition, and suppose no $d \neq 1$ divides every element of $S$. Then $S$ contains every natural number from some point on. -/
-theorem gym_var2_eventually_everything (S : Set ℕ) (hne : S.Nonempty)
-    (hadd : ∀ a ∈ S, ∀ b ∈ S, a + b ∈ S) (hd : ∀ d : ℕ, (∀ s ∈ S, d ∣ s) → d = 1) :
-    ∃ N, ∀ n ≥ N, n ∈ S := by
-  hint (hidden := true) "Suppose you knew that S contains two consecutive numbers t and t + 1. Which numbers can you then make? Try t = 4."
+theorem gym_var2_eventually_everything (S : Set ℕ) :
+    S.Nonempty → (∀ a ∈ S, ∀ b ∈ S, a + b ∈ S) → (∀ d : ℕ, (∀ s ∈ S, d ∣ s) → d = 1) → ∃ N, ∀ n ≥ N, n ∈ S := by
+  hint (hidden := true) "Try `intro hne hadd hd`."
+  intro hne hadd hd
+  hint (hidden := true) "Suppose you knew that S contains two consecutive numbers t and t + 1. Which numbers can you then make? Try t = 4. Useful: `Int.eq_nat_or_neg a : ∃ n : ℕ, a = n ∨ a = -n`."
   hint (hidden := true) "To find consecutive numbers in S, study the set D of all differences s - t with s, t ∈ S. What is D closed under?"
   hint (hidden := true) "D is the set of multiples of some d, and d divides every s ∈ S because s = (s + s) - s. So 1 ∈ D. Then, with t, t + 1 ∈ S and n = qt + r, write n = (q - r)t + r(t + 1)."
   hint (hidden := true) "Try `obtain ⟨d, hD⟩ := multiples_of_closed {z : ℤ | ∃ s ∈ S, ∃ t ∈ S, z = s - t} ?_ ?_`."
@@ -70,12 +73,21 @@ theorem gym_var2_eventually_everything (S : Set ℕ) (hne : S.Nonempty)
     ⟨0, u, hu, u, hu, by ring⟩ (by
       rintro _ ⟨s, hs, t, ht, rfl⟩ _ ⟨s', hs', t', ht', rfl⟩
       exact ⟨s + t', hadd s hs t' ht', t + s', hadd t ht s' hs', by push_cast; ring⟩)
-  have hd1 : d.natAbs = 1 := by
-    apply hd
+  obtain ⟨k, hk⟩ := Int.eq_nat_or_neg d
+  have hkS : ∀ s ∈ S, (k : ℤ) ∣ (s : ℤ) := by
     intro s hs
-    have : d ∣ (s : ℤ) := (hD s).mp ⟨s + s, hadd s hs s hs, s, hs, by push_cast; ring⟩
-    exact Int.natAbs_dvd_natAbs.mpr this
-  obtain ⟨s, hs, t, ht, hst⟩ := (hD 1).mpr (Int.isUnit_iff_natAbs_eq.mpr hd1).dvd
+    obtain ⟨c, hc⟩ := (hD s).mp ⟨s + s, hadd s hs s hs, s, hs, by push_cast; ring⟩
+    rcases hk with rfl | rfl
+    · exact ⟨c, hc⟩
+    · exact ⟨-c, by rw [hc]; ring⟩
+  have hk1 : k = 1 := hd k (fun s hs => by exact_mod_cast hkS s hs)
+  have h1D : d ∣ 1 := by
+    rcases hk with rfl | rfl
+    · rw [hk1]
+      exact ⟨1, by norm_num⟩
+    · rw [hk1]
+      exact ⟨-1, by norm_num⟩
+  obtain ⟨s, hs, t, ht, hst⟩ := (hD 1).mpr h1D
   have hst' : s = t + 1 := by omega
   rw [hst'] at hs
   have hmul : ∀ a ∈ S, ∀ k : ℕ, (k + 1) * a ∈ S := by
@@ -90,8 +102,13 @@ theorem gym_var2_eventually_everything (S : Set ℕ) (hne : S.Nonempty)
     rw [h0, zero_add, mul_one] at this
     exact this
   · refine ⟨t * t, fun n hn => ?_⟩
-    obtain ⟨q, r, hn', hr, hq⟩ : ∃ q r, r + t * q = n ∧ r < t ∧ t ≤ q :=
-      ⟨n / t, n % t, Nat.mod_add_div n t, Nat.mod_lt n h0, (Nat.le_div_iff_mul_le h0).mpr hn⟩
+    obtain ⟨q, r, hn', hr⟩ : ∃ q r, r + t * q = n ∧ r < t :=
+      ⟨n / t, n % t, by rw [add_comm]; exact Nat.div_add_mod n t, Nat.mod_lt n h0⟩
+    have hq : t ≤ q := by
+      by_contra hlt
+      push Not at hlt
+      have : t * q + t ≤ t * t := by nlinarith
+      omega
     obtain ⟨k, rfl⟩ : ∃ k, q = k + 1 + r := ⟨q - r - 1, by omega⟩
     have h1 := hmul t ht k
     cases r with
@@ -109,7 +126,7 @@ theorem gym_var2_eventually_everything (S : Set ℕ) (hne : S.Nonempty)
 $S$ is only closed under addition, so it has gaps, but its set of *differences* is closed under subtraction and the earlier theorem applies there. Then one more idea, division with remainder, brings the information back to $S$.
 
 # On paper
-Let $D = \{s - t \mid s, t \in S\} \subseteq \mathbb{Z}$. It is nonempty, and closed under subtraction: $(s - t) - (s' - t') = (s + t') - (t + s')$. So $D$ is the set of multiples of some $d \in \mathbb{Z}$. Each $s \in S$ equals $(s + s) - s \in D$, so $|d|$ divides every element of $S$; hence $|d| = 1$ and $1 \in D$. So there is $t$ with $t, t + 1 \in S$.
+Let $D = \{s - t \mid s, t \in S\} \subseteq \mathbb{Z}$. It is nonempty, and closed under subtraction: $(s - t) - (s' - t') = (s + t') - (t + s')$. So $D$ is the set of multiples of some $d \in \mathbb{Z}$. Each $s \in S$ equals $(s + s) - s \in D$, so $|d|$ divides every element of $S$; hence $|d| = 1$, $d = \pm 1$ and $1 \in D$. So there is $t$ with $t, t + 1 \in S$.
 
 By induction, $ka \in S$ for all $a \in S$ and $k \ge 1$.
 

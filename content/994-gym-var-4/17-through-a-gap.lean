@@ -37,7 +37,8 @@ id: gym-var-4.through-a-gap
 title: "Through a gap"
 family: The largest point that moves up
 difficulty: 3
-tags: counterexamples rationals monotone orders
+tags: fixed-points counterexamples rationals monotone
+needs: functions inequalities
 ---
 
 # Intro

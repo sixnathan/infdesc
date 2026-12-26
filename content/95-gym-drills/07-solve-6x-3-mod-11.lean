@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-drills.solve-6x-3-mod-11
 title: Solve 6x = 3 modulo 11
 difficulty: 1
-tags: number-theory congruences
+tags: congruences number-theory
+needs: modular
 ---
 -/
 

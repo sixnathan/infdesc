@@ -54,6 +54,25 @@ export const shownName = (l) => (isMasked(l) ? 'problem' : l.name);
 /** The statement, without the "(Book, Exercise …)" at its end while the problem is blind. */
 export const shownDescription = (l) => (isMasked(l) ? l.description.replace(/\s*\((?:Book|Inspired by|From)\b(?:[^()]|\([^()]*\))*\)\.?\s*$/, '') : l.description);
 
+/**
+ * What a gym problem still needs from the story: for each world it requires (tools/extract.mjs,
+ * `requires`), the levels up to the one it needs, if some of them are not solved yet.
+ * [{ world, done, total, next }], in story order; empty when the player is ready.
+ */
+export function missing(l) {
+	const out = [];
+	for (const { world, through } of l.requires ?? []) {
+		const w = game.worldById.get(world);
+		if (!w) continue;
+		const ls = w.levels.filter((x) => through == null || x.index <= through);
+		const done = ls.filter((x) => isSolved(x.id)).length;
+		if (done < ls.length) out.push({ world: w, done, total: ls.length, whole: through == null || ls.length === w.levels.length, next: ls.find((x) => !isSolved(x.id)), last: ls.at(-1) });
+	}
+	return out;
+}
+/** Ready: solved already, or every story level it needs is solved (or the player opens problems in any order). */
+export const isReady = (l) => !isGym(l) || settings.gymAnyOrder || isSolved(l.id) || !missing(l).length;
+
 /** Whether a problem passes the filters; `except` leaves one out. Courses belong to whole sets. */
 export const matches = (l, except = null) =>
 	(except === 'topics' || !run.topics.length || topicsOf(l.tags).some((x) => run.topics.includes(x.id))) &&
@@ -70,7 +89,7 @@ export function practise(w) {
 }
 
 // Mock exams are left out of the draw (they are for sitting whole), unless drawing within one.
-const pool = () => game.gym.filter((w) => (run.set ? w.id === run.set : w.group !== 'exams')).flatMap((w) => w.levels.filter((l) => matches(l) && !isSolved(l.id)));
+const pool = () => game.gym.filter((w) => (run.set ? w.id === run.set : w.group !== 'exams')).flatMap((w) => w.levels.filter((l) => matches(l) && !isSolved(l.id) && isReady(l)));
 export const canDraw = () => pool().length > 0;
 
 /** Draws a problem not seen in this run (or, when all were, any unsolved one) and returns it. */

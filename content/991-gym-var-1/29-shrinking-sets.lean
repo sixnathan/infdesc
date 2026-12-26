@@ -38,6 +38,7 @@ title: "Shrinking sets"
 difficulty: 3
 tags: quantifiers sets counterexample
 family: The order of the quantifiers
+needs: sets peano
 ---
 -/
 

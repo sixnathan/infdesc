@@ -36,14 +36,18 @@ id: gym-counting.consecutive
 title: Two neighbours
 difficulty: 3
 tags: pigeonhole
+needs: counting
+goal_form: intro hS hc
 ---
 -/
 
 open Finset
 
 /-- Any $n + 1$ numbers chosen from $\{0, 1, \ldots, 2n - 1\}$ include two consecutive ones. -/
-theorem gym_consecutive (n : ℕ) (S : Finset ℕ) (hS : S ⊆ range (2 * n)) (hc : S.card = n + 1) :
-    ∃ a ∈ S, a + 1 ∈ S := by
+theorem gym_consecutive (n : ℕ) (S : Finset ℕ) :
+    S ⊆ range (2 * n) → S.card = n + 1 → ∃ a ∈ S, a + 1 ∈ S := by
+  hint (hidden := true) "Try `intro hS hc`."
+  intro hS hc
   hint (hidden := true) "Group the numbers into the $n$ pairs $\\{2q, 2q+1\\}$. With $n+1$ numbers, two land in the same pair. The pair of $x$ is $x / 2$."
   hint (hidden := true) "Apply `Finset.exists_ne_map_eq_of_card_lt_of_maps_to` to `fun x => x / 2` from `S` to `range n`. Two different numbers with the same `x / 2` differ by 1: compare them with `by_cases`."
   hint (hidden := true) "Try `have hmaps : ∀ x ∈ S, x / 2 ∈ range n := by ...`."

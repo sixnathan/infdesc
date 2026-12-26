@@ -35,8 +35,9 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-1.intersection-distributes-symmetric-difference
 title: "Intersection distributes over symmetric difference"
-difficulty: 2
+difficulty: 1
 tags: sets symmetric-difference
+needs: set-operations
 ---
 
 # Intro

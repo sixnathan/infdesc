@@ -36,14 +36,18 @@ id: gym-counting.overlap
 title: Too big to be disjoint
 difficulty: 2
 tags: finite-sets
+needs: finite-sets
+goal_form: intro hA hB h
 ---
 -/
 
 open Finset
 
 /-- If $A, B \subseteq U$ are finite and $|A| + |B| > |U|$, then $A \cap B \ne \varnothing$. -/
-theorem gym_overlap {X : Type*} [DecidableEq X] (U A B : Finset X) (hA : A ⊆ U) (hB : B ⊆ U)
-    (h : U.card < A.card + B.card) : (A ∩ B).Nonempty := by
+theorem gym_overlap {X : Type*} [DecidableEq X] (U A B : Finset X) :
+    A ⊆ U → B ⊆ U → U.card < A.card + B.card → (A ∩ B).Nonempty := by
+  hint (hidden := true) "Try `intro hA hB h`."
+  intro hA hB h
   hint (hidden := true) "Inclusion–exclusion: $|A \\cup B| + |A \\cap B| = |A| + |B|$ (`Finset.card_union_add_card_inter`), and $|A \\cup B| \\le |U|$ (`Finset.card_le_card`)."
   hint (hidden := true) "A finset is nonempty iff its size is positive: `Finset.card_pos`."
   hint (hidden := true) "Try `have h1 := card_union_add_card_inter A B`."

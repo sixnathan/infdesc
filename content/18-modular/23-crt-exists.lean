@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: modular.crt-exists
 title: The Chinese remainder theorem
 disabled_tactics: simp
+goal_form: intro h
 ---
 
 # Intro
@@ -47,8 +48,11 @@ enters as a Bézout combination `u * m + v * n = 1`, and the statement names the
 
 /-- If $um + vn = 1$, then $x = avn + bum$ satisfies $x \equiv a \pmod m$ and
 $x \equiv b \pmod n$. -/
-theorem modular_crt_exists (m n a b u v : ℤ) (h : u * m + v * n = 1) :
-    a * v * n + b * u * m ≡ a [ZMOD m] ∧ a * v * n + b * u * m ≡ b [ZMOD n] := by
+theorem modular_crt_exists (m n a b u v : ℤ) :
+    u * m + v * n = 1 → a * v * n + b * u * m ≡ a [ZMOD m] ∧ a * v * n + b * u * m ≡ b [ZMOD n] := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "Two congruences to prove."
   hint (hidden := true) "Try `constructor`, and in each part `rw [Int.modEq_iff_dvd]`."
   constructor

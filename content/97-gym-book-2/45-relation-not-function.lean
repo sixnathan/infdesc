@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-2.relation-not-function
 title: Not every relation is a function
 difficulty: 1
-tags: relations functions true-false
+tags: relations true-false
+needs: relations
 ---
 -/
 

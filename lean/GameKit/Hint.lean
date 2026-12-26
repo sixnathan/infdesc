@@ -252,6 +252,25 @@ partial def assignHyps (extras : List Expr) (cands : Array LocalDecl) (used : FV
       s.restore
     return false
 
+/-- Like `assignHyps`, but every complete assignment is tried against `k` (backtracking when `k`
+fails). -/
+partial def assignHypsThen (extras : List Expr) (cands : Array LocalDecl) (used : FVarIdSet)
+    (k : MetaM Bool) : MetaM Bool := do
+  match extras with
+  | [] => k
+  | m :: rest =>
+    let v ← instantiateMVars m
+    unless v.isMVar do
+      return ← assignHypsThen rest cands (if let .fvar f := v then used.insert f else used) k
+    let ty ← instantiateMVars (← inferType m)
+    for d in cands do
+      if used.contains d.fvarId then continue
+      let s ← saveState
+      if (← isDefEq ty d.type) && (← isDefEq m d.toExpr) then
+        if ← assignHypsThen rest cands (used.insert d.fvarId) k then return true
+      s.restore
+    return false
+
 def displayName (n : Name) : String :=
   if n.hasMacroScopes then n.eraseMacroScopes.toString ++ "✝" else n.toString
 
@@ -285,13 +304,23 @@ def matchHint (p : HintPattern) (binders : Array FVarId) (g : MVarId) : MetaM (O
       vals := vals.push (← mkFreshExprMVar (ty.instantiateRev vals))
       e := body
     let pTarget := e.instantiateRev vals
-    unless ← isDefEq pTarget target do return none
-    -- A hole (a metavariable of the sample solution's goal) only matches a metavariable.
-    for v in vals[p.binders.size:] do
-      unless (← instantiateMVars v).getAppFn.isMVar do return none
     let bound := binders.foldl (fun s f => s.insert f) ({} : FVarIdSet)
     let cands := (userFVars lctx).filter (!bound.contains ·.fvarId)
-    unless ← assignHyps extras.toList cands {} do return none
+    -- A hole (a metavariable of the sample solution's goal) only matches a metavariable.
+    let holesOk : MetaM Bool := vals[p.binders.size:].allM fun v =>
+      return (← instantiateMVars v).getAppFn.isMVar
+    let s0 ← saveState
+    let direct ← (do
+      unless ← isDefEq pTarget target do return false
+      unless ← holesOk do return false
+      assignHyps extras.toList cands {})
+    unless direct do
+      -- The target applies a pattern variable to terms that are not bound variables
+      -- (`?a (i + k)`, after `intro a`), which unification cannot solve: give the variables the
+      -- player's hypotheses first, then compare the targets.
+      s0.restore
+      unless ← assignHypsThen extras.toList cands {}
+          (do return (← isDefEq pTarget target) && (← holesOk)) do return none
     let mut names : NameMap String := {}
     for n in p.names, v in vals do
       if let .fvar f ← instantiateMVars v then

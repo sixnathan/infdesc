@@ -35,14 +35,18 @@ import Mathlib.Algebra.Field.ZMod
 ---
 id: gym-book-3.gcd-three-lcm-seven
 title: "gcd 3 and lcm 7"
-difficulty: 1
-tags: number-theory gcd lcm
+difficulty: 2
+tags: gcd lcm number-theory
+needs: division
+goal_form: intro hg hl
 ---
 -/
 
 /-- If the greatest common divisor of two integers is $3$ and their least common multiple is $7$, then their product is $21$. (Book, Exercise 7.E.20) -/
-theorem book3_gcd_three_lcm_seven (a b : ℤ) (hg : Int.gcd a b = 3) (hl : Int.lcm a b = 7) :
-    a * b = 21 := by
+theorem book3_gcd_three_lcm_seven (a b : ℤ) :
+    Int.gcd a b = 3 → Int.lcm a b = 7 → a * b = 21 := by
+  hint (hidden := true) "Try `intro hg hl`."
+  intro hg hl
   hint (hidden := true) "The gcd divides $a$, which divides the lcm. So the hypotheses force $3 \\mid 7$: no such integers exist."
   hint (hidden := true) "Chain `Int.gcd_dvd_left a b` with `Int.dvd_lcm_left a b`, then rewrite with `hg` and `hl`."
   hint (hidden := true) "Try `exfalso`."

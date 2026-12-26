@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: finite-sets.injection
 title: Injections can only grow
 new_theorems: Fintype.card_le_of_injective
+goal_form: intro hf
 ---
 
 # Intro
@@ -49,8 +50,11 @@ Fintype.card_le_of_injective (f : α → β) (hf : Function.Injective f) :
 -/
 
 /-- If there is an injection $[m] \to [n]$, then $m \le n$. -/
-theorem finite_sets_injection (m n : ℕ) (f : Fin m → Fin n) (hf : Function.Injective f) :
-    m ≤ n := by
+theorem finite_sets_injection (m n : ℕ) (f : Fin m → Fin n) :
+    Function.Injective f → m ≤ n := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hf`."
+  intro hf
   hint "What does the injection tell you about sizes?"
   hint (hidden := true) "Record `Fintype.card_le_of_injective f hf` with `have`."
   hint (hidden := true) "Try `have h := Fintype.card_le_of_injective f hf`."

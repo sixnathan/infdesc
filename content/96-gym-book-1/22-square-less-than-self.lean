@@ -37,6 +37,7 @@ id: gym-book-1.square-less-than-self
 title: "Numbers larger than their square"
 difficulty: 2
 tags: sets reals
+needs: sets numbers
 ---
 -/
 

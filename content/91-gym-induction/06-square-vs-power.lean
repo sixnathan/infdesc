@@ -36,12 +36,17 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-induction.square-vs-power
 title: Powers of two beat squares
 difficulty: 2
-tags: inequalities induction
+tags: induction inequalities
+needs: induction
+goal_form: intro hn
 ---
 -/
 
 /-- For every $n \ge 4$, $n^2 \le 2^n$. -/
-theorem gym_induction_square_vs_power (n : ℕ) (hn : 4 ≤ n) : n ^ 2 ≤ 2 ^ n := by
+theorem gym_induction_square_vs_power (n : ℕ) :
+    4 ≤ n → n ^ 2 ≤ 2 ^ n := by
+  hint (hidden := true) "Try `intro hn`."
+  intro hn
   hint (hidden := true) "Induct from $4$. The step needs $(k+1)^2 \\le 2k^2$, which holds once $k \\ge 3$."
   hint (hidden := true) "Use `Nat.le_induction`; after writing $2^{k+1} = 2^k \\cdot 2$, `nlinarith` can combine the facts."
   hint (hidden := true) "Try `induction n, hn using Nat.le_induction with | base => norm_num | succ k hk ih => ...`."

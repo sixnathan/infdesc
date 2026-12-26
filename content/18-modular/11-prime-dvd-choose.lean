@@ -38,6 +38,7 @@ title: A prime divides its binomial coefficients
 new_theorems: Nat.choose_mul_factorial_mul_factorial Nat.Prime.dvd_factorial
 provides: true
 blocked_theorems: Nat.Prime.dvd_choose_self Nat.Prime.dvd_choose Nat.Prime.dvd_choose_add
+goal_form: intro hp hk hkp
 ---
 
 # Intro
@@ -57,8 +58,11 @@ Nat.Prime.dvd_factorial hp : p ∣ n ! ↔ p ≤ n
 open scoped Nat
 
 /-- If $p$ is prime and $0 < k < p$, then $p \mid \binom{p}{k}$. -/
-theorem prime_dvd_choose (p k : ℕ) (hp : Nat.Prime p) (hk : 0 < k) (hkp : k < p) :
-    p ∣ p.choose k := by
+theorem prime_dvd_choose (p k : ℕ) :
+    Nat.Prime p → 0 < k → k < p → p ∣ p.choose k := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp hk hkp`."
+  intro hp hk hkp
   hint "Record the factorial identity for `C(p, k)`."
   hint (hidden := true) "It needs `k ≤ p`, which is `hkp.le`."
   hint (hidden := true) "Try `have h := Nat.choose_mul_factorial_mul_factorial hkp.le`."

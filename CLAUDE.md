@@ -90,6 +90,24 @@
   disguised, other structure, general, sharpness, synthesis), 995–998 mock exams. Statements and titles
   there must not give the idea away. Inspired by MIT OCW exams; text and proofs are our own.
 
+## Gym prerequisites (Dec 2026)
+- A gym problem opens only once the player has solved the story levels it builds on (Settings: "Gym
+  problems in any order" turns that off). game.json gives each gym level `requires: [{world, through}]`
+  (through null = the whole world), computed in tools/extract.mjs from:
+  - `needs:` in the problem's front matter: story worlds whose ideas it needs, judged by a reader
+    (mathematics and proof technique; minimal, prerequisites of listed worlds are left out);
+  - the levels that introduce the tactics, theorems and definitions its reference proof uses;
+  - the Lean syntax its reference proof uses (tools/concepts.mjs: `fun`, ⟨⟩, `h.1`, `h.elim`, `rfl`
+    as a term, a type or relation as an argument, ...), each with the story level that teaches it.
+    extract warns when a story level uses a concept before its teacher is reachable.
+- web/gym.js `missing(l)` / `isReady(l)`: random draws pick ready problems only; set lists show a lock
+  and "Needs …"; topic tiles say how many are ready or after which world the first opens; a locked
+  problem's page covers the proof with the levels to solve first (renderGymLock in views/level.js).
+- Dec 2026 review: every gym problem was read for topic fit (a problem is under a topic only if
+  practising it is the point), difficulty and needs; 28 duplicates/trivial ones moved to
+  drafts/gym-dropped/, and those whose proofs needed untaught Mathlib API or syntax were restated.
+  relations.every-relation (plugging a type and a relation into a ∀) was added for the gym's sake.
+
 ## Performance and loading (Dec 2026)
 - scripts/build.mjs ships game.json with the levels' name lists as indexes into `names` (packGame;
   web/game.js unpacks): 9.9 MB -> 4.7 MB. build/game/game.json, which the tools read, is unchanged.
@@ -182,3 +200,15 @@ In the voice of *Theorem Proving in Lean 4* and *Functional Programming in Lean*
   first-visit notice; Settings > Privacy > "Share my proofs" turns it off (settings.shareProofs).
 - Read them: `node tools/proofs.mjs` (summary), `node tools/proofs.mjs <level>`, `--html out.html`,
   `--since=7d`, `--local` (wrangler dev's database). Uses the local wrangler login.
+
+## Assumptions in the goal (Dec 2026)
+- From tutorial.intro-many on, level statements keep only the objects (types, relations, functions,
+  sets) as binders; the hypotheses are in the goal as `→`/`∀`, so the player reads the statement and
+  introduces them. tools/goal-form.mjs [--write] [ids] does the rewrite: it adds `intro …` (with the
+  old names, so the rest of the proof is unchanged) plus hints, and `goal_form: intro …` in the front
+  matter. web/views/level.js puts that line in front of a proof saved before the change (once, marked
+  `formed` in the progress entry). Binders after a hypothesis that are implicit or instances are
+  skipped (callers of provided theorems would break).
+- GameKit hint matching: a pattern variable applied to non-variables (`?a (i + k)` after
+  `intro a`) defeats unification, so when the targets don't unify directly the matcher first gives
+  the pattern's variables the player's locals (backtracking), then compares targets.

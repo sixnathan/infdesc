@@ -37,7 +37,9 @@ id: gym-var-4.weighted-averages
 title: "Weighted averages"
 family: The past fades
 difficulty: 3
-tags: limits sums weights
+tags: limits weights
+needs: series inequalities counting
+goal_form: intro hw hsum hcol a L ha
 ---
 
 # Intro
@@ -49,10 +51,10 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- For each $n$ let $w_{n,0}, \dots, w_{n,n} \ge 0$ be real weights with sum $1$, such that each single index loses its weight in the long run: $w_{n,i} \to 0$ as $n \to \infty$, for every fixed $i$. If $a_n \to L$, then also $\sum_{i=0}^{n} w_{n,i}\, a_i \to L$. -/
-theorem gym_var_4_weighted_averages (w : ℕ → ℕ → ℝ) (hw : ∀ n i, 0 ≤ w n i)
-    (hsum : ∀ n, ∑ i ∈ Finset.range (n + 1), w n i = 1)
-    (hcol : ∀ i, ConvergesTo (fun n => w n i) 0) (a : ℕ → ℝ) (L : ℝ) (ha : ConvergesTo a L) :
-    ConvergesTo (fun n => ∑ i ∈ Finset.range (n + 1), w n i * a i) L := by
+theorem gym_var_4_weighted_averages (w : ℕ → ℕ → ℝ) :
+    (∀ n i, 0 ≤ w n i) → (∀ n, ∑ i ∈ Finset.range (n + 1), w n i = 1) → (∀ i, ConvergesTo (fun n => w n i) 0) → ∀ (a : ℕ → ℝ), ∀ L : ℝ, ConvergesTo a L → ConvergesTo (fun n => ∑ i ∈ Finset.range (n + 1), w n i * a i) L := by
+  hint (hidden := true) "Try `intro hw hsum hcol a L ha`."
+  intro hw hsum hcol a L ha
   hint (hidden := true) "Why may you replace $a_i$ by the distance $|a_i - L|$ here? Where is that distance small, and what helps where it is not?"
   hint (hidden := true) "As the weights add up to $1$, the error is at most $∑ w_{n,i} |a_i - L|$. Cut at the $N$ after which $|a_i - L| < ε/2$: the late part is at most $ε/2$, and the early part has a fixed number of terms, each tending to $0$."
   hint (hidden := true) "First prove by induction on `m`: for every `m` and every `δ > 0`, `∑ i ∈ Finset.range m, w n i * |a i - L| < δ` for all large `n`."

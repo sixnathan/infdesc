@@ -43,7 +43,8 @@ new_tactics: funext
 **Definition.** Functions $f, g \colon X \to Y$ are *equal* when they agree on every input:
 $$f = g \iff \forall x \in X,\ f(x) = g(x)$$
 Only the values count, not how the rule is written: $x \mapsto 2x$ and $x \mapsto x + x$ are the
-same function on $\mathbb{Z}$.
+same function on $\mathbb{Z}$. Lean writes the function $x \mapsto 2x$ as `fun x ↦ 2 * x`; type
+`\mapsto` for ↦, or write `=>`.
 
 ```
 funext y

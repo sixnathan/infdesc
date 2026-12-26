@@ -37,6 +37,7 @@ id: gym-book-4.abs-of-sum
 title: "The triangle inequality for sums"
 difficulty: 2
 tags: inequalities induction
+needs: inequalities counting
 ---
 -/
 

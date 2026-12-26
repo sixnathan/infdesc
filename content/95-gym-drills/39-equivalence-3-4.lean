@@ -36,8 +36,9 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-drills.equivalence-3-4
 title: An equivalence in 4 propositions (4)
 disabled_tactics: tauto
-difficulty: 3
-tags: logic
+difficulty: 2
+tags: logic equivalence
+needs: equivalence
 ---
 -/
 

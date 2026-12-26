@@ -37,6 +37,7 @@ id: numbers.irrational
 title: Irrational numbers
 new_definitions: IsIrrational
 new_theorems: Rat.cast_sub
+goal_form: intro hx
 ---
 
 # Intro
@@ -57,7 +58,11 @@ casting respects subtraction:
 def IsIrrational (x : ℝ) : Prop := ∀ q : ℚ, x ≠ q
 
 /-- If $x$ is irrational and $q$ is rational, then $x + q$ is irrational. -/
-theorem numbers_irrational (x : ℝ) (q : ℚ) (hx : IsIrrational x) : IsIrrational (x + q) := by
+theorem numbers_irrational (x : ℝ) (q : ℚ) :
+    IsIrrational x → IsIrrational (x + q) := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hx`."
+  intro hx
   hint "Start by unfolding the definition, in `hx` and in the goal."
   hint (hidden := true) "Try `unfold IsIrrational at hx ⊢`."
   unfold IsIrrational at hx ⊢

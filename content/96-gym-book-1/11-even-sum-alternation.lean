@@ -37,6 +37,7 @@ id: gym-book-1.even-sum-alternation
 title: "Quantifier order and even sums"
 difficulty: 2
 tags: logic quantifiers parity
+needs: numbers
 ---
 -/
 

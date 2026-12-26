@@ -37,6 +37,7 @@ id: division.dvd-mul
 title: Multiples of multiples
 new_theorems: dvd_mul_right dvd_mul_left Dvd.dvd.mul_right Dvd.dvd.mul_left
 disabled_theorems: dvd_mul_right dvd_mul_left Dvd.dvd.mul_right Dvd.dvd.mul_left
+goal_form: intro h
 ---
 
 # Intro
@@ -53,7 +54,11 @@ Type `\<` `\>` for ⟨ ⟩.
 -/
 
 /-- If $a \mid b$ then $a \mid bc$. -/
-theorem division_dvd_mul (a b c : ℤ) (h : a ∣ b) : a ∣ b * c := by
+theorem division_dvd_mul (a b c : ℤ) :
+    a ∣ b → a ∣ b * c := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro h`."
+  intro h
   hint "What does `h` give you?"
   hint (hidden := true) "Some `k` with `b = a * k`."
   hint (hidden := true) "Try `obtain ⟨k, rfl⟩ := h`."

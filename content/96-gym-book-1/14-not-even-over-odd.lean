@@ -36,7 +36,8 @@ import Mathlib.Algebra.Field.ZMod
 id: gym-book-1.not-even-over-odd
 title: "Not every rational is even over odd"
 difficulty: 2
-tags: logic counterexample rationals
+tags: logic negation counterexample rationals
+needs: finite-sets inequalities
 ---
 -/
 

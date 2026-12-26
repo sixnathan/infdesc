@@ -36,6 +36,7 @@ import Mathlib.Algebra.Field.ZMod
 id: equivalence-relations.fractions
 title: Fractions
 new_theorems: mul_left_cancel₀
+goal_form: intro hd h1 h2
 ---
 
 # Intro
@@ -49,8 +50,11 @@ mul_left_cancel₀ : k ≠ 0 → k * x = k * y → x = y
 -/
 
 /-- If $a/b = c/d$ and $c/d = e/f$ with $d \neq 0$, then $a/b = e/f$, in cross-multiplied form. -/
-theorem eqrel_fractions (a b c d e f : ℤ) (hd : d ≠ 0) (h1 : a * d = b * c)
-    (h2 : c * f = d * e) : a * f = b * e := by
+theorem eqrel_fractions (a b c d e f : ℤ) :
+    d ≠ 0 → a * d = b * c → c * f = d * e → a * f = b * e := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hd h1 h2`."
+  intro hd h1 h2
   hint "Where can `hd : d ≠ 0` come in?"
   hint (hidden := true) "Multiply both sides of the goal by `d`."
   hint (hidden := true) "Try `apply mul_left_cancel₀ hd`."

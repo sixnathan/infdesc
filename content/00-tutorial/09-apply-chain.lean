@@ -4,6 +4,7 @@ import GameKit
 ---
 id: tutorial.apply-chain
 title: A chain of reasons
+goal_form: intro hp hpq hqr hrs
 ---
 
 # Intro
@@ -13,8 +14,11 @@ Each `apply` steps back along one implication, so a chain of implications takes 
 
 
 /-- If $P$, $P \Rightarrow Q$, $Q \Rightarrow R$ and $R \Rightarrow S$ hold, then $S$ holds. -/
-theorem tutorial_apply_chain (P Q R S : Prop) (hp : P) (hpq : P → Q) (hqr : Q → R)
-    (hrs : R → S) : S := by
+theorem tutorial_apply_chain (P Q R S : Prop) :
+    P → (P → Q) → (Q → R) → (R → S) → S := by
+  hint "What does the statement assume?"
+  hint (hidden := true) "Try `intro hp hpq hqr hrs`."
+  intro hp hpq hqr hrs
   hint "Which hypothesis ends in `S`?"
   hint (hidden := true) "`hrs`: back to `R`."
   hint (hidden := true) "Try `apply hrs`."

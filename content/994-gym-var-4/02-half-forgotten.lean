@@ -37,7 +37,9 @@ id: gym-var-4.half-forgotten
 title: "Half forgotten"
 family: The past fades
 difficulty: 3
-tags: limits recursion induction
+tags: limits recurrences
+needs: series inequalities
+goal_form: intro hx hstep he
 ---
 
 # Intro
@@ -49,8 +51,10 @@ def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 
 /-- A tank holds $x_n \ge 0$ litres on day $n$. Every day at least half of the content leaks out and then at most $e_n$ litres are added: $x_{n+1} \le \frac{x_n}{2} + e_n$. If the real sequence $(e_n)$ converges to $0$, then so does $(x_n)$. -/
-theorem gym_var_4_half_forgotten (x e : ℕ → ℝ) (hx : ∀ n, 0 ≤ x n)
-    (hstep : ∀ n, x (n + 1) ≤ x n / 2 + e n) (he : ConvergesTo e 0) : ConvergesTo x 0 := by
+theorem gym_var_4_half_forgotten (x e : ℕ → ℝ) :
+    (∀ n, 0 ≤ x n) → (∀ n, x (n + 1) ≤ x n / 2 + e n) → ConvergesTo e 0 → ConvergesTo x 0 := by
+  hint (hidden := true) "Try `intro hx hstep he`."
+  intro hx hstep he
   hint (hidden := true) "Suppose that $e_n ≤ δ$ from day $N$ on. Below what level does the tank end up, and how fast does it get there?"
   hint (hidden := true) "Cut at the day $N$ after which $e_n < ε/4$. What was in the tank on day $N$ halves again and again; what came later never adds up to more than $ε/2$."
   hint (hidden := true) "Show `∀ k, x (N + k) ≤ ε / 2 + x N * (1 / 2) ^ k` by induction on `k`. Then choose `K` with $(1/2)^K$ small compared with $x_N$."
