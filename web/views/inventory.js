@@ -25,8 +25,8 @@ export function categoryOf(item) {
 export function createInventory(root, { onToggle } = {}) {
 	let level = null;
 	let kind = 'tactics';
-	let category = null; // theorem sub-tab; null = all
-	let catsOpen = false; // all categories shown, or only the chosen one
+	let chosen = new Set(); // theorem categories shown; empty = all
+	let catsOpen = false; // all categories shown, or only the chosen ones (stays until Fewer)
 	let query = '';
 	let open = null; // item whose docs are shown
 
@@ -107,17 +107,18 @@ export function createInventory(root, { onToggle } = {}) {
 		subtabs.hidden = kind !== 'theorems' || query !== '';
 		if (kind === 'theorems' && !query) {
 			const cats = [...new Set(items.map(({ item }) => categoryOf(item)))];
-			if (category && !cats.includes(category)) category = null;
+			for (const c of chosen) if (!cats.includes(c)) chosen.delete(c);
 			if (cats.length > 1) {
-				// Folded to one line (All, the chosen category, More) so the list keeps the panel's height.
-				const chip = (c) =>
-					h('button.inv-subtab', { type: 'button', role: 'tab', 'aria-selected': String(c === category), on: { click: () => ((category = c), (catsOpen = false), render()) } }, c ?? t('inv.all'));
-				const shown = catsOpen ? [null, ...cats] : [null, ...(category ? [category] : [])];
+				// Categories toggle (several can be on; All turns them off). Folded to one line (All, the
+				// chosen ones, More) so the list keeps the panel's height; opened, it stays open until Fewer.
+				const toggle = (c) => (c === null ? chosen.clear() : chosen.has(c) ? chosen.delete(c) : chosen.add(c), render());
+				const chip = (c) => h('button.inv-subtab', { type: 'button', 'aria-pressed': String(c === null ? !chosen.size : chosen.has(c)), on: { click: () => toggle(c) } }, c ?? t('inv.all'));
+				const shown = catsOpen ? [null, ...cats] : [null, ...cats.filter((c) => chosen.has(c))];
 				clear(subtabs, [
 					...shown.map(chip),
-					h('button.inv-subtab.inv-more', { type: 'button', 'aria-expanded': String(catsOpen), on: { click: () => ((catsOpen = !catsOpen), render()) } }, catsOpen ? t('inv.fewer') : t('inv.more', { n: cats.length - (category ? 1 : 0) }))
+					h('button.inv-subtab.inv-more', { type: 'button', 'aria-expanded': String(catsOpen), on: { click: () => ((catsOpen = !catsOpen), render()) } }, catsOpen ? t('inv.fewer') : t('inv.more', { n: cats.length - chosen.size }))
 				]);
-				if (category) items = items.filter(({ item }) => categoryOf(item) === category);
+				if (chosen.size) items = items.filter(({ item }) => chosen.has(categoryOf(item)));
 			} else subtabs.hidden = true;
 		}
 		if (!items.length) {
@@ -230,7 +231,8 @@ export function createInventory(root, { onToggle } = {}) {
 			// Default theorem sub-tab: the level's `theorem_tab`, else the category of a new theorem.
 			const states = inventoryStates(l);
 			const fresh = [...game.inventory.theorems.values()].find((x) => states.theorems.get(x.name) === 'new');
-			category = l.theoremTab ?? (fresh ? categoryOf(fresh) : null);
+			const first = l.theoremTab ?? (fresh ? categoryOf(fresh) : null);
+			chosen = new Set(first ? [first] : []);
 			render();
 		},
 		refresh: render,
