@@ -568,7 +568,10 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		else if (left) setStatus(t(left === 1 ? 'level.goalLeft' : 'level.goalsLeft', { n: left }), '');
 		else if (!doc.empty && parsed.messages.some((m) => m.sorry && inProof(m.range))) setStatus(t('level.unfinished'), 'warn');
 		else setStatus('', '');
-		noteCheck(level.id, v, errors, counted.find((m) => m.severity === 'error' && !m.unsolved && !isTopUnsolved(m))?.message ?? (errors ? counted.find((m) => m.severity === 'error')?.message : null));
+		noteCheck(level.id, v, errors, counted.find((m) => m.severity === 'error' && !m.unsolved && !isTopUnsolved(m))?.message ?? (errors ? counted.find((m) => m.severity === 'error')?.message : null), {
+			proof: currentProof(),
+			messages: counted.map((m) => ({ line: fromDoc(m.range.start).line + 1, col: fromDoc(m.range.start).col + 1, severity: m.severity, message: m.message }))
+		});
 		const wasRecheck = needsRecheck(level.id);
 		if (v === 'solved') {
 			markSolved(level.id, level.hash);
@@ -910,6 +913,21 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		return best ?? hintsAt(parsed.hints, { line: doc.proofLine - 1, character: 1e6 });
 	}
 
+	// Where the player asked for a hint: the whole proof, the cursor (editor) or step (typewriter), the
+	// line of the step the hint belongs to, and the hint's text (web/telemetry.js).
+	function hintContext(entry, hint) {
+		const at = entry?.range ? fromDoc(entry.range.start) : null;
+		return {
+			mode,
+			line: mode === 'editor' ? cursor.line + 1 : null,
+			col: mode === 'editor' ? cursor.col + 1 : null,
+			step: mode === 'typewriter' ? tw.selected + 1 : null,
+			stepLine: at && at.line >= 0 ? at.line + 1 : null,
+			hint: hint?.text ?? null,
+			proof: currentProof()
+		};
+	}
+
 	const hintsBox = h('section.hints', { 'aria-label': t('level.hints'), 'aria-live': 'polite' });
 	function renderHints() {
 		if (!level) return;
@@ -937,7 +955,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 					: left
 						? h(
 								'button.btn.btn-sm.more-help',
-								{ type: 'button', on: { click: () => (revealHint(level.id, key, shown + 1), noteHint(level.id, shown + 1, list.length), renderHints()) } },
+								{ type: 'button', on: { click: () => (revealHint(level.id, key, shown + 1), noteHint(level.id, shown + 1, list.length, hintContext(entry, list[shown])), renderHints()) } },
 								shown ? t('level.moreHelpLeft', { n: left }) : t('level.firstHint')
 							)
 						: null

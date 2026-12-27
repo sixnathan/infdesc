@@ -227,7 +227,7 @@ const en = {
 	'level.relaxedUnsolved': 'Proof complete, but it uses locked items, so the level doesn\'t count. Replace them or switch to regular rules.',
 	'settings.motion': 'Reduce motion',
 	'settings.shareProofs': 'Share my proofs, notes and how I play',
-	'settings.shareProofs.help': 'Proofs you write, finished or not, your ratings and notes, and how you use the game (pages opened, time on levels, hints, errors, how fast Lean starts) are sent anonymously to this site to improve the game.',
+	'settings.shareProofs.help': 'Proofs you write (every version you check, finished or not), your ratings and notes, and how you use the game (pages opened, time on levels, where you asked for hints, errors, how fast Lean starts) are sent anonymously to this site to improve the game.',
 	'settings.privacy': 'Privacy',
 	'proofs.notice': 'Proofs, ratings and notes you write, and how you use the game, are sent anonymously to this site to help improve the game.',
 	'proofs.ok': 'OK',

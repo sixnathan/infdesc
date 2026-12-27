@@ -8,7 +8,11 @@
 //   visit     a stay on a level, sent when the player leaves it (or hides the tab): active time,
 //             edits, checks, checks with errors, the most common first errors, hints, solved
 //   solved    a level solved: active time over all visits until then, visits, checks, hints
-//   hint      a hint revealed (its number at that step, and how many the step has)
+//   check     each new text checked: the whole proof (or code or answers), the verdict, every message
+//             with its line, and the active time into the visit
+//   hint      a hint revealed: its number at that step and how many the step has, its text, the
+//             whole proof (or code) then, the cursor line and column or typewriter step, and the
+//             line of the step it belongs to
 //   lean      Lean started (time and bytes downloaded), restarted (reason), failed or unsupported
 //   leanlog   a worrying line from the Lean worker (thread pool exhausted, stack overflow, ...)
 //   error     an uncaught error or rejected promise in the page (message and where), once each
@@ -20,7 +24,7 @@ import { onStatus } from './lean.js';
 import { parseRoute } from './router.js';
 import { player, PREFIX } from './collect.js';
 
-const FLUSH_EVERY = 20_000;
+const FLUSH_EVERY = 10_000;
 const MAX_BATCH = 100;
 const MAX_SESSION = 3000; // events sent per page load at most
 const IDLE = 60_000;
@@ -85,7 +89,7 @@ function addTotals(id, add) {
 
 function openVisit(id) {
 	takeActive();
-	visit = { id, edits: 0, checks: 0, errorChecks: 0, errors: new Map(), hints: 0, solved: false, wasSolved: !!progress.levels[id]?.solved, checkMs: 0 };
+	visit = { id, checkEvents: 0, lastProof: null, lastVerdict: null, edits: 0, checks: 0, errorChecks: 0, errors: new Map(), hints: 0, solved: false, wasSolved: !!progress.levels[id]?.solved, checkMs: 0 };
 }
 function closeVisit() {
 	if (!visit) return;
@@ -97,9 +101,26 @@ function closeVisit() {
 	track('visit', v.id, { ms, edits: v.edits, checks: v.checks, errorChecks: v.errorChecks, errors, hints: v.hints, solved: v.solved, before: v.wasSolved, checkMs: v.checkMs });
 }
 
-// Called by the level page after each check (views/level.js onVerdict).
-export function noteCheck(id, verdict, errors, firstError) {
+// Called by the level page after each check (views/level.js onVerdict). `detail`: { proof, messages:
+// [{ line, col, severity, message }] }; a `check` event keeps each new text with its messages, so a
+// level's proof can be replayed as it was written.
+const MAX_CHECKS = 300; // check events per visit at most
+export function noteCheck(id, verdict, errors, firstError, detail = null) {
 	if (visit?.id !== id) return;
+	if (detail?.proof != null) {
+		const proof = String(detail.proof).slice(0, 16_000);
+		if (proof === visit.lastProof && verdict === visit.lastVerdict) return; // the same check reported again
+		visit.lastProof = proof;
+		visit.lastVerdict = verdict;
+		if (visit.checkEvents++ < MAX_CHECKS)
+			track('check', id, {
+				verdict,
+				errors,
+				proof,
+				messages: (detail.messages ?? []).slice(0, 20).map((m) => ({ ...m, message: String(m.message ?? '').slice(0, 400) })),
+				ms: activeMs
+			});
+	}
 	visit.checks++;
 	if (errors) {
 		visit.errorChecks++;
@@ -108,10 +129,13 @@ export function noteCheck(id, verdict, errors, firstError) {
 	}
 }
 
-// Called when the player reveals a hint: n is its number at that step, of `of`.
-export function noteHint(id, n, of) {
+// Called when the player reveals a hint: n is its number at that step, of `of`; `where` is the
+// whole proof or code at that moment, the cursor (line, col; 1-based) or typewriter step, the line
+// of the step the hint is for (stepLine), and the hint's text.
+export function noteHint(id, n, of, where = {}) {
 	if (visit?.id === id) visit.hints++;
-	track('hint', id, { n, of });
+	const proof = typeof where.proof === 'string' ? where.proof.slice(0, 16_000) : undefined;
+	track('hint', id, { n, of, ...where, proof });
 }
 
 function onSolved(id) {
@@ -140,6 +164,7 @@ function onRoute() {
 		if (r.name === 'level') openVisit(r.id);
 		else takeActive();
 	}
+	flush();
 }
 
 // ---- Lean ----------------------------------------------------------------------------------------
@@ -216,6 +241,7 @@ function sessionData() {
 		cores: navigator.hardwareConcurrency ?? null,
 		memory: navigator.deviceMemory ?? null,
 		lang: navigator.language,
+		tz: Intl.DateTimeFormat().resolvedOptions().timeZone ?? null,
 		theme: settings.theme ?? null,
 		dark: matchMedia('(prefers-color-scheme: dark)').matches,
 		isolated: globalThis.crossOriginIsolated === true,

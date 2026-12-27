@@ -116,7 +116,7 @@ async function events(request, env) {
 	for (const e of list) {
 		if (!e || !KIND.test(e.kind ?? '') || !(e.level == null || LEVEL.test(e.level))) continue;
 		const data = JSON.stringify(e.data ?? {});
-		if (data.length > 8 * 1024) continue;
+		if (data.length > 24 * 1024) continue;
 		// The browser's clock, unless it is far off.
 		const at = Number.isFinite(e.at) && Math.abs(e.at - now) < 864e5 ? Math.round(e.at) : now;
 		rows.push(env.DB.prepare('INSERT INTO events (player, session, at, kind, level, data, country) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(player, session, at, e.kind, e.level ?? null, data, e.kind === 'session' ? country : null));

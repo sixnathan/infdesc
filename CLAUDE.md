@@ -224,3 +224,4 @@ In the voice of *Theorem Proving in Lean 4* and *Functional Programming in Lean*
 - Read: `node tools/telemetry.mjs` (report, default last 30 days), `<level> …` (detail), `--since=7d`,
   `--out report.md`, `--json events.json`, `--local`.
 - New tables need `npx wrangler d1 execute <db> --remote --file=worker/schema.sql` (IF NOT EXISTS).
+- Every check is a `check` event (whole proof or code, verdict, each message with line/col; deduped, at most 300 a visit); hints carry the proof then, the cursor line/col or typewriter step, the step's line and the hint text. `tools/telemetry.mjs <level>` prints them.

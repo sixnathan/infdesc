@@ -86,6 +86,13 @@ if (levels.length) {
 		md.push(`- slowest Lean check seen: ${dur(Math.max(0, ...visits.map((v) => v.data.checkMs ?? 0)))}\n`);
 		md.push('First errors (times seen):\n');
 		md.push(table(['n', 'message'], [...errs].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([m, n]) => [n, m])));
+		md.push('\nHints asked (where the player was, and the proof or code at that moment):\n');
+		for (const r of hints) {
+			const d = r.data;
+			const where = d.step ? `typewriter step ${d.step}` : d.line ? `line ${d.line}, column ${d.col}` : '';
+			md.push(`- ${when(r.at)} \`${r.player.slice(0, 6)}\` hint ${d.n} of ${d.of}${where ? `, cursor at ${where}` : ''}${d.stepLine ? `, for the step on line ${d.stepLine}` : ''}${d.hint ? `: ${d.hint.replace(/\n/g, ' ')}` : ''}`);
+			if (d.proof) md.push('\n  ```\n' + d.proof.split('\n').map((l, i) => `  ${String(i + 1).padStart(3)}${d.line === i + 1 ? '>' : ' '} ${l}`).join('\n') + '\n  ```\n');
+		}
 		md.push('\nSolves:\n');
 		md.push(table(['when', 'player', 'time', 'visits', 'checks', 'hints'], solved.map((r) => [when(r.at), r.player.slice(0, 6), dur(r.data.ms), r.data.visits, r.data.checks, r.data.hints])));
 		md.push('');
