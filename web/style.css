@@ -1363,3 +1363,6 @@ body:has(dialog[open]) .proofs-notice { display: none; }
 .gym-topic-ready { grid-column: 1 / -1; font: 600 .72rem var(--sans); color: var(--leaf, var(--ok)); }
 .gym-topic-ready.is-locked { color: var(--muted); font-weight: 500; display: flex; align-items: center; gap: .25rem; }
 .is-gym-locked .split-cols { visibility: hidden; }
+
+/* the first-visit notice waits in a corner, over the text rather than the work area */
+@media (min-width: 901px) { .proofs-notice { left: 1rem; transform: none; max-width: 26rem; } }
