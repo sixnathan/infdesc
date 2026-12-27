@@ -4,6 +4,8 @@
 //   PUT /api/progress/<code>   body { rev, data } -> 200 { rev } | 409 { rev, data, updated }
 //   POST /api/proofs           body { player, level, kind, proof } -> 204   (see web/collect.js)
 //   POST /api/notes            body { player, level, rating, notes } -> 204 (see web/collect.js)
+//   POST /api/events           body { player, session, events: [{ at, kind, level, data }] } -> 204
+//                              (see web/telemetry.js)
 //
 // <code> is a random secret made by the player's browser; the database keys rows by its SHA-256,
 // so the codes themselves are never stored. `rev` makes writes compare-and-set: a browser whose copy
@@ -93,6 +95,36 @@ async function notes(request, env) {
 	return new Response(null, { status: 204 });
 }
 
+// How the game is played (web/telemetry.js): a batch of events from one page load.
+const SESSION = /^[a-z0-9]{8,32}$/;
+const KIND = /^[a-z]{1,20}$/;
+async function events(request, env) {
+	if (request.method !== 'POST') return json({ error: 'method not allowed' }, 405);
+	const text = await request.text();
+	if (text.length > 128 * 1024) return json({ error: 'too large' }, 413);
+	let body;
+	try {
+		body = JSON.parse(text);
+	} catch {
+		return json({ error: 'not json' }, 400);
+	}
+	const { player, session, events: list } = body ?? {};
+	if (!PLAYER.test(player ?? '') || !SESSION.test(session ?? '') || !Array.isArray(list) || !list.length || list.length > 200) return json({ error: 'bad body' }, 400);
+	const now = Date.now();
+	const country = request.cf?.country ?? null;
+	const rows = [];
+	for (const e of list) {
+		if (!e || !KIND.test(e.kind ?? '') || !(e.level == null || LEVEL.test(e.level))) continue;
+		const data = JSON.stringify(e.data ?? {});
+		if (data.length > 8 * 1024) continue;
+		// The browser's clock, unless it is far off.
+		const at = Number.isFinite(e.at) && Math.abs(e.at - now) < 864e5 ? Math.round(e.at) : now;
+		rows.push(env.DB.prepare('INSERT INTO events (player, session, at, kind, level, data, country) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(player, session, at, e.kind, e.level ?? null, data, e.kind === 'session' ? country : null));
+	}
+	if (rows.length) await env.DB.batch(rows);
+	return new Response(null, { status: 204 });
+}
+
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
@@ -114,6 +146,13 @@ export default {
 		if (url.pathname === '/api/notes') {
 			try {
 				return await notes(request, env);
+			} catch (e) {
+				return json({ error: 'server error' }, 500);
+			}
+		}
+		if (url.pathname === '/api/events') {
+			try {
+				return await events(request, env);
 			} catch (e) {
 				return json({ error: 'server error' }, 500);
 			}

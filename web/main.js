@@ -6,6 +6,7 @@ import { t } from './i18n.js';
 import { applyAppearance, on as onStore } from './store.js';
 import { startSync } from './sync.js';
 import { startCollecting } from './collect.js';
+import { startTelemetry } from './telemetry.js';
 import { reloadForNewVersion } from './reload.js';
 import { loadGame, game, continueLevel, worldImports } from './game.js';
 import { onRoute, href, go } from './router.js';
@@ -199,6 +200,7 @@ async function start() {
 	startSync();
 	sessionStorage.removeItem('infdesc:boot-retry');
 	startCollecting();
+	startTelemetry();
 	// Load the level view in idle time, so the first level opens without a network round trip.
 	(globalThis.requestIdleCallback ?? setTimeout)(() => loadLevelModule());
 }

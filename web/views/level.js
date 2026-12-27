@@ -13,6 +13,7 @@ import { renderMarkdown, highlightLean } from '../markdown.js';
 import { levelDocument, levelImports, plainMode } from '../leveldoc.js';
 import { parseDiagnostics, verdict as judge, hintsAt, cmp } from '../messages.js';
 import { check, edit, processed, goalsAt, hoverAt, needsRestart, packInfo, onStatus, leanText, leanVersion, onDiagnostics, diagnosticsFor, prefetch } from '../lean.js';
+import { noteCheck, noteHint } from '../telemetry.js';
 import { renderGoals, leanMessage, goalsFromUnsolved, goalEl, parseGoal } from './goals.js';
 import { createTypewriter, splitSteps, joinSteps } from './typewriter.js';
 import { createInventory } from './inventory.js';
@@ -567,6 +568,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 		else if (left) setStatus(t(left === 1 ? 'level.goalLeft' : 'level.goalsLeft', { n: left }), '');
 		else if (!doc.empty && parsed.messages.some((m) => m.sorry && inProof(m.range))) setStatus(t('level.unfinished'), 'warn');
 		else setStatus('', '');
+		noteCheck(level.id, v, errors, counted.find((m) => m.severity === 'error' && !m.unsolved && !isTopUnsolved(m))?.message ?? (errors ? counted.find((m) => m.severity === 'error')?.message : null));
 		const wasRecheck = needsRecheck(level.id);
 		if (v === 'solved') {
 			markSolved(level.id, level.hash);
@@ -935,7 +937,7 @@ export function mountLevel(main, firstId, { setCrumbs, setPageTools, setPageMenu
 					: left
 						? h(
 								'button.btn.btn-sm.more-help',
-								{ type: 'button', on: { click: () => (revealHint(level.id, key, shown + 1), renderHints()) } },
+								{ type: 'button', on: { click: () => (revealHint(level.id, key, shown + 1), noteHint(level.id, shown + 1, list.length), renderHints()) } },
 								shown ? t('level.moreHelpLeft', { n: left }) : t('level.firstHint')
 							)
 						: null

@@ -32,3 +32,19 @@ CREATE TABLE IF NOT EXISTS notes (
   at     INTEGER NOT NULL,
   PRIMARY KEY (player, level)
 );
+
+-- How the game is played (see web/telemetry.js for the kinds of events and their data), under the
+-- same anonymous player id. `session` is one page load; `country` is set on `session` rows only.
+-- Read with tools/telemetry.mjs.
+CREATE TABLE IF NOT EXISTS events (
+  n       INTEGER PRIMARY KEY AUTOINCREMENT,
+  player  TEXT NOT NULL,
+  session TEXT NOT NULL,
+  at      INTEGER NOT NULL, -- ms since epoch
+  kind    TEXT NOT NULL,
+  level   TEXT,
+  data    TEXT NOT NULL, -- JSON
+  country TEXT
+);
+CREATE INDEX IF NOT EXISTS events_kind ON events (kind, at);
+CREATE INDEX IF NOT EXISTS events_level ON events (level, kind);

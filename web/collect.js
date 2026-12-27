@@ -8,11 +8,12 @@ import { t } from './i18n.js';
 import { settings, setSetting, levelProgress, progress, on } from './store.js';
 import { game } from './game.js';
 
-const PLAYER_KEY = 'infdesc:player';
+export const PREFIX = 'infdesc';
+const PLAYER_KEY = `${PREFIX}:player`;
 const NOTICE_KEY = 'infdesc:proofs-notice';
 const IDLE = 60_000; // an attempt is sent after this long without edits
 
-function player() {
+export function player() {
 	let id = localStorage.getItem(PLAYER_KEY);
 	if (!id) {
 		const bytes = crypto.getRandomValues(new Uint8Array(16));

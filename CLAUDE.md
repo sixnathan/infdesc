@@ -212,3 +212,15 @@ In the voice of *Theorem Proving in Lean 4* and *Functional Programming in Lean*
 - GameKit hint matching: a pattern variable applied to non-variables (`?a (i + k)` after
   `intro a`) defeats unification, so when the targets don't unify directly the matcher first gives
   the pattern's variables the player's locals (backtracking), then compares targets.
+
+## Telemetry (Dec 2026)
+- web/telemetry.js batches events to POST /api/events (worker/index.js, D1 table `events`): session
+  (browser, OS, screen, page timings), view, visit (a stay on a level: active time, edits, checks, checks
+  with errors, top first errors, hints, solved), solved (active time over all visits until then, kept
+  per level in localStorage `<prefix>:level-totals`), hint, lean (start time and bytes, restarts,
+  failures), leanlog (worrying worker lines), error (uncaught errors), setting. Same anonymous player id
+  and same switch (settings.shareProofs) as the proofs; country only on session rows.
+- Hooks: views/level.js onVerdict -> noteCheck, the hint button -> noteHint, lean.js onLog -> noteLeanLog.
+- Read: `node tools/telemetry.mjs` (report, default last 30 days), `<level> …` (detail), `--since=7d`,
+  `--out report.md`, `--json events.json`, `--local`.
+- New tables need `npx wrangler d1 execute <db> --remote --file=worker/schema.sql` (IF NOT EXISTS).

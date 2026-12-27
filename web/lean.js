@@ -3,6 +3,7 @@
 // with the imports of the world the player will most likely open, so opening that level costs
 // nothing extra.
 import { LeanServer, makeHeader, importsOf } from '../runtime/lean-service.js';
+import { noteLeanLog } from './telemetry.js';
 
 const listeners = new Set();
 export const status = { phase: 'idle', got: 0, total: 0, label: '', error: null, version: null, checking: false };
@@ -60,7 +61,7 @@ export function getLean() {
 			onError(error) {
 				set({ phase: 'error', error: error.message });
 			},
-			onLog: (line) => console.debug('[lean]', line)
+			onLog: (line) => (console.debug('[lean]', line), noteLeanLog(line))
 		});
 	} catch (e) {
 		failed = [e.message];
